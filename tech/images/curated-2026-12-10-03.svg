@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Curated Cloudflare Gateway traffic profiles">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030712"/><stop offset=".55" stop-color="#0f172a"/><stop offset="1" stop-color="#071a2c"/></linearGradient><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#38bdf8" stroke-opacity=".08" stroke-width="1"/></pattern><style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#f8fafc} .kicker{font-size:23px;font-weight:800;letter-spacing:3px;fill:#a855f7} .title{font-size:46px;font-weight:800;letter-spacing:-1px} .subtitle{font-size:24px;fill:#94a3b8} .label{font-size:22px} .small{font-size:18px;fill:#cbd5e1} .foot{font-size:18px;fill:#94a3b8}
+</style></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/><rect x="24" y="24" width="1152" height="627" rx="32" fill="none" stroke="#a855f7" stroke-opacity=".28" stroke-width="2"/><rect x="72" y="66" width="8" height="8" rx="4" fill="#a855f7"/><text x="94" y="79" class="kicker">CLOUDFLARE · ORIGINAL VERIFIED TECHNICAL</text><text x="1120" y="79" class="small" text-anchor="end">1200 × 675</text>
+<text x="72" y="205" class="title" text-anchor="start" >Curated Cloudflare Gateway traffic</text><text x="72" y="253" class="title" text-anchor="start" >profiles</text>
+<rect x="72" y="448" width="1056" height="112" rx="22" fill="#a855f7" opacity=".07" stroke="#a855f7" stroke-opacity=".25"/>
+<text x="72" y="500" class="subtitle" text-anchor="start" >cloudflare gateway traffic profiles reusable policy…</text>
+<g transform="translate(0,0)">
+<g transform="translate(710,215)"><path d="M30 100h160a45 45 0 0 0 4-90 65 65 0 0 0-121-15A50 50 0 0 0 30 100Z" fill="#a855f7" opacity=".22" stroke="#a855f7" stroke-width="5"/><path d="M65 100h125" stroke="#a855f7" stroke-width="5"/></g>
+<g transform="translate(935,230)"><rect width="145" height="145" rx="30" fill="#0f172a" stroke="#a855f7" stroke-width="4"/><path d="M72 30v55M45 58h55M72 85h42" stroke="#a855f7" stroke-width="5"/><circle cx="28" cy="28" r="10" fill="#a855f7"/></g></g>
+<path d="M72 603h1056" stroke="#a855f7" stroke-opacity=".22"/><text x="72" y="636" class="foot">Original schematic · curated-2026-12-10-03 · source + verification · no screenshot</text><text x="1128" y="636" class="foot" text-anchor="end">no logo · no watermark · no secret</text><!-- curated-2026-12-10-03 -->
+</svg>

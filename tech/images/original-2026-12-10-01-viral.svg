@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="SSH known_hosts + fingerprint verification + safe recovery">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#030712"/><stop offset=".55" stop-color="#0f172a"/><stop offset="1" stop-color="#071a2c"/></linearGradient><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#38bdf8" stroke-opacity=".08" stroke-width="1"/></pattern><style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#f8fafc} .kicker{font-size:23px;font-weight:800;letter-spacing:3px;fill:#3b82f6} .title{font-size:46px;font-weight:800;letter-spacing:-1px} .subtitle{font-size:24px;fill:#94a3b8} .label{font-size:22px} .small{font-size:18px;fill:#cbd5e1} .foot{font-size:18px;fill:#94a3b8}
+</style></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/><rect x="24" y="24" width="1152" height="627" rx="32" fill="none" stroke="#3b82f6" stroke-opacity=".28" stroke-width="2"/><rect x="72" y="66" width="8" height="8" rx="4" fill="#3b82f6"/><text x="94" y="79" class="kicker">SSH · VIRAL SPOTLIGHT · VERIFIED SHAREABLE</text><text x="1120" y="79" class="small" text-anchor="end">1200 × 675</text>
+<text x="72" y="205" class="title" text-anchor="start" >SSH known_hosts + fingerprint</text><text x="72" y="253" class="title" text-anchor="start" >verification + safe recovery</text>
+<rect x="72" y="448" width="1056" height="112" rx="22" fill="#3b82f6" opacity=".07" stroke="#3b82f6" stroke-opacity=".25"/>
+<text x="72" y="500" class="subtitle" text-anchor="start" >Security · Recurring check</text>
+<g transform="translate(0,0)">
+<g transform="translate(700,175)"><rect width="240" height="250" rx="34" fill="#0f172a" stroke="#3b82f6" stroke-width="5"/>
+<circle cx="120" cy="72" r="32" fill="none" stroke="#3b82f6" stroke-width="7"/><path d="M120 72v48" stroke="#3b82f6" stroke-width="7"/><rect x="72" y="126" width="96" height="80" rx="12" fill="#3b82f6" opacity=".22" stroke="#3b82f6" stroke-width="3"/><circle cx="120" cy="160" r="10" fill="#3b82f6"/><path d="M120 170v22" stroke="#3b82f6" stroke-width="6"/></g>
+<circle cx="600" cy="290" r="42" fill="#3b82f6" opacity=".18"/><rect x="965" y="245" width="180" height="110" rx="20" fill="#3b82f6" opacity=".12" stroke="#3b82f6" stroke-width="3"/><path d="M995 300h115" stroke="#3b82f6" stroke-width="5"/><path d="M995 332h75" stroke="#3b82f6" stroke-width="5" opacity=".65"/></g>
+<path d="M72 603h1056" stroke="#3b82f6" stroke-opacity=".22"/><text x="72" y="636" class="foot">Original schematic · original-2026-12-10-01-viral · source + verification · no screenshot</text><text x="1128" y="636" class="foot" text-anchor="end">no logo · no watermark · no secret</text><!-- original-2026-12-10-01-viral-viral -->
+</svg>
