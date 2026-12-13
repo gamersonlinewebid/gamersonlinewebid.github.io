@@ -282,5 +282,8 @@
   if (form) { form.addEventListener('submit', onSubmit); ensureReplyContext(); }
   if (logoutBtn) logoutBtn.addEventListener('click', onLogout);
   unifyComments();
-  loadConfig().then(function () { return getCsrf(); }).then(loadComments);
+  loadConfig().then(function () { return getCsrf(); }).then(loadComments).catch(function () {
+    setStatus('Comments belum tersedia.', true);
+    renderEmpty('Komentar belum tersedia saat ini.');
+  });
 })();
