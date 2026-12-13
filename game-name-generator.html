@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Name Generator Online Gratis — Nama Nick Game Keren &amp; Cool</title>
+<meta name="description" content="Buat nama game keren dan nick game cool secara gratis: gaya dark, pro, lucu, dan aesthetic, pakai kata kunci sendiri, salin sekali klik, simpan favorit. Tanpa akun.">
+<meta name="keyword" content="game name generator nama game keren nick game cool username generator game nama ff keren nama ml keren"><meta name="keywords" content="game name generator nama game keren nick game cool username generator game nama ff keren nama ml keren">
+<link rel="canonical" href="https://gamersonline.web.id/game-name-generator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Game Name Generator — Nama Nick Game Keren &amp; Cool"><meta property="og:description" content="Generate nama game keren gaya dark, pro, lucu, dan aesthetic. Gratis, salin sekali klik."><meta property="og:url" content="https://gamersonline.web.id/game-name-generator.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+label.inline{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-right:18px}
+input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+label.inline input{width:auto}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+button.mini.alt{background:#fff;color:#111;border:1px solid #111}
+.result-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;margin-top:8px}
+.result-name{font-weight:800;font-size:17px;word-break:break-all}
+.result-actions{display:flex;gap:8px;flex-shrink:0}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.fav-empty{color:#5f5b54;font-size:14px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">PDF</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a></nav>
+  <div class="eyebrow">Gaming · Nama dan nick · Gratis</div>
+  <h1>Game Name Generator</h1>
+  <p><strong>Game Name Generator gratis</strong> untuk membuat nama game dan nick game yang keren dan cool untuk Free Fire, Mobile Legends, PUBG, Valorant, Roblox, Minecraft, dan game lain. Pilih gaya dark, pro, lucu, atau aesthetic, tambahkan kata kunci nama kamu, lalu salin nama terbaiknya.</p>
+
+
+  <div class="card">
+    <h2>Buat Nama Game Keren</h2>
+    <label for="keywordInput">Kata kunci dari nama kamu (opsional, misalnya nama hewan, elemen, atau nama panggilan)</label>
+    <input type="text" id="keywordInput" maxlength="20" placeholder="Contoh: Raven, Wolf, Rai">
+    <label for="styleSelect">Gaya nama</label>
+    <select id="styleSelect">
+      <option value="all">Semua gaya</option>
+      <option value="dark">Dark / Shadow (garang dan misterius)</option>
+      <option value="pro">Pro / Bersih (rapi untuk ranked dan esports)</option>
+      <option value="cute">Lucu / Cute</option>
+      <option value="aesthetic">Aesthetic (dengan simbol)</option>
+    </select>
+    <label for="countSelect">Jumlah nama</label>
+    <select id="countSelect">
+      <option value="10">10 nama</option>
+      <option value="20">20 nama</option>
+      <option value="30">30 nama</option>
+    </select>
+    <label for="lengthSelect">Batas panjang nama</label>
+    <select id="lengthSelect">
+      <option value="0">Bebas</option>
+      <option value="10">Pendek, maksimal 10 karakter</option>
+      <option value="14">Sedang, maksimal 14 karakter</option>
+      <option value="18">Panjang, maksimal 18 karakter</option>
+    </select>
+    <label for="caseSelect">Huruf</label>
+    <select id="caseSelect">
+      <option value="auto">Otomatis (Title Case)</option>
+      <option value="upper">HURUF BESAR SEMUA</option>
+      <option value="lower">huruf kecil semua</option>
+    </select>
+    <p style="margin-top:14px">
+      <label class="inline"><input type="checkbox" id="numInput"> Tambahkan angka</label>
+      <label class="inline"><input type="checkbox" id="symInput"> Tambahkan simbol hiasan</label>
+    </p>
+    <button type="button" class="button" id="generateBtn">Generate Nama</button>
+    <p class="status" id="genStatus" role="status" aria-live="polite"></p>
+    <div id="results" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h2>Nama Favorit Kamu</h2>
+    <div id="favList"></div>
+    <button type="button" class="button" id="clearFavBtn" style="background:#111">Kosongkan Favorit</button>
+    <p class="muted">Favorit tersimpan hanya di perangkat ini (localStorage browser), bukan di server.</p>
+  </div>
+
+<script>
+var POOLS = {
+  dark: {
+    pre: ['Shadow','Night','Void','Raven','Onyx','Eclipse','Phantom','Venom','Crimson','Frost','Storm','Ash','Dusk','Hex','Omen','Silent'],
+    core: ['Blade','Fang','Howl','Reign','Wolf','Viper','Crow','Strike','Walker','Reaper','Sniper','Born','Fall','Fox'],
+    suf: ['', 'X', 'Z', 'z', 'Blade', 'Fang']
+  },
+  pro: {
+    pre: ['Silent','Rapid','Prime','Hyper','Nova','Astro','Pixel','Turbo','Aero','Nexo','Zeno','Velo','Ultra','Mega'],
+    core: ['Arrow','Strike','Pulse','Drift','Flux','Quest','Byte','Loop','Wave','Apex','Orbit','Span','Core','Bolt'],
+    suf: ['', 'X', 'Z', 'Pro', 'One', 'Nine']
+  },
+  cute: {
+    pre: ['Mochi','Pico','Koko','Mimi','Puff','Boba','Yuki','Hana','Momo','Chibi','Kiki','Peko','Lulu','Nini'],
+    core: ['Pop','Bear','Star','Cloud','Peach','Bun','Egg','Cup','Drop','Snow','Pie','Milk'],
+    suf: ['', 'pop', 'pie', 'tt', 'nyan', 'e']
+  }
+};
+var NUMBERS = ['07','99','123','777','999','2026','24','07','404','88'];
+var DECOR = [['✦','✦'],['꧁','꧁'],['•','•'],['☾','☾'],['×','×'],['_','_']];
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function titleWord(w) {
+  var clean = w.replace(/[^A-Za-z0-9 ]/g, '').trim();
+  if (!clean) return '';
+  return clean.split(' ').filter(Boolean).map(function (p) {
+    return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+  }).join('');
+}
+function applyCase(name, mode) {
+  if (mode === 'upper') return name.toUpperCase();
+  if (mode === 'lower') return name.toLowerCase();
+  return name;
+}
+function makeOne(style, keyword, useNum, useSym, caseMode) {
+  var styles = style === 'all' ? ['dark', 'pro', 'cute'] : [style];
+  var chosen = pick(styles);
+  var pool = POOLS[chosen];
+  var name;
+  if (keyword) {
+    var mid = titleWord(keyword);
+    if (!mid) return makeOne(style, '', useNum, useSym, caseMode);
+    var pres = pool.pre.filter(function (p) { return p.toLowerCase() !== mid.toLowerCase(); });
+    name = pick(pres.length ? pres : pool.pre) + mid + pick(pool.suf);
+  } else if (chosen === 'cute') {
+    name = pick(pool.pre) + pick(pool.core) + pick(pool.suf);
+  } else {
+    name = pick(pool.pre) + pick(pool.core);
+    if (Math.random() < 0.45) name += pick(pool.suf);
+  }
+  if (useNum) name += pick(NUMBERS);
+  name = applyCase(name, caseMode);
+  if (useSym) {
+    var d = pick(DECOR);
+    name = d[0] + name + d[1];
+  } else if (style === 'aesthetic') {
+    var d2 = pick(DECOR);
+    name = d2[0] + name + d2[1];
+  }
+  return name;
+}
+function favorites() {
+  try {
+    var raw = localStorage.getItem('gameNameFavs');
+    var parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
+}
+function saveFavorites(list) {
+  try { localStorage.setItem('gameNameFavs', JSON.stringify(list)); } catch (e) {}
+}
+function copyText(text, btn) {
+  function done() {
+    if (!btn) return;
+    var old = btn.textContent;
+    btn.textContent = 'Tersalin';
+    setTimeout(function () { btn.textContent = old; }, 1200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  ta.remove();
+}
+function makeButton(label, cls, onClick) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = cls;
+  b.textContent = label;
+  b.addEventListener('click', onClick);
+  return b;
+}
+function renderFavorites() {
+  var box = document.getElementById('favList');
+  box.textContent = '';
+  var favs = favorites();
+  if (!favs.length) {
+    var p = document.createElement('p');
+    p.className = 'fav-empty';
+    p.textContent = 'Belum ada favorit. Klik bintang pada nama hasil generate untuk menyimpannya di perangkat ini.';
+    box.appendChild(p);
+    return;
+  }
+  favs.forEach(function (name) {
+    var row = document.createElement('div');
+    row.className = 'result-row';
+    var span = document.createElement('span');
+    span.className = 'result-name';
+    span.textContent = name;
+    var actions = document.createElement('div');
+    actions.className = 'result-actions';
+    actions.appendChild(makeButton('Salin', 'mini', function (ev) { copyText(name, ev.currentTarget); }));
+    actions.appendChild(makeButton('Hapus', 'mini alt', function () {
+      saveFavorites(favorites().filter(function (x) { return x !== name; }));
+      renderFavorites();
+    }));
+    row.appendChild(span);
+    row.appendChild(actions);
+    box.appendChild(row);
+  });
+}
+document.getElementById('generateBtn').addEventListener('click', function () {
+  var style = document.getElementById('styleSelect').value;
+  var keyword = document.getElementById('keywordInput').value;
+  var count = parseInt(document.getElementById('countSelect').value, 10) || 10;
+  var maxLen = parseInt(document.getElementById('lengthSelect').value, 10) || 0;
+  var useNum = document.getElementById('numInput').checked;
+  var useSym = document.getElementById('symInput').checked;
+  var caseMode = document.getElementById('caseSelect').value;
+  var box = document.getElementById('results');
+  box.textContent = '';
+  var seen = {};
+  var results = [];
+  var attempts = 0;
+  while (results.length < count && attempts < 600) {
+    attempts++;
+    var name = makeOne(style, keyword, useNum, useSym, caseMode);
+    if (!name || seen[name]) continue;
+    if (maxLen && name.length > maxLen) continue;
+    seen[name] = true;
+    results.push(name);
+  }
+  results.forEach(function (name) {
+    var row = document.createElement('div');
+    row.className = 'result-row';
+    var span = document.createElement('span');
+    span.className = 'result-name';
+    span.textContent = name;
+    var actions = document.createElement('div');
+    actions.className = 'result-actions';
+    actions.appendChild(makeButton('Salin', 'mini', function (ev) { copyText(name, ev.currentTarget); }));
+    var favBtn = makeButton('☆ Favorit', 'mini alt', function () {
+      var favs = favorites();
+      if (favs.indexOf(name) === -1) {
+        favs.unshift(name);
+        saveFavorites(favs);
+        favBtn.textContent = '★ Tersimpan';
+      }
+      renderFavorites();
+    });
+    actions.appendChild(favBtn);
+    row.appendChild(span);
+    row.appendChild(actions);
+    box.appendChild(row);
+  });
+  document.getElementById('genStatus').textContent = results.length
+    ? 'Berhasil membuat ' + results.length + ' nama. Klik Salin untuk memakai, atau bintang untuk menyimpan favorit. Ketersediaan nama tetap harus dicek di dalam game.'
+    : 'Tidak ada nama yang cocok dengan batas panjang itu. Longgarkan batas panjang atau ubah gaya.';
+});
+document.getElementById('clearFavBtn').addEventListener('click', function () {
+  saveFavorites([]);
+  renderFavorites();
+});
+renderFavorites();
+</script>
+
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Isi kata kunci opsional, misalnya hewan favorit, elemen, atau nama panggilan.</li>
+      <li>Pilih gaya dan batas panjang, lalu klik Generate Nama.</li>
+      <li>Klik Salin pada nama yang kamu suka, atau bintang untuk menyimpan ke favorit.</li>
+      <li>Tempel nama itu di game dan cek ketersediaannya langsung di dalam game.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Gaya Dark</h3><p>Kombinasi kata gelap dan tajam seperti Shadow, Raven, dan Venom. Cocok untuk karakter assassin, sniper, dan tema misterius.</p></div>
+    <div class="card"><h3>Gaya Pro</h3><p>Nama bersih tanpa simbol berlebihan, mudah dibaca lawan dan penonton. Cocok untuk ranked dan tim esports.</p></div>
+    <div class="card"><h3>Gaya Lucu dan Aesthetic</h3><p>Nama cute yang ringan, atau versi aesthetic dengan simbol hiasan. Periksa dulu apakah game kamu mendukung karakter simbol itu.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah generator ini gratis?</strong> Ya, semua nama dibuat langsung di browser Anda tanpa akun dan tanpa batas generate.</p>
+    <p><strong>Apakah nama yang dibuat pasti tersedia di game?</strong> Belum tentu. Nama populer sering sudah dipakai pemain lain, jadi hasil generate adalah ide yang harus dicek ketersediaannya di dalam game masing-masing.</p>
+    <p><strong>Apakah simbol aesthetic aman dipakai?</strong> Tidak semua game mendukung simbol unicode seperti bintang dan kurung. Bila nama ditolak atau tampil kotak-kotak, generate lagi tanpa centang simbol.</p>
+    <p><strong>Apakah favorit saya tersimpan di server?</strong> Tidak. Favorit hanya disimpan di localStorage perangkat ini.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Online Gratis — KPR, BMI, Satuan &amp; Zona Waktu</title>
+<meta name="description" content="Kalkulator KPR dan cicilan, kalkulator BMI, konverter satuan panjang berat volume suhu, dan konverter zona waktu. Gratis tanpa akun, hitung langsung di browser.">
+<meta name="keyword" content="kalkulator kpr cicilan online kalkulator bmi konverter satuan konverter zona waktu gratis"><meta name="keywords" content="kalkulator kpr cicilan online kalkulator bmi konverter satuan konverter zona waktu gratis">
+<link rel="canonical" href="https://gamersonline.web.id/calculator-tools.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Kalkulator Online Gratis — KPR, BMI, Satuan &amp; Zona Waktu"><meta property="og:description" content="Kalkulator KPR dan cicilan, kalkulator BMI, konverter satuan panjang berat volume suhu, dan konverter zona waktu. Gratis tanpa akun, hitung langsung di browser."><meta property="og:url" content="https://gamersonline.web.id/calculator-tools.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px}
+canvas.preview,video.preview,audio.preview{max-width:100%;height:auto;display:block;margin-top:14px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">PDF</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a><a href="/game-name-generator.html">Nama Game</a></nav>
+  <div class="eyebrow">Kalkulator · Selalu dibutuhkan</div>
+  <h1>Kalkulator Online Gratis</h1>
+  <p><strong>Kalkulator gratis</strong> untuk simulasi cicilan KPR, cek BMI, konversi satuan, dan perubahan zona waktu. Semua hitungan berjalan di browser Anda tanpa perlu daftar.</p>
+
+  <div class="card">
+    <h2>Simulasi Kredit dan KPR</h2>
+    <div class="row2">
+      <div><label for="loanInput">Jumlah pinjaman (Rp)</label><input type="number" id="loanInput" min="0" step="1000000" value="500000000"></div>
+      <div><label for="rateInput">Bunga per tahun (%)</label><input type="number" id="rateInput" min="0" step="0.1" value="8"></div>
+    </div>
+    <label for="yearsInput">Tenor (tahun)</label>
+    <input type="number" id="yearsInput" min="0.5" step="0.5" value="20">
+    <button type="button" class="button" id="kprBtn">Hitung Cicilan</button>
+    <p class="result" id="kprResult">Hasil simulasi akan muncul di sini.</p>
+  </div>
+  <div class="card">
+    <h2>Kalkulator BMI</h2>
+    <div class="row2">
+      <div><label for="weightInput">Berat badan (kg)</label><input type="number" id="weightInput" min="1" step="0.1" value="65"></div>
+      <div><label for="heightInput">Tinggi badan (cm)</label><input type="number" id="heightInput" min="50" step="0.5" value="170"></div>
+    </div>
+    <button type="button" class="button" id="bmiBtn">Hitung BMI</button>
+    <p class="result" id="bmiResult">Hasil BMI akan muncul di sini.</p>
+  </div>
+  <div class="card">
+    <h2>Konverter Satuan</h2>
+    <label for="unitCat">Kategori</label>
+    <select id="unitCat"><option>Panjang</option><option>Berat</option><option>Volume</option><option>Suhu</option></select>
+    <label for="unitValue">Nilai</label>
+    <input type="number" id="unitValue" step="any" value="1">
+    <div class="row2">
+      <div><label for="unitFrom">Dari</label><select id="unitFrom"></select></div>
+      <div><label for="unitTo">Ke</label><select id="unitTo"></select></div>
+    </div>
+    <button type="button" class="button" id="unitBtn">Konversi</button>
+    <p class="result" id="unitResult">Hasil konversi akan muncul di sini.</p>
+  </div>
+  <div class="card">
+    <h2>Konverter Zona Waktu</h2>
+    <label for="tzInput">Tanggal dan jam pada zona asal</label>
+    <input type="datetime-local" id="tzInput" style="width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit">
+    <div class="row2">
+      <div><label for="tzFrom">Zona asal</label><select id="tzFrom"></select></div>
+      <div><label for="tzTo">Zona tujuan</label><select id="tzTo"></select></div>
+    </div>
+    <button type="button" class="button" id="tzBtn">Konversi Waktu</button>
+    <p class="result" id="tzResult">Hasil waktu akan muncul di sini. Berguna untuk jadwal meeting lintas negara dan rilis game global.</p>
+  </div>
+
+<script>
+function fmtIDR(v) {
+  try { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(v); }
+  catch (e) { return 'Rp ' + Math.round(v); }
+}
+function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+document.getElementById('kprBtn').addEventListener('click', function () {
+  var p = num('loanInput'), rateYear = num('rateInput'), years = num('yearsInput');
+  var out = document.getElementById('kprResult');
+  if (p <= 0 || years <= 0) { out.textContent = 'Masukkan jumlah pinjaman dan tenor yang benar.'; return; }
+  var r = rateYear / 100 / 12;
+  var n = Math.round(years * 12);
+  var payment = r > 0 ? p * r / (1 - Math.pow(1 + r, -n)) : p / n;
+  var total = payment * n;
+  out.textContent = 'Cicilan per bulan: ' + fmtIDR(payment) + ' selama ' + n + ' bulan. Total pembayaran: ' + fmtIDR(total) + '. Total bunga: ' + fmtIDR(total - p) + '. Angka ini perkiraan rumus anuitas standar, belum termasuk asuransi, biaya admin, dan provisi bank.';
+});
+document.getElementById('bmiBtn').addEventListener('click', function () {
+  var w = num('weightInput'), hcm = num('heightInput');
+  var out = document.getElementById('bmiResult');
+  if (w <= 0 || hcm <= 0) { out.textContent = 'Masukkan berat dan tinggi yang benar.'; return; }
+  var h = hcm / 100;
+  var bmi = w / (h * h);
+  var cat = bmi < 18.5 ? 'Kurus' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Gemuk berlebih' : 'Obesitas'));
+  out.textContent = 'BMI kamu ' + bmi.toFixed(1) + ' dengan kategori ' + cat + '. Ini patokan kasar populasi dewasa dan bukan diagnosis medis.';
+});
+var UNITS = {
+  'Panjang': { 'Milimeter': 0.001, 'Sentimeter': 0.01, 'Meter': 1, 'Kilometer': 1000, 'Inci': 0.0254, 'Kaki': 0.3048, 'Yard': 0.9144, 'Mil': 1609.344 },
+  'Berat': { 'Gram': 0.001, 'Kilogram': 1, 'Ons': 0.1, 'Pon': 0.453592, 'Ton': 1000 },
+  'Volume': { 'Mililiter': 0.001, 'Liter': 1, 'Galon AS': 3.78541 },
+  'Suhu': { 'Celsius': 1, 'Fahrenheit': 1, 'Kelvin': 1 }
+};
+function fillUnits() {
+  var cat = document.getElementById('unitCat').value;
+  var fromSel = document.getElementById('unitFrom'), toSel = document.getElementById('unitTo');
+  fromSel.textContent = ''; toSel.textContent = '';
+  Object.keys(UNITS[cat]).forEach(function (name) {
+    var o1 = document.createElement('option'); o1.textContent = name; o1.value = name; fromSel.appendChild(o1);
+    var o2 = document.createElement('option'); o2.textContent = name; o2.value = name; toSel.appendChild(o2);
+  });
+  var names = Object.keys(UNITS[cat]);
+  toSel.value = names[1] || names[0];
+}
+document.getElementById('unitCat').addEventListener('change', fillUnits);
+document.getElementById('unitBtn').addEventListener('click', function () {
+  var cat = document.getElementById('unitCat').value;
+  var from = document.getElementById('unitFrom').value;
+  var to = document.getElementById('unitTo').value;
+  var val = num('unitValue');
+  var out = document.getElementById('unitResult');
+  if (cat === 'Suhu') {
+    var c = from === 'Fahrenheit' ? (val - 32) * 5 / 9 : (from === 'Kelvin' ? val - 273.15 : val);
+    var result = to === 'Fahrenheit' ? c * 9 / 5 + 32 : (to === 'Kelvin' ? c + 273.15 : c);
+    out.textContent = val + ' ' + from + ' = ' + result.toFixed(2) + ' ' + to;
+    return;
+  }
+  var base = val * UNITS[cat][from];
+  var result2 = base / UNITS[cat][to];
+  var rounded = Math.abs(result2) >= 100 ? result2.toFixed(2) : result2.toPrecision(6);
+  out.textContent = val + ' ' + from + ' = ' + rounded + ' ' + to;
+});
+fillUnits();
+var ZONES = ['Asia/Jakarta','Asia/Makassar','Asia/Jayapura','Asia/Singapore','Asia/Kuala Lumpur','Asia/Tokyo','Asia/Shanghai','Asia/Kolkata','Australia/Sydney','Europe/London','Europe/Berlin','UTC','America/New_York','America/Chicago','America/Los_Angeles'];
+function fillZones() {
+  ['tzFrom', 'tzTo'].forEach(function (id) {
+    var sel = document.getElementById(id);
+    sel.textContent = '';
+    ZONES.forEach(function (z) {
+      var o = document.createElement('option'); o.textContent = z.replace('_', ' '); o.value = z; sel.appendChild(o);
+    });
+  });
+  document.getElementById('tzFrom').value = 'Asia/Jakarta';
+  document.getElementById('tzTo').value = 'Asia/Tokyo';
+}
+function partsInZone(date, zone) {
+  var fmt = new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  var parts = {};
+  fmt.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+  return parts;
+}
+function zonedToUtc(y, mo, d, h, mi, zone) {
+  var guess = Date.UTC(y, mo - 1, d, h, mi, 0);
+  var parts = partsInZone(new Date(guess), zone);
+  var wallAsUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  return guess - (wallAsUtc - guess);
+}
+fillZones();
+document.getElementById('tzBtn').addEventListener('click', function () {
+  var raw = document.getElementById('tzInput').value;
+  var out = document.getElementById('tzResult');
+  if (!raw) { out.textContent = 'Pilih tanggal dan jam dulu.'; return; }
+  var bits = raw.split('T');
+  var dateBits = bits[0].split('-'), timeBits = (bits[1] || '00:00').split(':');
+  var y = +dateBits[0], mo = +dateBits[1], d = +dateBits[2];
+  var h = +timeBits[0] || 0, mi = +timeBits[1] || 0;
+  var fromZone = document.getElementById('tzFrom').value;
+  var toZone = document.getElementById('tzTo').value;
+  var utc = zonedToUtc(y, mo, d, h, mi, fromZone);
+  var pTo = partsInZone(new Date(utc), toZone);
+  var pFrom = partsInZone(new Date(utc), fromZone);
+  var toText = pTo.day + '/' + pTo.month + '/' + pTo.year + ' ' + pTo.hour + ':' + pTo.minute;
+  var fromText = pFrom.day + '/' + pFrom.month + '/' + pFrom.year + ' ' + pFrom.hour + ':' + pFrom.minute;
+  var diffH = Math.round(((Date.UTC(+pTo.year, +pTo.month - 1, +pTo.day, +pTo.hour, +pTo.minute) - Date.UTC(+pFrom.year, +pFrom.month - 1, +pFrom.day, +pFrom.hour, +pFrom.minute)) / 3600000) * 10) / 10;
+  out.textContent = fromText + ' di ' + fromZone.replace('_', ' ') + ' = ' + toText + ' di ' + toZone.replace('_', ' ') + ' (selisih ' + diffH + ' jam).';
+});
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Isi angka pada kalkulator yang dibutuhkan.</li>
+      <li>Klik tombol hitung atau konversi pada bagian itu.</li>
+      <li>Baca hasilnya dan angka pendukungnya sebelum dipakai untuk keputusan.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Simulasi, bukan penawaran</h3><p>Hasil KPR adalah perkiraan rumus standar. Suku bunga efektif, asuransi, dan biaya bank mengikuti penawaran bank masing-masing.</p></div>
+    <div class="card"><h3>BMI adalah patokan kasar</h3><p>Kategori BMI hanya skrining awal populasi dewasa, bukan diagnosis medis perorangan.</p></div>
+    <div class="card"><h3>Zona waktu akurat</h3><p>Konversi zona waktu memakai zona waktu IANA resmi melalui browser, termasuk perbedaan jam antarwilayah Indonesia.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah hasil KPR ini pasti sama dengan bank?</strong> Tidak. Bank memakai bunga efektif, tenor, dan komponen biaya yang berbeda. Gunakan hasil ini untuk perbandingan awal.</p>
+    <p><strong>Apakah data saya dikirim ke server?</strong> Tidak. Semua kalkulator di halaman ini menghitung di browser Anda.</p>
+    <p><strong>Zona waktu Indonesia apa saja yang tersedia?</strong> Jakarta, Makassar, dan Jayapura tersedia, ditambah zona umum dunia seperti Tokyo, London, dan New York.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

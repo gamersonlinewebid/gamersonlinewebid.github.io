@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Generator Online Gratis — Buat Meme dari Foto Sendiri</title>
+<meta name="description" content="Buat meme dari foto sendiri langsung di browser: tambah teks atas dan bawah, atur ukuran dan warna huruf, lalu unduh JPG. Gratis tanpa akun dan tanpa upload.">
+<meta name="keyword" content="meme generator online gratis buat meme dari foto meme maker tambah teks meme"><meta name="keywords" content="meme generator online gratis buat meme dari foto meme maker tambah teks meme">
+<link rel="canonical" href="https://gamersonline.web.id/meme-generator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Meme Generator Online Gratis — Buat Meme dari Foto Sendiri"><meta property="og:description" content="Buat meme dari foto sendiri langsung di browser: tambah teks atas dan bawah, atur ukuran dan warna huruf, lalu unduh JPG. Gratis tanpa akun dan tanpa upload."><meta property="og:url" content="https://gamersonline.web.id/meme-generator.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px}
+canvas.preview,video.preview,audio.preview{max-width:100%;height:auto;display:block;margin-top:14px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">PDF</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a><a href="/game-name-generator.html">Nama Game</a></nav>
+  <div class="eyebrow">Kreator · Meme · Di browser</div>
+  <h1>Meme Generator Online Gratis</h1>
+  <p><strong>Meme Generator gratis</strong> untuk membuat meme dari foto milikmu sendiri dengan teks atas dan bawah. Gambar diproses di browser dan diunduh sebagai JPG.</p>
+
+  <div class="card">
+    <h2>Buat Meme Sendiri</h2>
+    <label for="memeFile">Pilih gambar sebagai latar (opsional, kosongkan untuk latar gradien contoh)</label>
+    <input type="file" id="memeFile" accept="image/*">
+    <p class="fname" id="memeFileName">Belum ada gambar dipilih, memakai latar gradien contoh.</p>
+    <label for="topText">Teks atas</label>
+    <input type="text" id="topText" maxlength="90" value="Teks atas kamu di sini">
+    <label for="bottomText">Teks bawah</label>
+    <input type="text" id="bottomText" maxlength="90" value="Teks bawah kamu di sini">
+    <div class="row2">
+      <div><label for="fontSize">Ukuran huruf (28 sampai 90)</label><input type="number" id="fontSize" min="28" max="90" value="54"></div>
+      <div><label for="textColor">Warna teks</label>
+        <select id="textColor"><option value="#ffffff">Putih</option><option value="#facc15">Kuning</option><option value="#111111">Hitam</option><option value="#f472b6">Pink</option></select></div>
+    </div>
+    <canvas id="memeCanvas" class="preview" width="1000" height="1000" aria-label="Pratinjau meme"></canvas>
+    <p class="fname" id="memeInfo">Ukuran kanvas: 1000x1000 px</p>
+    <button type="button" class="button" id="memeDownloadBtn">Unduh Meme JPG</button>
+    <p class="status" id="memeStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Meme dibuat di browser dari gambar milikmu sendiri. Pastikan kamu punya hak atas gambar yang dipakai sebelum dipublikasikan.</p>
+  </div>
+
+<script>
+var memeImg = null;
+function drawGradient(ctx, w, h) {
+  var g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#7c3aed'); g.addColorStop(0.55, '#db2777'); g.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.beginPath(); ctx.arc(w * 0.82, h * 0.18, w * 0.13, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(w * 0.15, h * 0.78, w * 0.09, 0, 7); ctx.fill();
+  ctx.font = 'bold ' + Math.round(w * 0.22) + 'px Arial';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('😀', w / 2, h / 2);
+}
+function wrapMeme(ctx, text, maxWidth) {
+  var words = text.toUpperCase().split(' ');
+  var lines = [], cur = '';
+  words.forEach(function (word) {
+    var test = cur ? cur + ' ' + word : word;
+    if (!cur || ctx.measureText(test).width <= maxWidth) cur = test;
+    else { lines.push(cur); cur = word; }
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawMemeText(ctx, text, yStart, fontSize, color, alignBottom, canvasH) {
+  if (!text.trim()) return;
+  ctx.font = 'bold ' + fontSize + 'px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = alignBottom ? 'bottom' : 'top';
+  var lines = wrapMeme(ctx, text.trim(), ctx.canvas.width - 70);
+  var lineH = fontSize * 1.15;
+  var totalH = lines.length * lineH;
+  var y = alignBottom ? canvasH - 28 - totalH + lineH : yStart;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = Math.max(4, fontSize / 7);
+  ctx.fillStyle = color;
+  lines.forEach(function (line) {
+    ctx.strokeText(line, ctx.canvas.width / 2, y);
+    ctx.fillText(line, ctx.canvas.width / 2, y);
+    y += lineH;
+  });
+}
+function drawMeme() {
+  var cv = document.getElementById('memeCanvas');
+  var ctx = cv.getContext('2d');
+  if (memeImg) {
+    var scale = Math.min(1, 1200 / Math.max(memeImg.naturalWidth, memeImg.naturalHeight));
+    cv.width = Math.max(1, Math.round(memeImg.naturalWidth * scale));
+    cv.height = Math.max(1, Math.round(memeImg.naturalHeight * scale));
+    ctx.drawImage(memeImg, 0, 0, cv.width, cv.height);
+  } else {
+    cv.width = 1000; cv.height = 1000;
+    drawGradient(ctx, cv.width, cv.height);
+  }
+  var size = parseInt(document.getElementById('fontSize').value, 10) || 54;
+  var color = document.getElementById('textColor').value;
+  drawMemeText(ctx, document.getElementById('topText').value, 24, size, color, false, cv.height);
+  drawMemeText(ctx, document.getElementById('bottomText').value, 0, size, color, true, cv.height);
+  document.getElementById('memeInfo').textContent = 'Ukuran kanvas: ' + cv.width + 'x' + cv.height + ' px';
+}
+document.getElementById('memeFile').addEventListener('change', function () {
+  var file = this.files && this.files[0];
+  if (!file) return;
+  document.getElementById('memeFileName').textContent = file.name;
+  var img = new Image();
+  img.onload = function () { memeImg = img; drawMeme(); URL.revokeObjectURL(img.src); };
+  img.onerror = function () { document.getElementById('memeStatus').textContent = 'File itu tidak bisa dibaca sebagai gambar.'; };
+  img.src = URL.createObjectURL(file);
+});
+['topText', 'bottomText', 'fontSize', 'textColor'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', drawMeme);
+});
+document.getElementById('memeDownloadBtn').addEventListener('click', function () {
+  var cv = document.getElementById('memeCanvas');
+  cv.toBlob(function (blob) {
+    if (!blob) { document.getElementById('memeStatus').textContent = 'Gagal membuat file meme.'; return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'meme-ku.jpg';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    document.getElementById('memeStatus').textContent = 'Selesai. meme-ku.jpg sudah diunduh.';
+  }, 'image/jpeg', 0.92);
+});
+drawMeme();
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih gambar latar, atau kosongkan untuk latar gradien contoh.</li>
+      <li>Ketik teks atas dan teks bawah, lalu atur ukuran dan warna huruf.</li>
+      <li>Klik Unduh Meme JPG dan periksa hasilnya.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Foto sendiri</h3><p>Pakai gambar yang kamu punya haknya. Halaman ini tidak menyediakan template film atau acara TV berhak cipta.</p></div>
+    <div class="card"><h3>Tanpa upload</h3><p>Gambar tidak dikirim ke server; canvas browser yang menggambar teks ke foto.</p></div>
+    <div class="card"><h3>Siap dibagikan</h3><p>Hasil JPG siap diunggah ke media sosial atau dikirim ke grup.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah meme saya diunggah ke server?</strong> Tidak. Seluruh proses menggambar teks terjadi di browser Anda.</p>
+    <p><strong>Bisakah memakai gambar dari internet?</strong> Gunakan gambar yang memang boleh kamu pakai. Ambil gambar dari perangkatmu sendiri lewat tombol pilih file.</p>
+    <p><strong>Kenapa teks terlihat kecil?</strong> Naikkan ukuran huruf. Untuk foto besar, teks mengikuti skala kanvas 1000 piksel ke atas.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

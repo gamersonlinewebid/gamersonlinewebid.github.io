@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Converter Online Gratis — Ubah Format, Resize & Perbaiki Foto Lama</title>
+<meta name="description" content="Konversi gambar ke JPG, PNG, atau WebP, ubah ukuran, dan perbaiki foto lama secara dasar langsung di browser. Gratis tanpa akun, file tidak dikirim ke server.">
+<meta name="keyword" content="image converter online gratis ubah format gambar jpg png webp resize gambar perbaiki foto lama online"><meta name="keywords" content="image converter online gratis ubah format gambar jpg png webp resize gambar perbaiki foto lama online">
+<link rel="canonical" href="https://gamersonline.web.id/image-tools.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Image Converter Online Gratis — Ubah Format, Resize & Perbaiki Foto Lama"><meta property="og:description" content="Konversi gambar ke JPG, PNG, atau WebP, ubah ukuran, dan perbaiki foto lama secara dasar langsung di browser. Gratis tanpa akun, file tidak dikirim ke server."><meta property="og:url" content="https://gamersonline.web.id/image-tools.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+canvas.preview,video.preview{max-width:100%;height:auto;display:block;margin-top:14px;border:1px solid #d8d2c7;border-radius:4px;background:#fff}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Gambar</a><a href="/pdf-tools.html">PDF</a><a href="/media-tools.html">Media</a></nav>
+  <div class="eyebrow">Gambar · Di browser · Tanpa upload</div>
+  <h1>Image Converter Online Gratis</h1>
+  <p><strong>Image Converter gratis</strong> untuk mengubah format gambar menjadi JPG, PNG, atau WebP, mengubah ukuran, dan memperbaiki foto lama secara dasar. Semua berjalan di browser; file tidak dikirim ke server.</p>
+
+
+  <div class="card">
+    <h2>Konversi dan Perbaiki Foto</h2>
+    <label for="fileInput">Pilih gambar dari perangkat Anda</label>
+    <input type="file" id="fileInput" accept="image/*">
+    <p class="fname" id="fileName">Belum ada file dipilih.</p>
+    <label for="filterSelect">Filter perbaikan dasar</label>
+    <select id="filterSelect">
+      <option value="none">Tanpa filter</option>
+      <option value="brightness(1.08) contrast(1.14) saturate(1.06)">Tingkatkan kecerahan (untuk foto kusam)</option>
+      <option value="grayscale(1) contrast(1.08)">Hitam putih</option>
+      <option value="sepia(0.5) contrast(1.05) brightness(0.97)">Sepia hangat</option>
+      <option value="brightness(1.15) contrast(1.2)">Lebih terang dan kontras</option>
+    </select>
+    <label><input type="checkbox" id="sharpenInput"> Tajamkan tepi (sharpen)</label>
+    <label for="widthInput">Lebar hasil (px, kosongkan atau 0 untuk ukuran asli)</label>
+    <input type="number" id="widthInput" min="0" max="4000" step="1" placeholder="Contoh: 1200">
+    <label for="formatSelect">Format unduhan</label>
+    <select id="formatSelect">
+      <option value="image/jpeg">JPG</option>
+      <option value="image/png">PNG</option>
+      <option value="image/webp">WebP</option>
+    </select>
+    <label for="qualityInput">Kualitas JPG/WebP (0,1 sampai 1)</label>
+    <input type="number" id="qualityInput" min="0.1" max="1" step="0.05" value="0.92">
+    <canvas id="preview" class="preview" width="640" height="360" aria-label="Pratinjau hasil gambar"></canvas>
+    <p class="fname" id="imgInfo">Pratinjau akan muncul di sini.</p>
+    <button type="button" class="button" id="downloadBtn">Unduh Hasil</button>
+    <p class="status" id="imgStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Perbaikan di halaman ini bersifat dasar di browser (filter, penajaman, resize), bukan AI restore. File diproses di perangkat Anda dan tidak dikirim ke server.</p>
+  </div>
+
+<script>
+var sourceImg = null;
+function setStatus(msg) { document.getElementById('imgStatus').textContent = msg; }
+function downloadBlob(blob, name) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function sharpen(canvas) {
+  var ctx = canvas.getContext('2d');
+  var w = canvas.width, h = canvas.height;
+  if (w * h > 12000000) return 'Gambar terlalu besar untuk penajaman, dilewati.';
+  var src = ctx.getImageData(0, 0, w, h);
+  var dst = ctx.createImageData(w, h);
+  var s = src.data, d = dst.data;
+  var amt = 0.65;
+  for (var y = 1; y < h - 1; y++) {
+    for (var x = 1; x < w - 1; x++) {
+      var i = (y * w + x) * 4;
+      for (var c = 0; c < 3; c++) {
+        var v = s[i + c] * (1 + 4 * amt)
+          - amt * (s[i - w * 4 + c] + s[i + w * 4 + c] + s[i - 4 + c] + s[i + 4 + c]);
+        d[i + c] = Math.max(0, Math.min(255, v));
+      }
+      d[i + 3] = s[i + 3];
+    }
+  }
+  ctx.putImageData(dst, 0, 0);
+  return '';
+}
+function drawPreview() {
+  if (!sourceImg) return;
+  var cv = document.getElementById('preview');
+  var targetW = parseInt(document.getElementById('widthInput').value, 10);
+  var ow = sourceImg.naturalWidth, oh = sourceImg.naturalHeight;
+  var w = ow, h = oh;
+  if (targetW > 0) { w = Math.min(targetW, 4000); h = Math.max(1, Math.round(oh * w / ow)); }
+  cv.width = w; cv.height = h;
+  var ctx = cv.getContext('2d');
+  ctx.filter = document.getElementById('filterSelect').value;
+  ctx.drawImage(sourceImg, 0, 0, w, h);
+  ctx.filter = 'none';
+  var note = '';
+  if (document.getElementById('sharpenInput').checked) note = sharpen(cv);
+  document.getElementById('imgInfo').textContent = 'Asli ' + ow + 'x' + oh + ' px, hasil ' + w + 'x' + h + ' px.' + (note ? ' ' + note : '');
+}
+document.getElementById('fileInput').addEventListener('change', function () {
+  var file = this.files && this.files[0];
+  if (!file) return;
+  document.getElementById('fileName').textContent = file.name;
+  var img = new Image();
+  img.onload = function () {
+    sourceImg = img;
+    drawPreview();
+    setStatus('Gambar dimuat. Atur filter dan ukuran, lalu unduh hasilnya.');
+    URL.revokeObjectURL(img.src);
+  };
+  img.onerror = function () { setStatus('File itu tidak bisa dibaca sebagai gambar.'); };
+  img.src = URL.createObjectURL(file);
+});
+['widthInput', 'filterSelect', 'sharpenInput'].forEach(function (id) {
+  document.getElementById(id).addEventListener('change', drawPreview);
+});
+document.getElementById('downloadBtn').addEventListener('click', function () {
+  if (!sourceImg) { setStatus('Pilih gambar dulu.'); return; }
+  var cv = document.getElementById('preview');
+  var fmt = document.getElementById('formatSelect').value;
+  var q = parseFloat(document.getElementById('qualityInput').value);
+  cv.toBlob(function (blob) {
+    if (!blob) { setStatus('Browser gagal membuat file hasil untuk format ini. Coba PNG.'); return; }
+    downloadBlob(blob, 'hasil.' + fmt.replace('image/', '').replace('jpeg', 'jpg'));
+    setStatus('Selesai. File hasil sudah diunduh.');
+  }, fmt, q);
+});
+</script>
+
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih gambar, lalu lihat pratinjau dan info ukurannya.</li>
+      <li>Atur filter, penajaman, lebar hasil, format, dan kualitas.</li>
+      <li>Klik Unduh Hasil dan periksa file yang terunduh.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Foto lama</h3><p>Filter peningkatan dan penajaman membantu foto kusam atau sedikit buram. Ini perbaikan dasar, bukan AI restore.</p></div>
+    <div class="card"><h3>Format hasil</h3><p>JPG paling kecil untuk foto, PNG tanpa kehilangan kualitas, WebP biasanya kecil dengan kualitas bagus.</p></div>
+    <div class="card"><h3>Ukuran file</h3><p>Memperkecil lebar dan memakai JPG/WebP menurunkan ukuran file secara besar untuk unggahan dan email.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah foto saya dikirim ke server?</strong> Tidak. Konversi memakai canvas browser di perangkat Anda, jadi foto pribadi tetap lokal.</p>
+    <p><strong>Bisakah memperbaiki foto yang sangat rusak?</strong> Terbatas. Halaman ini hanya melakukan perbaikan dasar seperti kecerahan, kontras, filter, dan penajaman tepi. Kerusakan berat tetap butuh alat khusus.</p>
+    <p><strong>Format apa saja yang didukung?</strong> Format yang bisa dibaca browser Anda, umumnya JPG, PNG, WebP, dan GIF diam. Hasilnya bisa diunduh sebagai JPG, PNG, atau WebP.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

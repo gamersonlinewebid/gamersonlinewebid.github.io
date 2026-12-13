@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office 3D Animation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0b0c10;
+    color: #c5c6c7;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+  }
+  #canvas-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+  }
+  #ui {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px;
+  }
+  .header {
+    pointer-events: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11, 12, 16, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 16px 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    max-width: fit-content;
+  }
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+    color: #8e92a3;
+    margin-top: 4px;
+  }
+  .controls {
+    pointer-events: auto;
+    display: flex;
+    gap: 10px;
+  }
+  button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  button:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.4);
+  }
+  button.active {
+    background: #4f46e5;
+    border-color: #6366f1;
+    color: #ffffff;
+  }
+  .footer {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .clock {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(79, 70, 229, 0.5);
+  }
+  .date {
+    font-size: 0.8rem;
+    color: #8e92a3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hint {
+    position: absolute;
+    bottom: 24px; left: 50%; transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: #6b7280;
+    pointer-events: none;
+    animation: pulse 3s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  #loading {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.1rem;
+    color: #8e92a3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+<div id="loading">Memuat ruang kerja...</div>
+
+<div id="ui">
+  <div>
+    <div class="header">
+      <div>
+        <h1>Office 3D</h1>
+        <div class="subtitle">Ruang kerja modern dengan animasi</div>
+      </div>
+      <div class="controls">
+        <button id="btn-orbit" class="active">Putar Kamera</button>
+        <button id="btn-stop">Stop</button>
+        <button id="btn-reset">Reset View</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="date" id="date">-- -- ----</div>
+    <div class="hbit" id="hint">Seret untuk melihat sekitar &bull; Scroll untuk zoom</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------- UI ----------
+const loadingEl = document.getElementById('loading');
+const btnOrbit = document.getElementById('btn-orbit');
+const btnStop = document.getElementById('btn-stop');
+const btnReset = document.getElementById('btn-reset');
+const clockEl = document.getElementById('clock');
+const dateEl = document.getElementById('date');
+
+let isOrbiting = true;
+let autoSpeed = 0.0015;
+
+btnOrbit.addEventListener('click', () => {
+  isOrbiting = !isOrbiting;
+  btnOrbit.classList.toggle('active', isOrbiting);
+  btnOrbit.textContent = isOrbiting ? 'Putar Kamera' : 'Mulai Putar';
+});
+btnStop.addEventListener('click', () => { isOrbiting = false; btnOrbit.classList.remove('active'); btnOrbit.textContent = 'Mulai Putar'; });
+btnReset.addEventListener('click', () => {
+  controls.reset();
+  camera.position.set(8, 5, 9);
+  controls.target.set(0, 1.2, 0);
+  controls.update();
+});
+
+// ---------- Scene ----------
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0c10);
+scene.fog = new THREE.FogExp2(0x0b0c10, 0.035);
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(8, 5, 9);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 3;
+controls.maxDistance = 22;
+controls.maxPolarAngle = Math.PI / 2 - 0.05; // don't go below floor
+
+// ---------- Lighting ----------
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+scene.add(ambientLight);
+
+// Sun / window light (from outside)
+const dirLight = new THREE.DirectionalLight(0xffffff, 2.2);
+dirLight.position.set(-6, 8, 4);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.width = 2048;
+dirLight.shadow.mapSize.height = 2048;
+dirLight.shadow.camera.left = -7;
+dirLight.shadow.camera.right = 7;
+dirLight.shadow.camera.top = 7;
+dirLight.shadow.camera.bottom = -7;
+dirLight.shadow.camera.near = 0.5;
+dirLight.shadow.camera.far = 25;
+dirLight.shadow.bias = -0.0005;
+scene.add(dirLight);
+
+// Ceiling light
+const ceilingLight = new THREE.RectAreaLight(0xffeedd, 12, 4, 2.5);
+ceilingLight.position.set(0, 2.9, 0);
+ceilingLight.rotation.x = -Math.PI / 2;
+scene.add(ceilingLight);
+const ceilingLightMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(0.35, 0.02, 0.35),
+  new THREE.MeshBasicMaterial({ color: 0xffffff })
+);
+ceilingLightMesh.position.copy(ceilingLight.position);
+scene.add(ceilingLightMesh);
+
+// Wall sconces (pencahayaan dinding)
+['left', 'right'].forEach((side, i) => {
+  const sconceLight = new THREE.PointLight(0xfff0d9, 60, 7, 0.5);
+  sconceLight.position.set(side === 'left' ? -7.6 : 7.6, 1.8, 0);
+  sconceLight.castShadow = false;
+  scene.add(sconceLight);
+
+  const sconceBase = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.12), new THREE.MeshStandardMaterial({ color: 0x444444 }));
+  sconceBase.position.set(side === 'left' ? -7.6 : 7.6, 1.8, 0.08);
+  scene.add(sconceBase);
+
+  const sconceGlass = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfff0d9, emissive: 0xfff0d9, emissiveIntensity: 2, roughness: 0.1 }));
+  sconceGlass.position.set(side === 'left' ? -7.6 : 7.6, 1.8, 0.2);
+  scene.add(sconceGlass);
+});
+
+// Desk lamp
+const lampLight = new THREE.SpotLight(0xfff0d9, 60, 12, 0.45, 0.5, 1);
+lampLight.position.set(2.1, 1.15, 0.35);
+lampLight.target.position.set(2.1, 0.72, 0);
+lampLight.castShadow = false;
+lampLight.shadow.mapSize.width = 1024;
+lampLight.shadow.mapSize.height = 1024;
+scene.add(lampLight);
+scene.add(lampLight.target);
+const lampMesh = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.05, 0.05, 0.45, 12),
+  new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.6 })
+);
+lampMesh.position.set(2.1, 1.15, 0.35);
+lampMesh.rotation.z = 0.15;
+scene.add(lampMesh);
+const lampHead = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.16, 0.1, 0.18, 12),
+  new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.6 })
+);
+lampHead.position.set(2.1, 0.88, 0.35);
+lampHead.rotation.z = -0.2;
+scene.add(lampHead);
+
+// ---------- Materials ----------
+const matFloor = new THREE.MeshStandardMaterial({
+  color: 0x111318,
+  roughness: 0.55,
+  metalness: 0.15
+});
+const matWall = new THREE.MeshStandardMaterial({
+  color: 0x1a1d24,
+  roughness: 0.7,
+  metalness: 0.05
+});
+const matWallTrim = new THREE.MeshStandardMaterial({
+  color: 0x2a2e36,
+  roughness: 0.5
+});
+const matDesk = new THREE.MeshStandardMaterial({
+  color: 0x2d3436,
+  roughness: 0.4,
+  metalness: 0.25
+});
+const matDeskTop = new THREE.MeshStandardMaterial({
+  color: 0x3e4a4a,
+  roughness: 0.25,
+  metalness: 0.35
+});
+const matChair = new THREE.MeshStandardMaterial({
+  color: 0x333a45,
+  roughness: 0.55,
+  metalness: 0.2
+});
+const matChairLeather = new THREE.MeshStandardMaterial({
+  color: 0x1e2228,
+  roughness: 0.3,
+  metalness: 0.15
+});
+const matMonitor = new THREE.MeshStandardMaterial({
+  color: 0x111318,
+  roughness: 0.15,
+  metalness: 0.8
+});
+const matScreen = new THREE.MeshStandardMaterial({
+  color: 0x10b981,
+  roughness: 0,
+  metalness: 0,
+  emissive: 0x10b981,
+  emissiveIntensity: 0.6
+});
+const matGlass = new THREE.MeshStandardMaterial({
+  color: 0x8ecae6,
+  roughness: 0.1,
+  metalness: 0.0,
+  transparent: true,
+  opacity: 0.55
+});
+const matFrame = new THREE.MeshStandardMaterial({
+  color: 0x444444,
+  roughness: 0.4,
+  metalness: 0.6
+});
+
+// ---------- Floor granit seperti papan catur ----------
+const floorGroup = new THREE.Group();
+const tileSize = 0.8;
+const tileCount = 20; // total 20x20 = 400 tiles
+const matGranitA = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.25, metalness: 0.35 }); // gelap
+const matGranitB = new THREE.MeshStandardMaterial({ color: 0x2a2e36, roughness: 0.25, metalness: 0.35 }); // sedikit terang
+
+for (let i = 0; i < tileCount; i++) {
+  for (let j = 0; j < tileCount; j++) {
+    const isLight = (i + j) % 2 === 0;
+    const tile = new THREE.Mesh(
+      new THREE.BoxGeometry(tileSize, 0.12, tileSize),
+      isLight ? matGranitB : matGranitA
+    );
+    tile.position.set(
+      (i - tileCount / 2) * tileSize + tileSize / 2,
+      -0.06,
+      (j - tileCount / 2) * tileSize + tileSize / 2
+    );
+    tile.receiveShadow = true;
+    floorGroup.add(tile);
+  }
+}
+scene.add(floorGroup);
+
+// Rug
+
+// Rug
+const rug = new THREE.Mesh(
+  new THREE.CircleGeometry(3.6, 64),
+  new THREE.MeshStandardMaterial({ color: 0x23282e, roughness: 0.7 })
+);
+rug.rotation.x = -Math.PI / 2;
+rug.position.y = 0.0;
+rug.receiveShadow = true;
+scene.add(rug);
+
+// ---------- Wallpaper texture abstrak (procedural, no external file) ----------
+function createWallpaperTexture() {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Latar gradasi abstrak malam kota
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#1a1a2e');
+  grad.addColorStop(0.4, '#16213e');
+  grad.addColorStop(1, '#0f3460');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Bangunan abstrak deret lingkaran & persegi panjang
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+  for (let i = 0; i < 40; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size * 0.6 + size * 0.4;
+    const w = 10 + Math.random() * 60;
+    const h = 20 + Math.random() * 120;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  // Jendela menyala acak
+  ctx.fillStyle = '#ffeb3b';
+  for (let i = 0; i < 80; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    ctx.globalAlpha = 0.3 + Math.random() * 0.7;
+    ctx.fillRect(x, y, 3 + Math.random() * 4, 3 + Math.random() * 4);
+  }
+  ctx.globalAlpha = 1;
+
+  // Bulan / lingkaran neon
+  ctx.beginPath();
+  ctx.arc(size * 0.8, size * 0.2, size * 0.12, 0, Math.PI * 2);
+  ctx.fillStyle = '#00ffff';
+  ctx.fill();
+  ctx.shadowColor = '#00ffff';
+  ctx.shadowBlur = 15;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  tex.encoding = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const wallpaperTex = createWallpaperTexture();
+
+// ---------- Walls ----------
+const wallThick = 0.12;
+const wallH = 3.2;
+const wallSz = 8.6;
+
+function makeWall(x, z, rotY, sx = wallSz) {
+  const matWallpaper = new THREE.MeshStandardMaterial({
+    map: wallpaperTex,
+    roughness: 0.55,
+    metalness: 0.02
+  });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(sx, wallH, wallThick), matWallpaper);
+  wall.position.set(x, wallH / 2, z);
+  wall.rotation.y = rotY;
+  wall.castShadow = true;
+  wall.receiveShadow = true;
+  scene.add(wall);
+
+  // Trim
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(sx + 0.06, 0.14, wallThick + 0.06), matWallTrim);
+  trim.position.set(x, wallH - 0.07, z);
+  trim.rotation.y = rotY;
+  scene.add(trim);
+
+  // Baseboard
+  const base = new THREE.Mesh(new THREE.BoxGeometry(sx + 0.06, 0.1, wallThick + 0.06), matWallTrim);
+  base.position.set(x, 0.05, z);
+  base.rotation.y = rotY;
+  scene.add(base);
+}
+
+// Back wall (with window cutout simulated by frame + glass)
+makeWall(0, -wallSz, 0);
+
+// Left wall
+makeWall(-wallSz, 0, Math.PI / 2);
+
+// Right wall
+makeWall(wallSz, 0, -Math.PI / 2);
+
+// Ceiling
+const ceiling = new THREE.Mesh(new THREE.BoxGeometry(wallSz + 0.24, 0.12, wallSz + 0.24), matWall);
+ceiling.position.set(0, wallH, 0);
+ceiling.receiveShadow = true;
+scene.add(ceiling);
+
+// ---------- Window (on back wall) ----------
+const windowFrame = new THREE.Group();
+const frameMat = matFrame;
+const glassMat = matGlass;
+
+const winW = 4.2;
+const winH = 2.6;
+
+// Frame pieces
+const winTop = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.22, 0.14, 0.18), frameMat);
+winTop.position.set(0, winH / 2 + 0.7, -wallSz);
+winTop.rotation.y = 0;
+scene.add(winTop);
+const winBottom = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.22, 0.14, 0.18), frameMat);
+winBottom.position.set(0, -winH / 2 - 0.7, -wallSz);
+scene.add(winBottom);
+const winLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, winH, 0.18), frameMat);
+winLeft.position.set(-winW / 2 - 0.11, 0, -wallSz);
+scene.add(winLeft);
+const winRight = new THREE.Mesh(new THREE.BoxGeometry(0.14, winH, 0.18), frameMat);
+winRight.position.set(winW / 2 + 0.11, 0, -wallSz);
+scene.add(winRight);
+const winMullionV = new THREE.Mesh(new THREE.BoxGeometry(0.1, winH, 0.16), frameMat);
+winMullionV.position.set(0, 0, -wallSz);
+scene.add(winMullionV);
+const winMullionH = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.22, 0.1, 0.16), frameMat);
+winMullionH.position.set(0, 0, -wallSz);
+scene.add(winMullionH);
+
+// Glass panes (2x2 grid)
+const paneW = (winW - 0.34) / 2 - 0.04;
+const paneH = (winH - 0.26) / 2 - 0.04;
+const panePositions = [
+  { x: -winW / 4, y: winH / 4 },
+  { x: winW / 4, y: winH / 4 },
+  { x: -winW / 4, y: -winH / 4 },
+  { x: winW / 4, y: -winH / 4 },
+];
+panePositions.forEach(p => {
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(paneW, paneH, 0.06), glassMat);
+  glass.position.set(p.x, p.y, -wallSz + 0.09);
+  scene.add(glass);
+});
+
+// Outside view (simple city lights behind window)
+const outside = new THREE.Group();
+for (let i = 0; i < 40; i++) {
+  const bx = (Math.random() - 0.5) * 10;
+  const by = Math.random() * 3;
+  const bz = -wallSz - 0.5 - Math.random() * 6;
+  const h = 0.4 + Math.random() * 2.5;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.35, h, 0.35), new THREE.MeshStandardMaterial({ color: 0x14181c }));
+  b.position.set(bx, by + h / 2, bz);
+  outside.add(b);
+  // random lit window
+  if (Math.random() > 0.6) {
+    const light = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 0.06), new THREE.MeshBasicMaterial({ color: 0xffeb3b }));
+    light.position.set(bx, by + h * 0.6, bz + 0.19);
+    outside.add(light);
+  }
+}
+// Moon
+const moonGeo = new THREE.CircleGeometry(0.5, 32);
+const moonMat = new THREE.MeshBasicMaterial({ color: 0xe3f2fd });
+const moon = new THREE.Mesh(moonGeo, moonMat);
+moon.position.set(-3, 1.6, -wallSz - 1);
+outside.add(moon);
+scene.add(outside);
+
+// ---------- Desk ----------
+const deskGroup = new THREE.Group();
+deskGroup.position.set(0, 0, 0.4);
+
+// Legs
+const legPos = [
+  { x: -1.7, z: -1.1 }, { x: 1.7, z: -1.1 },
+  { x: -1.7, z: 1.9 }, { x: 1.7, z: 1.9 },
+];
+legPos.forEach(p => {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.72, 0.09), matDesk);
+  leg.position.set(p.x, 0.36, p.z);
+  leg.castShadow = true;
+  leg.receiveShadow = true;
+  deskGroup.add(leg);
+});
+// Stretchers
+legPos.forEach((p, i) => {
+  // we'll just add a simple frame under top
+});
+// Apron
+const apron = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.1, 2.9), matDesk);
+apron.position.set(0, 0.7, 0.4);
+apron.castShadow = true;
+deskGroup.add(apron);
+// Top
+const top = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.06, 3.1), matDeskTop);
+top.position.set(0, 0.73, 0.4);
+top.castShadow = true;
+top.receiveShadow = true;
+deskGroup.add(top);
+// Drawer
+const drawer = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.18, 2.7), matDesk);
+drawer.position.set(-0.9, 0.83, 0.4);
+drawer.castShadow = true;
+deskGroup.add(drawer);
+const drawerHandle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 0.12), new THREE.MeshStandardMaterial({ color: 0x888888 }));
+drawerHandle.position.set(-0.38, 0.83, 0.4);
+scene.add(drawerHandle); // separate for easy pick? keep in group instead
+deskGroup.add(drawerHandle);
+
+scene.add(deskGroup);
+
+// ---------- Office Chair ----------
+const chairGroup = new THREE.Group();
+chairGroup.position.set(1.5, 0, -0.6);
+
+// Base (star)
+const base = new THREE.Group();
+for (let i = 0; i < 5; i++) {
+  const a = (i / 5) * Math.PI * 2;
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 0.07), matChair);
+  arm.position.set(Math.cos(a) * 0.35, 0.12, Math.sin(a) * 0.35);
+  arm.rotation.z = a;
+  base.add(arm);
+}
+const column = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 12), matChair);
+column.position.set(0, 0.37, 0);
+base.add(column);
+chairGroup.add(base);
+
+// Casters
+for (let i = 0; i < 5; i++) {
+  const a = (i / 5) * Math.PI * 2;
+  const caster = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.09, 12), new THREE.MeshStandardMaterial({ color: 0x222222 }));
+  caster.position.set(Math.cos(a) * 0.62, 0.05, Math.sin(a) * 0.62);
+  caster.rotation.x = Math.PI / 2;
+  base.add(caster);
+}
+
+// Seat
+const seat = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.1, 0.65), matChairLeather);
+seat.position.set(0, 0.62, 0);
+seat.castShadow = true;
+chairGroup.add(seat);
+
+// Backrest
+const back = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.75, 0.08), matChairLeather);
+back.position.set(0, 0.95, -0.28);
+back.castShadow = true;
+chairGroup.add(back);
+
+// Armrests
+['left','right'].forEach((side, i) => {
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.06, 0.14), matChair);
+  arm.position.set(side === 'left' ? -0.34 : 0.34, 0.7, 0);
+  arm.rotation.z = side === 'left' ? 0.2 : -0.2;
+  arm.castShadow = true;
+  chairGroup.add(arm);
+});
+
+scene.add(chairGroup);
+
+// ---------- Computer on desk ----------
+const compGroup = new THREE.Group();
+compGroup.position.set(1.2, 0.79, -0.35);
+
+// Monitor stand
+const stand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.3, 0.14), matMonitor);
+stand.position.set(0, 0.15, 0);
+compGroup.add(stand);
+// Monitor base
+const baseM = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.22), matMonitor);
+baseM.position.set(0, 0, 0);
+compGroup.add(baseM);
+// Monitor screen
+const screen = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.62, 0.05), matMonitor);
+screen.position.set(0, 0.46, 0.03);
+screen.castShadow = true;
+compGroup.add(screen);
+// Screen glow
+const screenGlow = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.56, 0.051), matScreen);
+screenGlow.position.set(0, 0.46, 0.051);
+compGroup.add(screenGlow);
+
+// Keyboard
+const kb = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.025, 0.2), new THREE.MeshStandardMaterial({ color: 0x1a1d24, roughness: 0.6 }));
+kb.position.set(-0.25, 0.745, 0.55);
+kb.rotation.x = -0.15;
+kb.castShadow = true;
+scene.add(kb);
+// Mouse
+const mouse = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 0.16), new THREE.MeshStandardMaterial({ color: 0x2a2e36, roughness: 0.4 }));
+mouse.position.set(0.45, 0.745, 0.55);
+mouse.rotation.y = 0.4;
+mouse.castShadow = true;
+scene.add(mouse);
+
+// Notebook
+const notebook = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.02, 0.35), new THREE.MeshStandardMaterial({ color: 0x3e4a4a, roughness: 0.5 }));
+notebook.position.set(-0.85, 0.75, 0.25);
+notebook.rotation.x = -0.05;
+notebook.castShadow = true;
+scene.add(notebook);
+const notebookPage = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.006, 0.33), new THREE.MeshStandardMaterial({ color: 0xeef2f3, roughness: 0.8 }));
+notebookPage.position.set(-0.85, 0.751, 0.25);
+notebookPage.rotation.x = -0.05;
+scene.add(notebookPage);
+
+// Pen
+const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.14, 8), new THREE.MeshStandardMaterial({ color: 0xff5252 }));
+pen.position.set(-0.75, 0.755, 0.35);
+pen.rotation.x = -0.2;
+pen.rotation.z = 0.1;
+scene.add(pen);
+
+scene.add(compGroup);
+
+// ---------- AC di dinding ----------
+const acGroup = new THREE.Group();
+acGroup.position.set(3, 2.6, -wallSz + 0.14);
+
+// Bracket pemasang
+const acBracket = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 0.16), new THREE.MeshStandardMaterial({ color: 0x333a45, roughness: 0.6, metalness: 0.4 }));
+acBracket.position.set(0, 0, 0);
+acGroup.add(acBracket);
+
+// Badan unit utama
+const acUnit = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xe8eaf0, roughness: 0.4, metalness: 0.1 }));
+acUnit.position.set(0, 0, 0.05);
+acGroup.add(acUnit);
+
+// Panel depan
+const acPanel = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.24, 0.261), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 }));
+acPanel.position.set(0, 0, 0.131);
+acGroup.add(acPanel);
+
+// Tampilan indikator
+const acDisplay = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.1, 0.262), new THREE.MeshBasicMaterial({ color: 0x222222 }));
+acDisplay.position.set(0.4, 0.07, 0.131);
+acGroup.add(acDisplay);
+
+// Louver / sirkulasi udara
+for (let i = 0; i < 5; i++) {
+  const vane = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.02, 0.04), new THREE.MeshStandardMaterial({ color: 0xcfd8dc, roughness: 0.5 }));
+  vane.position.set(0, -0.08 + i * 0.05, 0.15);
+  acGroup.add(vane);
+}
+
+scene.add(acGroup);
+
+// ---------- Karakter gaya GTA 6 (organik, bukan kotak) ----------
+const personGroup = new THREE.Group();
+personGroup.position.set(-2, 0, -1);
+
+// Materials
+const matSkin = new THREE.MeshStandardMaterial({ color: 0xe0ac83, roughness: 0.7 });
+const matShirt = new THREE.MeshStandardMaterial({ color: 0xff0055, roughness: 0.6 }); // crop top merah muda GTA6
+const matJacket = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5, metalness: 0.4 });
+const matPants = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+const matShoe = new THREE.MeshStandardMaterial({ color: 0xff00ff, roughness: 0.4 });
+const matHair = new THREE.MeshStandardMaterial({ color: 0x2b1a17, roughness: 0.6 });
+const matAccessory = new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.2, metalness: 0.8 });
+
+// Helper: buat bentuk tulang (capsule-like) dari silinder
+function makeLimb(radiusTop, radiusBottom, length, mat) {
+  return new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, length, 16), mat);
+}
+
+// ---------- Kepala ----------
+const headGroup = new THREE.Group();
+headGroup.position.y = 1.05;
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), matSkin);
+headGroup.add(head);
+
+// Rambut (gaya Lucia GTA 6) - bentuk organik
+const hair = new THREE.Group();
+const hairMass = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), matHair);
+hairMass.position.set(0, 0.02, -0.02);
+hairMass.scale.set(1, 1.15, 0.85);
+hair.add(hairMass);
+const hairTop = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.02, 0.22, 12), matHair);
+hairTop.position.set(0, 0.16, -0.02);
+hairTop.rotation.x = 0.35;
+hair.add(hairTop);
+const hairSideL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.03, 0.24, 12), matHair);
+hairSideL.position.set(-0.14, 0.04, 0.02);
+hairSideL.rotation.z = 0.5;
+hairSideL.rotation.y = -0.2;
+hair.add(hairSideL);
+const hairSideR = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.03, 0.24, 12), matHair);
+hairSideR.position.set(0.14, 0.04, 0.02);
+hairSideR.rotation.z = -0.5;
+hairSideR.rotation.y = 0.2;
+hair.add(hairSideR);
+headGroup.add(hair);
+
+// Wajah sederhana (mata + bibir)
+const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), new THREE.MeshStandardMaterial({ color: 0x111111 }));
+eyeL.position.set(-0.05, 0.02, 0.11);
+headGroup.add(eyeL);
+const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), new THREE.MeshStandardMaterial({ color: 0x111111 }));
+eyeR.position.set(0.05, 0.02, 0.11);
+headGroup.add(eyeR);
+const lip = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 8), new THREE.MeshStandardMaterial({ color: 0xff69b4 }));
+lip.position.set(0, -0.04, 0.12);
+headGroup.add(lip);
+
+personGroup.add(headGroup);
+
+// ---------- Badan (torso organik) ----------
+const torsoGroup = new THREE.Group();
+torsoGroup.position.y = 0.75;
+
+// Dada / perut (bentuk organik berbentuk telur)
+const chest = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), matShirt);
+chest.scale.set(0.9, 1.1, 0.6);
+chest.position.y = 0.12;
+torsoGroup.add(chest);
+
+const waist = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), matShirt);
+waist.scale.set(0.85, 0.9, 0.55);
+waist.position.y = -0.1;
+torsoGroup.add(waist);
+
+// Crop top garis tepi
+const topEdge = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.012, 8, 16), matShirt);
+topEdge.rotation.x = Math.PI / 2;
+topEdge.position.y = 0.22;
+torsoGroup.add(topEdge);
+
+// Jaket terbuka di bahu (bentuk lengan bajak)
+const jacketL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.06, 0.32, 12), matJacket);
+jacketL.position.set(-0.18, 0.05, 0.02);
+jacketL.rotation.z = 0.4;
+jacketL.rotation.x = -0.2;
+torsoGroup.add(jacketL);
+const jacketR = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.06, 0.32, 12), matJacket);
+jacketR.position.set(0.18, 0.05, 0.02);
+jacketR.rotation.z = -0.4;
+jacketR.rotation.x = -0.2;
+torsoGroup.add(jacketR);
+
+// Tali pinggang neon
+const belt = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.015, 8, 24), matAccessory);
+belt.position.set(0, -0.26, 0.05);
+belt.rotation.x = Math.PI / 2;
+torsoGroup.add(belt);
+
+personGroup.add(torsoGroup);
+
+// ---------- Pinggul (pusat kaki) ----------
+const hip = new THREE.Group();
+hip.position.y = 0.5;
+personGroup.add(hip);
+
+// ---------- Kaki kiri ----------
+const leftLegGroup = new THREE.Group();
+leftLegGroup.position.set(-0.13, 0, 0);
+// Pivot di atas (pinggul), silinder menurun ke bawah
+const leftThigh = makeLimb(0.09, 0.075, 0.28, matPants);
+leftThigh.position.y = -0.14;
+leftLegGroup.add(leftThigh);
+const leftShin = makeLimb(0.075, 0.06, 0.26, matPants);
+leftShin.position.y = -0.4;
+leftLegGroup.add(leftShin);
+const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.26), matShoe);
+leftShoe.position.set(0, -0.56, 0.04);
+leftShoe.rotation.x = 0.15;
+leftLegGroup.add(leftShoe);
+hip.add(leftLegGroup);
+
+// ---------- Kaki kanan ----------
+const rightLegGroup = new THREE.Group();
+rightLegGroup.position.set(0.13, 0, 0);
+const rightThigh = makeLimb(0.09, 0.075, 0.28, matPants);
+rightThigh.position.y = -0.14;
+rightLegGroup.add(rightThigh);
+const rightShin = makeLimb(0.075, 0.06, 0.26, matPants);
+rightShin.position.y = -0.4;
+rightLegGroup.add(rightShin);
+const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.26), matShoe);
+rightShoe.position.set(0, -0.56, 0.04);
+rightShoe.rotation.x = 0.15;
+rightLegGroup.add(rightShoe);
+hip.add(rightLegGroup);
+
+// ---------- Lengan kiri ----------
+const leftArmGroup = new THREE.Group();
+leftArmGroup.position.set(-0.22, 0.3, 0);
+const leftUpperArm = makeLimb(0.07, 0.06, 0.3, matSkin);
+leftUpperArm.position.y = -0.16;
+leftUpperArm.rotation.z = 0.15;
+leftArmGroup.add(leftUpperArm);
+const leftForearm = makeLimb(0.06, 0.05, 0.28, matSkin);
+leftForearm.position.y = -0.42;
+leftForearm.rotation.z = 0.2;
+leftArmGroup.add(leftForearm);
+const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), matSkin);
+leftHand.position.set(0, -0.62, 0.02);
+leftArmGroup.add(leftHand);
+personGroup.add(leftArmGroup);
+
+// ---------- Lengan kanan ----------
+const rightArmGroup = new THREE.Group();
+rightArmGroup.position.set(0.22, 0.3, 0);
+const rightUpperArm = makeLimb(0.07, 0.06, 0.3, matSkin);
+rightUpperArm.position.y = -0.16;
+rightUpperArm.rotation.z = -0.15;
+rightArmGroup.add(rightUpperArm);
+const rightForearm = makeLimb(0.06, 0.05, 0.28, matSkin);
+rightForearm.position.y = -0.42;
+rightForearm.rotation.z = -0.2;
+rightArmGroup.add(rightForearm);
+const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), matSkin);
+rightHand.position.set(0, -0.62, 0.02);
+rightArmGroup.add(rightHand);
+personGroup.add(rightArmGroup);
+
+// Rantai pinggang di pinggul
+const waistChain = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.012, 8, 20), matAccessory);
+waistChain.position.set(0, 0.5, 0.08);
+waistChain.rotation.x = Math.PI / 2;
+personGroup.add(waistChain);
+
+personGroup.castShadow = true;
+scene.add(personGroup);
+
+// Status berjalan
+let personWalkTime = 0;
+const walkRange = 2.2;
+const walkZ = -1;
+
+// ---------- Wall clock ----------
+const clockGroup = new THREE.Group();
+clockGroup.position.set(0, 1.9, -wallSz + 0.07);
+const clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.62, 64), new THREE.MeshStandardMaterial({ color: 0x23282e }));
+clockFace.rotation.y = Math.PI;
+clockFace.position.z = 0.02;
+clockGroup.add(clockFace);
+const clockRim = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.66, 64), new THREE.MeshStandardMaterial({ color: 0x555555, metalness: 0.8, roughness: 0.2 }));
+clockRim.rotation.y = Math.PI;
+clockRim.position.z = 0.021;
+clockGroup.add(clockRim);
+// hour & minute hands
+const makeHand = (len, thick, col) => {
+  const g = new THREE.BoxGeometry(thick, len, 0.04);
+  const m = new THREE.MeshStandardMaterial({ color: col });
+  const h = new THREE.Mesh(g, m);
+  h.position.y = -len / 2;
+  return h;
+};
+const hourHand = makeHand(0.28, 0.05, 0xffffff);
+const minHand = makeHand(0.42, 0.035, 0xe0e0e0);
+hourHand.position.z = 0.03;
+minHand.position.z = 0.031;
+clockGroup.add(hourHand);
+clockGroup.add(minHand);
+scene.add(clockGroup);
+
+// ---------- Small plant in corner ----------
+const plantGroup = new THREE.Group();
+plantGroup.position.set(-3.2, 0, -3.2);
+const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.3, 16), new THREE.MeshStandardMaterial({ color: 0x444444 }));
+pot.position.y = 0.15;
+plantGroup.add(pot);
+const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0x3e2723 }));
+soil.position.y = 0.32;
+plantGroup.add(soil);
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2 + Math.random() * 0.3;
+  const h = 0.5 + Math.random() * 0.5;
+  const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.07, h, 4), new THREE.MeshStandardMaterial({ color: 0x2d6a4f }));
+  leaf.position.set(Math.cos(a) * 0.15, 0.35 + h / 2 + Math.random() * 0.1, Math.sin(a) * 0.15);
+  leaf.rotation.x = 0.3 + Math.random() * 0.3;
+  leaf.rotation.z = a;
+  plantGroup.add(leaf);
+}
+plantGroup.castShadow = true;
+scene.add(plantGroup);
+
+// ---------- Animation state ----------
+let frame = 0;
+const clock = new THREE.Clock();
+
+// Screen content animation
+let screenPatternOffset = 0;
+
+// ---------- Resize ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------- Clock UI ----------
+function updateClockUI() {
+  const now = new Date();
+  clockEl.textContent = now.toLocaleTimeString('id-ID', { hour12: false });
+  dateEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+}
+updateClockUI();
+setInterval(updateClockUI, 1000);
+
+// ---------- Remove loading ----------
+setTimeout(() => { loadingEl.style.opacity = '0'; setTimeout(() => loadingEl.remove(), 400); }, 700);
+
+// ---------- Render loop ----------
+function animate() {
+  requestAnimationFrame(animate);
+  const delta = clock.getDelta();
+  frame += delta;
+
+  if (isOrbiting) {
+    const time = performance.now() * 0.001;
+    const radius = 9;
+    camera.position.x = Math.cos(time * autoSpeed) * radius;
+    camera.position.z = Math.sin(time * autoSpeed) * radius;
+    camera.position.y = 4.8 + Math.sin(time * 0.7) * 0.5;
+    controls.target.set(0, 1.2, 0);
+    controls.update();
+  } else {
+    controls.update();
+  }
+
+  // Orang berjalan di lantai (tidak melayang)
+  personWalkTime += delta * 2.4;
+  const walkX = Math.sin(personWalkTime) * walkRange;
+  const bobY = Math.abs(Math.sin(personWalkTime * 2)) * 0.03;
+  personGroup.position.set(walkX, bobY, walkZ);
+  // Hadap ke arah berjalan
+  personGroup.rotation.y = Math.cos(personWalkTime) > 0 ? 0 : Math.PI;
+
+  // Kaki berjalan berlawanan
+  const legCycle = Math.sin(personWalkTime * 2) * 0.9;
+  leftLegGroup.rotation.x = legCycle;
+  rightLegGroup.rotation.x = -legCycle;
+
+  // Lengan goyang berlawanan kaki
+  leftArmGroup.rotation.z = -legCycle * 0.8;
+  rightArmGroup.rotation.z = legCycle * 0.8;
+
+  // Clock hands (real-time-ish, sped up)
+  const now = new Date();
+  const totalSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000;
+  hourHand.rotation.y = -(totalSec / 43200) * Math.PI * 2;
+  minHand.rotation.y = -((totalSec % 3600) / 3600) * Math.PI * 2;
+
+  // Lamp light (stabil, tidak berkedip)
+  lampLight.intensity = 50;
+
+  // Screen animated pattern
+  screenPatternOffset += delta * 0.5;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+</script>
+</body>
+</html>

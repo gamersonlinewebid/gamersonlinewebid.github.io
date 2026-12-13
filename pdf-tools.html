@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Tools Online Gratis — Gabung, Pisah & Gambar ke PDF</title>
+<meta name="description" content="Gabung PDF, pisah PDF per halaman, dan ubah gambar menjadi PDF langsung di browser. Gratis, tanpa akun, file tidak dikirim ke server.">
+<meta name="keyword" content="pdf tools online gratis gabung pdf merge pdf pisah pdf split pdf gambar ke pdf image to pdf"><meta name="keywords" content="pdf tools online gratis gabung pdf merge pdf pisah pdf split pdf gambar ke pdf image to pdf">
+<link rel="canonical" href="https://gamersonline.web.id/pdf-tools.html">
+<meta property="og:type" content="website"><meta property="og:title" content="PDF Tools Online Gratis — Gabung, Pisah & Gambar ke PDF"><meta property="og:description" content="Gabung PDF, pisah PDF per halaman, dan ubah gambar menjadi PDF langsung di browser. Gratis, tanpa akun, file tidak dikirim ke server."><meta property="og:url" content="https://gamersonline.web.id/pdf-tools.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+canvas.preview,video.preview{max-width:100%;height:auto;display:block;margin-top:14px;border:1px solid #d8d2c7;border-radius:4px;background:#fff}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Gambar</a><a href="/pdf-tools.html">PDF</a><a href="/media-tools.html">Media</a></nav>
+  <div class="eyebrow">PDF · Di browser · Tanpa upload</div>
+  <h1>PDF Tools Online Gratis</h1>
+  <p><strong>PDF Tools gratis</strong> untuk menggabungkan beberapa PDF, memisahkan PDF per halaman, mengubah gambar dan file teks menjadi PDF, mengekstrak teks dan gambar dari PDF, serta membaca teks dari gambar dengan OCR dan mengonversi dokumen Word, Excel, dan PowerPoint ke PDF atau sebaliknya. Semua proses berjalan di browser Anda; file tidak dikirim ke server.</p>
+
+
+  <div class="card">
+    <h2>Gabung PDF</h2>
+    <label for="mergeInput">Pilih beberapa file PDF (urutan sesuai daftar)</label>
+    <input type="file" id="mergeInput" accept="application/pdf,.pdf" multiple>
+    <p class="fname" id="mergeNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="mergeBtn">Gabung PDF</button>
+    <p class="status" id="mergeStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h2>Pisah PDF per Halaman</h2>
+    <label for="splitInput">Pilih satu file PDF</label>
+    <input type="file" id="splitInput" accept="application/pdf,.pdf">
+    <p class="fname" id="splitNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="splitBtn">Pisah Halaman</button>
+    <p class="status" id="splitStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h2>Gambar ke PDF</h2>
+    <label for="imgInput">Pilih satu atau beberapa gambar (JPG, PNG, WebP, dan sejenisnya)</label>
+    <input type="file" id="imgInput" accept="image/*" multiple>
+    <p class="fname" id="imgNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="imgBtn">Buat PDF</button>
+    <p class="status" id="imgStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Semua pemrosesan terjadi di perangkat Anda. File tidak dikirim ke server kami. Pustaka PDF dimuat dari CDN jsDelivr saat halaman dibuka.</p>
+  </div>
+
+
+  <div class="card">
+    <h2>File Teks ke PDF</h2>
+    <label for="txtInput">Pilih file teks (.txt, .md, .csv). File gambar tetap memakai bagian Gambar ke PDF di bawah.</label>
+    <input type="file" id="txtInput" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv" multiple>
+    <p class="fname" id="txtNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="txtBtn">Buat PDF dari Teks</button>
+    <p class="status" id="txtStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Teks ditulis dengan font standar PDF. Karakter di luar Latin-1 diganti tanda tanya, dan file CSV ditulis sebagai teks apa adanya.</p>
+  </div>
+  <div class="card">
+    <h2>PDF ke Teks</h2>
+    <label for="pdfTextInput">Pilih satu file PDF</label>
+    <input type="file" id="pdfTextInput" accept="application/pdf,.pdf">
+    <p class="fname" id="pdfTextNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="pdfTextBtn">Ekstrak Teks PDF</button>
+    <p class="status" id="pdfTextStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Ekstraksi teks bekerja pada PDF yang teksnya bisa dipilih. PDF hasil scan tidak punya lapisan teks, jadi gunakan OCR pada gambarnya.</p>
+  </div>
+  <div class="card">
+    <h2>PDF ke Gambar</h2>
+    <label for="pdfImgInput">Pilih satu file PDF</label>
+    <input type="file" id="pdfImgInput" accept="application/pdf,.pdf">
+    <p class="fname" id="pdfImgNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="pdfImgBtn">Render Halaman ke JPG</button>
+    <canvas id="pdfImgPreview" class="preview" width="640" height="360" aria-label="Pratinjau halaman pertama PDF"></canvas>
+    <p class="status" id="pdfImgStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Setiap halaman dirender menjadi JPG dan diunduh satu per satu. Browser mungkin meminta izin unduh ganda.</p>
+  </div>
+  <div class="card">
+    <h2>OCR: Gambar ke Teks</h2>
+    <label for="ocrInput">Pilih gambar berisi teks (foto pindaian, screenshot dokumen)</label>
+    <input type="file" id="ocrInput" accept="image/*">
+    <p class="fname" id="ocrNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="ocrBtn">Baca Teks dari Gambar (OCR)</button>
+    <p class="status" id="ocrStatus" role="status" aria-live="polite"></p>
+    <label for="ocrResult">Hasil teks</label>
+    <textarea id="ocrResult" rows="10" style="width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit" placeholder="Hasil OCR akan muncul di sini. Periksa kembali nama, angka, dan tanggal pada gambar aslinya."></textarea>
+    <button type="button" class="button" id="ocrCopyBtn">Salin Teks</button>
+    <button type="button" class="button" id="ocrDownloadBtn">Unduh sebagai TXT</button>
+    <p class="muted">OCR memakai data bahasa Indonesia dan Inggris yang diunduh dari CDN saat pertama kali dijalankan. Keakuratan bergantung kualitas gambar; tulisan tangan biasanya terbaca buruk.</p>
+  </div>
+
+  <style>
+  .docx-render{font-family:Arial,sans-serif;font-size:12pt;line-height:1.5;color:#111;background:#fff;padding:40px;width:794px}
+  .docx-render img{max-width:100%}
+  table.xl-table{border-collapse:collapse;font-size:11px;margin:8px 0 20px}
+  .xl-table td,.xl-table th{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
+  </style>
+  <div class="card">
+    <h2>Dokumen Office ke PDF</h2>
+    <label for="officeInput">Pilih satu file DOCX, XLSX, XLS, atau PPTX dari Word, Excel, atau PowerPoint</label>
+    <input type="file" id="officeInput" accept=".docx,.xlsx,.xls,.pptx">
+    <p class="fname" id="officeNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="officeBtn">Ubah ke PDF</button>
+    <p class="status" id="officeStatus" role="status" aria-live="polite"></p>
+    <div id="renderBox" style="position:absolute;left:-9999px;top:0;width:794px;background:#ffffff;" aria-hidden="true"></div>
+    <p class="muted">DOCX dirender dari HTML hasil konversi, XLSX menjadi tabel, dan PPTX diekstrak teks per slide. Tata letak rumit seperti kolom, animasi, dan grafik interaktif bisa berbeda dari aslinya.</p>
+  </div>
+  <div class="card">
+    <h2>PDF ke Dokumen Office</h2>
+    <label for="pdfOfficeInput">Pilih satu file PDF yang teksnya bisa dipilih</label>
+    <input type="file" id="pdfOfficeInput" accept="application/pdf,.pdf">
+    <p class="fname" id="pdfOfficeNames">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="docxBtn">Ke DOCX (Word)</button>
+    <button type="button" class="button" id="xlsxBtn">Ke XLSX (Excel)</button>
+    <button type="button" class="button" id="pptxBtn">Ke PPTX (PowerPoint)</button>
+    <p class="status" id="pdfOfficeStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Hasilnya adalah dokumen yang bisa diedit berisi teks yang diekstrak per halaman dan per baris, bukan salinan tata letak persis. Format DOC biner lama tidak dibuat; gunakan DOCX, format modernnya. PDF hasil scan harus di-OCR dulu pada bagian gambar di atas.</p>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+function setStatus(id, msg) { document.getElementById(id).textContent = msg; }
+function downloadBlob(blob, name) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function listNames(inputId, outId) {
+  var el = document.getElementById(outId);
+  var files = document.getElementById(inputId).files;
+  var names = [];
+  for (var i = 0; i < files.length; i++) names.push(files[i].name);
+  el.textContent = names.length ? names.join(', ') : 'Belum ada file dipilih.';
+}
+function libReady() { return typeof PDFLib !== 'undefined'; }
+document.getElementById('mergeInput').addEventListener('change', function () { listNames('mergeInput', 'mergeNames'); });
+document.getElementById('splitInput').addEventListener('change', function () { listNames('splitInput', 'splitNames'); });
+document.getElementById('imgInput').addEventListener('change', function () { listNames('imgInput', 'imgNames'); });
+
+document.getElementById('mergeBtn').addEventListener('click', function () {
+  var files = document.getElementById('mergeInput').files;
+  if (!files.length) { setStatus('mergeStatus', 'Pilih dulu minimal satu PDF.'); return; }
+  if (!libReady()) { setStatus('mergeStatus', 'Pustaka PDF gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus('mergeStatus', 'Menggabungkan ' + files.length + ' file di browser...');
+  (async function () {
+    try {
+      var merged = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < files.length; i++) {
+        var src = await PDFLib.PDFDocument.load(await files[i].arrayBuffer());
+        var copied = await merged.copyPages(src, src.getPageIndices());
+        copied.forEach(function (p) { merged.addPage(p); });
+      }
+      var out = await merged.save();
+      downloadBlob(new Blob([out], { type: 'application/pdf' }), 'gabungan.pdf');
+      setStatus('mergeStatus', 'Selesai. File gabungan.pdf sudah diunduh.');
+    } catch (e) {
+      setStatus('mergeStatus', 'Gagal menggabungkan: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+
+document.getElementById('splitBtn').addEventListener('click', function () {
+  var files = document.getElementById('splitInput').files;
+  if (!files.length) { setStatus('splitStatus', 'Pilih satu PDF dulu.'); return; }
+  if (!libReady()) { setStatus('splitStatus', 'Pustaka PDF gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus('splitStatus', 'Memisahkan halaman di browser...');
+  (async function () {
+    try {
+      var src = await PDFLib.PDFDocument.load(await files[0].arrayBuffer());
+      var count = src.getPageCount();
+      for (var i = 0; i < count; i++) {
+        var one = await PDFLib.PDFDocument.create();
+        var copied = await one.copyPages(src, [i]);
+        one.addPage(copied[0]);
+        var out = await one.save();
+        downloadBlob(new Blob([out], { type: 'application/pdf' }), 'halaman-' + (i + 1) + '.pdf');
+      }
+      setStatus('splitStatus', 'Selesai. ' + count + ' halaman diunduh satu per satu. Browser mungkin meminta izin unduh ganda.');
+    } catch (e) {
+      setStatus('splitStatus', 'Gagal memisahkan: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+
+function loadImage(file) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    img.onload = function () { resolve(img); };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+document.getElementById('imgBtn').addEventListener('click', function () {
+  var files = document.getElementById('imgInput').files;
+  if (!files.length) { setStatus('imgStatus', 'Pilih dulu minimal satu gambar.'); return; }
+  if (!libReady()) { setStatus('imgStatus', 'Pustaka PDF gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus('imgStatus', 'Membuat PDF dari ' + files.length + ' gambar...');
+  (async function () {
+    try {
+      var doc = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < files.length; i++) {
+        var img = await loadImage(files[i]);
+        var maxSide = 2000;
+        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.max(1, Math.round(img.naturalWidth * scale));
+        var h = Math.max(1, Math.round(img.naturalHeight * scale));
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        var blob = await new Promise(function (res) { cv.toBlob(res, 'image/jpeg', 0.92); });
+        var embedded = await doc.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+        var page = doc.addPage([embedded.width, embedded.height]);
+        page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+        URL.revokeObjectURL(img.src);
+      }
+      var out = await doc.save();
+      downloadBlob(new Blob([out], { type: 'application/pdf' }), 'gambar-ke-pdf.pdf');
+      setStatus('imgStatus', 'Selesai. File gambar-ke-pdf.pdf sudah diunduh.');
+    } catch (e) {
+      setStatus('imgStatus', 'Gagal membuat PDF: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+</script>
+
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih file pada bagian yang dibutuhkan: Gabung, Pisah, atau Gambar ke PDF.</li>
+      <li>Periksa daftar nama file yang terpilih.</li>
+      <li>Klik tombol prosesnya, lalu unduh hasilnya saat status menyatakan selesai.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Privasi</h3><p>File diproses lokal di browser. Tidak ada unggahan ke server kami, sehingga dokumen sensitif lebih aman.</p></div>
+    <div class="card"><h3>Urutan gabung</h3><p>PDF digabung mengikuti urutan file pada daftar. Susun pilihan file sesuai urutan halaman yang diinginkan.</p></div>
+    <div class="card"><h3>Batas percakapan</h3><p>Browser membatasi unduhan ganda saat memisah halaman. Izinkan unduhan dari situs ini bila diminta.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah PDF saya dikirim ke server?</strong> Tidak. Penggabungan, pemisahan, dan pembuatan PDF memakai pustaka di browser Anda. Halaman ini hanya memuat pustaka PDF dari CDN.</p>
+    <p><strong>Bisakah menggabungkan PDF yang diproteksi kata sandi?</strong> Tidak. File yang terenkripsi dan memerlukan kata sandi untuk dibuka umumnya akan gagal diproses.</p>
+    <p><strong>Berapa batas ukuran file?</strong> Tergantung memori perangkat Anda. File sangat besar bisa gagal atau membuat tab berat; kecilkan dulu bila gagal.</p>
+  </div>
+    <p><strong>Format apa saja untuk PDF ke file?</strong> PDF bisa diekstrak teksnya menjadi TXT dan dirender menjadi JPG per halaman. Konversi ke DOCX atau XLSX yang bisa diedit tidak tersedia di halaman ini karena hasilnya tidak akan sama persis dengan aslinya.</p>
+    <p><strong>Bahasa apa yang didukung OCR?</strong> Indonesia dan Inggris. Hasil OCR adalah tebakan mesin, jadi periksa ulang nama, angka, dan tanggal pada gambar sumber sebelum dipakai resmi.</p>
+    <p><strong>File jenis apa yang bisa menjadi PDF?</strong> Gambar langsung menjadi PDF, dan file teks TXT, MD, dan CSV ditulis menjadi halaman PDF. File Office seperti DOCX dan XLSX belum didukung di halaman ini.</p>
+    <p><strong>Apakah DOCX ke PDF mempertahankan tata letak Word?</strong> Mendekati untuk dokumen sederhana: paragraf, tebal-miring, tabel dasar, dan gambar ikut dirender. Kolom rumit, header-footer kompleks, dan penomoran halaman Word bisa berbeda.</p>
+    <p><strong>Apakah PDF ke DOCX bisa diedit?</strong> Bisa. Teks diekstrak per halaman dan per baris menjadi paragraf DOCX yang dapat diubah, tetapi posisi gambar, kolom, dan tabel PDF tidak direkonstruksi.</p>
+    <p><strong>Format Office apa saja yang didukung?</strong> Ke PDF: DOCX, XLSX, XLS, dan PPTX. Dari PDF: DOCX untuk Word, XLSX untuk Excel, dan PPTX untuk PowerPoint. Format biner lama DOC dan XLS tidak dihasilkan.</p>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+
+<script>
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+}
+function setStatus2(id, msg) { document.getElementById(id).textContent = msg; }
+function downloadBlob2(blob, name) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function listNames2(inputId, outId) {
+  var el = document.getElementById(outId);
+  var files = document.getElementById(inputId).files;
+  var names = [];
+  for (var i = 0; i < files.length; i++) names.push(files[i].name);
+  el.textContent = names.length ? names.join(', ') : 'Belum ada file dipilih.';
+}
+function sanitizePdfText(text) {
+  var out = '';
+  for (var i = 0; i < text.length; i++) {
+    var code = text.charCodeAt(i);
+    out += code < 256 ? text.charAt(i) : '?';
+  }
+  return out;
+}
+function wrapText(text, font, size, maxWidth) {
+  var lines = [];
+  var paragraphs = text.split('\n');
+  for (var p = 0; p < paragraphs.length; p++) {
+    var words = paragraphs[p].split(' ');
+    var cur = '';
+    for (var w = 0; w < words.length; w++) {
+      var word = words[w];
+      while (word.length > 90) {
+        if (cur) { lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, 90));
+        word = word.slice(90);
+      }
+      var test = cur ? cur + ' ' + word : word;
+      if (!cur || font.widthOfTextAtSize(test, size) <= maxWidth) {
+        cur = test;
+      } else {
+        lines.push(cur);
+        cur = word;
+      }
+    }
+    lines.push(cur);
+  }
+  return lines;
+}
+['txtInput', 'pdfTextInput', 'pdfImgInput', 'ocrInput'].forEach(function (id) {
+  var map = { txtInput: 'txtNames', pdfTextInput: 'pdfTextNames', pdfImgInput: 'pdfImgNames', ocrInput: 'ocrNames' };
+  document.getElementById(id).addEventListener('change', function () { listNames2(id, map[id]); });
+});
+
+document.getElementById('txtBtn').addEventListener('click', function () {
+  var files = document.getElementById('txtInput').files;
+  if (!files.length) { setStatus2('txtStatus', 'Pilih dulu minimal satu file teks.'); return; }
+  if (typeof PDFLib === 'undefined') { setStatus2('txtStatus', 'Pustaka PDF gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus2('txtStatus', 'Membuat PDF dari teks di browser...');
+  (async function () {
+    try {
+      var doc = await PDFLib.PDFDocument.create();
+      var helv = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+      var cour = await doc.embedFont(PDFLib.StandardFonts.Courier);
+      for (var f = 0; f < files.length; f++) {
+        var raw = await files[f].text();
+        var isCsv = files[f].name.toLowerCase().slice(-4) === '.csv';
+        var font = isCsv ? cour : helv;
+        var size = isCsv ? 9 : 11;
+        var leading = isCsv ? 12 : 15;
+        var pageW = 595.28, pageH = 841.89, margin = 50;
+        var page = doc.addPage([pageW, pageH]);
+        var y = pageH - margin - size;
+        var prepared = sanitizePdfText(raw.replace(/\t/g, '    ').replace(/\r\n/g, '\n').replace(/\r/g, '\n'));
+        var lines = wrapText(prepared, font, size, pageW - margin * 2);
+        for (var i = 0; i < lines.length; i++) {
+          if (y < margin) { page = doc.addPage([pageW, pageH]); y = pageH - margin - size; }
+          if (lines[i]) page.drawText(lines[i], { x: margin, y: y, size: size, font: font });
+          y -= leading;
+        }
+      }
+      var out = await doc.save();
+      downloadBlob2(new Blob([out], { type: 'application/pdf' }), 'teks-ke-pdf.pdf');
+      setStatus2('txtStatus', 'Selesai. File teks-ke-pdf.pdf sudah diunduh.');
+    } catch (e) {
+      setStatus2('txtStatus', 'Gagal membuat PDF: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+
+document.getElementById('pdfTextBtn').addEventListener('click', function () {
+  var files = document.getElementById('pdfTextInput').files;
+  if (!files.length) { setStatus2('pdfTextStatus', 'Pilih satu PDF dulu.'); return; }
+  if (typeof pdfjsLib === 'undefined') { setStatus2('pdfTextStatus', 'Pustaka PDF gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus2('pdfTextStatus', 'Mengekstrak teks di browser...');
+  (async function () {
+    try {
+      var data = await files[0].arrayBuffer();
+      var pdf = await pdfjsLib.getDocument({ data: data }).promise;
+      var parts = [];
+      for (var n = 1; n <= pdf.numPages; n++) {
+        var page = await pdf.getPage(n);
+        var tc = await page.getTextContent();
+        var text = '';
+        tc.items.forEach(function (item) {
+          text += item.str + (item.hasEOL ? '\n' : ' ');
+        });
+        parts.push('Halaman ' + n + '\n' + text.trim());
+      }
+      var full = parts.join('\n\n');
+      downloadBlob2(new Blob([full], { type: 'text/plain;charset=utf-8' }), 'teks-pdf.txt');
+      if (full.replace(/Halaman \d+/g, '').trim().length < 50) {
+        setStatus2('pdfTextStatus', 'Selesai, tetapi teks yang ditemukan sangat sedikit. PDF ini kemungkinan hasil scan tanpa lapisan teks; gunakan OCR pada gambar halamannya.');
+      } else {
+        setStatus2('pdfTextStatus', 'Selesai. ' + pdf.numPages + ' halaman, sekitar ' + full.length + ' karakter. File teks-pdf.txt sudah diunduh.');
+      }
+    } catch (e) {
+      setStatus2('pdfTextStatus', 'Gagal mengekstrak teks: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+
+document.getElementById('pdfImgBtn').addEventListener('click', function () {
+  var files = document.getElementById('pdfImgInput').files;
+  if (!files.length) { setStatus2('pdfImgStatus', 'Pilih satu PDF dulu.'); return; }
+  if (typeof pdfjsLib === 'undefined') { setStatus2('pdfImgStatus', 'Pustaka PDF gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus2('pdfImgStatus', 'Merender halaman ke JPG di browser...');
+  (async function () {
+    try {
+      var data = await files[0].arrayBuffer();
+      var pdf = await pdfjsLib.getDocument({ data: data }).promise;
+      for (var n = 1; n <= pdf.numPages; n++) {
+        var page = await pdf.getPage(n);
+        var viewport = page.getViewport({ scale: 2 });
+        var target = (n === 1) ? document.getElementById('pdfImgPreview') : document.createElement('canvas');
+        target.width = Math.floor(viewport.width);
+        target.height = Math.floor(viewport.height);
+        await page.render({ canvasContext: target.getContext('2d'), viewport: viewport }).promise;
+        var blob = await new Promise(function (res) { target.toBlob(res, 'image/jpeg', 0.92); });
+        downloadBlob2(blob, 'halaman-' + n + '.jpg');
+      }
+      setStatus2('pdfImgStatus', 'Selesai. ' + pdf.numPages + ' halaman dirender. Halaman pertama tampil di pratinjau.');
+    } catch (e) {
+      setStatus2('pdfImgStatus', 'Gagal merender PDF: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+
+document.getElementById('ocrBtn').addEventListener('click', function () {
+  var files = document.getElementById('ocrInput').files;
+  if (!files.length) { setStatus2('ocrStatus', 'Pilih satu gambar dulu.'); return; }
+  if (typeof Tesseract === 'undefined') { setStatus2('ocrStatus', 'Mesin OCR gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); return; }
+  var btn = this; btn.disabled = true;
+  setStatus2('ocrStatus', 'Memuat mesin OCR dan data bahasa Indonesia dan Inggris. Pertama kali bisa beberapa detik...');
+  (async function () {
+    var worker = null;
+    try {
+      worker = await Tesseract.createWorker(['ind', 'eng'], 1, {
+        logger: function (m) {
+          if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+            setStatus2('ocrStatus', 'Membaca teks: ' + Math.round(m.progress * 100) + '%');
+          }
+        }
+      });
+      var res = await worker.recognize(files[0]);
+      var text = (res.data && res.data.text) ? res.data.text : '';
+      document.getElementById('ocrResult').value = text;
+      setStatus2('ocrStatus', text.trim() ? 'Selesai. Sekitar ' + text.length + ' karakter terbaca. Periksa kembali angka dan nama penting pada gambar aslinya.' : 'Selesai, tetapi tidak ada teks terbaca. Coba gambar yang lebih tajam atau terang.');
+    } catch (e) {
+      setStatus2('ocrStatus', 'OCR gagal: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    if (worker) { try { await worker.terminate(); } catch (ignored) {} }
+    btn.disabled = false;
+  })();
+});
+document.getElementById('ocrCopyBtn').addEventListener('click', function () {
+  var text = document.getElementById('ocrResult').value;
+  if (!text) { setStatus2('ocrStatus', 'Belum ada hasil OCR untuk disalin.'); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      setStatus2('ocrStatus', 'Teks disalin ke clipboard.');
+    }).catch(function () {
+      setStatus2('ocrStatus', 'Gagal menyalin otomatis. Pilih teks pada kotak hasil lalu salin manual.');
+    });
+  } else {
+    setStatus2('ocrStatus', 'Browser ini tidak mendukung salin otomatis. Pilih teks pada kotak hasil lalu salin manual.');
+  }
+});
+document.getElementById('ocrDownloadBtn').addEventListener('click', function () {
+  var text = document.getElementById('ocrResult').value;
+  if (!text) { setStatus2('ocrStatus', 'Belum ada hasil OCR untuk diunduh.'); return; }
+  downloadBlob2(new Blob([text], { type: 'text/plain;charset=utf-8' }), 'hasil-ocr.txt');
+  setStatus2('ocrStatus', 'File hasil-ocr.txt sudah diunduh.');
+});
+</script>
+
+<script>
+function setStatus3(id, msg) { document.getElementById(id).textContent = msg; }
+function baseName3(name, fallback) {
+  var i = name.lastIndexOf('.');
+  return i > 0 ? name.slice(0, i) : fallback;
+}
+function clearBox(el) {
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+function html2pdfSave(el, filename) {
+  return html2pdf().set({
+    margin: 0,
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.92 },
+    html2canvas: { scale: 2, useCORS: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['css', 'legacy'] }
+  }).from(el).save();
+}
+['officeInput', 'pdfOfficeInput'].forEach(function (id) {
+  document.getElementById(id).addEventListener('change', function () {
+    var outId = id === 'officeInput' ? 'officeNames' : 'pdfOfficeNames';
+    var el = document.getElementById(outId);
+    var files = document.getElementById(id).files;
+    el.textContent = files.length ? files[0].name : 'Belum ada file dipilih.';
+  });
+});
+
+document.getElementById('officeBtn').addEventListener('click', function () {
+  var files = document.getElementById('officeInput').files;
+  if (!files.length) { setStatus3('officeStatus', 'Pilih satu file dokumen dulu.'); return; }
+  var file = files[0];
+  var ext = file.name.toLowerCase().slice(file.name.lastIndexOf('.') + 1);
+  var btn = this; btn.disabled = true;
+  setStatus3('officeStatus', 'Mengubah ' + file.name + ' menjadi PDF di browser...');
+  (async function () {
+    try {
+      var box = document.getElementById('renderBox');
+      clearBox(box);
+      if (ext === 'docx') {
+        if (typeof mammoth === 'undefined' || typeof html2pdf === 'undefined') throw new Error('Pustaka konversi gagal dimuat. Periksa koneksi lalu muat ulang halaman.');
+        var res = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+        var content = document.createElement('div');
+        content.className = 'docx-render';
+        var parsed = new DOMParser().parseFromString(res.value, 'text/html');
+        while (parsed.body.firstChild) content.appendChild(document.importNode(parsed.body.firstChild, true));
+        box.appendChild(content);
+        await html2pdfSave(content, baseName3(file.name, 'dokumen') + '.pdf');
+      } else if (ext === 'xlsx' || ext === 'xls') {
+        if (typeof XLSX === 'undefined' || typeof html2pdf === 'undefined') throw new Error('Pustaka spreadsheet gagal dimuat. Periksa koneksi lalu muat ulang halaman.');
+        var wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        var wrap = document.createElement('div');
+        wrap.className = 'docx-render';
+        var truncated = false;
+        wb.SheetNames.forEach(function (sheetName) {
+          var ws = wb.Sheets[sheetName];
+          var title = document.createElement('h3');
+          title.textContent = sheetName;
+          wrap.appendChild(title);
+          var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+          if (rows.length > 500) { truncated = true; rows = rows.slice(0, 500); }
+          var table = document.createElement('table');
+          table.className = 'xl-table';
+          rows.forEach(function (row) {
+            var tr = document.createElement('tr');
+            (row || []).slice(0, 30).forEach(function (cell) {
+              var td = document.createElement('td');
+              td.textContent = cell === null || typeof cell === 'undefined' ? '' : String(cell);
+              tr.appendChild(td);
+            });
+            table.appendChild(tr);
+          });
+          wrap.appendChild(table);
+        });
+        box.appendChild(wrap);
+        await html2pdfSave(wrap, baseName3(file.name, 'spreadsheet') + '.pdf');
+        if (truncated) setStatus3('officeStatus', 'Selesai, tetapi baris dibatasi 500 per sheet agar browser tidak berat.');
+      } else if (ext === 'pptx') {
+        if (typeof JSZip === 'undefined') throw new Error('Pustaka arsip gagal dimuat. Periksa koneksi lalu muat ulang halaman.');
+        var zip = await JSZip.loadAsync(await file.arrayBuffer());
+        var slidePaths = Object.keys(zip.files).filter(function (p) { return /^ppt\/slides\/slide\d+\.xml$/.test(p); });
+        slidePaths.sort(function (a, b) {
+          return parseInt(a.match(/slide(\d+)\.xml$/)[1], 10) - parseInt(b.match(/slide(\d+)\.xml$/)[1], 10);
+        });
+        if (!slidePaths.length) throw new Error('Tidak menemukan slide pada file PPTX ini.');
+        var doc = await PDFLib.PDFDocument.create();
+        var font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+        var bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+        for (var si = 0; si < slidePaths.length; si++) {
+          var xmlText = await zip.file(slidePaths[si]).async('string');
+          var xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          var nodes = xmlDoc.getElementsByTagName('a:t');
+          var texts = [];
+          for (var ti = 0; ti < nodes.length; ti++) texts.push(nodes[ti].textContent);
+          var page = doc.addPage([595.28, 841.89]);
+          var y = 790;
+          page.drawText(sanitizePdfText('Slide ' + (si + 1)), { x: 50, y: y, size: 16, font: bold });
+          y -= 30;
+          var bodyLines = wrapText(sanitizePdfText(texts.join(' ')), font, 12, 495);
+          for (var li = 0; li < bodyLines.length; li++) {
+            if (y < 50) { page = doc.addPage([595.28, 841.89]); y = 790; }
+            if (bodyLines[li]) page.drawText(bodyLines[li], { x: 50, y: y, size: 12, font: font });
+            y -= 16;
+          }
+        }
+        var out = await doc.save();
+        downloadBlob2(new Blob([out], { type: 'application/pdf' }), baseName3(file.name, 'presentasi') + '.pdf');
+      } else {
+        throw new Error('Format .' + ext + ' belum didukung. Gunakan DOCX, XLSX, XLS, atau PPTX.');
+      }
+      setStatus3('officeStatus', 'Selesai. PDF hasil konversi sudah diunduh. Periksa hasilnya karena format rumit bisa berbeda dari aslinya.');
+    } catch (e) {
+      setStatus3('officeStatus', 'Gagal mengubah ke PDF: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+
+function extractPdfPages(file) {
+  return (async function () {
+    var pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    var pages = [];
+    for (var n = 1; n <= pdf.numPages; n++) {
+      var page = await pdf.getPage(n);
+      var tc = await page.getTextContent();
+      var text = '';
+      tc.items.forEach(function (item) { text += item.str + (item.hasEOL ? '\n' : ' '); });
+      pages.push(text.trim());
+    }
+    return pages;
+  })();
+}
+function xmlEsc(t) {
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function guardOfficeLibs() {
+  if (typeof pdfjsLib === 'undefined') throw new Error('pustaka PDF gagal dimuat.');
+}
+function runPdfToOffice(kind, btn) {
+  var files = document.getElementById('pdfOfficeInput').files;
+  if (!files.length) { setStatus3('pdfOfficeStatus', 'Pilih satu PDF dulu.'); return; }
+  btn.disabled = true;
+  setStatus3('pdfOfficeStatus', 'Mengekstrak teks lalu membuat ' + kind.toUpperCase() + ' di browser...');
+  (async function () {
+    try {
+      guardOfficeLibs();
+      var pages = await extractPdfPages(files[0]);
+      var joined = pages.join(' ').trim();
+      if (joined.length < 20) {
+        setStatus3('pdfOfficeStatus', 'Teks yang terbaca terlalu sedikit. PDF ini kemungkinan hasil scan tanpa lapisan teks; pakai PDF ke Gambar lalu OCR dulu.');
+        return;
+      }
+      if (kind === 'docx') {
+        if (typeof JSZip === 'undefined') throw new Error('pustaka arsip gagal dimuat.');
+        var paras = [];
+        pages.forEach(function (text, pi) {
+          if (pi > 0) paras.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+          var lines = text.split('\n').filter(function (l) { return l.trim().length > 0; });
+          if (!lines.length) lines = [''];
+          lines.forEach(function (line) {
+            paras.push('<w:p><w:r><w:t xml:space="preserve">' + xmlEsc(line) + '</w:t></w:r></w:p>');
+          });
+        });
+        var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+          + paras.join('')
+          + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>';
+        var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/>'
+          + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+          + '</Types>';
+        var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+          + '</Relationships>';
+        var zip = new JSZip();
+        zip.file('[Content_Types].xml', contentTypes);
+        zip.file('_rels/.rels', rels);
+        zip.file('word/document.xml', documentXml);
+        var blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        downloadBlob2(blob, 'pdf-ke-word.docx');
+      } else if (kind === 'xlsx') {
+        if (typeof XLSX === 'undefined') throw new Error('pustaka spreadsheet gagal dimuat.');
+        var wb = XLSX.utils.book_new();
+        pages.forEach(function (text, pi) {
+          var rows = text.split('\n').filter(function (l) { return l.trim().length > 0; }).map(function (l) { return [l]; });
+          if (!rows.length) rows = [['']];
+          var ws = XLSX.utils.aoa_to_sheet(rows);
+          XLSX.utils.book_append_sheet(wb, ws, 'Halaman ' + (pi + 1));
+        });
+        var arr = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        downloadBlob2(new Blob([arr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'pdf-ke-excel.xlsx');
+      } else if (kind === 'pptx') {
+        if (typeof PptxGenJS === 'undefined') throw new Error('pustaka presentasi gagal dimuat.');
+        var pptx = new PptxGenJS();
+        pptx.defineLayout({ name: 'A4W', width: 11.69, height: 8.27 });
+        pptx.layout = 'A4W';
+        pages.forEach(function (text) {
+          var slide = pptx.addSlide();
+          slide.addText(text || ' ', { x: 0.5, y: 0.4, w: 10.7, h: 7.4, fontFace: 'Arial', fontSize: 14, valign: 'top' });
+        });
+        var pblob = await pptx.write({ outputType: 'blob' });
+        downloadBlob2(pblob, 'pdf-ke-presentasi.pptx');
+      }
+      setStatus3('pdfOfficeStatus', 'Selesai. File ' + kind.toUpperCase() + ' sudah diunduh dan teksnya bisa diedit. Tata letak bukan salinan persis PDF.');
+    } catch (e) {
+      setStatus3('pdfOfficeStatus', 'Gagal membuat ' + kind.toUpperCase() + ': ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+}
+document.getElementById('docxBtn').addEventListener('click', function () { runPdfToOffice('docx', this); });
+document.getElementById('xlsxBtn').addEventListener('click', function () { runPdfToOffice('xlsx', this); });
+document.getElementById('pptxBtn').addEventListener('click', function () { runPdfToOffice('pptx', this); });
+</script>
+</main></body></html>

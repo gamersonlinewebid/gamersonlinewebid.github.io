@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio ke WAV & Ambil Frame Video Online Gratis — Media Tools</title>
+<meta name="description" content="Konversi audio menjadi WAV dan ambil frame video sebagai JPG langsung di browser. Gratis tanpa akun, file media tidak dikirim ke server.">
+<meta name="keyword" content="audio ke wav converter online gratis ambil frame video jpg thumbnail video converter browser"><meta name="keywords" content="audio ke wav converter online gratis ambil frame video jpg thumbnail video converter browser">
+<link rel="canonical" href="https://gamersonline.web.id/media-tools.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Audio ke WAV & Ambil Frame Video Online Gratis — Media Tools"><meta property="og:description" content="Konversi audio menjadi WAV dan ambil frame video sebagai JPG langsung di browser. Gratis tanpa akun, file media tidak dikirim ke server."><meta property="og:url" content="https://gamersonline.web.id/media-tools.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+canvas.preview,video.preview{max-width:100%;height:auto;display:block;margin-top:14px;border:1px solid #d8d2c7;border-radius:4px;background:#fff}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Gambar</a><a href="/pdf-tools.html">PDF</a><a href="/media-tools.html">Media</a></nav>
+  <div class="eyebrow">Media · Di browser · Tanpa upload</div>
+  <h1>Audio ke WAV & Ambil Frame Video Online Gratis</h1>
+  <p><strong>Media Tools gratis</strong> untuk mengubah file audio menjadi WAV dan mengambil satu frame video sebagai gambar JPG. Keduanya diproses di browser Anda; file media tidak dikirim ke server.</p>
+
+
+  <div class="card">
+    <h2>Audio ke WAV</h2>
+    <label for="audioInput">Pilih file audio (MP3, M4A, WAV, OGG, dan sejenisnya)</label>
+    <input type="file" id="audioInput" accept="audio/*">
+    <p class="fname" id="audioName">Belum ada file dipilih.</p>
+    <button type="button" class="button" id="wavBtn">Konversi ke WAV</button>
+    <p class="status" id="audioStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Hasil WAV tidak terkompresi, jadi ukurannya jauh lebih besar dari MP3 sumbernya. File diproses di browser dan tidak dikirim ke server.</p>
+  </div>
+  <div class="card">
+    <h2>Ambil Frame Video sebagai JPG</h2>
+    <label for="videoInput">Pilih file video dari perangkat Anda</label>
+    <input type="file" id="videoInput" accept="video/*">
+    <p class="fname" id="videoName">Belum ada file dipilih.</p>
+    <video id="videoPreview" class="preview" controls playsinline></video>
+    <label for="secondInput">Detik frame yang diambil (kosongkan untuk posisi video saat ini)</label>
+    <input type="number" id="secondInput" min="0" step="0.1" placeholder="Contoh: 12.5">
+    <button type="button" class="button" id="frameBtn">Ambil Frame</button>
+    <canvas id="frameCanvas" class="preview" width="640" height="360" aria-label="Pratinjau frame video"></canvas>
+    <button type="button" class="button" id="frameDownloadBtn">Unduh Frame JPG</button>
+    <p class="status" id="videoStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Konversi video antar format (misalnya ke MP4) belum tersedia di halaman ini. Yang tersedia adalah pengambilan frame JPG dan konversi audio ke WAV, semuanya di browser.</p>
+  </div>
+
+<script>
+var audioBuffer = null, audioName = 'audio';
+function setStatus(id, msg) { document.getElementById(id).textContent = msg; }
+function downloadBlob(blob, name) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function baseName(name, fallback) {
+  var i = name.lastIndexOf('.');
+  return i > 0 ? name.slice(0, i) : fallback;
+}
+function encodeWav(buffer) {
+  var channels = Math.min(buffer.numberOfChannels, 2);
+  var sampleRate = buffer.sampleRate;
+  var frames = buffer.length;
+  var bytesPerSample = 2;
+  var blockAlign = channels * bytesPerSample;
+  var dataSize = frames * blockAlign;
+  var out = new ArrayBuffer(44 + dataSize);
+  var v = new DataView(out);
+  function wstr(off, s) { for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+  wstr(0, 'RIFF'); v.setUint32(4, 36 + dataSize, true); wstr(8, 'WAVE');
+  wstr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, channels, true); v.setUint32(24, sampleRate, true);
+  v.setUint32(28, sampleRate * blockAlign, true); v.setUint16(32, blockAlign, true); v.setUint16(34, 16, true);
+  wstr(36, 'data'); v.setUint32(40, dataSize, true);
+  var chans = [];
+  for (var c = 0; c < channels; c++) chans.push(buffer.getChannelData(c));
+  var off = 44;
+  for (var i = 0; i < frames; i++) {
+    for (var ch = 0; ch < channels; ch++) {
+      var s = Math.max(-1, Math.min(1, chans[ch][i]));
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      off += 2;
+    }
+  }
+  return new Blob([out], { type: 'audio/wav' });
+}
+document.getElementById('audioInput').addEventListener('change', function () {
+  var file = this.files && this.files[0];
+  if (!file) return;
+  audioName = baseName(file.name, 'audio');
+  document.getElementById('audioName').textContent = file.name;
+  setStatus('audioStatus', 'Membaca audio di browser...');
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  file.arrayBuffer().then(function (buf) {
+    return new Ctx().decodeAudioData(buf);
+  }).then(function (decoded) {
+    audioBuffer = decoded;
+    setStatus('audioStatus', 'Audio terbaca: durasi ' + decoded.duration.toFixed(1) + ' detik, ' + decoded.sampleRate + ' Hz, ' + decoded.numberOfChannels + ' channel. Siap dikonversi ke WAV.');
+  }).catch(function () {
+    audioBuffer = null;
+    setStatus('audioStatus', 'File itu tidak bisa dibaca sebagai audio oleh browser ini. Coba MP3, WAV, M4A, atau OGG.');
+  });
+});
+document.getElementById('wavBtn').addEventListener('click', function () {
+  if (!audioBuffer) { setStatus('audioStatus', 'Pilih dan tunggu file audio terbaca dulu.'); return; }
+  downloadBlob(encodeWav(audioBuffer), audioName + '.wav');
+  setStatus('audioStatus', 'Selesai. File WAV sudah diunduh. Ukuran WAV jauh lebih besar dari MP3 karena tidak terkompresi.');
+});
+var videoEl = document.getElementById('videoPreview');
+document.getElementById('videoInput').addEventListener('change', function () {
+  var file = this.files && this.files[0];
+  if (!file) return;
+  document.getElementById('videoName').textContent = file.name;
+  videoEl.src = URL.createObjectURL(file);
+  videoEl.load();
+  setStatus('videoStatus', 'Memuat video...');
+});
+videoEl.addEventListener('loadedmetadata', function () {
+  setStatus('videoStatus', 'Video terbaca: durasi ' + videoEl.duration.toFixed(1) + ' detik, ' + videoEl.videoWidth + 'x' + videoEl.videoHeight + ' px. Geser atau isi detik, lalu ambil frame.');
+});
+function captureFrame() {
+  var cv = document.getElementById('frameCanvas');
+  cv.width = videoEl.videoWidth; cv.height = videoEl.videoHeight;
+  cv.getContext('2d').drawImage(videoEl, 0, 0, cv.width, cv.height);
+}
+document.getElementById('frameBtn').addEventListener('click', function () {
+  if (!videoEl.src) { setStatus('videoStatus', 'Pilih video dulu.'); return; }
+  var sec = parseFloat(document.getElementById('secondInput').value);
+  if (isNaN(sec)) sec = videoEl.currentTime;
+  sec = Math.max(0, Math.min(videoEl.duration || sec, sec));
+  if (Math.abs(videoEl.currentTime - sec) > 0.05) {
+    var done = function () {
+      videoEl.removeEventListener('seeked', done);
+      captureFrame();
+      setStatus('videoStatus', 'Frame pada detik ' + sec.toFixed(1) + ' diambil. Unduh JPG-nya di bawah pratinjau.');
+    };
+    videoEl.addEventListener('seeked', done);
+    videoEl.currentTime = sec;
+  } else {
+    captureFrame();
+    setStatus('videoStatus', 'Frame pada detik ' + sec.toFixed(1) + ' diambil. Unduh JPG-nya di bawah pratinjau.');
+  }
+});
+document.getElementById('frameDownloadBtn').addEventListener('click', function () {
+  var cv = document.getElementById('frameCanvas');
+  if (!cv.width) { setStatus('videoStatus', 'Ambil frame dulu.'); return; }
+  cv.toBlob(function (blob) {
+    if (!blob) { setStatus('videoStatus', 'Gagal membuat JPG dari frame ini.'); return; }
+    downloadBlob(blob, 'frame-video.jpg');
+    setStatus('videoStatus', 'Selesai. frame-video.jpg sudah diunduh.');
+  }, 'image/jpeg', 0.92);
+});
+</script>
+
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Untuk audio: pilih file, tunggu info durasinya muncul, lalu klik Konversi ke WAV.</li>
+      <li>Untuk video: pilih file, putar atau geser ke momen yang diinginkan.</li>
+      <li>Isi detik frame bila perlu, klik Ambil Frame, lalu unduh JPG-nya.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Kenapa WAV besar</h3><p>WAV menyimpan audio tidak terkompresi, sehingga hasilnya jauh lebih besar dari MP3. Cocok untuk edit dan arsip.</p></div>
+    <div class="card"><h3>Frame untuk thumbnail</h3><p>Satu frame JPG yang tajam bisa dipakai sebagai thumbnail, sampul, atau dokumentasi adegan video.</p></div>
+    <div class="card"><h3>Tanpa unggahan</h3><p>Dekode audio dan render video memakai kemampuan browser di perangkat Anda, bukan server.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Bisakah konversi video ke MP4 di sini?</strong> Belum. Halaman ini menyediakan ambil frame JPG dan audio ke WAV. Konversi video antar format membutuhkan proses yang jauh lebih berat.</p>
+    <p><strong>Apakah file saya diunggah?</strong> Tidak. Browser membaca file lokal Anda untuk didekode dan dirender di perangkat.</p>
+    <p><strong>Format audio apa yang bisa dibaca?</strong> Umumnya MP3, WAV, M4A/AAC, dan OGG sesuai kemampuan browser Anda. Bila gagal terbaca, status halamannya akan memberi tahu.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

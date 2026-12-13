@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Maker Online Gratis — Buat Video Reel, Animasi Foto &amp; Slideshow</title>
+<meta name="description" content="Buat reel dan video animasi dari foto sendiri: efek zoom, teks animasi, dan musik latar, langsung di browser. Unduh WebM atau MP4 tanpa akun dan tanpa upload.">
+<meta name="keyword" content="reel maker online gratis buat video reel online slideshow foto jadi video animasi foto online video maker browser"><meta name="keywords" content="reel maker online gratis buat video reel online slideshow foto jadi video animasi foto online video maker browser">
+<link rel="canonical" href="https://gamersonline.web.id/reel-maker.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Reel Maker Online Gratis — Buat Video Reel dan Animasi Foto"><meta property="og:description" content="Gabungkan foto, teks animasi, dan musik menjadi video reel langsung di browser."><meta property="og:url" content="https://gamersonline.web.id/reel-maker.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+canvas.preview{max-width:420px;width:100%;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:6px;background:#000}
+audio.preview{width:100%;margin-top:10px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slide-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid #d8d2c7;border-radius:4px;background:#f7f5ef;margin-top:8px;font-size:13px}
+.slide-row input[type=number]{width:76px;padding:6px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">PDF</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a><a href="/game-name-generator.html">Nama Game</a></nav>
+  <div class="eyebrow">Studio Video · Reel · Di browser</div>
+  <h1>Reel Maker</h1>
+  <p><strong>Reel Maker gratis</strong> untuk membuat video reel, slideshow foto beranimasi, dan video pendek dari foto serta musik milikmu sendiri. Atur teks dan efek geraknya, lihat pratinjau berputar, lalu unduh videonya.</p>
+
+
+  <div class="card">
+    <h2>Studio Reel dan Video Animasi</h2>
+    <label for="photoInput">Pilih satu atau beberapa foto (kosongkan untuk latar gradien contoh)</label>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+    <div id="slideList"></div>
+    <label for="durInput">Durasi total bila tanpa foto (detik)</label>
+    <input type="number" id="durInput" min="1" max="120" step="0.5" value="8">
+    <div class="row2">
+      <div><label for="formatSelect">Format video</label>
+        <select id="formatSelect">
+          <option value="9:16">Reel 9:16 (1080x1920)</option>
+          <option value="16:9">Video 16:9 (1280x720)</option>
+          <option value="1:1">Persegi 1:1 (1080x1080)</option>
+        </select></div>
+      <div><label for="effectSelect">Efek gerakan foto</label>
+        <select id="effectSelect">
+          <option value="zoomin">Zoom masuk pelan (Ken Burns)</option>
+          <option value="zoomout">Zoom keluar pelan</option>
+          <option value="pan">Geser pelan</option>
+          <option value="none">Diam</option>
+        </select></div>
+    </div>
+    <label for="topText">Teks atas</label>
+    <input type="text" id="topText" maxlength="120" value="Teks atas kamu di sini" placeholder="Contoh: PROMO HARI INI">
+    <label for="bottomText">Teks bawah</label>
+    <input type="text" id="bottomText" maxlength="120" value="Teks bawah kamu di sini" placeholder="Contoh: Klik link di bio untuk order">
+    <div class="row2">
+      <div><label for="animSelect">Animasi teks</label>
+        <select id="animSelect">
+          <option value="fade">Fade masuk</option>
+          <option value="slide">Geser naik</option>
+          <option value="pop">Muncul membesar</option>
+          <option value="none">Statis</option>
+        </select></div>
+      <div><label for="fontSize">Ukuran huruf (28 sampai 110)</label><input type="number" id="fontSize" min="28" max="110" value="64"></div>
+    </div>
+    <label for="textColor">Warna teks</label>
+    <select id="textColor"><option value="#ffffff">Putih</option><option value="#facc15">Kuning</option><option value="#111111">Hitam</option><option value="#f472b6">Pink</option></select>
+    <p style="margin-top:10px"><label style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="fadeInput" checked> Transisi fade antar slide</label></p>
+    <label for="musicInput">Musik latar (opsional, MP3, M4A, WAV, OGG milikmu sendiri)</label>
+    <input type="file" id="musicInput" accept="audio/*">
+    <p class="fname" id="musicName">Belum ada musik dipilih.</p>
+    <audio id="musicPrev" class="preview" controls preload="metadata"></audio>
+    <canvas id="reelCanvas" class="preview" width="1080" height="1920" aria-label="Pratinjau video reel"></canvas>
+    <p class="fname" id="reelInfo">Pratinjau akan berputar di sini.</p>
+    <button type="button" class="button" id="exportBtn">Render dan Unduh Video</button>
+    <p class="status" id="reelStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Studio ini menggabungkan foto dan teks milikmu menjadi video WebM atau MP4 yang direkam langsung di browser. Ini editor video biasa, bukan AI video generator, dan perekaman berjalan real-time sesuai durasi video.</p>
+  </div>
+
+<script>
+var slides = [];
+var exporting = false;
+var previewStart = null;
+var musicFile = null;
+function setStatus(msg) { document.getElementById('reelStatus').textContent = msg; }
+function canvasSize() {
+  var f = document.getElementById('formatSelect').value;
+  if (f === '16:9') return { w: 1280, h: 720 };
+  if (f === '1:1') return { w: 1080, h: 1080 };
+  return { w: 1080, h: 1920 };
+}
+function totalDuration() {
+  if (!slides.length) {
+    var v = parseFloat(document.getElementById('durInput').value);
+    return (isNaN(v) || v <= 0) ? 8 : Math.min(v, 120);
+  }
+  var total = 0;
+  slides.forEach(function (s) { total += Math.max(0.5, s.dur || 3); });
+  return total;
+}
+function slideAt(t) {
+  if (!slides.length) return { idx: -1, local: t, dur: totalDuration() };
+  var acc = 0;
+  for (var i = 0; i < slides.length; i++) {
+    var d = Math.max(0.5, slides[i].dur || 3);
+    if (t < acc + d || i === slides.length - 1) return { idx: i, local: Math.max(0, t - acc), dur: d };
+    acc += d;
+  }
+  return { idx: slides.length - 1, local: 0, dur: 3 };
+}
+function drawCover(ctx, img, cw, ch, scale, panX) {
+  var base = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+  var w = img.naturalWidth * base * scale;
+  var h = img.naturalHeight * base * scale;
+  var x = (cw - w) / 2 + panX * cw;
+  var y = (ch - h) / 2;
+  ctx.drawImage(img, x, y, w, h);
+}
+function drawGradient(ctx, cw, ch) {
+  var g = ctx.createLinearGradient(0, 0, cw, ch);
+  g.addColorStop(0, '#312e81'); g.addColorStop(0.55, '#be185d'); g.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.beginPath(); ctx.arc(cw * 0.8, ch * 0.16, cw * 0.16, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(cw * 0.18, ch * 0.82, cw * 0.11, 0, 7); ctx.fill();
+  ctx.font = 'bold ' + Math.round(cw * 0.2) + 'px Arial';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('🎬', cw / 2, ch / 2);
+}
+function wrapLines(ctx, text, maxWidth) {
+  var words = text.toUpperCase().split(' ');
+  var lines = [], cur = '';
+  words.forEach(function (word) {
+    var test = cur ? cur + ' ' + word : word;
+    if (!cur || ctx.measureText(test).width <= maxWidth) cur = test;
+    else { lines.push(cur); cur = word; }
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawBlock(ctx, text, isTop, localT, dur, cw, ch, fontSize, color, anim) {
+  if (!text.trim()) return;
+  var prog = dur > 0 ? Math.min(1, localT / 0.6) : 1;
+  var alpha = anim === 'fade' ? prog : 1;
+  var slideOff = anim === 'slide' ? (1 - prog) * fontSize * 0.9 : 0;
+  var scaleF = 1;
+  if (anim === 'pop') {
+    var e = Math.min(1, localT / 0.45);
+    scaleF = 0.55 + 0.45 * e;
+  }
+  var fs = Math.round(fontSize * scaleF);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = 'bold ' + fs + 'px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = isTop ? 'top' : 'bottom';
+  var lines = wrapLines(ctx, text.trim(), cw - 80);
+  var lineH = fs * 1.15;
+  var y = isTop ? 36 + slideOff : ch - 36 - slideOff - (lines.length - 1) * lineH;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = Math.max(4, fs / 7);
+  ctx.fillStyle = color;
+  lines.forEach(function (line) {
+    ctx.strokeText(line, cw / 2, y);
+    ctx.fillText(line, cw / 2, y);
+    y += lineH;
+  });
+  ctx.restore();
+}
+function drawFrame(t) {
+  var cv = document.getElementById('reelCanvas');
+  var size = canvasSize();
+  if (cv.width !== size.w || cv.height !== size.h) { cv.width = size.w; cv.height = size.h; }
+  var ctx = cv.getContext('2d');
+  var dur = totalDuration();
+  var tt = dur > 0 ? (t % dur) : 0;
+  var scene = slideAt(tt);
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  var effect = document.getElementById('effectSelect').value;
+  var fade = document.getElementById('fadeInput').checked;
+  if (scene.idx >= 0) {
+    var img = slides[scene.idx].img;
+    var p = scene.dur > 0 ? Math.min(1, scene.local / scene.dur) : 0;
+    var scale = 1, panX = 0;
+    if (effect === 'zoomin') scale = 1 + 0.18 * p;
+    if (effect === 'zoomout') scale = 1.18 - 0.18 * p;
+    if (effect === 'pan') { scale = 1.12; panX = 0.04 - 0.08 * p; }
+    ctx.save();
+    if (fade) {
+      var aIn = Math.min(1, scene.local / 0.45);
+      var remain = scene.dur - scene.local;
+      var aOut = remain < 0.45 ? Math.max(0, remain / 0.45) : 1;
+      ctx.globalAlpha = Math.min(aIn, aOut);
+    }
+    drawCover(ctx, img, cv.width, cv.height, scale, panX);
+    ctx.restore();
+  } else {
+    drawGradient(ctx, cv.width, cv.height);
+  }
+  var fontSize = parseInt(document.getElementById('fontSize').value, 10) || 64;
+  var color = document.getElementById('textColor').value;
+  var anim = document.getElementById('animSelect').value;
+  drawBlock(ctx, document.getElementById('topText').value, true, scene.local, scene.dur, cv.width, cv.height, fontSize, color, anim);
+  drawBlock(ctx, document.getElementById('bottomText').value, false, scene.local, scene.dur, cv.width, cv.height, fontSize, color, anim);
+}
+function loop(ts) {
+  if (!previewStart) previewStart = ts;
+  if (!exporting) {
+    var t = (ts - previewStart) / 1000;
+    drawFrame(t);
+    document.getElementById('reelInfo').textContent = 'Pratinjau berputar ' + totalDuration().toFixed(1) + ' detik, ukuran ' + canvasSize().w + 'x' + canvasSize().h + ' px.';
+  }
+  requestAnimationFrame(loop);
+}
+function renderSlideList() {
+  var box = document.getElementById('slideList');
+  box.textContent = '';
+  slides.forEach(function (s, i) {
+    var row = document.createElement('div');
+    row.className = 'slide-row';
+    var label = document.createElement('span');
+    label.textContent = 'Slide ' + (i + 1) + ': ' + s.name;
+    var durInput = document.createElement('input');
+    durInput.type = 'number'; durInput.min = '0.5'; durInput.step = '0.5'; durInput.value = s.dur;
+    durInput.setAttribute('aria-label', 'Durasi slide ' + (i + 1) + ' detik');
+    durInput.addEventListener('change', function () {
+      var v = parseFloat(durInput.value);
+      slides[i].dur = isNaN(v) ? 3 : Math.max(0.5, Math.min(v, 30));
+      durInput.value = slides[i].dur;
+    });
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'mini'; del.textContent = 'Hapus';
+    del.addEventListener('click', function () {
+      slides.splice(i, 1);
+      renderSlideList();
+    });
+    var right = document.createElement('span');
+    right.appendChild(document.createTextNode('Durasi (dtk) '));
+    right.appendChild(durInput);
+    right.appendChild(document.createTextNode(' '));
+    right.appendChild(del);
+    row.appendChild(label);
+    row.appendChild(right);
+    box.appendChild(row);
+  });
+}
+document.getElementById('photoInput').addEventListener('change', function () {
+  var files = this.files;
+  if (!files.length) return;
+  setStatus('Memuat ' + files.length + ' foto...');
+  var pending = files.length;
+  for (var i = 0; i < files.length; i++) {
+    (function (file) {
+      var img = new Image();
+      img.onload = function () {
+        slides.push({ img: img, dur: 3, name: file.name });
+        pending--;
+        if (pending === 0) {
+          renderSlideList();
+          setStatus('Foto dimuat. Atur durasi tiap slide, teks, dan animasinya.');
+        }
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = function () { setStatus('Salah satu file tidak bisa dibaca sebagai gambar.'); };
+      img.src = URL.createObjectURL(file);
+    })(files[i]);
+  }
+});
+document.getElementById('musicInput').addEventListener('change', function () {
+  var file = this.files && this.files[0];
+  musicFile = file || null;
+  if (!file) return;
+  document.getElementById('musicName').textContent = file.name;
+  var prev = document.getElementById('musicPrev');
+  prev.src = URL.createObjectURL(file);
+  setStatus('Musik dimuat. Putar pratinjaunya bila perlu, musik hanya ikut saat ekspor video.');
+});
+['formatSelect', 'topText', 'bottomText', 'fontSize', 'textColor', 'animSelect', 'effectSelect', 'fadeInput', 'durInput'].forEach(function (id) {
+  document.getElementById(id).addEventListener('change', function () {
+    var size = canvasSize();
+    var cv = document.getElementById('reelCanvas');
+    cv.width = size.w; cv.height = size.h;
+  });
+});
+document.getElementById('exportBtn').addEventListener('click', function () {
+  if (exporting) return;
+  var mime = '';
+  var candidates = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+  for (var i = 0; i < candidates.length; i++) {
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(candidates[i])) { mime = candidates[i]; break; }
+  }
+  if (!mime) { setStatus('Browser ini tidak mendukung perekaman video WebM atau MP4. Coba Chrome atau Edge terbaru.'); return; }
+  var btn = this;
+  var dur = totalDuration();
+  var cv = document.getElementById('reelCanvas');
+  var size = canvasSize();
+  cv.width = size.w; cv.height = size.h;
+  exporting = true;
+  btn.disabled = true;
+  setStatus('Merekam video ' + dur.toFixed(1) + ' detik di browser. Jangan pindah tab selama perekaman...');
+  (async function () {
+    var recorder = null, musicNode = null, audioCtx = null;
+    try {
+      var stream = cv.captureStream(30);
+      if (musicFile) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        var decoded = await audioCtx.decodeAudioData(await musicFile.arrayBuffer());
+        var dest = audioCtx.createMediaStreamDestination();
+        musicNode = audioCtx.createBufferSource();
+        musicNode.buffer = decoded;
+        musicNode.loop = true;
+        musicNode.connect(dest);
+        musicNode.start();
+        dest.stream.getAudioTracks().forEach(function (track) { stream.addTrack(track); });
+      }
+      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
+      var chunks = [];
+      recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+      var finish = new Promise(function (resolve) {
+        recorder.onstop = function () { resolve(); };
+      });
+      var startedAt = performance.now();
+      var tick = setInterval(function () {
+        var el = (performance.now() - startedAt) / 1000;
+        setStatus('Merekam... ' + el.toFixed(1) + ' / ' + dur.toFixed(1) + ' detik');
+      }, 250);
+      recorder.start(250);
+      await new Promise(function (resolve) {
+        function step() {
+          var t = (performance.now() - startedAt) / 1000;
+          if (t >= dur) { drawFrame(dur); clearInterval(driver); resolve(); return; }
+          drawFrame(t);
+        }
+        var driver = setInterval(step, 33);
+        step();
+      });
+      clearInterval(tick);
+      recorder.stop();
+      await finish;
+      var ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+      var blob = new Blob(chunks, { type: mime.split(';')[0] });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'reel-ku.' + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      setStatus('Selesai. reel-ku.' + ext + ' sudah diunduh. Periksa hasilnya sebelum diunggah ke media sosial.');
+    } catch (e) {
+      setStatus('Ekspor gagal: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    if (musicNode) { try { musicNode.stop(); } catch (ignored) {} }
+    if (audioCtx) { try { audioCtx.close(); } catch (ignored2) {} }
+    exporting = false;
+    btn.disabled = false;
+  })();
+});
+drawFrame(0);
+requestAnimationFrame(loop);
+</script>
+
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih foto-foto sebagai slide, lalu atur durasi tiap slide pada daftarnya.</li>
+      <li>Tulis teks atas dan bawah, pilih animasi teks dan efek gerakan foto.</li>
+      <li>Tambahkan musik latar bila ingin, lalu periksa pratinjau yang berputar.</li>
+      <li>Klik Render dan Unduh Video, tunggu sampai perekaman selesai, lalu periksa hasilnya.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Untuk Reel dan Shorts</h3><p>Format 9:16 untuk Instagram Reels dan YouTube Shorts, 16:9 untuk video landscape, dan 1:1 persegi untuk feed.</p></div>
+    <div class="card"><h3>Animasi Tanpa AI</h3><p>Efek zoom, geser, dan fade digambar langsung oleh browser dari fotomu. Ini editor biasa, bukan generate adegan baru dari prompt.</p></div>
+    <div class="card"><h3>Rekaman Real-Time</h3><p>Ekspor merekam pratinjau selama durasi video, jadi video sepuluh detik butuh sekitar sepuluh detik perekaman. Jangan pindah tab saat merekam.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah ini AI video generator?</strong> Tidak. Halaman ini adalah editor slideshow: ia menganimasikan foto dan teks milikmu. Generate video baru dari prompt membutuhkan layanan AI berbayar di server GPU.</p>
+    <p><strong>Format hasil unduhannya apa?</strong> WebM bila browser mendukungnya, atau MP4 bila hanya itu yang tersedia. Kualitas gambar mengikuti ukuran kanvas format yang dipilih.</p>
+    <p><strong>Apakah foto dan musik saya diunggah?</strong> Tidak. Semua digambar dan direkam di browser perangkatmu dengan canvas dan MediaRecorder.</p>
+    <p><strong>Bisakah memakai video sebagai slide?</strong> Versi ini memakai foto sebagai slide. Klip video sebagai sumber belum didukung agar perekaman tetap stabil.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

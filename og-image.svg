@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0b0e"/>
+  <rect x="60" y="60" width="1080" height="510" rx="28" fill="#14161b" stroke="rgba(255,255,255,.09)"/>
+  <rect x="60" y="60" width="1080" height="8" rx="4" fill="#8fb6e4"/>
+  <rect x="110" y="150" width="88" height="88" rx="24" fill="url(#g)"/>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb6e4"/><stop offset="1" stop-color="#5d8ecb"/></linearGradient></defs>
+  <path d="M132 172l-15 25h11l-2 19 15-22h-11z" fill="#0a0b0e"/>
+  <text x="230" y="215" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="64" font-weight="700" fill="#e9ecf2">Quick Tools</text>
+  <text x="110" y="310" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="34" fill="#9aa3b2">Free online tools — no account needed</text>
+  <text x="110" y="380" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="30" fill="#cfd3da">YouTube Downloader · URL Shortener · Thumbnail · QR · Text · Password</text>
+  <text x="110" y="480" font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-size="28" fill="#8fb6e4">gamersonline.web.id</text>
+</svg>

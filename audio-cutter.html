@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Cutter Online Gratis — Potong MP3 dan Audio Lainnya</title>
+<meta name="description" content="Potong file audio MP3, M4A, WAV, dan OGG berdasarkan detik mulai dan selesai langsung di browser, lalu unduh hasilnya sebagai WAV. Gratis tanpa upload tanpa akun.">
+<meta name="keyword" content="audio cutter online gratis potong mp3 online trim audio online pemotong audio"><meta name="keywords" content="audio cutter online gratis potong mp3 online trim audio online pemotong audio">
+<link rel="canonical" href="https://gamersonline.web.id/audio-cutter.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Audio Cutter Online Gratis — Potong MP3 dan Audio Lainnya"><meta property="og:description" content="Potong file audio MP3, M4A, WAV, dan OGG berdasarkan detik mulai dan selesai langsung di browser, lalu unduh hasilnya sebagai WAV. Gratis tanpa upload tanpa akun."><meta property="og:url" content="https://gamersonline.web.id/audio-cutter.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px}
+canvas.preview,video.preview,audio.preview{max-width:100%;height:auto;display:block;margin-top:14px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">PDF</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a><a href="/game-name-generator.html">Nama Game</a></nav>
+  <div class="eyebrow">Media · Audio · Di browser</div>
+  <h1>Audio Cutter Online Gratis</h1>
+  <p><strong>Audio Cutter gratis</strong> untuk memotong bagian audio berdasarkan detik mulai dan selesai, lalu mengunduhnya sebagai WAV. File diproses di browser dan tidak dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Potong Audio</h2>
+    <label for="cutInput">Pilih file audio (MP3, M4A, WAV, OGG)</label>
+    <input type="file" id="cutInput" accept="audio/*">
+    <p class="fname" id="cutFileName">Belum ada file dipilih.</p>
+    <div class="row2">
+      <div><label for="startInput">Mulai dari detik</label><input type="number" id="startInput" min="0" step="0.1" value="0"></div>
+      <div><label for="endInput">Selesai di detik</label><input type="number" id="endInput" min="0" step="0.1" placeholder="Durasi penuh"></div>
+    </div>
+    <button type="button" class="button" id="cutBtn">Potong dan Unduh WAV</button>
+    <p class="status" id="cutStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Hasil potongan berupa WAV tidak terkompresi. File diproses di browser dan tidak dikirim ke server. Potong hanya audio yang menjadi hakmu.</p>
+  </div>
+
+<script>
+var cutBuffer = null, cutName = 'audio';
+function setStatus4(id, msg) { document.getElementById(id).textContent = msg; }
+function downloadBlob4(blob, name) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function encodeWavRange(buffer, startSec, endSec) {
+  var startFrame = Math.max(0, Math.floor(startSec * buffer.sampleRate));
+  var endFrame = Math.min(buffer.length, Math.floor(endSec * buffer.sampleRate));
+  if (endFrame <= startFrame) endFrame = buffer.length;
+  var channels = Math.min(buffer.numberOfChannels, 2);
+  var frames = endFrame - startFrame;
+  var blockAlign = channels * 2;
+  var dataSize = frames * blockAlign;
+  var out = new ArrayBuffer(44 + dataSize);
+  var v = new DataView(out);
+  function wstr(off, s) { for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+  wstr(0, 'RIFF'); v.setUint32(4, 36 + dataSize, true); wstr(8, 'WAVE');
+  wstr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, channels, true); v.setUint32(24, buffer.sampleRate, true);
+  v.setUint32(28, buffer.sampleRate * blockAlign, true); v.setUint16(32, blockAlign, true); v.setUint16(34, 16, true);
+  wstr(36, 'data'); v.setUint32(40, dataSize, true);
+  var chans = [];
+  for (var c = 0; c < channels; c++) chans.push(buffer.getChannelData(c));
+  var off = 44;
+  for (var i = startFrame; i < endFrame; i++) {
+    for (var ch = 0; ch < channels; ch++) {
+      var s = Math.max(-1, Math.min(1, chans[ch][i]));
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      off += 2;
+    }
+  }
+  return new Blob([out], { type: 'audio/wav' });
+}
+document.getElementById('cutInput').addEventListener('change', function () {
+  var file = this.files && this.files[0];
+  if (!file) return;
+  cutName = file.name.slice(0, Math.max(0, file.name.lastIndexOf('.'))) || 'audio';
+  document.getElementById('cutFileName').textContent = file.name;
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  setStatus4('cutStatus', 'Membaca audio di browser...');
+  file.arrayBuffer().then(function (buf) { return new Ctx().decodeAudioData(buf); }).then(function (decoded) {
+    cutBuffer = decoded;
+    document.getElementById('endInput').value = decoded.duration.toFixed(1);
+    setStatus4('cutStatus', 'Audio terbaca: durasi ' + decoded.duration.toFixed(1) + ' detik. Atur detik mulai dan selesai, lalu potong.');
+  }).catch(function () {
+    cutBuffer = null;
+    setStatus4('cutStatus', 'File itu tidak bisa dibaca sebagai audio oleh browser ini. Coba MP3, WAV, M4A, atau OGG.');
+  });
+});
+document.getElementById('cutBtn').addEventListener('click', function () {
+  if (!cutBuffer) { setStatus4('cutStatus', 'Pilih dan tunggu file audio terbaca dulu.'); return; }
+  var start = parseFloat(document.getElementById('startInput').value);
+  var end = parseFloat(document.getElementById('endInput').value);
+  if (isNaN(start)) start = 0;
+  if (isNaN(end) || end <= start) end = cutBuffer.duration;
+  var blob = encodeWavRange(cutBuffer, start, end);
+  downloadBlob4(blob, cutName + '-potongan.wav');
+  setStatus4('cutStatus', 'Selesai. Potongan ' + start.toFixed(1) + ' sampai ' + Math.min(end, cutBuffer.duration).toFixed(1) + ' detik sebagai WAV sudah diunduh.');
+});
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih file audio, tunggu info durasinya muncul.</li>
+      <li>Isi detik mulai dan selesai pada potongan yang diinginkan.</li>
+      <li>Klik Potong dan Unduh WAV, lalu periksa hasilnya.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Hasil WAV</h3><p>Potongan disimpan sebagai WAV tanpa kompresi agar tidak ada kualitas hilang lagi saat pemotongan. Ukurannya lebih besar dari MP3.</p></div>
+    <div class="card"><h3>Tepat per sepersepuluh detik</h3><p>Isi detik desimal seperti 12.5 untuk mulai 12,5 detik. Batas selesai otomatis mengikuti durasi file.</p></div>
+    <div class="card"><h3>Tanpa upload</h3><p>Browser mendekode audio di perangkatmu; tidak ada file yang pergi ke server.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Bisakah hasil potongan disimpan sebagai MP3?</strong> Halaman ini menghasilkan WAV agar pemotongan tidak kehilangan kualitas lagi. Kompresi ke MP3 membutuhkan proses tambahan.</p>
+    <p><strong>Format apa yang bisa dibaca?</strong> Umumnya MP3, WAV, M4A/AAC, dan OGG sesuai kemampuan browser Anda.</p>
+    <p><strong>Apakah audio saya diunggah?</strong> Tidak. Dekode dan pemotongan terjadi lokal di browser, sama seperti halaman Media Tools kami.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>
