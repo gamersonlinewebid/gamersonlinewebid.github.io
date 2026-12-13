@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cara membersihkan disk Windows 11 + temp + cache + storage safe</title><meta name="description" content="Cara membersihkan disk Windows 11 aman: Storage Sense, Disk Cleanup, temp, recycle bin, Downloads, update cache, large files, verify + rollback."><link rel="canonical" href="https://gamersonline.web.id/tech/windows-11-disk-cleanup.html"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site">
+<header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav>
+<div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Windows · Storage</p><figure class="article-hero"><img data-image-topic="windows" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiMTIyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDgxNiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQ4IDBIMFY0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSI4OTYiIGN5PSI5NiIgcj0iNDYiIGZpbGw9IiM5M2M1ZmQiIG9wYWNpdHk9Ii4wOCIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjUzOCIgcj0iODAiIGZpbGw9IiMyNTYzZWIiIG9wYWNpdHk9Ii4wOCIvPjxyZWN0IHg9IjE0MCIgeT0iMTIwIiB3aWR0aD0iOTIwIiBoZWlnaHQ9IjQzMCIgcng9IjI4IiBmaWxsPSIjMDcxMTFmIiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE0MCIgeT0iMTIwIiB3aWR0aD0iOTIwIiBoZWlnaHQ9IjcyIiByeD0iMjgiIGZpbGw9IiMyNTYzZWIiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjE3NSIgeT0iMjMwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI0MCIgcng9IjIyIiBmaWxsPSIjZjhmYWZjIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI0MjAiIHk9IjIzMCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIxOCIgZmlsbD0iIzI1NjNlYiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iNDIwIiB5PSIzNzAiIHdpZHRoPSIzMDAiIGhlaWdodD0iMTAwIiByeD0iMTgiIGZpbGw9IiM5M2M1ZmQiIG9wYWNpdHk9Ii4xMiIvPjxyZWN0IHg9Ijc1MCIgeT0iMjMwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjI0MCIgcng9IjE4IiBmaWxsPSIjZjhmYWZjIiBvcGFjaXR5PSIuMSIvPjxyZWN0IHg9IjIwMCIgeT0iMjY1IiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjIwIiByeD0iOSIgZmlsbD0iIzI1NjNlYiIvPjxyZWN0IHg9IjIwMCIgeT0iMzE1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjE2IiByeD0iOCIgZmlsbD0iI2Y4ZmFmYyIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMjAwIiB5PSIzNjAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZjhmYWZjIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI0NzAiIHk9IjI2NSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIzNSIgcng9IjEyIiBmaWxsPSIjZjhmYWZjIiBvcGFjaXR5PSIuMiIvPjxyZWN0IHg9IjQ3MCIgeT0iNDAwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjIyIiByeD0iMTAiIGZpbGw9IiMyNTYzZWIiIG9wYWNpdHk9Ii41Ii8+PHJlY3QgeD0iNzg1IiB5PSIyNjUiIHdpZHRoPSIxODAiIGhlaWdodD0iMTgiIHJ4PSI4IiBmaWxsPSIjZjhmYWZjIiBvcGFjaXR5PSIuMTgiLz48cmVjdCB4PSI3ODUiIHk9IjMxNSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9Ii4xMiIvPjxyZWN0IHg9Ijc4NSIgeT0iMzY1IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE4IiByeD0iOCIgZmlsbD0iIzI1NjNlYiIgb3BhY2l0eT0iLjQ1Ii8+Cjwvc3ZnPg==" width="1200" height="675" alt="Ilustrasi original: Windows + disk + storage + startup + task manager + cleanup · windows-11-disk-cleanup" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Windows + disk + storage + startup + task manager + cleanup · windows-11-disk-cleanup</figcaption></figure>
+<h1>Cara membersihkan disk Windows 11 aman</h1><p>Bersihkan file yang benar-benar tidak perlu, bukan file sistem + data penting. Backup + cek sumber file + seberapa ruang yang perlu dibebaskan.</p>
+<h2>Checklist sebelum hapus</h2><ul><li>Backup + konfirmasi owner + tujuan file.</li><li>Recycle Bin bisa restore; permanently delete berisiko.</li><li>Jangan hapus system files + <code>System32</code> + drivers + <code>Program Files</code> + <code>Windows</code> + <code>AppData</code> + <code>Temp</code> folder sistem + <code>Windows.old</code> kalau masih perlu.</li><li>Cek cloud sync + attachment + project + Downloads + Desktop + backup.</li></ul>
+<h2>Opsi bawaan Windows</h2><ol><li><strong>Settings → System → Storage</strong> + recommendations.</li><li><strong>Storage Sense</strong> + schedule + temporary file rules.</li><li><strong>Disk Cleanup</strong> + optional admin components hanya kalau perlu + verify.</li><li><strong>Recycle Bin</strong> + empty hanya kalau isi sudah verified.</li><li><strong>Apps & features</strong> uninstall app tidak perlu + restore kalau perlu.</li></ol>
+<h2>Folder aman dicek</h2><div class="grid"><div class="card"><h3>Downloads</h3><p>Review installer + PDF + ZIP + attachment + backup + project; hapus duplicate hanya kalau original safe.</p></div><div class="card"><h3>Temp user</h3><p>Kalau perlu, close apps + clear user temp <code>%temp%</code>; temporary active apps can fail. Prefer Disk Cleanup.</p></div><div class="card"><h3>Browser cache</h3><p>Clear cache tidak menghapus passwords + history + bookmarks kalau pilih hanya cache; site login perlu auth ulang.</p></div><div class="card"><h3>App caches</h3><p>Gunakan Clear cache di app; jangan hapus app data kalau tidak perlu.</p></div></div>
+<h2>Cari file besar</h2><p>Pakai File Explorer Size + treemap tools hanya kalau verified + permission. Review logs + VM + disk image + node_modules + game assets + render output + backup + duplicates + cloud local copies. Jangan hapus <code>pagefile.sys</code> + <code>hiberfil.sys</code> + <code>swapfile.sys</code> + <code>shadow copy</code> + backup + <code>.git</code> data.</p>
+<h2>Windows Update + hibernation</h2><p>Update + restart dulu. <code>DISM</code> + <code>sfc</code> untuk repair, bukan cleanup biasa. Hibernation + Fast Startup bisa dievaluasi kalau perlu, tapi tidak hapus file sistem. <code>hiberfil.sys</code> bukan temporary file.</p>
+<h2>Verification + rollback</h2><ul><li>Free space sebelum/sesudah + apps + login + projects + system health.</li><li>Recycle Bin + backup + undo kalau perlu.</li><li>Kalau file hilang + tidak di trash + backup, restore + check backup.</li></ul>
+
+            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Cara membersihkan disk Windows 11 aman" data-share-url="https://gamersonline.web.id/tech/windows-11-disk-cleanup.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/windows-11-disk-cleanup.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Cara%20membersihkan%20disk%20Windows%2011%20aman%20https%3A//gamersonline.web.id/tech/windows-11-disk-cleanup.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Cara%20membersihkan%20disk%20Windows%2011%20aman&amp;url=https%3A//gamersonline.web.id/tech/windows-11-disk-cleanup.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//gamersonline.web.id/tech/windows-11-disk-cleanup.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//gamersonline.web.id/tech/windows-11-disk-cleanup.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A//gamersonline.web.id/tech/windows-11-disk-cleanup.html&amp;text=Cara%20membersihkan%20disk%20Windows%2011%20aman" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div>      <p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var track=document.getElementById('tickerTrack');
+  var button=document.getElementById('tickerPause');
+  if(!track || !button) return;
+  var paused=false;
+  button.addEventListener('click',function(){
+    paused=!paused;
+    track.classList.toggle('is-paused',paused);
+    button.setAttribute('aria-pressed',paused ? 'true' : 'false');
+    button.textContent=paused ? 'Play' : 'Pause';
+  });
+})();
+</script><script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

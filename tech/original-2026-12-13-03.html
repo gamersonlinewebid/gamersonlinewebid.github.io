@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boot Linux lambat? systemd-analyze blame dan critical-chain menunjukkan pelakunya</title><meta name="description" content="systemd-analyze blame mengurutkan layanan berdasarkan waktu yang dipakai, dan critical-chain menunjukkan rantai layanan menuju target boot. Cara membaca keduanya untuk diagnosis boot lambat."><meta name="keyword" content="systemd-analyze blame critical-chain boot lambat linux layanan terlama diagnosis"><meta name="keywords" content="systemd-analyze blame critical-chain boot lambat linux layanan terlama diagnosis"><meta name="robots" content="index,follow"><link rel="canonical" href="https://gamersonline.web.id/tech/original-2026-12-13-03.html"><meta property="og:title" content="Boot Linux lambat? systemd-analyze blame dan critical-chain menunjukkan pelakunya"><meta property="og:description" content="systemd-analyze blame mengurutkan layanan berdasarkan waktu yang dipakai, dan critical-chain menunjukkan rantai layanan menuju target boot. Cara membaca keduanya untuk diagnosis boot lambat."><meta property="og:url" content="https://gamersonline.web.id/tech/original-2026-12-13-03.html"><meta property="og:image" content="https://gamersonline.web.id/tech/images/original-2026-12-13-03.png"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site"><header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav><div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Linux · Boot</p><figure class="article-hero"><img data-image-topic="linux" src="/tech/images/original-2026-12-13-03.png" width="1200" height="675" alt="Ilustrasi original: grafik blame layanan systemd dengan batang waktu dan terminal critical-chain" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · systemd-analyze blame, batang waktu layanan, dan rantai menuju target boot</figcaption></figure>
+<h1>Boot Linux lambat? systemd-analyze blame dan critical-chain menunjukkan pelakunya</h1><p>Angka waktu boot total systemd-analyze tidak mengatakan layanan mana yang memakan waktu. Dua mode lainnya yang menjawab pertanyaan itu: blame untuk peringkat layanan terlama, dan critical-chain untuk rantai yang benar-benar menahan target boot.</p>
+<h2>1. Mulai dari blame</h2>
+<pre><code>systemd-analyze blame</code></pre><p>Output mengurutkan layanan dari yang paling lama. Layanan di puncak adalah kandidat pertama pemeriksaan, terutama yang mengalami timeout atau menunggu jaringan.</p>
+<h2>2. Lalu critical-chain</h2>
+<pre><code>systemd-analyze critical-chain</code></pre><p>Mode ini menampilkan rantai unit yang mengarah ke target boot default beserta waktu kumulatifnya. Layanan lama yang berjalan paralel tidak selalu berada di rantai kritis ini.</p>
+<h2>3. Baca dengan hati-hati</h2>
+<ul><li>Waktu besar pada blame bisa berarti menunggu timeout, bukan bekerja keras.</li><li>Service yang dimulai sebelum jaringan siap sering terlihat lambat karena menunggu.</li><li>Bandingkan beberapa kali boot; satu boot dingin setelah update bukan pola yang stabil.</li></ul>
+<h2>4. Rollback</h2>
+<p>Perintah di atas hanya membaca. Jika Anda mengubah unit dengan systemctl edit atau override, simpan salinan file lama dan kembalikan bila boot memburuk.</p>
+<h2>5. Batasan</h2>
+<p>Perintah ini tersedia pada sistem dengan systemd. Sistem tanpa systemd memakai alat lain; nama mode blame dan critical-chain di atas adalah milik systemd-analyze menurut manual resmi.</p>
+<h2>Sumber</h2><p><a href="https://man7.org/linux/man-pages/man1/systemd-analyze.1.html" target="_blank" rel="noopener noreferrer">man systemd-analyze (man7.org)</a>, dicek 2026-12-13.</p>
+<p class="muted">Baca juga: <a href="/tech/original-2026-12-12-03.html">kernel berjalan vs terinstal</a> · <a href="/tech/original-2026-12-11-02.html">journald vacuum</a> · <a href="/tech/linux-permission-file-folder.html">chmod dan chown Linux</a></p>
+<section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + terverifikasi + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Boot Linux lambat? systemd-analyze blame dan critical-chain menunjukkan pelakunya" data-share-url="https://gamersonline.web.id/tech/original-2026-12-13-03.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/original-2026-12-13-03.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Boot%20Linux%20lambat%3F%20systemd-analyze%20blame%20dan%20critical-chain%20menunjukkan%20pelakunya%20https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-13-03.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Boot%20Linux%20lambat%3F%20systemd-analyze%20blame%20dan%20critical-chain%20menunjukkan%20pelakunya&amp;url=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-13-03.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-13-03.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-13-03.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-13-03.html&amp;text=Boot%20Linux%20lambat%3F%20systemd-analyze%20blame%20dan%20critical-chain%20menunjukkan%20pelakunya" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div><p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main><footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer></div>
+<script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

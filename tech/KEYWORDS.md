@@ -1,0 +1,157 @@
+# Long-tail keyword map — `/tech`
+
+## 10 artikel original
+
+1. `wifi-tidak-konek.html` — **wifi tidak konek cara memperbaiki windows ping dns**
+2. `dns-dhcp.html` — **DNS vs DHCP cara reset DNS aman windows**
+3. `screenshot-error-windows.html` — **cara screenshot error windows + apa yang perlu dicatat + disensor**
+4. `cloudflare-website-403-404-500.html` — **cloudflare website error 403 vs 404 vs 500 cara memperbaiki origin cache**
+5. `backup-website-database.html` — **backup website dan database sebelum update verify restore rollback**
+6. `ssh-key-git-clone.html` — **ssh key git clone tanpa password public private key ssh-agent**
+7. `log-aplikasi-error-pertama.html` — **cara membaca log aplikasi mencari error pertama journalctl systemctl**
+8. `linux-permission-file-folder.html` — **linux chmod chown permission file folder website 644 755 avoid chmod 777**
+9. `backup-restore-htaccess.html` — **backup restore .htaccess cpanel merge security header rollback**
+10. `password-manager.html` — **cara memilih password manager recovery 2fa unique passwords breached password check**
+
+## 2 curated update
+
+1. `curated-tech-update-2026-12-08.html` — **AI image generator custom style Nano Banana 3**
+2. `curated-infrastructure-security-update-2026-12-08.html` — **Cloudflare R2 pricing 2027 + HashiCorp CI security update HCSEC-2026-64**
+
+## On-page keyword
+
+- Title + H1 + meta description include primary keyword variant.
+- Body uses variants + related terms naturally; no keyword stuffing.
+- Internal links to related articles + relevant Quick Tools.
+- Source links for curated; verification + rollback for originals.
+- Sitemap + GSC + Bing after deploy; don’t claim indexing/ranking before data.
+
+## Batch 2 — original + curated (Dec 8/9, 2026)
+
+1. `windows-11-slow-pc.html` — **cara memperbaiki windows 11 lambat + Task Manager + startup + storage**
+2. `windows-11-disk-cleanup.html` — **cara membersihkan disk windows 11 + temp + cache + storage safe**
+3. `linux-disk-space-cleanup.html` — **cara membersihkan disk linux + df du + logs + cache**
+4. `git-common-errors.html` — **cara memperbaiki error git + push rejected + merge conflict + SSH**
+5. `website-slow-page-speed.html` — **cara memperbaiki website lambat + Core Web Vitals LCP CLS INP**
+6. `cloudflare-cache-troubleshooting.html` — **cloudflare cache HIT MISS STALE + purge aman**
+7. `email-account-security.html` — **aman akun email + phishing + recovery + 2FA + suspicious login**
+8. `wi-fi-slow-not-disconnected.html` — **wi-fi lambat tapi tidak disconnect + speed test + ping + jitter**
+9. `backup-cloud-storage-safety.html` — **cloud storage backup sync sharing restore + encryption + permissions**
+10. `browser-slow-extensions.html` — **browser lambat + extensions + cache + profile + hardware acceleration**
+11. `curated-data-center-update-2026-12-08.html` — **data center coalition standards + energy + water + transparency**
+12. `curated-cloudflare-agents-update-2026-12-08.html` — **Cloudflare Agents PiHarness Pi 1.8 + OpenCode 2.4 + upgrade**
+
+## Batch 2026-12-10 — 10 original +5 curated +5 Viral
+
+### Original — 10
+1. `original-2026-12-10-01.html` — **ssh known_hosts verify fingerprint remove key safe recovery**
+2. `original-2026-12-10-02.html` — **windows event viewer error logs secret redaction rollback verification**
+3. `original-2026-12-10-03.html` — **linux inode exhaustion df -i du find cleanup logs safe**
+4. `original-2026-12-10-04.html` — **cloudflare cache key vary cache-control purge query verification**
+5. `original-2026-12-10-05.html` — **sqlite backup online backup restore verify integrity_check wal backup**
+6. `original-2026-12-10-06.html` — **email spf dkim dmarc alignment phishing recovery verification**
+7. `original-2026-12-10-07.html` — **password reset mfa recovery account compromise phishing verification**
+8. `original-2026-12-10-08.html` — **network mtu packet loss jitter ping traceroute diagnosis rollback**
+9. `original-2026-12-10-09.html` — **log rotation secret redaction safe logs incident verification rollback**
+10. `original-2026-12-10-10.html` — **robots sitemap canonical meta title internal links seo verification**
+
+### Curated — 5
+1. `curated-2026-12-10-01.html` — **windows december 2026 security update secure boot certificates known issues**
+2. `curated-2026-12-10-02.html` — **cloudflare access public path overrides health webhook verification**
+3. `curated-2026-12-10-03.html` — **cloudflare gateway traffic profiles reusable policy conditions**
+4. `curated-2026-12-10-04.html` — **cloudflare waf emergency release microsoft http sys asp net security advisory**
+5. `curated-2026-12-10-05.html` — **linux kernel 7.3.8 6.18.67 6.12.121 6.6.164 6.1.194 releases**
+
+### Viral Spotlight — 5
+1. `original-2026-12-10-01.html` — **ssh known_hosts verify fingerprint remove key safe recovery** · `original-2026-12-10-01-viral` · `original-2026-12-10-01.png` · matching `original-2026-12-10-01-viral.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-10-02.html` — **windows event viewer error logs secret redaction rollback verification** · `original-2026-12-10-02-viral` · `original-2026-12-10-02.png` · matching `original-2026-12-10-02-viral.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-10-03.html` — **linux inode exhaustion df -i du find cleanup logs safe** · `original-2026-12-10-03-viral` · `original-2026-12-10-03.png` · matching `original-2026-12-10-03-viral.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-10-04.html` — **cloudflare cache key vary cache-control purge query verification** · `original-2026-12-10-04-viral` · `original-2026-12-10-04.png` · matching `original-2026-12-10-04-viral.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-10-05.html` — **sqlite backup online backup restore verify integrity_check wal backup** · `original-2026-12-10-05-viral` · `original-2026-12-10-05.png` · matching `original-2026-12-10-05-viral.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-11 — 12 original +6 curated +6 Viral
+
+### Original — 11
+1. `original-2026-12-11-01.html` — **cloudflare 522 524 origin timeout diagnosis rollback**
+2. `original-2026-12-11-02.html` — **journalctl disk usage vacuum journald retensi**
+3. `original-2026-12-11-03.html` — **disk penuh inode df -i cleanup aman**
+4. `original-2026-12-11-04.html` — **git reflog recover commit hilang**
+5. `original-2026-12-11-05.html` — **spf dkim dmarc cek record alignment**
+6. `original-2026-12-11-06.html` — **windows firewall blokir aplikasi inbound rule**
+7. `original-2026-12-11-07.html` — **core web vitals lcp cls inp perbaikan**
+8. `original-2026-12-11-08.html` — **cpanel backup restore verifikasi**
+9. `original-2026-12-11-09.html` — **sshd config hardening permitrootlogin passwordauthentication**
+10. `original-2026-12-11-10.html` — **dns ttl propagasi cek record**
+11. `original-2026-12-11-11.html` — **gitlab ai context prompt injection hidden glab self-hosted**
+
+### Curated — 6
+1. `curated-2026-12-11-01.html` — **cloudflare stream previewfirst encodingmode bandwidth**
+2. `curated-2026-12-11-02.html` — **cloudflare stream generated caption 409 conflict translation**
+3. `curated-2026-12-11-03.html` — **cloudflare artifacts generally available workers free git storage**
+4. `curated-2026-12-11-04.html` — **cloudflare radar cve epss api vulnerability prioritization**
+5. `curated-2026-12-11-05.html` — **cloudflare ai gateway spend alert policy webhook threshold**
+6. `curated-2026-12-11-06.html` — **cloudflare search for agents api ai search zone setting**
+
+### Viral Spotlight — 6
+1. `original-2026-12-11-01.html` — **cloudflare 522 524 origin timeout diagnosis rollback** · `viral-2026-12-11-01` · `original-2026-12-11-01.png` · matching `viral-2026-12-11-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-11-03.html` — **disk penuh inode df -i cleanup aman** · `viral-2026-12-11-02` · `original-2026-12-11-03.png` · matching `viral-2026-12-11-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-11-04.html` — **git reflog recover commit hilang** · `viral-2026-12-11-03` · `original-2026-12-11-04.png` · matching `viral-2026-12-11-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-11-06.html` — **windows firewall blokir aplikasi inbound rule** · `viral-2026-12-11-04` · `original-2026-12-11-06.png` · matching `viral-2026-12-11-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-11-10.html` — **dns ttl propagasi cek record** · `viral-2026-12-11-05` · `original-2026-12-11-10.png` · matching `viral-2026-12-11-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+6. `original-2026-12-11-11.html` — **gitlab ai context prompt injection hidden glab self-hosted** · `viral-2026-12-11-06` · `original-2026-12-11-11.png` · matching `viral-2026-12-11-06.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-12 — 10 original +5 curated +5 Viral
+
+### Original — 10
+1. `original-2026-12-12-01.html` — **cloudflare tls post quantum cf tls_client_key_exchange_group x25519mlkem768 ukur header transform**
+2. `original-2026-12-12-02.html` — **iis cve-2026-105519 auth bypass asp net forms waf block managed ruleset cek origin**
+3. `original-2026-12-12-03.html` — **linux cek kernel berjalan uname -r reboot pending proc version kernel terinstal**
+4. `original-2026-12-12-04.html` — **rotasi api token scope minimal revoke expiry inventaris rollback token baru uji**
+5. `original-2026-12-12-05.html` — **cek sertifikat tls expiry hostname san chain openssl s_client curl verify website**
+6. `original-2026-12-12-06.html` — **gitlab protected branch branch rules force push allowed to merge no one default branch**
+7. `original-2026-12-12-07.html` — **windows cek secure boot uefi Confirm-SecureBootUEFI powershell administrator update**
+8. `original-2026-12-12-08.html` — **postgresql pg_isready exit code accepting connections rejecting no response vacuum cek database**
+9. `original-2026-12-12-09.html` — **rsync dry-run -n backup exclude trailing slash delete aman verifikasi trial run**
+10. `original-2026-12-12-10.html` — **cloudflare recovery 2fa hilang domain verification backup codes cf-2fa-verify cooling off**
+
+### Curated — 5
+1. `curated-2026-12-12-01.html` — **cloudflare clef 2 workers ai decision model multimodal 32 images pricing**
+2. `curated-2026-12-12-02.html` — **cloudflare rulesets cf tls_client_key_exchange_group x25519mlkem768 post quantum waf header transform**
+3. `curated-2026-12-12-03.html` — **cloudflare waf emergency release 2026-12-11 cve-2026-105519 iis managed ruleset free ruleset block**
+4. `curated-2026-12-12-04.html` — **cloudflare cws proxy 0.3.0 sigv4a request log proxy_ready upgrade notes**
+5. `curated-2026-12-12-05.html` — **cloudflare recover user profile domain verification 2fa lost backup codes cooling off**
+
+### Viral Spotlight — 5
+1. `original-2026-12-12-01.html` — **cloudflare tls post quantum cf tls_client_key_exchange_group x25519mlkem768 ukur header transform** · `viral-2026-12-12-01` · `original-2026-12-12-01.png` · matching `viral-2026-12-12-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-12-02.html` — **iis cve-2026-105519 auth bypass asp net forms waf block managed ruleset cek origin** · `viral-2026-12-12-02` · `original-2026-12-12-02.png` · matching `viral-2026-12-12-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-12-03.html` — **linux cek kernel berjalan uname -r reboot pending proc version kernel terinstal** · `viral-2026-12-12-03` · `original-2026-12-12-03.png` · matching `viral-2026-12-12-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-12-07.html` — **windows cek secure boot uefi Confirm-SecureBootUEFI powershell administrator update** · `viral-2026-12-12-04` · `original-2026-12-12-07.png` · matching `viral-2026-12-12-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-12-10.html` — **cloudflare recovery 2fa hilang domain verification backup codes cf-2fa-verify cooling off** · `viral-2026-12-12-05` · `original-2026-12-12-10.png` · matching `viral-2026-12-12-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-13 — 10 original +5 curated +5 Viral
+
+### Original — 10
+1. `original-2026-12-13-01.html` — **audit http security headers curl x-content-type-options nosniff strict transport security referrer policy**
+2. `original-2026-12-13-02.html` — **ssh -vv debug gagal login host key authentication publickey permission denied baca log**
+3. `original-2026-12-13-03.html` — **systemd-analyze blame critical-chain boot lambat linux layanan terlama diagnosis**
+4. `original-2026-12-13-04.html` — **git stash pop apply conflict marker list show drop recovery stash bentrok**
+5. `original-2026-12-13-05.html` — **tar -tf list isi arsip restore staging verifikasi backup ekstrak aman**
+6. `original-2026-12-13-06.html` — **ufw status verbose linux firewall default deny allow audit aturan**
+7. `original-2026-12-13-07.html` — **reverse dns ptr dig -x lookup ip nama balik forward confirmed**
+8. `original-2026-12-13-08.html` — **windows cek versi build winver os build release health update troubleshooting**
+9. `original-2026-12-13-09.html` — **chrome hapus browsing data cookies site data cached images passwords kategori waktu**
+10. `original-2026-12-13-10.html` — **audit redirect chain curl -il http https www canonical location loop status**
+
+### Curated — 5
+1. `curated-2026-12-13-01.html` — **cloudflare agents sdk createai ai decision clef experimental decide**
+2. `curated-2026-12-13-02.html` — **cloudflare browser run quick actions waitfortimeout actiontimeout viewport validation 400**
+3. `curated-2026-12-13-03.html` — **cloudflare terraform security txt security center cloudflare_security_txt scans enabled**
+4. `curated-2026-12-13-04.html` — **cloudflare clairic faster workers ai 32 images pdf pages latency pricing**
+5. `curated-2026-12-13-05.html` — **gitlab patch release 19.6.3 19.5.10 19.4.12 security fixes self-managed upgrade**
+
+### Viral Spotlight — 5
+1. `original-2026-12-13-03.html` — **systemd-analyze blame critical-chain boot lambat linux layanan terlama diagnosis** · `viral-2026-12-13-01` · `original-2026-12-13-03.png` · matching `viral-2026-12-13-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-13-04.html` — **git stash pop apply conflict marker list show drop recovery stash bentrok** · `viral-2026-12-13-02` · `original-2026-12-13-04.png` · matching `viral-2026-12-13-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-13-01.html` — **audit http security headers curl x-content-type-options nosniff strict transport security referrer policy** · `viral-2026-12-13-03` · `original-2026-12-13-01.png` · matching `viral-2026-12-13-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-13-06.html` — **ufw status verbose linux firewall default deny allow audit aturan** · `viral-2026-12-13-04` · `original-2026-12-13-06.png` · matching `viral-2026-12-13-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-13-08.html` — **windows cek versi build winver os build release health update troubleshooting** · `viral-2026-12-13-05` · `original-2026-12-13-08.png` · matching `viral-2026-12-13-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.

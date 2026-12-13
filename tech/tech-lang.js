@@ -1,0 +1,303 @@
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'qt_lang';
+  var UI = {
+    id: {
+      navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
+      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools',
+      quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software',
+      leadKicker: 'Kurasi · AI · Dec 8, 2026', leadTitle: 'Google Nano Banana 3 bisa mencocokkan gaya kustom',
+      leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
+      leadBody: 'Ini kurasi laporan, bukan test independent. Artikel original memuat checklist konsistensi + hallucination + copyright + attribution + commercial use + source rights + private data.',
+      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>62 artikel original</strong> + verification + rollback',
+      curatedTitle: 'Update kurasi', curatedSubtitle: '25 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
+      originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
+    },
+    en: {
+      navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
+      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools',
+      quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software',
+      leadKicker: 'Curated · AI · Dec 8, 2026', leadTitle: 'Google’s Nano Banana 3 can match a custom style',
+      leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
+      leadBody: 'This is a curated reading of reports, not an independent test. The original article lists practical checks for consistency, hallucination, copyright, attribution, commercial use, source rights, and private data.',
+      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>62 original articles</strong> + verification + rollback',
+      curatedTitle: 'Curated update', curatedSubtitle: '25 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
+      originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Read', sourceChecked: 'Source checked', openQuickTools: 'Open Quick Tools'
+    }
+  };
+
+  var ARTICLE_TITLES = {
+    id: {
+      '/tech/wifi-tidak-konek.html': 'Cara memperbaiki Wi-Fi tidak konek + test ping, IP & DNS',
+      '/tech/dns-dhcp.html': 'DNS vs DHCP + cara reset DNS aman',
+      '/tech/screenshot-error-windows.html': 'Cara screenshot error Windows + membaca pesan error',
+      '/tech/cloudflare-website-403-404-500.html': 'Cloudflare website error 403 / 404 / 500 + cara debug',
+      '/tech/backup-website-database.html': 'Cara backup website + database sebelum update',
+      '/tech/ssh-key-git-clone.html': 'Cara pakai SSH key Git clone tanpa password',
+      '/tech/log-aplikasi-error-pertama.html': 'Cara membaca log aplikasi + mencari error pertama',
+      '/tech/linux-permission-file-folder.html': 'Linux chmod / chown permission file folder website',
+      '/tech/backup-restore-htaccess.html': 'Cara backup + restore .htaccess + merge header aman',
+      '/tech/password-manager.html': 'Cara memilih + menggunakan password manager',
+      '/tech/curated-tech-update-2026-12-08.html': 'Curated Tech Update — Nano Banana 3 custom style',
+      '/tech/curated-infrastructure-security-update-2026-12-08.html': 'Curated Infrastructure + Security Update',
+
+      '/tech/windows-11-slow-pc.html': 'Cara memperbaiki Windows 11 lambat',
+      '/tech/windows-11-disk-cleanup.html': 'Cara membersihkan disk Windows 11 aman',
+      '/tech/linux-disk-space-cleanup.html': 'Cara membersihkan disk Linux + logs + cache',
+      '/tech/git-common-errors.html': 'Cara memperbaiki error Git umum + push rejected + conflict',
+      '/tech/website-slow-page-speed.html': 'Cara memperbaiki website lambat + Core Web Vitals LCP CLS INP',
+      '/tech/cloudflare-cache-troubleshooting.html': 'Cara debug Cloudflare cache + purge aman',
+      '/tech/email-account-security.html': 'Cara amankan akun email + phishing + recovery + 2FA',
+      '/tech/wi-fi-slow-not-disconnected.html': 'Cara memperbaiki Wi-Fi lambat tapi tidak disconnect',
+      '/tech/backup-cloud-storage-safety.html': 'Cara aman pakai cloud storage + backup + sync + sharing + restore',
+      '/tech/browser-slow-extensions.html': 'Cara memperbaiki browser lambat + extension + cache + profile',
+      '/tech/curated-data-center-update-2026-12-08.html': 'Curated Data Center Update — Coalition standards',
+      '/tech/curated-cloudflare-agents-update-2026-12-08.html': 'Curated Cloudflare Agents Update — Pi + OpenCode',
+      "/tech/original-2026-12-10-01.html": "SSH known_hosts + verifikasi fingerprint + recovery aman",
+      "/tech/original-2026-12-10-02.html": "Windows Event Viewer + error pertama + disensor secret",
+      "/tech/original-2026-12-10-03.html": "Linux inode habis + df -i + cleanup aman",
+      "/tech/original-2026-12-10-04.html": "Cloudflare cache key + Vary + verifikasi purge",
+      "/tech/original-2026-12-10-05.html": "SQLite backup + verify + restore drill",
+      "/tech/original-2026-12-10-06.html": "Email SPF + DKIM + DMARC + checklist phishing",
+      "/tech/original-2026-12-10-07.html": "Password reset + MFA recovery + akun kompromi checklist",
+      "/tech/original-2026-12-10-08.html": "Diagnosis MTU + packet loss + jitter",
+      "/tech/original-2026-12-10-09.html": "Log rotation + disensor secret + share log aman",
+      "/tech/original-2026-12-10-10.html": "Robots + sitemap + canonical + checklist SEO aman",
+      "/tech/curated-2026-12-10-01.html": "Curated Windows December 2026 security + Secure Boot + known issues",
+      "/tech/curated-2026-12-10-02.html": "Curated Cloudflare Access public path overrides",
+      "/tech/curated-2026-12-10-03.html": "Curated Cloudflare Gateway traffic profiles",
+      "/tech/curated-2026-12-10-04.html": "Curated Cloudflare WAF emergency rules Dec 9",
+      "/tech/curated-2026-12-10-05.html": "Curated Linux kernel Dec 6 releases + stable + longterm",
+      "/tech/original-2026-12-11-01.html": "Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan",
+      "/tech/original-2026-12-11-02.html": "journald membengkak: cek disk, vacuum, dan batas retensi yang aman",
+      "/tech/original-2026-12-11-03.html": "Disk masih lega tetapi inode habis: cek df -i dan bersihkan file kecil dengan aman",
+      "/tech/original-2026-12-11-04.html": "Commit hilang setelah reset? Pulihkan dengan git reflog sebelum GC",
+      "/tech/original-2026-12-11-05.html": "SPF, DKIM, DMARC: cek record email tanpa merusak pengiriman",
+      "/tech/original-2026-12-11-06.html": "Windows Firewall memblokir aplikasi: buat rule yang sempit dan bisa dibatalkan",
+      "/tech/original-2026-12-11-07.html": "Core Web Vitals: membaca LCP, INP, dan CLS dengan data lapangan",
+      "/tech/original-2026-12-11-08.html": "Backup cPanel: buat, verifikasi, dan uji restore tanpa menimpa situs live",
+      "/tech/original-2026-12-11-09.html": "Hardening sshd_config: test dulu, reload kemudian, siapkan jalur rollback",
+      "/tech/original-2026-12-11-10.html": "DNS TTL dan propagasi: kenapa record baru belum terlihat",
+      "/tech/original-2026-12-11-11.html": "GitLab menyisipkan instruksi tersembunyi untuk agen AI: cek instance Anda",
+      "/tech/original-2026-12-12-01.html": "TLS post-quantum di Cloudflare: ukur dulu pakai cf.tls_client_key_exchange_group sebelum block",
+      "/tech/original-2026-12-12-02.html": "Origin Anda IIS? Cek CVE-2026-105519 dan rule WAF block 2026-12-11",
+      "/tech/original-2026-12-12-03.html": "Kernel terinstal belum tentu kernel yang jalan: cek uname dan reboot pending",
+      "/tech/original-2026-12-12-04.html": "Rotasi API token tanpa drama: buat yang baru, uji, baru revoke yang lama",
+      "/tech/original-2026-12-12-05.html": "Website error TLS? Cek expiry, hostname, dan chain sertifikat sebelum menyalahkan origin",
+      "/tech/original-2026-12-12-06.html": "Branch rules GitLab yang benar: merge Maintainer, push No one, force push mati",
+      "/tech/original-2026-12-12-07.html": "Cek Secure Boot UEFI sebelum update Windows: Confirm-SecureBootUEFI",
+      "/tech/original-2026-12-12-08.html": "pg_isready: exit code 0 sampai 3, dan alasan koneksi OK belum berarti query sehat",
+      "/tech/original-2026-12-12-09.html": "rsync --dry-run dulu: trial run tanpa perubahan sebelum backup sungguhan",
+      "/tech/original-2026-12-12-10.html": "Siapkan recovery 2FA Cloudflare sebelum kehilangannya: backup codes dan domain verification",
+      "/tech/original-2026-12-13-01.html": "Audit HTTP security headers dengan curl: nosniff, HSTS, dan Referrer-Policy",
+      "/tech/original-2026-12-13-02.html": "SSH gagal login? Baca ssh -vv per tahap: jaringan, host key, lalu autentikasi",
+      "/tech/original-2026-12-13-03.html": "Boot Linux lambat? systemd-analyze blame dan critical-chain menunjukkan pelakunya",
+      "/tech/original-2026-12-13-04.html": "git stash pop konflik: apply dulu, selesaikan marker, baru drop setelah teruji",
+      "/tech/original-2026-12-13-05.html": "tar -tf dulu sebelum restore: lihat isi arsip, ekstrak ke staging, baru produksi",
+      "/tech/original-2026-12-13-06.html": "Audit UFW dari output-nya: status verbose, default deny, dan daftar ALLOW saja",
+      "/tech/original-2026-12-13-07.html": "Reverse DNS (PTR) dengan dig -x: nama balik yang harus cocok dua arah",
+      "/tech/original-2026-12-13-08.html": "Kenali build Windows Anda: winver dan halaman release health sebelum troubleshooting update",
+      "/tech/original-2026-12-13-09.html": "Hapus data situs Chrome per kategori: cookies dan site data terpisah dari password",
+      "/tech/original-2026-12-13-10.html": "Audit redirect chain dengan curl -IL: paketkan http, https, dan www menjadi satu URL akhir",
+      "/tech/curated-2026-12-11-01.html": "Stream preview-first: preview muncul lebih cepat, bandwidth perlu dihitung",
+      "/tech/curated-2026-12-11-02.html": "Satu caption generated per video: 409 saat minta bahasa lain",
+      "/tech/curated-2026-12-11-03.html": "Artifacts GA dan masuk Workers Free: kuota Git storage yang perlu dihitung",
+      "/tech/curated-2026-12-11-04.html": "Radar CVE insights + API: membaca EPSS tanpa panik",
+      "/tech/curated-2026-12-11-05.html": "AI Gateway spend alert: ambang 50% dan 80% untuk kebijakan berbiaya",
+      "/tech/curated-2026-12-11-06.html": "Search for Agents lewat API: dua langkah menghubungkan AI Search ke hostname",
+      "/tech/curated-2026-12-12-01.html": "Clef 2 di Workers AI: model keputusan multimodal, 32 gambar per request",
+      "/tech/curated-2026-12-12-02.html": "Grup TLS klien kini terbaca di Rulesets: nilai X25519MLKEM768 untuk post-quantum",
+      "/tech/curated-2026-12-12-03.html": "WAF Emergency Release 2026-12-11: rule Block baru CVE-2026-105519 untuk IIS",
+      "/tech/curated-2026-12-12-04.html": "CWS proxy 0.3.0: kredensial AWS SigV4A dan perubahan format log yang wajib diantisipasi",
+      "/tech/curated-2026-12-12-05.html": "Pulihkan akses profil Cloudflare dengan verifikasi domain saat 2FA hilang",
+      "/tech/curated-2026-12-13-01.html": "createAI menjawab keputusan Clef dengan ai.decision() di Agents SDK v0.35.1",
+      "/tech/curated-2026-12-13-02.html": "Browser Run Quick Actions menolak request yang mustahil: 400 cepat, bukan timeout dua menit",
+      "/tech/curated-2026-12-13-03.html": "security.txt dan security scans kini bisa dikelola dengan Terraform di Security Center",
+      "/tech/curated-2026-12-13-04.html": "Clairic kini lebih cepat dan membaca sampai 32 gambar atau halaman PDF per request",
+      "/tech/curated-2026-12-13-05.html": "Patch GitLab 19.6.3, 19.5.10, dan 19.4.12: self-managed disarankan upgrade segera",
+    },
+    en: {
+      '/tech/wifi-tidak-konek.html': 'How to fix Wi-Fi not connecting + ping, IP & DNS tests',
+      '/tech/dns-dhcp.html': 'DNS vs DHCP + safe DNS reset',
+      '/tech/screenshot-error-windows.html': 'How to screenshot + read errors on Windows',
+      '/tech/cloudflare-website-403-404-500.html': 'Cloudflare website errors 403 / 404 / 500 + debugging',
+      '/tech/backup-website-database.html': 'How to back up a website + database before updating',
+      '/tech/ssh-key-git-clone.html': 'How to use SSH keys for Git clone without a password',
+      '/tech/log-aplikasi-error-pertama.html': 'How to read application logs + find the first error',
+      '/tech/linux-permission-file-folder.html': 'Linux chmod / chown permissions for files + folders',
+      '/tech/backup-restore-htaccess.html': 'How to back up + restore .htaccess + merge headers safely',
+      '/tech/password-manager.html': 'How to choose + use a password manager',
+      '/tech/curated-tech-update-2026-12-08.html': 'Curated Tech Update — Nano Banana 3 custom style',
+      '/tech/curated-infrastructure-security-update-2026-12-08.html': 'Curated Infrastructure + Security Update',
+
+      '/tech/windows-11-slow-pc.html': 'How to fix slow Windows 11',
+      '/tech/windows-11-disk-cleanup.html': 'How to safely clean disk space on Windows 11',
+      '/tech/linux-disk-space-cleanup.html': 'How to clean Linux disk space + logs + cache',
+      '/tech/git-common-errors.html': 'How to fix common Git errors + push rejected + conflicts',
+      '/tech/website-slow-page-speed.html': 'How to fix slow websites + Core Web Vitals LCP CLS INP',
+      '/tech/cloudflare-cache-troubleshooting.html': 'How to debug Cloudflare cache + purge safely',
+      '/tech/email-account-security.html': 'How to secure email accounts + phishing + recovery + 2FA',
+      '/tech/wi-fi-slow-not-disconnected.html': 'How to fix slow Wi-Fi when it stays connected',
+      '/tech/backup-cloud-storage-safety.html': 'How to use cloud storage safely + backup + sync + sharing + restore',
+      '/tech/browser-slow-extensions.html': 'How to fix slow browsers + extensions + cache + profiles',
+      '/tech/curated-data-center-update-2026-12-08.html': 'Curated Data Center Update — Coalition standards',
+      '/tech/curated-cloudflare-agents-update-2026-12-08.html': 'Curated Cloudflare Agents Update — Pi + OpenCode',
+      "/tech/original-2026-12-10-01.html": "SSH known_hosts + host fingerprint verification + safe recovery",
+      "/tech/original-2026-12-10-02.html": "Windows Event Viewer + first error + secret-safe log sharing",
+      "/tech/original-2026-12-10-03.html": "Linux inode exhaustion + df -i + safe cleanup",
+      "/tech/original-2026-12-10-04.html": "Cloudflare cache key + Vary + purge verification",
+      "/tech/original-2026-12-10-05.html": "SQLite backup + verify + restore drill",
+      "/tech/original-2026-12-10-06.html": "Email SPF + DKIM + DMARC + phishing safety checklist",
+      "/tech/original-2026-12-10-07.html": "Password reset + MFA recovery + account compromise checklist",
+      "/tech/original-2026-12-10-08.html": "MTU + packet loss + jitter diagnosis",
+      "/tech/original-2026-12-10-09.html": "Log rotation + secret redaction + safe log sharing",
+      "/tech/original-2026-12-10-10.html": "Robots + sitemap + canonical + safe SEO checks",
+      "/tech/curated-2026-12-10-01.html": "Curated Windows December 2026 security + Secure Boot + known issues",
+      "/tech/curated-2026-12-10-02.html": "Curated Cloudflare Access public path overrides",
+      "/tech/curated-2026-12-10-03.html": "Curated Cloudflare Gateway traffic profiles",
+      "/tech/curated-2026-12-10-04.html": "Curated Cloudflare WAF emergency rules Dec 9",
+      "/tech/curated-2026-12-10-05.html": "Curated Linux kernel Dec 6 releases + stable + longterm",
+      "/tech/original-2026-12-11-01.html": "Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan",
+      "/tech/original-2026-12-11-02.html": "journald membengkak: cek disk, vacuum, dan batas retensi yang aman",
+      "/tech/original-2026-12-11-03.html": "Disk masih lega tetapi inode habis: cek df -i dan bersihkan file kecil dengan aman",
+      "/tech/original-2026-12-11-04.html": "Commit hilang setelah reset? Pulihkan dengan git reflog sebelum GC",
+      "/tech/original-2026-12-11-05.html": "SPF, DKIM, DMARC: cek record email tanpa merusak pengiriman",
+      "/tech/original-2026-12-11-06.html": "Windows Firewall memblokir aplikasi: buat rule yang sempit dan bisa dibatalkan",
+      "/tech/original-2026-12-11-07.html": "Core Web Vitals: membaca LCP, INP, dan CLS dengan data lapangan",
+      "/tech/original-2026-12-11-08.html": "Backup cPanel: buat, verifikasi, dan uji restore tanpa menimpa situs live",
+      "/tech/original-2026-12-11-09.html": "Hardening sshd_config: test dulu, reload kemudian, siapkan jalur rollback",
+      "/tech/original-2026-12-11-10.html": "DNS TTL dan propagasi: kenapa record baru belum terlihat",
+      "/tech/original-2026-12-11-11.html": "GitLab injects hidden instructions for AI agents: check your instance",
+      "/tech/original-2026-12-12-01.html": "Post-quantum TLS on Cloudflare: measure first with cf.tls_client_key_exchange_group before blocking",
+      "/tech/original-2026-12-12-02.html": "Running IIS? Check CVE-2026-105519 and the 2026-12-11 WAF block rules",
+      "/tech/original-2026-12-12-03.html": "The installed kernel is not necessarily the running kernel: check uname and pending reboots",
+      "/tech/original-2026-12-12-04.html": "API token rotation without drama: create the new one, test it, then revoke the old one",
+      "/tech/original-2026-12-12-05.html": "TLS errors on your website? Check certificate expiry, hostname, and chain before blaming the origin",
+      "/tech/original-2026-12-12-06.html": "Sensible GitLab branch rules: Maintainer merges, no direct pushes, force push off",
+      "/tech/original-2026-12-12-07.html": "Check UEFI Secure Boot before Windows updates: Confirm-SecureBootUEFI",
+      "/tech/original-2026-12-12-08.html": "pg_isready: exit codes 0 to 3, and why accepting connections is not the same as healthy queries",
+      "/tech/original-2026-12-12-09.html": "rsync --dry-run first: a trial run with no changes before the real backup",
+      "/tech/original-2026-12-12-10.html": "Prepare Cloudflare 2FA recovery before you need it: backup codes and domain verification",
+      "/tech/original-2026-12-13-01.html": "Audit HTTP security headers with curl: nosniff, HSTS, and Referrer-Policy",
+      "/tech/original-2026-12-13-02.html": "SSH login failing? Read ssh -vv stage by stage: network, host key, then authentication",
+      "/tech/original-2026-12-13-03.html": "Slow Linux boot? systemd-analyze blame and critical-chain show the culprits",
+      "/tech/original-2026-12-13-04.html": "git stash pop conflicts: apply first, resolve markers, drop only after testing",
+      "/tech/original-2026-12-13-05.html": "tar -tf first: list the archive, extract to staging, then production",
+      "/tech/original-2026-12-13-06.html": "Audit UFW from its output: verbose status, default deny, and the ALLOW list",
+      "/tech/original-2026-12-13-07.html": "Reverse DNS (PTR) with dig -x: the reverse name that should match in both directions",
+      "/tech/original-2026-12-13-08.html": "Know your Windows build: winver and the release-health page before update troubleshooting",
+      "/tech/original-2026-12-13-09.html": "Clear Chrome site data by category: cookies and site data are separate from passwords",
+      "/tech/original-2026-12-13-10.html": "Audit redirect chains with curl -IL: http, https, and www into one final URL",
+      "/tech/curated-2026-12-11-01.html": "Stream preview-first: preview muncul lebih cepat, bandwidth perlu dihitung",
+      "/tech/curated-2026-12-11-02.html": "Satu caption generated per video: 409 saat minta bahasa lain",
+      "/tech/curated-2026-12-11-03.html": "Artifacts GA dan masuk Workers Free: kuota Git storage yang perlu dihitung",
+      "/tech/curated-2026-12-11-04.html": "Radar CVE insights + API: membaca EPSS tanpa panik",
+      "/tech/curated-2026-12-11-05.html": "AI Gateway spend alert: ambang 50% dan 80% untuk kebijakan berbiaya",
+      "/tech/curated-2026-12-11-06.html": "Search for Agents via API: two steps connect AI Search to a hostname",
+      "/tech/curated-2026-12-12-01.html": "Clef 2 on Workers AI: a multimodal decision model, 32 images per request",
+      "/tech/curated-2026-12-12-02.html": "Client TLS key exchange group is now visible in Rulesets: the X25519MLKEM768 value for post-quantum",
+      "/tech/curated-2026-12-12-03.html": "WAF Emergency Release 2026-12-11: new Block rules for IIS CVE-2026-105519",
+      "/tech/curated-2026-12-12-04.html": "CWS proxy 0.3.0: AWS SigV4A credentials and log format changes to anticipate",
+      "/tech/curated-2026-12-12-05.html": "Recover your Cloudflare profile with domain verification when 2FA is lost",
+      "/tech/curated-2026-12-13-01.html": "createAI answers Clef decisions with ai.decision() in Agents SDK v0.35.1",
+      "/tech/curated-2026-12-13-02.html": "Browser Run Quick Actions reject impossible requests: a fast 400 instead of a two-minute timeout",
+      "/tech/curated-2026-12-13-03.html": "security.txt and security scans can now be managed with Terraform in Security Center",
+      "/tech/curated-2026-12-13-04.html": "Clairic is now faster and reads up to 32 images or PDF pages per request",
+      "/tech/curated-2026-12-13-05.html": "GitLab patches 19.6.3, 19.5.10, and 19.4.12: self-managed instances should upgrade promptly",
+    }
+  };
+
+  var HREF_I18N = {
+    '/tech/': 'navTop', '/tech/#original': 'navOriginal', '/tech/#curated': 'navCurated', '/tech/#networking': 'navNetworking',
+    '/tech/#windows': 'navWindows', '/tech/#linux': 'navLinux', '/tech/#website': 'navWebsite', '/tech/#security': 'navSecurity',
+    '/tech/#infrastructure': 'navInfrastructure', 'https://gamersonline.web.id/': 'navTools',
+    '#original': 'navOriginal', '#curated': 'navCurated', '#networking': 'navNetworking', '#windows': 'navWindows',
+    '#linux': 'navLinux', '#website': 'navWebsite', '#security': 'navSecurity', '#infrastructure': 'navInfrastructure'
+  };
+  var ORIGINAL_HREFS = [
+    '/tech/wifi-tidak-konek.html','/tech/dns-dhcp.html','/tech/screenshot-error-windows.html','/tech/cloudflare-website-403-404-500.html',
+    '/tech/backup-website-database.html','/tech/ssh-key-git-clone.html','/tech/log-aplikasi-error-pertama.html','/tech/linux-permission-file-folder.html',
+    '/tech/backup-restore-htaccess.html','/tech/password-manager.html',
+    '/tech/windows-11-slow-pc.html','/tech/windows-11-disk-cleanup.html','/tech/linux-disk-space-cleanup.html','/tech/git-common-errors.html',
+    '/tech/website-slow-page-speed.html','/tech/cloudflare-cache-troubleshooting.html','/tech/email-account-security.html','/tech/wi-fi-slow-not-disconnected.html',
+    '/tech/backup-cloud-storage-safety.html','/tech/browser-slow-extensions.html'
+  ];
+  var CURATED_HREFS = [
+    '/tech/curated-tech-update-2026-12-08.html','/tech/curated-infrastructure-security-update-2026-12-08.html',
+    '/tech/curated-data-center-update-2026-12-08.html','/tech/curated-cloudflare-agents-update-2026-12-08.html'
+  ];
+
+  function readLang() {
+    var query = new URLSearchParams(window.location.search).get('lang');
+    if (query === 'en' || query === 'id') return query;
+    try { var saved = localStorage.getItem(STORAGE_KEY); if (saved === 'en' || saved === 'id') return saved; } catch (e) {}
+    return 'id';
+  }
+  function t(lang, key) { return (UI[lang] && UI[lang][key]) || UI.en[key] || key; }
+
+  function applyTechLang(lang) {
+    lang = lang === 'en' ? 'en' : 'id';
+    document.documentElement.lang = lang;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    var idBtn = document.getElementById('langId'); var enBtn = document.getElementById('langEn');
+    if (idBtn) idBtn.setAttribute('aria-pressed', lang === 'id' ? 'true' : 'false');
+    if (enBtn) enBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k=el.getAttribute('data-i18n'); if (k && t(lang,k)) el.textContent=t(lang,k); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k=el.getAttribute('data-i18n-html'); if (k && t(lang,k)) el.innerHTML=t(lang,k); });
+
+    // Navigation
+    document.querySelectorAll('.news-nav a[href]').forEach(function (el) {
+      var href=el.getAttribute('href'); var key=HREF_I18N[href]; if (key) el.textContent=t(lang,key);
+      else if (href === 'https://gamersonline.web.id/' || (href === '/' && el.textContent.trim() === 'Tools')) el.textContent=t(lang,'navTools');
+    });
+    document.querySelectorAll('a').forEach(function (el) {
+      var text=el.textContent.trim(); var href=el.getAttribute('href') || '';
+      if (href === 'https://gamersonline.web.id/' && (text === 'Quick Tools' || text === 'Tools')) el.textContent=t(lang, text === 'Tools' ? 'navTools' : 'quickTools');
+      if (href === '/tech/' && text === 'Tech Home') el.textContent=t(lang,'techHome');
+    });
+
+    // Technology hub translations
+    var lead=document.querySelector('.lead-story'); 
+    if (lead && document.querySelector('.ticker') && document.querySelector('.news-grid')) {
+      var leadKicker=lead.querySelector('.kicker'); if (leadKicker) leadKicker.textContent=t(lang,'leadKicker');
+      var leadTitle=lead.querySelector('h2 a, h1 a'); if (leadTitle) leadTitle.textContent=t(lang,'leadTitle');
+      var paras=lead.querySelectorAll('p'); 
+      // Kicker + two body paragraphs + byline; avoid overwriting kicker.
+      var body=lead.querySelectorAll('.dek'); if (body[0]) body[0].textContent=t(lang,'leadDek');
+      var leadPs=Array.from(lead.querySelectorAll('p')).filter(function(p){return !p.classList.contains('kicker') && !p.classList.contains('dek') && !p.closest('.byline');
+});
+      if (leadPs[0]) leadPs[0].textContent=t(lang,'leadBody');
+      var leadMore=lead.querySelector('.byline a'); if (leadMore) leadMore.textContent=t(lang,'leadMore');
+      var most=document.querySelector('.lead-side .kicker'); if (most) most.textContent=t(lang,'mostUseful');
+    }
+    var sections=document.querySelectorAll('.section-head');
+    if (sections[0]) { var h=sections[0].querySelector('h2'); var p=sections[0].querySelector('p'); if(h)h.textContent=t(lang,'originalTitle'); if(p)p.innerHTML=t(lang,'originalCount'); }
+    // Find section heads by ids instead of relying only on order.
+    var original=document.getElementById('original'); var curated=document.getElementById('curated'); var sponsored=document.getElementById('sponsored');
+    if (original) { var oh=original.querySelector('.section-head h2'); var op=original.querySelector('.section-head p'); if(oh)oh.textContent=t(lang,'originalTitle'); if(op)op.innerHTML=t(lang,'originalCount'); }
+    if (curated) { var ch=curated.querySelector('.section-head h2'); var cp=curated.querySelector('.section-head p'); if(ch)ch.textContent=t(lang,'curatedTitle'); if(cp)cp.textContent=t(lang,'curatedSubtitle'); }
+    if (sponsored) { var sh=sponsored.querySelector('.section-head h2'); var sp=sponsored.querySelector('.section-head p'); if(sh)sh.textContent=t(lang,'sponsoredTitle'); if(sp)sp.textContent=t(lang,'sponsoredSubtitle'); }
+
+    // Translate article/card titles by destination, preserving links + content safety.
+    var titles=ARTICLE_TITLES[lang] || {};
+    document.querySelectorAll('a[href]').forEach(function (el) {
+      var href=el.getAttribute('href'); if (!href || !titles[href]) return;
+      // Only replace title links, not ticker/footer/source links with same destination.
+      var inHeadline=el.closest('h1,h2,h3,.lead-story,.headline-list,.news-card');
+      if (inHeadline && !el.closest('.lead-story')) el.textContent=titles[href];
+    });
+    ORIGINAL_HREFS.forEach(function(href){ document.querySelectorAll('.news-card h3 a[href="' + href + '"]').forEach(function(el){ if(titles[href]) el.textContent=titles[href]; }); });
+    CURATED_HREFS.forEach(function(href){ document.querySelectorAll('.news-card h3 a[href="' + href + '"]').forEach(function(el){ if(titles[href]) el.textContent=titles[href]; }); });
+
+    // Article pages: translate title + kicker + navigation; body remains original unless separately provided.
+    var article=document.querySelector('.article-main'); 
+    if (article) { var path=window.location.pathname; if (titles[path]) { var ah=article.querySelector('h1'); if(ah) ah.textContent=titles[path]; } }
+  }
+
+  var current=readLang(); applyTechLang(current);
+  var idButton=document.getElementById('langId'); var enButton=document.getElementById('langEn');
+  if (idButton) idButton.addEventListener('click',function(){ applyTechLang('id'); });
+  if (enButton) enButton.addEventListener('click',function(){ applyTechLang('en'); });
+})();

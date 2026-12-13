@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cara backup + restore .htaccess + merge header aman</title><meta name="description" content="Cara backup restore .htaccess di cPanel/LiteSpeed/Apache, inspect existing rules, merge security header, syntax check, cache, dan rollback."><link rel="canonical" href="https://gamersonline.web.id/tech/backup-restore-htaccess.html"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site">
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="edition">Technology Desk<strong>Original + Curated</strong></div>
+    <div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div>
+    <div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div>
+  </div>
+</header>
+<nav class="news-nav" aria-label="Technology sections">
+  <div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div>
+</nav>
+
+<div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Website · .htaccess · Rollback</p><figure class="article-hero"><img data-image-topic="print" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzExMTExMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDgxNiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQ4IDBIMFY0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFkNWRiIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSIxMDQzIiBjeT0iMTAzIiByPSIyOCIgZmlsbD0iI2QxZDVkYiIgb3BhY2l0eT0iLjA4Ii8+PGNpcmNsZSBjeD0iMTA3IiBjeT0iNTI5IiByPSIzNSIgZmlsbD0iIzZiNzI4MCIgb3BhY2l0eT0iLjA4Ii8+PHJlY3QgeD0iMTgwIiB5PSIxMTUiIHdpZHRoPSIzMjAiIGhlaWdodD0iNDEwIiByeD0iMjYiIGZpbGw9IiNmOWZhZmIiIG9wYWNpdHk9Ii4xMiIvPjxyZWN0IHg9IjU0MCIgeT0iMTE1IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjQxMCIgcng9IjI2IiBmaWxsPSIjNmI3MjgwIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI4ODAiIHk9IjExNSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI0MTAiIHJ4PSIyNiIgZmlsbD0iI2QxZDVkYiIgb3BhY2l0eT0iLjEiLz48cmVjdCB4PSIyMjAiIHk9IjE3MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI0NSIgcng9IjE0IiBmaWxsPSIjNmI3MjgwIiBvcGFjaXR5PSIuNDUiLz48cmVjdCB4PSIyMjAiIHk9IjI1MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNmOWZhZmIiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyMCIgeT0iMzAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE4IiByeD0iOCIgZmlsbD0iI2Y5ZmFmYiIgb3BhY2l0eT0iLjEyIi8+PHJlY3QgeD0iNTgwIiB5PSIxNzAiIHdpZHRoPSIyNDAiIGhlaWdodD0iNDUiIHJ4PSIxNCIgZmlsbD0iIzZiNzI4MCIgb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iNTgwIiB5PSIyNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTgiIHJ4PSI4IiBmaWxsPSIjZjlmYWZiIiBvcGFjaXR5PSIuMTgiLz48cmVjdCB4PSI1ODAiIHk9IjMwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNmOWZhZmIiIG9wYWNpdHk9Ii4xMiIvPjxwYXRoIGQ9Ik01NDAgMzMwaDMyMG0tMzIwIDUwaDMyMCIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii40NSIvPjxyZWN0IHg9IjkxMCIgeT0iMTcwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE4IiByeD0iOCIgZmlsbD0iIzZiNzI4MCIvPjxyZWN0IHg9IjkxMCIgeT0iMjIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE4IiByeD0iOCIgZmlsbD0iI2Y5ZmFmYiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iOTEwIiB5PSIyNzAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNmOWZhZmIiIG9wYWNpdHk9Ii4xMiIvPjxjaXJjbGUgY3g9Ijk3MCIgY3k9IjM5MCIgcj0iNDIiIGZpbGw9IiM2YjcyODAiIG9wYWNpdHk9Ii4yNSIvPjxwYXRoIGQ9Ik05NTAgMzkwbDE1IDE1IDMwLTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiM2YjcyODAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" width="1200" height="675" alt="Ilustrasi original: Backup + restore + config + rollback + verification · backup-restore-htaccess" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Backup + restore + config + rollback + verification · backup-restore-htaccess</figcaption></figure>
+<h1>Cara backup + restore <code>.htaccess</code> + merge header aman</h1><p><code>.htaccess</code> bisa berisi rewrite, redirect, cache, compression, PHP, security, auth, + hosting generated rules. <strong>Jangan replace seluruh file dengan snippet. Baca + backup + merge.</strong></p>
+<h2>1. Backup</h2><pre><code>ls -la .htaccess
+cp .htaccess .htaccess.quick-tools-bak.$(date +%s)
+cp .htaccess .htaccess.original</code></pre><p>Simpan backup di lokasi aman + <strong>hapus backup publik</strong>. Contoh nama backup <code>.htaccess.original</code> hidden tidak berarti tidak bisa di-download kalau server mengizinkan; pindahkan ke storage private + non-web kalau perlu. Backup server + off-server kalau perlu.</p>
+<h2>2. Inspect</h2><ul><li>Blok <code>BEGIN cPanel-generated</code> jangan diedit kalau instruksi bilang pakai cPanel.</li><li>Cek <code>mod_headers</code>, <code>mod_rewrite</code>, <code>mod_deflate</code>, PHP, auth, cache, redirect existing.</li><li>Cek <code>Header always set</code>, <code>Header set</code>, <code>Header append</code>, <code>RequestHeader</code>, <code>SetEnv</code>, <code>IfModule</code>.</li><li>Cari <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>CSP</code>, <code>Content-Security-Policy</code>.</li><li>Cek <code>RewriteCond</code>, <code>RewriteRule</code>, <code>ErrorDocument</code>, <code>DirectoryIndex</code>, <code>Options</code>, <code>Order</code>, <code>Require</code>.</li></ul>
+<h2>3. Merge contoh security header</h2><pre><code>&lt;IfModule mod_headers.c&gt;
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+&lt;/IfModule&gt;</code></pre><p>Tambahkan hanya kalau belum ada + sesuai audience. <code>X-Frame-Options SAMEORIGIN</code>, bukan DENY. <code>Permissions-Policy</code> mematikan feature; sesuaikan kalau app benar-benar perlu. <strong>CSP tidak dimasukkan; testing CSP terpisah.</strong></p>
+<h2>4. Syntax check</h2><p>Kalau server menyediakan checker, pakai setelah backup + hanya reload kalau checker lulus. Contoh kalau tersedia:</p><pre><code>apachectl -t
+lshttpd -t</code></pre><p>Server Anda mungkin LiteSpeed + tidak punya checker lokal; pakai halaman test + logs + reload aman + rollback kalau perlu.</p>
+<h2>5. Verify</h2><pre><code>curl -sSI "https://example.com/"
+curl -sSI "https://example.com/" | grep -iE "x-content-type-options|x-frame-options|referrer-policy|permissions-policy"</code></pre><p>Verify homepage + affected + per-tool + permissions + ads + QR + YouTube + print + mobile + no horizontal overflow + console. Purge cache kalau perlu + cache test. Kalau upload <code>.htaccess</code> diblokir, upload <code>.txt</code> + rename hanya kalau server memungkinkan + backup aman.</p>
+<h2>6. Rollback</h2><pre><code>cp .htaccess .htaccess.failed
+cp .htaccess.original .htaccess</code></pre><p>Verify setelah rollback + log + CF cache + origin + recent change. <strong>Jangan reset <code>.htaccess</code> kosong.</strong></p>
+
+            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Cara backup + restore .htaccess + merge header aman" data-share-url="https://gamersonline.web.id/tech/backup-restore-htaccess.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/backup-restore-htaccess.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Cara%20backup%20%2B%20restore%20.htaccess%20%2B%20merge%20header%20aman%20https%3A//gamersonline.web.id/tech/backup-restore-htaccess.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Cara%20backup%20%2B%20restore%20.htaccess%20%2B%20merge%20header%20aman&amp;url=https%3A//gamersonline.web.id/tech/backup-restore-htaccess.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//gamersonline.web.id/tech/backup-restore-htaccess.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//gamersonline.web.id/tech/backup-restore-htaccess.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A//gamersonline.web.id/tech/backup-restore-htaccess.html&amp;text=Cara%20backup%20%2B%20restore%20.htaccess%20%2B%20merge%20header%20aman" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div>      <p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var track=document.getElementById('tickerTrack');
+  var button=document.getElementById('tickerPause');
+  if(!track || !button) return;
+  var paused=false;
+  button.addEventListener('click',function(){
+    paused=!paused;
+    track.classList.toggle('is-paused',paused);
+    button.setAttribute('aria-pressed',paused ? 'true' : 'false');
+    button.textContent=paused ? 'Play' : 'Pause';
+  });
+})();
+</script><script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

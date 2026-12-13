@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan</title><meta name="description" content="Cara memisahkan error 522 dan 524 di Cloudflare, cek koneksi ke origin, verifikasi firewall + beban server, lalu rollback perubahan dengan aman."><meta name="keyword" content="cloudflare 522 524 origin timeout diagnosis rollback"><meta name="keywords" content="cloudflare 522 524 origin timeout diagnosis rollback"><meta name="robots" content="index,follow"><link rel="canonical" href="https://gamersonline.web.id/tech/original-2026-12-11-01.html"><meta property="og:title" content="Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan"><meta property="og:description" content="Cara memisahkan error 522 dan 524 di Cloudflare, cek koneksi ke origin, verifikasi firewall + beban server, lalu rollback perubahan dengan aman."><meta property="og:url" content="https://gamersonline.web.id/tech/original-2026-12-11-01.html"><meta property="og:image" content="https://gamersonline.web.id/tech/images/original-2026-12-11-01.png"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site"><header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav><div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Networking · Cloudflare</p><figure class="article-hero"><img data-image-topic="cloudflare" src="/tech/images/original-2026-12-11-01.png" width="1200" height="675" alt="Ilustrasi original: edge Cloudflare, koneksi timeout ke origin server, stopwatch 522/524 · original-2026-12-11-01" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan · original-2026-12-11-01 · sumber + verifikasi · bukan screenshot</figcaption></figure>
+<h1>Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan</h1><p>Cara memisahkan error 522 dan 524 di Cloudflare, cek koneksi ke origin, verifikasi firewall + beban server, lalu rollback perubahan dengan aman.</p>
+
+<h2>1. Bedakan 522 dan 524</h2>
+<p><strong>522</strong> berarti Cloudflare tidak berhasil membuka koneksi TCP ke origin. <strong>524</strong> berarti koneksi TCP terbentuk, tetapi origin tidak mengirim respons sebelum batas waktu proxy habis. Keduanya berhubungan dengan origin, bukan dengan browser pengunjung. Jangan langsung mengubah DNS atau mematikan proxy hanya karena melihat salah satu kode ini.</p>
+<p>Kode lain yang sering tertukar: <strong>521</strong> (origin menolak koneksi), <strong>523</strong> (origin tidak dapat dijangkau), <strong>525</strong> (TLS handshake gagal), dan <strong>526</strong> (sertifikat origin tidak valid). Mencatat kode yang benar adalah langkah pertama agar perbaikan tidak salah arah.</p>
+<h2>2. Cek jalur dari edge ke origin</h2>
+<ol>
+<li>Pastikan record DNS yang dipakai benar-benar mengarah ke IP atau hostname origin yang aktif. Record proxied (awan oranye) tetap harus punya alamat asal yang hidup.</li>
+<li>Cek apakah origin hanya mengizinkan IP Cloudflare. Jika firewall origin memblokir rentang IP Cloudflare, koneksi dari edge akan timeout.</li>
+<li>Uji dari mesin lain di luar jaringan origin. Kalau origin bisa diakses langsung tetapi tetap 522, masalahnya ada di jalur atau aturan firewall, bukan di aplikasi.</li>
+<li>Periksa status layanan web server, port yang listen, dan apakah ada proses yang kehabisan worker atau file descriptor.</li>
+</ol>
+<h2>3. Cek beban dan batas waktu origin</h2>
+<p>524 sering muncul saat origin lambat: query database berat, proses PHP/Node yang menunggu lock, worker penuh, atau respons streaming yang tidak pernah selesai. Lihat log web server dan metrik CPU, memori, serta waktu respons di sekitar waktu kejadian. Kalau hanya satu endpoint yang lambat, perbaiki endpoint itu; menaikkan batas waktu proxy hanya menutupi gejala.</p>
+<p>Cloudflare memiliki batas waktu respons ke origin yang berbeda menurut paket. Untuk paket standar, batasnya umumnya 100 detik; paket tertentu dapat menyesuaikan. Jangan menganggap menaikkan batas waktu sebagai solusi utama kalau origin memang tidak sanggup menyelesaikan permintaan.</p>
+<h2>4. Verifikasi setelah perbaikan</h2>
+<ul>
+<li>Akses halaman dari beberapa lokasi atau resolver, lalu pastikan tidak ada 522/524 baru selama periode uji yang wajar.</li>
+<li>Cek log origin: permintaan dari edge harus tercatat dan selesai dengan kode 2xx/3xx, bukan timeout.</li>
+<li>Uji endpoint berat secara terpisah dan catat waktu respons sebelum dan sesudah perubahan.</li>
+<li>Pastikan tidak ada perubahan tak sengaja pada aturan firewall, DNS, atau konfigurasi TLS.</li>
+</ul>
+<h2>5. Rollback yang aman</h2>
+<p>Simpan salinan konfigurasi sebelum mengubah record DNS, aturan firewall, atau setelan proxy. Kalau perubahan justru menambah error, kembalikan satu perubahan pada satu waktu, tunggu cache dan koneksi stabil, lalu uji lagi. Jangan mengubah beberapa lapisan sekaligus karena penyebab error menjadi sulit dipisahkan.</p>
+<h2>6. Batasan</h2>
+<p>Panduan ini tidak mengklaim sudah diuji pada server Anda dan tidak bisa memastikan penyebab tunggal. Timeout bisa bersifat intermiten, dipengaruhi jaringan, atau berasal dari penyedia upstream. Kalau origin berada di balik Tunnel, NAT, atau load balancer tambahan, periksa juga hop tersebut. Untuk gangguan yang berulang, kumpulkan waktu kejadian, kode error, dan log sebelum menghubungi penyedia.</p>
+
+<h2>Sumber</h2><p><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/" target="_blank" rel="noopener noreferrer">Cloudflare 5xx errors</a>, dicek 2026-12-11.</p>
+<p class="muted">Baca juga: <a href="/tech/cloudflare-cache-troubleshooting.html">Cloudflare cache troubleshooting</a> · <a href="/tech/cloudflare-website-403-404-500.html">Cloudflare 403/404/500</a> · <a href="/tech/log-aplikasi-error-pertama.html">Log error pertama</a> · <a href="/tech/">Technology Desk</a> · <a href="https://gamersonline.web.id/">Quick Tools</a></p>
+<section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + terverifikasi + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Cloudflare 522 + 524: diagnosis origin timeout tanpa tebak-tebakan" data-share-url="https://gamersonline.web.id/tech/original-2026-12-11-01.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/original-2026-12-11-01.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Cloudflare%20522%20%2B%20524%3A%20diagnosis%20origin%20timeout%20tanpa%20tebak-tebakan%20https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-11-01.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Cloudflare%20522%20%2B%20524%3A%20diagnosis%20origin%20timeout%20tanpa%20tebak-tebakan&amp;url=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-11-01.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-11-01.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-11-01.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A%2F%2Fgamersonline.web.id%2Ftech%2Foriginal-2026-12-11-01.html&amp;text=Cloudflare%20522%20%2B%20524%3A%20diagnosis%20origin%20timeout%20tanpa%20tebak-tebakan" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div><p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+    </section>
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main><footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer></div>
+<script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

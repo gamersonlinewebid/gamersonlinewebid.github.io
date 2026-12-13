@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cara aman pakai cloud storage + backup + sync + sharing + restore</title><meta name="description" content="Checklist cloud storage aman: backup vs sync, restore test, versioning, encryption, sharing, links, permissions, account recovery, quota + safe cleanup."><link rel="canonical" href="https://gamersonline.web.id/tech/backup-cloud-storage-safety.html"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site">
+<header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav>
+<div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Security · Cloud · Backup</p><figure class="article-hero"><img data-image-topic="cloud" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA2MTgyNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDgxNiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQ4IDBIMFY0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2RkM2ZjIiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSIxMDUwIiBjeT0iOTAiIHI9IjI1IiBmaWxsPSIjN2RkM2ZjIiBvcGFjaXR5PSIuMDgiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjU0MCIgcj0iMzAiIGZpbGw9IiMwMjg0YzciIG9wYWNpdHk9Ii4wOCIvPjxnIGZpbGw9IiMwMjg0YzciIG9wYWNpdHk9Ii41NSI+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMzAwIiByPSI4MCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjI1NSIgcj0iOTUiLz48Y2lyY2xlIGN4PSI0NzUiIGN5PSIzMTUiIHI9Ijc4Ii8+PHJlY3QgeD0iMzAwIiB5PSIzMDAiIHdpZHRoPSIxOTAiIGhlaWdodD0iODAiIHJ4PSIyMCIvPjwvZz48cmVjdCB4PSIzMzAiIHk9IjM5MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxMDUiIHJ4PSIxNCIgZmlsbD0iI2YwZjlmZiIgb3BhY2l0eT0iLjE0Ii8+PHJlY3QgeD0iMzU1IiB5PSI0MjAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI1NSIgcng9IjgiIGZpbGw9IiMwMjg0YzciIG9wYWNpdHk9Ii4yMiIvPjxwYXRoIGQ9Ik02OTAgMTkwbDQ1IDM1LTQ1IDM1IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik04NTAgMzUwbC00NS0zNSA0NS0zNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2RkM2ZjIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSI3MDAiIHk9IjMwMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxOCIgZmlsbD0iIzdkZDNmYyIgb3BhY2l0eT0iLjE0Ii8+PHBhdGggZD0iTTc2MCAzNTBoMzBNNzc1IDMzNXYzMCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjgyMCIgeT0iMzkwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjE4IiBmaWxsPSIjMDI4NGM3IiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI2NjAiIHk9IjQ1MCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI1NSIgcng9IjE2IiBmaWxsPSIjMDI4NGM3IiBvcGFjaXR5PSIuMTIiLz48cGF0aCBkPSJNNTIwIDMzMGg5MCIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=" width="1200" height="675" alt="Ilustrasi original: Cloud + backup + shield + sync + restore · backup-cloud-storage-safety" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Cloud + backup + shield + sync + restore · backup-cloud-storage-safety</figcaption></figure>
+<h1>Cara aman pakai cloud storage + backup + sync + sharing + restore</h1><p>Sync bukan backup. Salinan yang terus sinkron bisa menyebarkan delete + ransomware + accidental change. Pakai backup terpisah + version + retention + restore test + scope.</p>
+<h2>Backup vs sync vs sharing</h2><div class="grid"><div class="card"><h3>Sync</h3><p>Dua/lebih perangkat + cloud salinan kondisi terbaru; delete + change bisa propagate. Bukan histori + restore + immutable.</p></div><div class="card"><h3>Backup</h3><p>Snapshot/version + point-in-time + separate + retention + read-only + immutable + restore + test + offline/offsite kalau perlu.</p></div><div class="card"><h3>Sharing</h3><p>Siapa + akses + link + password + expiry + download + upload + owner + audit + domain + guest + collaborator + permission.</p></div></div>
+<h2>Checklist file + account</h2><ol><li><strong>Folder scope + exclusions:</strong> project + <code>.git</code> + <code>.env</code> + secret + key + database + attachment + build + output + hidden + <code>node_modules</code> + cache + temp + <code>.htaccess</code> + cloud conflict + symlink + junction + shortcut + large + malware + privacy + copyright.</li><li><strong>Account:</strong> unique password + password manager + 2FA + recovery + recovery email/phone + admin + app password + token + API key + session + device + legal + org + domain + contact + ownership + transfer.</li><li><strong>Provider:</strong> encryption + privacy + retention + trash + version + residency + quota + sharing + link + audit + export + exit + scan + malware + policy + update + backup + restore + SLA + contract.</li><li><strong>Local + cloud + offsite + offline + cold + immutable + append-only + read-only + versioned + encrypted kalau perlu.</strong></li></ol>
+<h2>Sharing safety</h2><ul><li>Default private + least permission + link off + viewer vs editor + upload vs download + link sharing + expiry + password + domain + audit + external + guest + comment + print + download + offline + copy + screenshot + watermark + noindex + privacy.</li><li>Verify recipient + link + permission + owner + revoke + expire + removed + leaked + shared + transfer + backup + audit + no accidental public.</li><li>Never paste private keys + passwords + OTP + token + cookie + payment + customer + medical + child + private data + secrets in shared + public + screenshot + cloud + AI + community.</li></ul>
+<h2>Restore + cleanup + incident</h2><ol><li>Choose snapshot + version + file + folder + account + point-in-time + restore + test copy + verify + checksum + app + login + database + permissions + no overwrite + current backup.</li><li>Kalau delete + overwrite + ransomware + phishing + leaked + compromised, backup current kondisi terbaru + account lock + revoke + reset + rotate + scan + quarantine + inspect shared + external + admin + scope + restore known-good + incident + contact provider + preserve evidence + no wipe.</li><li>Cleanup hanya verified + retention + backup + trash + version + space + cloud local + downloads + sync conflict + <code>(1)</code> + case + encoding + long path + permission + ownership + app + database + restore + test + no delete backup + no <code>rm -rf</code> + no purge + no force.</li></ol>
+<p><strong>Rule:</strong> Jangan hapus cloud + trash + version + local sync kalau backup restore tidak terbukti.</p>
+
+            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Cara aman pakai cloud storage + backup + sync + sharing + restore" data-share-url="https://gamersonline.web.id/tech/backup-cloud-storage-safety.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/backup-cloud-storage-safety.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Cara%20aman%20pakai%20cloud%20storage%20%2B%20backup%20%2B%20sync%20%2B%20sharing%20%2B%20restore%20https%3A//gamersonline.web.id/tech/backup-cloud-storage-safety.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Cara%20aman%20pakai%20cloud%20storage%20%2B%20backup%20%2B%20sync%20%2B%20sharing%20%2B%20restore&amp;url=https%3A//gamersonline.web.id/tech/backup-cloud-storage-safety.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//gamersonline.web.id/tech/backup-cloud-storage-safety.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//gamersonline.web.id/tech/backup-cloud-storage-safety.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A//gamersonline.web.id/tech/backup-cloud-storage-safety.html&amp;text=Cara%20aman%20pakai%20cloud%20storage%20%2B%20backup%20%2B%20sync%20%2B%20sharing%20%2B%20restore" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div>      <p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var track=document.getElementById('tickerTrack');
+  var button=document.getElementById('tickerPause');
+  if(!track || !button) return;
+  var paused=false;
+  button.addEventListener('click',function(){
+    paused=!paused;
+    track.classList.toggle('is-paused',paused);
+    button.setAttribute('aria-pressed',paused ? 'true' : 'false');
+    button.textContent=paused ? 'Play' : 'Pause';
+  });
+})();
+</script><script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

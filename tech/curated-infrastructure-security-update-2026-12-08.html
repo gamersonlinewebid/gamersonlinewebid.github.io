@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Curated Infrastructure + Security Update Dec 8 2026 — Cloudflare R2 + HashiCorp CI</title><meta name="description" content="Curated update Dec 8 2026: Cloudflare R2 pricing in 2027 + HashiCorp HCSEC-2026-64 CI security investigation + recommended precautions."><link rel="canonical" href="https://gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site">
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="edition">Technology Desk<strong>Original + Curated</strong></div>
+    <div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div>
+    <div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div>
+  </div>
+</header>
+<nav class="news-nav" aria-label="Technology sections">
+  <div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div>
+</nav>
+
+<div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Curated update · Infrastructure · Security</p><figure class="article-hero"><img data-image-topic="infrastructure" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiMTUyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDgxNiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQ4IDBIMFY0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTlmNmU0IiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSI5OTQiIGN5PSIxMjQiIHI9IjQ5IiBmaWxsPSIjOTlmNmU0IiBvcGFjaXR5PSIuMDgiLz48Y2lyY2xlIGN4PSIxMjYiIGN5PSI0NTIiIHI9IjcwIiBmaWxsPSIjMTRiOGE2IiBvcGFjaXR5PSIuMDgiLz48cmVjdCB4PSIxNTAiIHk9IjE1MCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzOTAiIHJ4PSIyOCIgZmlsbD0iI2YwZmRmYSIgb3BhY2l0eT0iLjEiLz48cmVjdCB4PSIyMDAiIHk9IjIwMCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyODAiIHJ4PSIxOCIgZmlsbD0iI2YwZmRmYSIgb3BhY2l0eT0iLjE0Ii8+PHJlY3QgeD0iNDgwIiB5PSIyMDAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjgwIiByeD0iMTgiIGZpbGw9IiNmMGZkZmEiIG9wYWNpdHk9Ii4xNCIvPjxyZWN0IHg9Ijc2MCIgeT0iMjAwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI4MCIgcng9IjE4IiBmaWxsPSIjZjBmZGZhIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSIyMjUiIHk9IjI0MCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiMxNGI4YTYiLz48cmVjdCB4PSI1MDUiIHk9IjI0MCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiMxNGI4YTYiLz48cmVjdCB4PSI3ODUiIHk9IjI0MCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiMxNGI4YTYiLz48cmVjdCB4PSIyMjUiIHk9IjI5MCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiM5OWY2ZTQiIG9wYWNpdHk9Ii4zNSIvPjxyZWN0IHg9IjUwNSIgeT0iMjkwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjE4IiByeD0iOCIgZmlsbD0iIzk5ZjZlNCIgb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iNzg1IiB5PSIyOTAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTgiIHJ4PSI4IiBmaWxsPSIjOTlmNmU0IiBvcGFjaXR5PSIuMzUiLz48cmVjdCB4PSIyMjUiIHk9IjM0MCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiMxNGI4YTYiIG9wYWNpdHk9Ii4zNSIvPjxyZWN0IHg9IjUwNSIgeT0iMzQwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjE4IiByeD0iOCIgZmlsbD0iIzE0YjhhNiIgb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iNzg1IiB5PSIzNDAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTgiIHJ4PSI4IiBmaWxsPSIjMTRiOGE2IiBvcGFjaXR5PSIuMzUiLz48Y2lyY2xlIGN4PSIzMjAiIGN5PSI0MzAiIHI9IjE1IiBmaWxsPSIjMTRiOGE2Ii8+PGNpcmNsZSBjeD0iNjAwIiBjeT0iNDMwIiByPSIxNSIgZmlsbD0iIzE0YjhhNiIvPjxjaXJjbGUgY3g9Ijg4MCIgY3k9IjQzMCIgcj0iMTUiIGZpbGw9IiMxNGI4YTYiLz4KPC9zdmc+" width="1200" height="675" alt="Ilustrasi original: Server rack + shield + energy + water + transparency · curated-infrastructure-security-update-2026-12-08" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Server rack + shield + energy + water + transparency · curated-infrastructure-security-update-2026-12-08</figcaption></figure>
+<h1>Curated Infrastructure + Security Update</h1><p><strong>Keyword long-tail:</strong> Cloudflare R2 pricing 2027 + HashiCorp CI security update HCSEC-2026-64</p>
+<h2>1. Cloudflare R2 pricing changes in 2027</h2><p><strong>Source:</strong> <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" rel="noopener noreferrer" target="_blank">Cloudflare Changelog, Dec 8 2026</a>. Sumber + source table diceritakan + diringkas original; angka berikut perlu dicek sebelum purchase.</p>
+<ul><li><strong>R2 Standard:</strong> <code>$0.015 / GB-month</code> → <code>$0.0185 / GB-month</code>.</li><li><strong>New pay-as-you-go:</strong> subscribe/re-subscribe <strong>on or after Jan 1, 2027</strong> pay new rate from start.</li><li><strong>Existing pay-as-you-go:</strong> subscriptions started before Jan 1, 2027 keep <code>$0.015</code> until <strong>March 15, 2027</strong>, then <code>$0.0185</code>.</li><li><strong>Contract customers:</strong> current contract rate until renewal.</li><li><strong>No change:</strong> Infrequent Access <code>$0.01/GB-month</code>, operations, retrieval, other listed rates; <strong>egress remains free</strong>.</li></ul><p>High-bandwidth reserved + higher shared-network throughput available; contact sales/account team. Current bandwidth limits do not change.</p><p><strong>Practical check:</strong> usage GB-month + class A/B + Infrequent Access retrieval + contract + new/existing status + egress + bandwidth. Cek <a href="/tech/backup-website-database.html">backup cost + restore</a> kalau R2 dipakai storage.</p>
+<h2>2. HashiCorp HCSEC-2026-64 — CI security investigation</h2><p><strong>Source:</strong> <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844" rel="noopener noreferrer" target="_blank">HashiCorp security bulletin HCSEC-2026-64</a>, published Dec 7, 2026. Sumber + rekomendasi diringkas; assessment “no evidence” bukan jaminan saya independently verified.</p><ul><li>On Dec 5, 2026 HashiCorp identified potentially malicious activity involving CI systems + started investigation/containment.</li><li>Investigate potential unauthorized access to credentials used in software build, signing, + distribution + impact on published software.</li><li>Credentials are being identified + rotated; restrictions on new releases while investigation + validation + remediation.</li><li><strong>According to HashiCorp, no evidence published community or enterprise HashiCorp releases have been compromised.</strong> Assessment + investigation ongoing + updates pending.</li></ul><h3>Recommended precautions</h3><ul><li>Review activity logs + indicators in official bulletin; correlate timestamps + requests + recent changes.</li><li>Pin Terraform dependencies + use dependency lock + official distribution + Terraform Registry.</li><li>Temporarily avoid automated upgrades of Terraform, providers, + other HashiCorp software while investigation + credential remediation.</li><li>Verify versions + checksums + signatures + package origin + permissions + secrets + backup + rollback.</li><li>Rotate secrets kalau ada evidence exposure + verify release integrity + CI access + audit + communication kalau perlu.</li></ul><p><strong>Jangan menjalankan perintah atau mengunduh replacement dari komentar/konten tidak resmi.</strong> <a href="/tech/ssh-key-git-clone.html">Secret key safety</a> · <a href="/tech/log-aplikasi-error-pertama.html">Log + redacted evidence</a> · <a href="/tech/backup-website-database.html">Backup + rollback</a></p>
+
+            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Curated Infrastructure + Security Update" data-share-url="https://gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Curated%20Infrastructure%20%2B%20Security%20Update%20https%3A//gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Curated%20Infrastructure%20%2B%20Security%20Update&amp;url=https%3A//gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A//gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html&amp;text=Curated%20Infrastructure%20%2B%20Security%20Update" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div>      <p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var track=document.getElementById('tickerTrack');
+  var button=document.getElementById('tickerPause');
+  if(!track || !button) return;
+  var paused=false;
+  button.addEventListener('click',function(){
+    paused=!paused;
+    track.classList.toggle('is-paused',paused);
+    button.setAttribute('aria-pressed',paused ? 'true' : 'false');
+    button.textContent=paused ? 'Play' : 'Pause';
+  });
+})();
+</script><script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

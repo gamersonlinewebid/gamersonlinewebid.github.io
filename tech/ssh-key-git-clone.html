@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cara pakai SSH key Git clone tanpa password + public/private key</title><meta name="description" content="Cara setup SSH key untuk Git clone tanpa password, ssh-keygen ed25519, public key, ssh-agent, GitHub test, Windows, dan keamanan private key."><link rel="canonical" href="https://gamersonline.web.id/tech/ssh-key-git-clone.html"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site">
+<header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav>
+<div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Git · SSH · Security</p><figure class="article-hero"><img data-image-topic="git" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTExZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDgxNiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQ4IDBIMFY0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRiYTc0IiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSI5MjQiIGN5PSIxMTQiIHI9IjM0IiBmaWxsPSIjZmRiYTc0IiBvcGFjaXR5PSIuMDgiLz48Y2lyY2xlIGN4PSI5NiIgY3k9IjQ2MiIgcj0iNjAiIGZpbGw9IiNlYTU4MGMiIG9wYWNpdHk9Ii4wOCIvPjxjaXJjbGUgY3g9IjI3MCIgY3k9IjIwMCIgcj0iMzAiIGZpbGw9IiNlYTU4MGMiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIzNTAiIHI9IjMwIiBmaWxsPSIjZmRiYTc0Ii8+PGNpcmNsZSBjeD0iMjcwIiBjeT0iNTAwIiByPSIzMCIgZmlsbD0iI2ZmZjdlZCIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyMDAiIHI9IjMwIiBmaWxsPSIjZmRiYTc0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMzUwIiByPSIzMCIgZmlsbD0iI2VhNTgwYyIvPjxjaXJjbGUgY3g9IjczMCIgY3k9IjM1MCIgcj0iMzAiIGZpbGw9IiNlYTU4MGMiLz48cGF0aCBkPSJNMjcwIDIzMHYxMjBtMCAzMHYxMjBtMC0yNzBoMjMwdjEyMG0tMjMwLTMwaDQzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWE1ODBjIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01MDAgMjMwdjkwbTAtNjBoMjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZGJhNzQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iNjEwIiB5PSI0MzAiIHdpZHRoPSIzMDAiIGhlaWdodD0iOTUiIHJ4PSIxOCIgZmlsbD0iI2ZmZjdlZCIgb3BhY2l0eT0iLjEyIi8+PHJlY3QgeD0iNjUwIiB5PSI0NTUiIHdpZHRoPSIyMjAiIGhlaWdodD0iNDUiIHJ4PSIxMiIgZmlsbD0iI2VhNTgwYyIgb3BhY2l0eT0iLjE4Ii8+PHBhdGggZD0iTTY4MCA0NzdoNTBtNTAgMGg1MCIgc3Ryb2tlPSIjZWE1ODBjIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjgwMCIgeT0iMTM1IiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijk1IiByeD0iMTYiIGZpbGw9IiNlYTU4MGMiIG9wYWNpdHk9Ii4xNCIvPgo8L3N2Zz4=" width="1200" height="675" alt="Ilustrasi original: Git branch + conflict + recover + backup + verification · ssh-key-git-clone" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Git branch + conflict + recover + backup + verification · ssh-key-git-clone</figcaption></figure>
+<h1>Cara pakai SSH key untuk Git clone tanpa password</h1><p>SSH key memungkinkan Git memakai key pair, bukan password account setiap kali clone/push. Kalau key dilindungi passphrase, agent bisa menghindari mengetiknya setiap saat; itu berbeda dengan password login.</p>
+<h2>1. Buat key</h2><pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre><p>Pilih lokasi khusus + set passphrase kuat kalau memungkinkan. Jangan overwrite key lama tanpa backup + cek pemakaiannya. Kalau sistem tidak mendukung Ed25519, pilih algoritma yang disyaratkan + aman.</p>
+<h2>Public vs private</h2><div class="grid"><div class="card"><h3>Public key</h3><p>File <code>id_ed25519.pub</code>. Bisa ditambahkan ke GitHub/GitLab/deploy key. Bisa dishare terbatas + bisa di-rotate; bukan password private.</p></div><div class="card"><h3>Private key</h3><p>File <code>id_ed25519</code>. <strong>Jangan paste, upload, screenshot, commit, kirim chat, log, atau bagikan.</strong> Backup terenkripsi + permission terbatas.</p></div></div>
+<p>Di Linux/macOS, permission umum private key <code>600</code>, folder <code>~/.ssh</code> <code>700</code>; public key <code>644</code>. Jangan <code>chmod 777</code>. Di Windows, pakai user profile + Windows permission, jangan folder publik.</p>
+<h2>2. Tambahkan public key</h2><p>Salin <strong>isi public key</strong>, bukan private key. GitHub → Settings → SSH and GPG keys → New SSH key; atau Deploy key untuk satu repo + read/write hanya kalau perlu. Hapus key lama yang tidak terpakai + pakai key per device/workspace kalau perlu.</p>
+<h2>3. Agent</h2><pre><code>ssh-agent -s
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l</code></pre><p>Shell environment output dari <code>ssh-agent -s</code> perlu diaktifkan kalau belum; di Windows, service/OpenSSH agent dapat dipakai kalau memang tersedia + diizinkan. Jangan paste output private key.</p>
+<h2>4. Test + clone</h2><pre><code>ssh -T git@github.com
+git clone git@github.com:OWNER/REPO.git
+git clone git@gitlab.com:OWNER/REPO.git</code></pre><p>Ganti host + <code>OWNER/REPO</code>. Pertama kali, verify <strong>host fingerprint</strong> dari sumber resmi + jangan ketik yes buta. <code>ssh -T</code> memverifikasi auth; repo harus accessible + SSH URL, bukan HTTPS.</p>
+<h2>Kalau tidak jalan</h2><ul><li>Cek <code>ssh -T</code> error + host + key path + agent + key format.</li><li>Cek public key di akun + repo permission + branch protection.</li><li>Cek known_hosts conflict hanya kalau verified + backup.</li><li>Kalau Git meminta password HTTPS, gunakan SSH remote + verify.</li><li><strong>Password reset account tidak memperbaiki SSH key.</strong></li></ul><p>Jangan ikuti perintah misterius dari error output; verify sumber. <a href="/tech/screenshot-error-windows.html">Screening error + sensor secret</a>.</p>
+
+            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Cara pakai SSH key untuk Git clone tanpa password" data-share-url="https://gamersonline.web.id/tech/ssh-key-git-clone.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/ssh-key-git-clone.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Cara%20pakai%20SSH%20key%20untuk%20Git%20clone%20tanpa%20password%20https%3A//gamersonline.web.id/tech/ssh-key-git-clone.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Cara%20pakai%20SSH%20key%20untuk%20Git%20clone%20tanpa%20password&amp;url=https%3A//gamersonline.web.id/tech/ssh-key-git-clone.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//gamersonline.web.id/tech/ssh-key-git-clone.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//gamersonline.web.id/tech/ssh-key-git-clone.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A//gamersonline.web.id/tech/ssh-key-git-clone.html&amp;text=Cara%20pakai%20SSH%20key%20untuk%20Git%20clone%20tanpa%20password" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div>      <p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var track=document.getElementById('tickerTrack');
+  var button=document.getElementById('tickerPause');
+  if(!track || !button) return;
+  var paused=false;
+  button.addEventListener('click',function(){
+    paused=!paused;
+    track.classList.toggle('is-paused',paused);
+    button.setAttribute('aria-pressed',paused ? 'true' : 'false');
+    button.textContent=paused ? 'Play' : 'Pause';
+  });
+})();
+</script><script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux chmod chown permission file folder website + contoh 644 755</title><meta name="description" content="Panduan Linux chmod + chown permission file folder website, 644 file 755 directory, namei, test, find, umask, avoid chmod 777 + rollback."><link rel="canonical" href="https://gamersonline.web.id/tech/linux-permission-file-folder.html"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site">
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="edition">Technology Desk<strong>Original + Curated</strong></div>
+    <div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div>
+    <div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div>
+  </div>
+</header>
+<nav class="news-nav" aria-label="Technology sections">
+  <div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div>
+</nav>
+
+<div class="ticker" role="region" aria-label="Headline news marquee">
+  <div class="ticker-inner">
+    <div class="ticker-label">Headline news</div>
+    <div class="ticker-window">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
+  </div>
+</div>
+<main class="article-main wrap">
+<p class="kicker">Linux · Permissions · Website</p><figure class="article-hero"><img data-image-topic="linux" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzExMTAwYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDgxNiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQ4IDBIMFY0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVmMjY0IiBzdHJva2Utb3BhY2l0eT0iLjA4IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSI5NTIiIGN5PSIxMzIiIHI9IjY3IiBmaWxsPSIjYmVmMjY0IiBvcGFjaXR5PSIuMDgiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI1MDYiIHI9IjQwIiBmaWxsPSIjNjVhMzBkIiBvcGFjaXR5PSIuMDgiLz48cmVjdCB4PSIxNDUiIHk9IjEyNSIgd2lkdGg9IjkxMCIgaGVpZ2h0PSI0MjAiIHJ4PSIyNiIgZmlsbD0iIzA1MDUwNSIgc3Ryb2tlPSIjYmVmMjY0IiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxNDUiIHk9IjEyNSIgd2lkdGg9IjkxMCIgaGVpZ2h0PSI2MCIgcng9IjI2IiBmaWxsPSIjNjVhMzBkIiBvcGFjaXR5PSIuMTUiLz48Y2lyY2xlIGN4PSIxODUiIGN5PSIxNTUiIHI9IjgiIGZpbGw9IiM2NWEzMGQiLz48Y2lyY2xlIGN4PSIyMTUiIGN5PSIxNTUiIHI9IjgiIGZpbGw9IiNiZWYyNjQiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSBjeD0iMjQ1IiBjeT0iMTU1IiByPSI4IiBmaWxsPSIjZjdmZWU3IiBvcGFjaXR5PSIuNCIvPjxyZWN0IHg9IjE4MCIgeT0iMjIwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI3NSIgcng9IjE4IiBmaWxsPSIjZjdmZWU3IiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI1MjAiIHk9IjIyMCIgd2lkdGg9IjUzNSIgaGVpZ2h0PSIyNzUiIHJ4PSIxOCIgZmlsbD0iI2Y3ZmVlNyIgb3BhY2l0eT0iLjA4Ii8+PHBhdGggZD0iTTIwNSAyNTBoNDBtLTIwLTIwdjQwIiBzdHJva2U9IiM2NWEzMGQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjA1IiB5PSIzMzAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTUiIHJ4PSI3IiBmaWxsPSIjNjVhMzBkIiBvcGFjaXR5PSIuNSIvPjxyZWN0IHg9IjIwNSIgeT0iMzgwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1IiByeD0iNyIgZmlsbD0iI2Y3ZmVlNyIgb3BhY2l0eT0iLjIiLz48cmVjdCB4PSI1NTAiIHk9IjI1MCIgd2lkdGg9IjQ1NSIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiM2NWEzMGQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjU1MCIgeT0iMzAwIiB3aWR0aD0iMzUwIiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iI2Y3ZmVlNyIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iNTUwIiB5PSIzNTAiIHdpZHRoPSI0MjAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjZjdmZWU3IiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI1NTAiIHk9IjQwMCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiNiZWYyNjQiIG9wYWNpdHk9Ii40Ii8+PHJlY3QgeD0iNTUwIiB5PSI0NTAiIHdpZHRoPSIzODAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjZjdmZWU3IiBvcGFjaXR5PSIuMSIvPgo8L3N2Zz4=" width="1200" height="675" alt="Ilustrasi original: Linux terminal + disk + logs + permissions + cache · linux-permission-file-folder" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Linux terminal + disk + logs + permissions + cache · linux-permission-file-folder</figcaption></figure>
+<h1>Linux permission file/folder + contoh chmod / chown aman</h1><p>Permission problem sering terasa error 403, file tidak bisa ditulis, upload gagal, log gagal, atau app tidak start. Cek siapa user app + ownership + mode + parent directory + ACL/SELinux/AppArmor kalau perlu.</p>
+<h2>Baca permission</h2><pre><code>ls -la
+ls -l file
+namei -l /path/to/file
+id
+id username</code></pre><p><code>namei -l</code> memeriksa permission di sepanjang path. Permission file benar tidak cukup kalau folder parent tidak bisa diakses + owner salah + mount read-only + security module menolak.</p>
+<h2>Mode umum untuk web statis</h2><ul><li><strong>File 644</strong> (<code>-rw-r--r--</code>): owner read/write; group + public read.</li><li><strong>Directory 755</strong> (<code>drwxr-xr-x</code>): owner read/write/execute; group + public read + traverse.</li><li><strong>Private key / secret file 600</strong> + directory 700 kalau perlu.</li><li><strong>Script yang benar-benar perlu executable + izin memungkinkan</strong> kalau perlu; bukan semua PHP/shell.</li></ul><pre><code>find /path -type f -exec chmod 644 {} +
+find /path -type d -exec chmod 755 {} +
+chmod 644 file.html
+chmod 755 directory
+chown user:group file-or-directory
+chown -R user:group directory</code></pre><p><strong>Jangan pakai <code>chmod -R 777</code>, <code>chmod 777</code>, atau <code>chown -R</code> tanpa backup + scope terbatas + verify.</strong> 777 memberi siapa saja read/write/execute + bisa mempermudah serangan + merusak website. Jangan memperbaiki permission dengan membuat file publik.</p>
+<h2>Direktori upload/write</h2><p>Identify user aplikasi (web server/php-fpm/app user) + group. Berikan akses <strong>minimal</strong> hanya folder upload/runtime/cache + tmp + log kalau memang perlu; public HTML tidak perlu world-writable. Konten read-only lebih aman kalau tidak ada upload + web update.</p>
+<h2>Test</h2><pre><code>test -r file && echo readable
+test -w file && echo writable
+test -x directory && echo traversable
+ls -l file
+namei -l file</code></pre><p>Test sebagai user aplikasi + user web + akun normal kalau perlu. Verify write test di folder tmp + logs + upload, hapus file test + restore permission + rollback kalau perlu.</p>
+
+            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+      <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
+      <div class="share-actions">
+        <button type="button" id="shareNative" class="button" data-share-title="Linux permission file/folder + contoh chmod / chown aman" data-share-url="https://gamersonline.web.id/tech/linux-permission-file-folder.html">Share</button>
+        <button type="button" id="shareCopy" class="comment-secondary" data-share-url="https://gamersonline.web.id/tech/linux-permission-file-folder.html">Copy link</button>
+        <a class="comment-provider-btn" href="https://wa.me/?text=Linux%20permission%20file/folder%20%2B%20contoh%20chmod%20/%20chown%20aman%20https%3A//gamersonline.web.id/tech/linux-permission-file-folder.html" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>
+        <a class="comment-provider-btn" href="https://x.com/intent/post?text=Linux%20permission%20file/folder%20%2B%20contoh%20chmod%20/%20chown%20aman&amp;url=https%3A//gamersonline.web.id/tech/linux-permission-file-folder.html" target="_blank" rel="noopener noreferrer nofollow">X</a>
+        <a class="comment-provider-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//gamersonline.web.id/tech/linux-permission-file-folder.html" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>
+        <a class="comment-provider-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//gamersonline.web.id/tech/linux-permission-file-folder.html" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+        <a class="comment-provider-btn" href="https://t.me/share/url?url=https%3A//gamersonline.web.id/tech/linux-permission-file-folder.html&amp;text=Linux%20permission%20file/folder%20%2B%20contoh%20chmod%20/%20chown%20aman" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+      </div>      <p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+<section id="sponsored" class="ads-section" aria-label="Advertisement">
+      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
+      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
+        <script>
+          atOptions = {
+            'key' : 'c98a141f1ba86654961f293b51381741',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/c98a141f1ba86654961f293b51381741"></script>
+      </div>
+      <div class="ads-grid">
+        <div class="ad-slot" id="adsterra-post-300x250">
+          <script>
+            atOptions = {
+              'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+        </div>
+        <a class="sponsored-card" id="adsterra-post-smartlink" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="kicker">Sponsored</span>
+          <h3>Discover sponsored offers</h3>
+          <p>This sponsored link is provided through Adsterra. Continue only if you are interested; destinations have their own terms + privacy.</p>
+          <span class="ads-cta">Open sponsored link →</span>
+        </a>
+      </div>
+      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
+    </section>
+
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var track=document.getElementById('tickerTrack');
+  var button=document.getElementById('tickerPause');
+  if(!track || !button) return;
+  var paused=false;
+  button.addEventListener('click',function(){
+    paused=!paused;
+    track.classList.toggle('is-paused',paused);
+    button.setAttribute('aria-pressed',paused ? 'true' : 'false');
+    button.textContent=paused ? 'Play' : 'Pause';
+  });
+})();
+</script><script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-share.js?v=1"></script>
+</body></html>
