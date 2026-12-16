@@ -1,0 +1,43 @@
+name: Add comments to every page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert giscus comments section
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          SNIP = '\n<section id="comments"></section>\n<script src="/tech/tech-comments.js?v=4"></script>\n'
+          changed = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if 'tech-comments.js' in t or '</body>' not in t:
+                  continue
+              t = t.replace('</body>', SNIP + '</body>', 1)
+              p.write_text(t, encoding='utf-8', errors='surrogateescape')
+              changed += 1
+          print('changed', changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "gamersonline-cleanup"
+          git config user.email "gamersonline-cleanup@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Add giscus comments section to every page"
+            git push
+          fi
