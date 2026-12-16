@@ -155,3 +155,99 @@
 3. `original-2026-12-13-01.html` — **audit http security headers curl x-content-type-options nosniff strict transport security referrer policy** · `viral-2026-12-13-03` · `original-2026-12-13-01.png` · matching `viral-2026-12-13-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
 4. `original-2026-12-13-06.html` — **ufw status verbose linux firewall default deny allow audit aturan** · `viral-2026-12-13-04` · `original-2026-12-13-06.png` · matching `viral-2026-12-13-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
 5. `original-2026-12-13-08.html` — **windows cek versi build winver os build release health update troubleshooting** · `viral-2026-12-13-05` · `original-2026-12-13-08.png` · matching `viral-2026-12-13-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-14 — 10 original +5 curated +5 Viral
+
+### Original — 10
+1. `original-2026-12-14-01.html` — **curl doh-url dns over https resolver test diagnosis dns query**
+2. `original-2026-12-14-02.html` — **git worktree add list remove folder kerja branch paralel tanpa clone**
+3. `original-2026-12-14-03.html` — **winget upgrade outdated --all windows update aplikasi terminal daftar usang**
+4. `original-2026-12-14-04.html` — **ssh-add -l -L ssh-agent fingerprints identities public key list**
+5. `original-2026-12-14-05.html` — **rclone check bandingkan sumber tujuan hash dry run sync backup cloud perbedaan**
+6. `original-2026-12-14-06.html` — **security.txt well-known Contact Expires RFC 9116 cek kontak keamanan situs**
+7. `original-2026-12-14-07.html` — **mysqladmin ping status mysqld is alive uptime threads queries cek database mysql mariadb**
+8. `original-2026-12-14-08.html` — **systemctl --failed unit gagal systemd list failed services boot diagnosis linux**
+9. `original-2026-12-14-09.html` — **ss -tlnp listening ports audit socket linux proses port terbuka netstat pengganti**
+10. `original-2026-12-14-10.html` — **journalctl -p priority err warning log level filter emerg alert crit saring log**
+
+### Curated — 5
+1. `curated-2026-12-14-01.html` — **cloudflare zaraz rum web analytics consent beacon real user monitoring**
+2. `curated-2026-12-14-02.html` — **cloudflare containers snapshots list get delete cf cli api durable object**
+3. `curated-2026-12-14-03.html` — **cloudflare containers ssh wrangler shell tanpa ssh key durable object proxycommand**
+4. `curated-2026-12-14-04.html` — **cloudflare cli cf 1.0 ga dry-run schema search docs ai agent command**
+5. `curated-2026-12-14-05.html` — **cloudflare waf release 2026-12-09 asp net deserialization cve-2026-131914 atlassian block**
+
+### Viral Spotlight — 5
+1. `original-2026-12-14-01.html` — **curl doh-url dns over https resolver test diagnosis dns query** · `viral-2026-12-14-01` · `original-2026-12-14-01.png` · matching `viral-2026-12-14-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-14-03.html` — **winget upgrade outdated --all windows update aplikasi terminal daftar usang** · `viral-2026-12-14-02` · `original-2026-12-14-03.png` · matching `viral-2026-12-14-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-14-06.html` — **security.txt well-known Contact Expires RFC 9116 cek kontak keamanan situs** · `viral-2026-12-14-03` · `original-2026-12-14-06.png` · matching `viral-2026-12-14-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-14-08.html` — **systemctl --failed unit gagal systemd list failed services boot diagnosis linux** · `viral-2026-12-14-04` · `original-2026-12-14-08.png` · matching `viral-2026-12-14-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-14-09.html` — **ss -tlnp listening ports audit socket linux proses port terbuka netstat pengganti** · `viral-2026-12-14-05` · `original-2026-12-14-09.png` · matching `viral-2026-12-14-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-15 — 10 original +5 curated +5 Viral
+
+### Original — 10
+1. `original-2026-12-15-01.html` — **timedatectl status system clock synchronized ntp linux jam tidak sinkron timesync**
+2. `original-2026-12-15-02.html` — **Get-MpComputerStatus powershell windows defender antivirus enabled real time protection status**
+3. `original-2026-12-15-03.html` — **git blame anotasi baris penulis commit terakhir file sejarah perubahan**
+4. `original-2026-12-15-04.html` — **curl --resolve host port addr uji origin ip langsung hostname sni /etc/hosts alternatif**
+5. `original-2026-12-15-05.html` — **sha256sum -c verify checksum file unduhan rusak hash sha256sum c ok**
+6. `original-2026-12-15-06.html` — **robots.txt cek user-agent disallow crawl google root domain sitemap robots**
+7. `original-2026-12-15-07.html` — **postgresql explain analyze rencana query seq scan index scan lambat diagnosis**
+8. `original-2026-12-15-08.html` — **ssh -G konfigurasi efektif host match hostname user port identityfile diagnosis ssh**
+9. `original-2026-12-15-09.html` — **systemd-analyze security exposure hardening unit skor layanan linux unsafe**
+10. `original-2026-12-15-10.html` — **git log oneline graph decorate all riwayat cabang merge commit sejarah repo**
+
+### Curated — 5
+1. `curated-2026-12-15-01.html` — **cloudflare mcp server portals skills over mcp workflow instructions upstream**
+2. `curated-2026-12-15-02.html` — **cloudflare browser isolation watermark beta user email timestamp screenshot traceable**
+3. `curated-2026-12-15-03.html` — **cloudflare browser run webgl lab sessions swiftshader chrome 159 puppeteer**
+4. `curated-2026-12-15-04.html` — **cloudflare k2 consume latency p99 read planning subscription backlog**
+5. `curated-2026-12-15-05.html` — **cloudflare workers ai deepseek v4.1 flash 1214 multimodal moe reasoning alias**
+
+### Viral Spotlight — 5
+1. `original-2026-12-15-01.html` — **timedatectl status system clock synchronized ntp linux jam tidak sinkron timesync** · `viral-2026-12-15-01` · `original-2026-12-15-01.png` · matching `viral-2026-12-15-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-15-03.html` — **git blame anotasi baris penulis commit terakhir file sejarah perubahan** · `viral-2026-12-15-02` · `original-2026-12-15-03.png` · matching `viral-2026-12-15-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-15-06.html` — **robots.txt cek user-agent disallow crawl google root domain sitemap robots** · `viral-2026-12-15-03` · `original-2026-12-15-06.png` · matching `viral-2026-12-15-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-15-08.html` — **ssh -G konfigurasi efektif host match hostname user port identityfile diagnosis ssh** · `viral-2026-12-15-04` · `original-2026-12-15-08.png` · matching `viral-2026-12-15-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-15-09.html` — **systemd-analyze security exposure hardening unit skor layanan linux unsafe** · `viral-2026-12-15-05` · `original-2026-12-15-09.png` · matching `viral-2026-12-15-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Game posts 2026-12-16 — 3 curated + 3 Viral
+
+### Curated — 3
+1. `curated-2026-12-16-01.html` — **palworld 1.1 update tower boss companion recruit base management production queue**
+2. `curated-2026-12-16-02.html` — **spyro a realm beyond toys for bob dua tahun tanpa generative ai game awards 2026**
+3. `curated-2026-12-16-03.html` — **lady gaga witcher 4 aurelia vanderoff cintra nilfgaard performance capture**
+
+### Viral Spotlight — 3
+1. `curated-2026-12-16-01.html` — **palworld 1.1 update tower boss companion recruit base management production queue** · `viral-2026-12-16-01` · `curated-2026-12-16-01.png` · matching `viral-2026-12-16-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `curated-2026-12-16-02.html` — **spyro a realm beyond toys for bob dua tahun tanpa generative ai game awards 2026** · `viral-2026-12-16-02` · `curated-2026-12-16-02.png` · matching `viral-2026-12-16-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `curated-2026-12-16-03.html` — **lady gaga witcher 4 aurelia vanderoff cintra nilfgaard performance capture** · `viral-2026-12-16-03` · `curated-2026-12-16-03.png` · matching `viral-2026-12-16-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-16 (daily) — 10 original + 5 curated + 5 Viral
+
+### Original — 10
+1. `original-2026-12-16-01.html` — **powercfg batteryreport laporan baterai windows design capacity full charge capacity cycle count**
+2. `original-2026-12-16-02.html` — **ss -tanp established tcp connections linux socket owners state listening beda established**
+3. `original-2026-12-16-03.html` — **dns over https doh 1.1.1.1 dns-query json api resolver checker jawaban dns beda**
+4. `original-2026-12-16-04.html` — **git stash list apply pop conflict simpan perubahan sementara workflow setengah jalan**
+5. `original-2026-12-16-05.html` — **curl -i headers http cache-control cf-cache-status origin cdn diagnosis header website**
+6. `original-2026-12-16-06.html` — **wevtutil export log event viewer windows qe query log critical error export evtx**
+7. `original-2026-12-16-07.html` — **rsync dry-run itemize-changes pratinjau backup linux aman sebelum salin -n**
+8. `original-2026-12-16-08.html` — **firefox about support troubleshooting information refresh profile aman buka halaman support**
+9. `original-2026-12-16-09.html` — **fail2ban client status sshd jail banned ip linux cek aktif terinstal berjalan**
+10. `original-2026-12-16-10.html` — **sqlite3 backup command wal database aman copy file .backup integrity_check**
+
+### Curated — 5
+1. `curated-2026-12-16-04.html` — **s&box free to play garry's mod successor facepunch engine 10x faster steam gratis**
+2. `curated-2026-12-16-05.html` — **steam replay 2026 wrapped hours achievements controller steam deck stats tahunan**
+3. `curated-2026-12-16-06.html` — **splitgate 2 postmortem 1047 games matchmaking kembali empulse tech debt unreal engine 5**
+4. `curated-2026-12-16-07.html` — **subnautica 2 creative director contingency plan cerita early access 5 million copies gallegos**
+5. `curated-2026-12-16-08.html` — **xbox labs rust pc app 60% faster 1.7 seconds memory 70% less xbox insiders preview**
+
+### Viral Spotlight — 5
+1. `curated-2026-12-16-04.html` — **s&box free to play garry's mod successor facepunch engine 10x faster steam gratis** · `viral-2026-12-16-04` · `curated-2026-12-16-04.png` · matching `viral-2026-12-16-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `curated-2026-12-16-05.html` — **steam replay 2026 wrapped hours achievements controller steam deck stats tahunan** · `viral-2026-12-16-05` · `curated-2026-12-16-05.png` · matching `viral-2026-12-16-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `curated-2026-12-16-06.html` — **splitgate 2 postmortem 1047 games matchmaking kembali empulse tech debt unreal engine 5** · `viral-2026-12-16-06` · `curated-2026-12-16-06.png` · matching `viral-2026-12-16-06.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `curated-2026-12-16-07.html` — **subnautica 2 creative director contingency plan cerita early access 5 million copies gallegos** · `viral-2026-12-16-07` · `curated-2026-12-16-07.png` · matching `viral-2026-12-16-07.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `curated-2026-12-16-08.html` — **xbox labs rust pc app 60% faster 1.7 seconds memory 70% less xbox insiders preview** · `viral-2026-12-16-08` · `curated-2026-12-16-08.png` · matching `viral-2026-12-16-08.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.

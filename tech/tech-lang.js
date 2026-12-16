@@ -5,24 +5,24 @@
   var UI = {
     id: {
       navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
-      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools',
-      quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software',
+      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools', navGame: 'Game',
+      quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software · Game',
       leadKicker: 'Kurasi · AI · Dec 8, 2026', leadTitle: 'Google Nano Banana 3 bisa mencocokkan gaya kustom',
       leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
       leadBody: 'Ini kurasi laporan, bukan test independent. Artikel original memuat checklist konsistensi + hallucination + copyright + attribution + commercial use + source rights + private data.',
-      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>62 artikel original</strong> + verification + rollback',
-      curatedTitle: 'Update kurasi', curatedSubtitle: '25 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
+      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>92 artikel original</strong> + verification + rollback',
+      curatedTitle: 'Update kurasi', curatedSubtitle: '43 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
     },
     en: {
       navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
-      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools',
-      quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software',
+      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools', navGame: 'Game',
+      quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software · Game',
       leadKicker: 'Curated · AI · Dec 8, 2026', leadTitle: 'Google’s Nano Banana 3 can match a custom style',
       leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
       leadBody: 'This is a curated reading of reports, not an independent test. The original article lists practical checks for consistency, hallucination, copyright, attribution, commercial use, source rights, and private data.',
-      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>62 original articles</strong> + verification + rollback',
-      curatedTitle: 'Curated update', curatedSubtitle: '25 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
+      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>92 original articles</strong> + verification + rollback',
+      curatedTitle: 'Curated update', curatedSubtitle: '43 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Read', sourceChecked: 'Source checked', openQuickTools: 'Open Quick Tools'
     }
   };
@@ -100,6 +100,36 @@
       "/tech/original-2026-12-13-08.html": "Kenali build Windows Anda: winver dan halaman release health sebelum troubleshooting update",
       "/tech/original-2026-12-13-09.html": "Hapus data situs Chrome per kategori: cookies dan site data terpisah dari password",
       "/tech/original-2026-12-13-10.html": "Audit redirect chain dengan curl -IL: paketkan http, https, dan www menjadi satu URL akhir",
+      "/tech/original-2026-12-14-01.html": "Uji DNS-over-HTTPS dengan curl --doh-url: jalur resolver yang berbeda",
+      "/tech/original-2026-12-14-02.html": "git worktree: banyak folder kerja dari satu repo tanpa clone berulang",
+      "/tech/original-2026-12-14-03.html": "winget upgrade: lihat aplikasi usang lalu naikkan satu per satu atau sekaligus",
+      "/tech/original-2026-12-14-04.html": "ssh-add -l dan -L: lihat identitas yang dibawa ssh-agent tanpa membuka private key",
+      "/tech/original-2026-12-14-05.html": "rclone check sebelum sync: bandingkan sumber dan tujuan tanpa mengubah apa pun",
+      "/tech/original-2026-12-14-06.html": "Periksa security.txt situsmu: Contact dan Expires pada /.well-known/security.txt",
+      "/tech/original-2026-12-14-07.html": "mysqladmin ping dan status: bukti cepat server database menjawab dan bebannya",
+      "/tech/original-2026-12-14-08.html": "Systemctl --failed: daftar unit yang gagal sejak boot dalam satu perintah",
+      "/tech/original-2026-12-14-09.html": "Audit port mendengar dengan ss -tlnp: setiap soket harus bisa dijelaskan",
+      "/tech/original-2026-12-14-10.html": "Journalctl prioritas: saring log err ke atas agar error pertama tidak tenggelam",
+      "/tech/original-2026-12-15-01.html": "Timedatectl: periksa sinkronisasi jam NTP Linux sebelum menyalahkan log",
+      "/tech/original-2026-12-15-02.html": "Get-MpComputerStatus: cek status Windows Defender dari PowerShell",
+      "/tech/original-2026-12-15-03.html": "Git blame: melacak penulis terakhir tiap baris tanpa menuduh orang",
+      "/tech/original-2026-12-15-04.html": "Curl --resolve: uji satu IP asal langsung dengan hostname tetap utuh",
+      "/tech/original-2026-12-15-05.html": "Sha256sum -c: buktikan file unduhan utuh dengan checksum resminya",
+      "/tech/original-2026-12-15-06.html": "Robots.txt: periksa aturan crawl situsmu di root domain",
+      "/tech/original-2026-12-15-07.html": "PostgreSQL EXPLAIN: baca rencana query sebelum menyalahkan indeks",
+      "/tech/original-2026-12-15-08.html": "Ssh -G: lihat konfigurasi SSH efektif setelah aturan Host dan Match",
+      "/tech/original-2026-12-15-09.html": "Systemd-analyze security: skor eksposur hardening tiap unit layanan",
+      "/tech/original-2026-12-15-10.html": "Git log graph: membaca riwayat cabang dan merge dalam satu garis",
+      "/tech/original-2026-12-16-01.html": "powercfg /batteryreport: baca laporan baterai Windows sebelum vonis baterai rusak",
+      "/tech/original-2026-12-16-02.html": "ss -tanp: lihat koneksi TCP yang benar-benar established dan proses pemiliknya",
+      "/tech/original-2026-12-16-03.html": "Cek DNS over HTTPS dengan JSON API 1.1.1.1: bedakan jawaban resolver biasa dan terenkripsi",
+      "/tech/original-2026-12-16-04.html": "git stash: simpan pekerjaan setengah jalan, lalu apply atau pop dengan sadar",
+      "/tech/original-2026-12-16-05.html": "curl -I: baca header cache dan keamanan untuk bedakan masalah origin dari CDN",
+      "/tech/original-2026-12-16-06.html": "wevtutil: ekspor log Event Viewer Windows untuk dibaca di mesin lain saat troubleshooting",
+      "/tech/original-2026-12-16-07.html": "rsync --dry-run: pratinjau backup sebelum file apa pun benar-benar disalin",
+      "/tech/original-2026-12-16-08.html": "about:support di Firefox: foto kondisi browser sebelum refresh yang aman",
+      "/tech/original-2026-12-16-09.html": "fail2ban-client status: cek penjara ban SSH yang benar-benar aktif, bukan sekadar terinstal",
+      "/tech/original-2026-12-16-10.html": "sqlite3 .backup: salin database yang aman saat WAL masih aktif, bukan sekadar cp file",
       "/tech/curated-2026-12-11-01.html": "Stream preview-first: preview muncul lebih cepat, bandwidth perlu dihitung",
       "/tech/curated-2026-12-11-02.html": "Satu caption generated per video: 409 saat minta bahasa lain",
       "/tech/curated-2026-12-11-03.html": "Artifacts GA dan masuk Workers Free: kuota Git storage yang perlu dihitung",
@@ -116,6 +146,24 @@
       "/tech/curated-2026-12-13-03.html": "security.txt dan security scans kini bisa dikelola dengan Terraform di Security Center",
       "/tech/curated-2026-12-13-04.html": "Clairic kini lebih cepat dan membaca sampai 32 gambar atau halaman PDF per request",
       "/tech/curated-2026-12-13-05.html": "Patch GitLab 19.6.3, 19.5.10, dan 19.4.12: self-managed disarankan upgrade segera",
+      "/tech/curated-2026-12-14-01.html": "Cloudflare RUM kini bisa dimuat lewat Zaraz dengan persetujuan pengunjung",
+      "/tech/curated-2026-12-14-02.html": "Snapshot Container Cloudflare kini bisa di-list, diambil, dan dihapus lewat API",
+      "/tech/curated-2026-12-14-03.html": "Shell Container tanpa kunci SSH lewat cf containers ssh dan Wrangler",
+      "/tech/curated-2026-12-14-04.html": "Cloudflare CLI cf 1.0 GA: satu CLI untuk manusia dan coding agent dengan dry-run",
+      "/tech/curated-2026-12-14-05.html": "WAF Release 2026-12-09: deserialisasi ASP.NET naik ke Block, rule Atlassian digabung",
+      "/tech/curated-2026-12-15-01.html": "Portal MCP Cloudflare kini meneruskan Skills over MCP ke klien",
+      "/tech/curated-2026-12-15-02.html": "Watermark layar Browser Isolation masuk beta untuk melindungi data sensitif",
+      "/tech/curated-2026-12-15-03.html": "Browser Run kini merender WebGL hanya pada sesi lab Chrome 159",
+      "/tech/curated-2026-12-15-04.html": "Latency K2 Consume turun 19 persen pada p99 tanpa perubahan dari pengguna",
+      "/tech/curated-2026-12-15-05.html": "DeepSeek V4.1 Flash 1214 kini tersedia di Workers AI dengan alias otomatis",
+      "/tech/curated-2026-12-16-01.html": "Palworld 1.1: semua Tower Boss bisa direkrut jadi companion lewat misi samping",
+      "/tech/curated-2026-12-16-02.html": "Spyro: A Realm Beyond dibuat dua tahun tanpa AI generatif menurut Toys for Bob",
+      "/tech/curated-2026-12-16-03.html": "Lady Gaga berperan sebagai Aurelia Vanderoff di The Witcher 4",
+      "/tech/curated-2026-12-16-04.html": "s&box, penerus Garry's Mod, gratis dimainkan lebih awal dari rencana",
+      "/tech/curated-2026-12-16-05.html": "Steam Replay kembali: ringkasan jam main setahun termasuk game idle dan incremental",
+      "/tech/curated-2026-12-16-06.html": "1047 Games bongkar kegagalan Splitgate 2: matchmaking kembali dan pelajaran tech debt",
+      "/tech/curated-2026-12-16-07.html": "Kreatif Subnautica 2 siapkan rencana cerita A B C bila early access gagal enam bulan",
+      "/tech/curated-2026-12-16-08.html": "Xbox Labs tulis ulang aplikasi PC di Rust, klaim muat 60 persen lebih cepat dan memori 70 persen lebih hemat",
     },
     en: {
       '/tech/wifi-tidak-konek.html': 'How to fix Wi-Fi not connecting + ping, IP & DNS tests',
@@ -189,6 +237,36 @@
       "/tech/original-2026-12-13-08.html": "Know your Windows build: winver and the release-health page before update troubleshooting",
       "/tech/original-2026-12-13-09.html": "Clear Chrome site data by category: cookies and site data are separate from passwords",
       "/tech/original-2026-12-13-10.html": "Audit redirect chains with curl -IL: http, https, and www into one final URL",
+      "/tech/original-2026-12-14-01.html": "Test DNS-over-HTTPS with curl --doh-url: a different resolver path",
+      "/tech/original-2026-12-14-02.html": "git worktrees: several working folders from one repository without repeated clones",
+      "/tech/original-2026-12-14-03.html": "winget upgrade: list outdated apps, then upgrade selectively or all at once",
+      "/tech/original-2026-12-14-04.html": "ssh-add -l and -L: inspect ssh-agent identities without exposing private keys",
+      "/tech/original-2026-12-14-05.html": "rclone check before syncing: compare source and destination without changing anything",
+      "/tech/original-2026-12-14-06.html": "Check your site's security.txt: Contact and Expires at /.well-known/security.txt",
+      "/tech/original-2026-12-14-07.html": "mysqladmin ping and status: quick proof the database server answers and its load",
+      "/tech/original-2026-12-14-08.html": "systemctl --failed: one command listing units that failed since boot",
+      "/tech/original-2026-12-14-09.html": "Audit listening ports with ss -tlnp: every socket should be explainable",
+      "/tech/original-2026-12-14-10.html": "journalctl priorities: filter to err and above so the first error does not drown",
+      "/tech/original-2026-12-15-01.html": "timedatectl: check Linux NTP clock synchronization before blaming the logs",
+      "/tech/original-2026-12-15-02.html": "Get-MpComputerStatus: check Windows Defender status from PowerShell",
+      "/tech/original-2026-12-15-03.html": "git blame: trace the last author of every line without blaming people",
+      "/tech/original-2026-12-15-04.html": "curl --resolve: test one origin IP directly while keeping the hostname intact",
+      "/tech/original-2026-12-15-05.html": "sha256sum -c: prove a downloaded file is intact with its official checksum",
+      "/tech/original-2026-12-15-06.html": "robots.txt: check your site's crawl rules at the domain root",
+      "/tech/original-2026-12-15-07.html": "PostgreSQL EXPLAIN: read the query plan before blaming indexes",
+      "/tech/original-2026-12-15-08.html": "ssh -G: print the effective SSH configuration after Host and Match evaluation",
+      "/tech/original-2026-12-15-09.html": "systemd-analyze security: per-unit hardening exposure scores from systemd",
+      "/tech/original-2026-12-15-10.html": "git log --graph: reading branch and merge history at a glance",
+      "/tech/original-2026-12-16-01.html": "powercfg /batteryreport: read the Windows battery report before declaring the battery dead",
+      "/tech/original-2026-12-16-02.html": "ss -tanp: see actually established TCP connections and their owning processes",
+      "/tech/original-2026-12-16-03.html": "Check DNS over HTTPS with the 1.1.1.1 JSON API: compare plain and encrypted resolver answers",
+      "/tech/original-2026-12-16-04.html": "git stash: park half-finished work, then apply or pop deliberately",
+      "/tech/original-2026-12-16-05.html": "curl -I: read cache and security headers to separate origin problems from CDN ones",
+      "/tech/original-2026-12-16-06.html": "wevtutil: export the Windows Event Viewer log to read on another machine",
+      "/tech/original-2026-12-16-07.html": "rsync --dry-run: preview a backup before a single file is copied",
+      "/tech/original-2026-12-16-08.html": "about:support in Firefox: snapshot your browser state before a safe refresh",
+      "/tech/original-2026-12-16-09.html": "fail2ban-client status: check which SSH ban jails are actually running",
+      "/tech/original-2026-12-16-10.html": "sqlite3 .backup: safely copy a database while WAL is active, not just cp the file",
       "/tech/curated-2026-12-11-01.html": "Stream preview-first: preview muncul lebih cepat, bandwidth perlu dihitung",
       "/tech/curated-2026-12-11-02.html": "Satu caption generated per video: 409 saat minta bahasa lain",
       "/tech/curated-2026-12-11-03.html": "Artifacts GA dan masuk Workers Free: kuota Git storage yang perlu dihitung",
@@ -205,6 +283,24 @@
       "/tech/curated-2026-12-13-03.html": "security.txt and security scans can now be managed with Terraform in Security Center",
       "/tech/curated-2026-12-13-04.html": "Clairic is now faster and reads up to 32 images or PDF pages per request",
       "/tech/curated-2026-12-13-05.html": "GitLab patches 19.6.3, 19.5.10, and 19.4.12: self-managed instances should upgrade promptly",
+      "/tech/curated-2026-12-14-01.html": "Cloudflare RUM can now load through Zaraz with visitor consent",
+      "/tech/curated-2026-12-14-02.html": "Cloudflare Container snapshots can now be listed, fetched, and deleted via API",
+      "/tech/curated-2026-12-14-03.html": "Container shells without SSH keys via cf containers ssh and Wrangler",
+      "/tech/curated-2026-12-14-04.html": "Cloudflare CLI cf 1.0 GA: one CLI for humans and coding agents with dry-run",
+      "/tech/curated-2026-12-14-05.html": "WAF Release 2026-12-09: ASP.NET deserialization promoted to Block, Atlassian rule merged",
+      "/tech/curated-2026-12-15-01.html": "Cloudflare MCP server portals now pass through Skills over MCP",
+      "/tech/curated-2026-12-15-02.html": "Browser Isolation screen watermarking enters beta to protect sensitive data",
+      "/tech/curated-2026-12-15-03.html": "Browser Run now renders WebGL in lab sessions on Chrome 159",
+      "/tech/curated-2026-12-15-04.html": "K2 Consume latency drops 19% at p99 with nothing for users to change",
+      "/tech/curated-2026-12-15-05.html": "DeepSeek V4.1 Flash 1214 is now available on Workers AI with automatic aliasing",
+      "/tech/curated-2026-12-16-01.html": "Palworld 1.1: every Tower Boss can be recruited as a companion through side missions",
+      "/tech/curated-2026-12-16-02.html": "Spyro: A Realm Beyond was made in two years without generative AI, Toys for Bob says",
+      "/tech/curated-2026-12-16-03.html": "Lady Gaga plays Aurelia Vanderoff in The Witcher 4",
+      "/tech/curated-2026-12-16-04.html": "s&box, the Garrys Mod successor, goes free-to-play earlier than planned",
+      "/tech/curated-2026-12-16-05.html": "Steam Replay returns: your year of playtime including idle and incremental games",
+      "/tech/curated-2026-12-16-06.html": "1047 Games lays out what went wrong with Splitgate 2: matchmaking returns and tech-debt lessons",
+      "/tech/curated-2026-12-16-07.html": "Subnautica 2 creative director kept A, B, C story contingency plans if early access failed",
+      "/tech/curated-2026-12-16-08.html": "Xbox Labs rewrote the PC app in Rust, claiming 60 percent faster loads and 70 percent less memory",
     }
   };
 
@@ -296,6 +392,20 @@
     if (article) { var path=window.location.pathname; if (titles[path]) { var ah=article.querySelector('h1'); if(ah) ah.textContent=titles[path]; } }
   }
 
+  function ensureGameNav() {
+    var tag = document.querySelector('.tagline');
+    if (tag && tag.textContent.indexOf('Game') === -1) tag.textContent = tag.textContent.trim() + ' · Game';
+    var nav = document.querySelector('.news-nav .wrap');
+    if (!nav || nav.querySelector('a[href="/tech/#games"]')) return;
+    var toolsLink = nav.querySelector('a[data-i18n="navTools"]') || nav.querySelector('a[href="https://gamersonline.web.id/"]');
+    var a = document.createElement('a');
+    a.href = '/tech/#games';
+    a.setAttribute('data-i18n', 'navGame');
+    a.textContent = 'Game';
+    if (toolsLink) nav.insertBefore(a, toolsLink); else nav.appendChild(a);
+  }
+
+  ensureGameNav();
   var current=readLang(); applyTechLang(current);
   var idButton=document.getElementById('langId'); var enButton=document.getElementById('langEn');
   if (idButton) idButton.addEventListener('click',function(){ applyTechLang('id'); });
