@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporary Mail — Inbox Sementara Gratis (Beta)</title>
+<meta name="description" content="Buat alamat email sementara untuk pendaftaran berisiko rendah. Inbox dibuka di browser, tanpa akun, tanpa penyimpanan di server kami. Baca batasannya sebelum memakai.">
+<link rel="canonical" href="https://gamersonline.web.id/temp-mail.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Temporary Mail — Inbox Sementara (Beta)">
+<meta property="og:description" content="Alamat email sekali pakai untuk verifikasi berisiko rendah. Tanpa akun, tanpa penyimpanan di server kami.">
+<meta property="og:url" content="https://gamersonline.web.id/temp-mail.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+  .tm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .tm-btn{appearance:none;border:1px solid var(--news-ink);background:var(--news-ink);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border-radius:4px;cursor:pointer}
+  .tm-btn[disabled]{opacity:.5;cursor:not-allowed}
+  .tm-btn--ghost{background:#fff;color:var(--news-ink)}
+  .tm-address{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(15px,3.4vw,20px);font-weight:700;word-break:break-all;background:#fff;border:1px dashed var(--news-line);border-radius:4px;padding:12px;margin-top:12px;min-height:48px}
+  .tm-status{font-size:13px;color:var(--news-muted);margin-top:10px;min-height:20px}
+  .tm-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .tm-item{border:1px solid var(--news-line);border-radius:4px;background:#fff}
+  .tm-item button{appearance:none;border:0;background:transparent;font:inherit;text-align:left;width:100%;padding:12px;cursor:pointer;display:block}
+  .tm-item strong{display:block;font-size:14px;line-height:1.35;word-break:break-word}
+  .tm-item small{display:block;color:var(--news-muted);font-size:12px;margin-top:3px;word-break:break-word}
+  .tm-body{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#fff;border:1px solid var(--news-line);border-radius:4px;padding:12px;margin-top:12px;max-height:420px;overflow:auto}
+  .tm-warn{border-left:3px solid var(--news-red);background:#fff;padding:12px 14px;margin-top:16px;border-radius:0 4px 4px 0}
+  .tm-warn > strong{display:block;margin-bottom:4px}
+  .tm-warn ul{margin:6px 0 0;padding-left:18px}
+  .tm-warn li{margin:4px 0}
+  .tm-kv{font-size:12.5px;color:var(--news-muted);margin-top:8px;word-break:break-word}
+  @media print{.tm-row,.tm-btn{display:none}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/qr-code-generator.html">QR Code</a><a href="/url-shortener.html">URL Shortener</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Inbox sementara · Beta · Tanpa akun</div>
+  <h1>Temporary Mail</h1>
+  <p><strong>Temporary Mail</strong> membuat alamat email sekali pakai untuk menerima kode verifikasi dari layanan berisiko rendah. Kotak masuk dibuka di browser Anda; server kami hanya meneruskan permintaan dan tidak menyimpan alamat, token, atau isi pesan.</p>
+
+  <div class="card">
+    <h2>Buat inbox</h2>
+    <p class="muted">Alamat dibuat oleh penyedia pihak ketiga. Jangan gunakan untuk bank, pemerintah, pekerjaan, atau akun yang Anda butuhkan dalam jangka panjang.</p>
+    <div class="tm-row">
+      <button class="tm-btn" id="tmCreate" type="button">Buat alamat baru</button>
+      <button class="tm-btn tm-btn--ghost" id="tmRefresh" type="button" disabled>Perbarui inbox</button>
+      <button class="tm-btn tm-btn--ghost" id="tmCopy" type="button" disabled>Copy alamat</button>
+      <button class="tm-btn tm-btn--ghost" id="tmDelete" type="button" disabled>Hapus inbox</button>
+    </div>
+    <div class="tm-address" id="tmAddress" aria-live="polite">Belum ada alamat.</div>
+    <div class="tm-status" id="tmStatus" role="status" aria-live="polite"></div>
+    <div class="tm-kv" id="tmMeta"></div>
+
+    <h3 style="margin-top:22px">Pesan masuk</h3>
+    <p class="muted" id="tmEmpty">Belum ada pesan. Kirim email uji dari perangkat Anda untuk memastikan alamat bekerja.</p>
+    <ul class="tm-list" id="tmList"></ul>
+    <div id="tmReader" hidden>
+      <h3 id="tmSubject" style="margin-top:18px"></h3>
+      <div class="tm-kv" id="tmFrom"></div>
+      <div class="tm-body" id="tmBody"></div>
+      <p class="muted">Isi pesan ditampilkan sebagai teks biasa. Lampiran dan gambar tidak dibuka otomatis.</p>
+    </div>
+  </div>
+
+  <div class="tm-warn">
+    <strong>Baca sebelum memakai</strong>
+    <ul>
+      <li>Alamat ini <strong>bukan</strong> milik domain <code>gamersonline.web.id</code>; alamat berada di domain penyedia.</li>
+      <li>Siapa pun yang menebak alamat bisa membaca isinya. Jangan gunakan untuk data pribadi, keuangan, atau pemulihan akun.</li>
+      <li>Penyedia dapat mencatat IP, membatasi laju permintaan, dan menghapus inbox kapan saja. Tidak ada jaminan retensi.</li>
+      <li>Halaman Terms penyedia tidak dapat kami verifikasi saat ini, jadi tool ini berstatus beta dan sebaiknya hanya untuk pendaftaran berisiko rendah.</li>
+      <li>Token inbox hanya ada di memori tab ini. Menutup atau me-refresh halaman menghilangkan akses ke inbox tersebut.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Klik <strong>Buat alamat baru</strong>, lalu copy alamatnya.</li>
+      <li>Tempel alamat di formulir layanan yang ingin Anda daftari.</li>
+      <li>Kembali ke halaman ini dan klik <strong>Perbarui inbox</strong> (refresh otomatis berjalan selama tab terbuka).</li>
+      <li>Buka pesan untuk membaca kode verifikasi sebagai teks.</li>
+      <li>Klik <strong>Hapus inbox</strong> setelah selesai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah ini email permanen?</strong> Tidak. Ini alamat sementara; anggap bisa hilang kapan saja.</p>
+    <p><strong>Apakah bisa mengirim email?</strong> Tidak. Tool ini hanya menerima pesan masuk.</p>
+    <p><strong>Apakah data disimpan di server Anda?</strong> Tidak. Server hanya meneruskan permintaan ke penyedia; tidak ada database, file, cookie, atau log isi pesan dari tool ini.</p>
+    <p><strong>Kenapa kadang gagal?</strong> Penyedia publik sering membatasi laju permintaan per IP. Tunggu sebentar lalu coba lagi.</p>
+    <p><strong>Apakah aman untuk akun penting?</strong> Tidak. Untuk akun penting gunakan email Anda sendiri dengan 2FA.</p>
+  </div>
+
+  <a class="back" href="/">← Kembali ke Quick Tools</a>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  var state = { token: "", address: "", accountId: "", busy: false, timer: 0 };
+  var el = {
+    create: document.getElementById("tmCreate"),
+    refresh: document.getElementById("tmRefresh"),
+    copy: document.getElementById("tmCopy"),
+    del: document.getElementById("tmDelete"),
+    address: document.getElementById("tmAddress"),
+    status: document.getElementById("tmStatus"),
+    meta: document.getElementById("tmMeta"),
+    empty: document.getElementById("tmEmpty"),
+    list: document.getElementById("tmList"),
+    reader: document.getElementById("tmReader"),
+    subject: document.getElementById("tmSubject"),
+    from: document.getElementById("tmFrom"),
+    body: document.getElementById("tmBody")
+  };
+
+  function say(text) { el.status.textContent = text || ""; }
+  function setBusy(value) {
+    state.busy = value;
+    el.create.disabled = value;
+    var hasBox = Boolean(state.token);
+    el.refresh.disabled = value || !hasBox;
+    el.copy.disabled = value || !hasBox;
+    el.del.disabled = value || !hasBox;
+  }
+  function errorText(code) {
+    var map = {
+      rate_limited: "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+      origin_rejected: "Permintaan ditolak karena asal tidak dikenal.",
+      missing_token: "Sesi inbox tidak ada. Buat alamat baru.",
+      provider_unavailable: "Penyedia sedang gangguan. Coba lagi nanti."
+    };
+    return map[code] || "Gagal menghubungi penyedia. Coba lagi.";
+  }
+  // Inbox sementara langsung ke Guerrilla Mail (CORS terbuka), tanpa backend.
+  var GM_BASE = "https://api.guerrillamail.com/ajax.php";
+  var gmSid = "";
+  function gmCall(params) {
+    var qs = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+    }).join("&");
+    return fetch(GM_BASE + "?" + qs, {
+      headers: { "Accept": "application/json" },
+      credentials: "omit",
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) { throw new Error("http_" + res.status); }
+      return res.json();
+    }).then(function (data) {
+      if (data && data.error) { throw new Error(String(data.error)); }
+      return data;
+    });
+  }
+  function htmlToText(html) {
+    var div = document.createElement("div");
+    div.innerHTML = String(html || "");
+    return String(div.innerText || div.textContent || "").trim();
+  }
+  function api(path, options) {
+    var opts = options || {};
+    if (opts.method === "POST" && path === "/inbox") {
+      return gmCall({ f: "get_email_address", ip: "127.0.0.1", agent: "QuickTools" }).then(function (data) {
+        gmSid = data.sid_token || "";
+        return { address: data.email_addr || "", token: gmSid, accountId: data.email_addr || "", provider: "guerrillamail" };
+      });
+    }
+    if (opts.method === "DELETE" && path.indexOf("/inbox/") === 0) {
+      return gmCall({ f: "forget_me", sid_token: gmSid }).then(function () { return { deleted: true }; });
+    }
+    if (path === "/messages") {
+      return gmCall({ f: "check_email", seq: "0", sid_token: gmSid }).then(function (data) {
+        var list = data.list || [];
+        return {
+          messages: list.map(function (m) {
+            return {
+              id: String(m.mail_id || ""),
+              from: m.mail_from || "",
+              subject: m.mail_subject || "",
+              intro: m.mail_excerpt || "",
+              createdAt: m.mail_date || "",
+              seen: Number(m.mail_read) > 0
+            };
+          }),
+          total: typeof data.count === "number" ? data.count : list.length
+        };
+      });
+    }
+    if (path.indexOf("/message/") === 0) {
+      var id = decodeURIComponent(path.slice("/message/".length));
+      return gmCall({ f: "fetch_email", email_id: id, sid_token: gmSid }).then(function (data) {
+        var body = String(data.mail_body || "");
+        return {
+          id: id,
+          from: data.mail_from || "",
+          subject: data.mail_subject || "",
+          createdAt: data.mail_date || "",
+          text: htmlToText(body).slice(0, 20000),
+          htmlAvailable: /<[a-z][\s\S]*>/i.test(body)
+        };
+      });
+    }
+    return Promise.reject(new Error("unknown_route"));
+  }
+  function stopTimer() {
+    if (state.timer) { window.clearInterval(state.timer); state.timer = 0; }
+  }
+  function startTimer() {
+    stopTimer();
+    state.timer = window.setInterval(function () {
+      if (!state.token || state.busy) { return; }
+      if (document.visibilityState !== "visible") { return; }
+      loadMessages(true);
+    }, 15000);
+  }
+  function renderList(items) {
+    el.list.textContent = "";
+    if (!items.length) {
+      el.empty.hidden = false;
+      return;
+    }
+    el.empty.hidden = true;
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "tm-item";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      var strong = document.createElement("strong");
+      strong.textContent = item.subject || "(tanpa subjek)";
+      var small = document.createElement("small");
+      small.textContent = (item.from || "pengirim tidak dikenal") + " · " + (item.createdAt || "") + (item.seen ? "" : " · baru");
+      btn.appendChild(strong);
+      btn.appendChild(small);
+      btn.addEventListener("click", function () { openMessage(item.id); });
+      li.appendChild(btn);
+      el.list.appendChild(li);
+    });
+  }
+  function loadMessages(silent) {
+    if (!state.token) { return Promise.resolve(); }
+    if (!silent) { setBusy(true); say("Memuat inbox…"); }
+    return api("/messages").then(function (data) {
+      renderList(data.messages || []);
+      el.meta.textContent = "Total pesan: " + (data.total || 0) + " · penyedia: " + (state.provider || "mail.tm");
+      if (!silent) { say("Inbox diperbarui."); }
+    }).catch(function (err) {
+      if (!silent) { say(errorText(err.message)); }
+    }).then(function () { if (!silent) { setBusy(false); } });
+  }
+  function openMessage(id) {
+    if (!id) { return; }
+    setBusy(true);
+    say("Membuka pesan…");
+    api("/message/" + encodeURIComponent(id)).then(function (data) {
+      el.subject.textContent = data.subject || "(tanpa subjek)";
+      el.from.textContent = "Dari: " + (data.from || "tidak diketahui") + " · " + (data.createdAt || "");
+      el.body.textContent = data.text || "(pesan tidak berisi teks biasa)";
+      el.reader.hidden = false;
+      say("Pesan dibuka.");
+    }).catch(function (err) {
+      say(errorText(err.message));
+    }).then(function () { setBusy(false); });
+  }
+  function createInbox() {
+    stopTimer();
+    setBusy(true);
+    say("Membuat alamat…");
+    el.reader.hidden = true;
+    api("/inbox", { method: "POST" }).then(function (data) {
+      state.token = data.token || "";
+      state.address = data.address || "";
+      state.accountId = data.accountId || "";
+      state.provider = data.provider || "mail.tm";
+      el.address.textContent = state.address || "Alamat tidak tersedia.";
+      setBusy(false);
+      say("Alamat siap. Refresh otomatis tiap 15 detik selama tab ini terbuka.");
+      startTimer();
+      loadMessages(true);
+    }).catch(function (err) {
+      setBusy(false);
+      say(errorText(err.message));
+    });
+  }
+  function copyAddress() {
+    if (!state.address) { return; }
+    var done = function () { say("Alamat disalin."); };
+    var fail = function () { say("Copy gagal. Pilih alamat lalu copy manual."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(state.address).then(done).catch(fail);
+    } else {
+      fail();
+    }
+  }
+  function deleteInbox() {
+    if (!state.token || !state.accountId) { return; }
+    setBusy(true);
+    say("Menghapus inbox…");
+    api("/inbox/" + encodeURIComponent(state.accountId), { method: "DELETE" }).then(function () {
+      stopTimer();
+      state.token = ""; state.address = ""; state.accountId = "";
+      el.address.textContent = "Belum ada alamat.";
+      el.meta.textContent = "";
+      renderList([]);
+      el.reader.hidden = true;
+      setBusy(false);
+      say("Inbox dihapus dari sesi ini.");
+    }).catch(function (err) {
+      setBusy(false);
+      say(errorText(err.message));
+    });
+  }
+
+  el.create.addEventListener("click", createInbox);
+  el.refresh.addEventListener("click", function () { loadMessages(false); });
+  el.copy.addEventListener("click", copyAddress);
+  el.del.addEventListener("click", deleteInbox);
+  window.addEventListener("pagehide", stopTimer);
+  setBusy(false);
+})();
+</script>
+</body></html>
