@@ -1,0 +1,49 @@
+name: Move comments above share
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reorder comments section
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          changed = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8', errors='surrogateescape')
+              o = t
+              m = re.search(r'<section id="comments"[^>]*>.*?</section>', t, re.S)
+              share = t.find('<section id="share"')
+              if m and share != -1 and m.start() > share:
+                  t = t[:m.start()] + t[m.end():]
+                  share = t.find('<section id="share"')
+                  t = t[:share] + '<section id="comments"></section>\n' + t[share:]
+              if t != o:
+                  p.write_text(t, encoding='utf-8', errors='surrogateescape')
+                  changed += 1
+          print('changed', changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "gamersonline-cleanup"
+          git config user.email "gamersonline-cleanup@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Move comments above share section"
+            git push
+          fi
