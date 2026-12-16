@@ -1,0 +1,64 @@
+name: Switch tech comments to giscus
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  giscus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install giscus loader
+        run: |
+          if grep -q "giscus.app/client.js" tech/tech-comments.js 2>/dev/null; then
+            echo "already installed"
+            exit 0
+          fi
+          cat > tech/tech-comments.js <<'JS'
+          /* Giscus comments loader - replaces the old /api/comments backend. */
+          (function () {
+            'use strict';
+            var section = document.getElementById('comments');
+            if (!section) return;
+            section.innerHTML = '';
+            var heading = document.createElement('h2');
+            heading.textContent = 'Komentar';
+            section.appendChild(heading);
+            var host = document.createElement('div');
+            host.className = 'giscus';
+            section.appendChild(host);
+            var script = document.createElement('script');
+            script.src = 'https://giscus.app/client.js';
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.setAttribute('data-repo', 'gamersonlinewebid/gamersonlinewebid.github.io');
+            script.setAttribute('data-repo-id', 'R_kgDOWR_piQ');
+            script.setAttribute('data-category', 'General');
+            script.setAttribute('data-category-id', 'DIC_kwDOWR_pic4DNo1o');
+            script.setAttribute('data-mapping', 'pathname');
+            script.setAttribute('data-strict', '0');
+            script.setAttribute('data-reactions-enabled', '1');
+            script.setAttribute('data-emit-metadata', '0');
+            script.setAttribute('data-input-position', 'bottom');
+            script.setAttribute('data-theme', 'preferred_color_scheme');
+            script.setAttribute('data-lang', 'id');
+            script.setAttribute('data-loading', 'lazy');
+            host.appendChild(script);
+          })();
+          JS
+      - name: Commit
+        run: |
+          git config user.name "gamersonline-cleanup"
+          git config user.email "gamersonline-cleanup@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Switch tech comments to giscus"
+            git push
+          fi
