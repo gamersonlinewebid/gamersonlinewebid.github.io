@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanizer Teks Online Gratis — Bikin Tulisan AI Terasa Lebih Alami</title>
+<meta name="description" content="Ubah teks kaku hasil AI jadi lebih natural: hapus frasa klise, variasi pembuka kalimat, pecah kalimat panjang. Gratis di browser, tanpa upload.">
+<meta name="keyword" content="humanizer teks, humanize ai text, parafrase teks ai, bikin teks ai natural, humanizer indonesia">
+<meta name="keywords" content="humanizer teks, humanize ai text, parafrase teks ai, bikin teks ai natural, humanizer indonesia">
+<link rel="canonical" href="https://gamersonline.web.id/humanizer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Humanizer Teks Online Gratis — Bikin Tulisan AI Terasa Lebih Alami">
+<meta property="og:description" content="Ubah teks kaku hasil AI jadi lebih natural: hapus frasa klise, variasi pembuka kalimat, pecah kalimat panjang. Gratis di browser, tanpa upload.">
+<meta property="og:url" content="https://gamersonline.web.id/humanizer.html">
+<meta name="theme-color" content="#0a0b0e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+textarea,select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.muted{color:#5f5b54;font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/ai-text-checker.html">AI Checker</a><a href="/text-summarizer.html">Summarizer</a><a href="/tech/">Tech Desk</a></nav>
+  <div class="eyebrow">Teks · Di browser · Gratis</div>
+  <h1>Humanizer Teks Online Gratis</h1>
+  <p>Membuat teks terasa lebih <strong>alami dan tidak kaku</strong>: menghapus frasa klise khas AI, memvariasikan pembuka kalimat, memecah kalimat yang terlalu panjang, dan merapikan spasi. Semua di browser, tanpa upload.</p>
+
+  <div class="card">
+    <h2>Bikin teks lebih natural</h2>
+    <label for="hzInput">Tempel teks</label>
+    <textarea id="hzInput" rows="10" placeholder="Tempel teks hasil AI atau tulisan kaku di sini…"></textarea>
+    <div class="row2">
+      <div>
+        <label for="hzStyle">Gaya</label>
+        <select id="hzStyle">
+          <option value="natural" selected>Natural</option>
+          <option value="formal">Formal</option>
+          <option value="santai">Santai</option>
+        </select>
+      </div>
+      <div>
+        <label for="hzStrength">Seberapa agresif</label>
+        <select id="hzStrength">
+          <option value="1">Ringan</option>
+          <option value="2" selected>Sedang</option>
+          <option value="3">Kuat</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="button" id="hzRun">Manusiakan Teks</button>
+    <button type="button" class="button" id="hzCopy" style="background:#111">Salin Hasil</button>
+    <p class="status" id="hzStatus" role="status" aria-live="polite"></p>
+    <div class="result" id="hzResult" hidden></div>
+    <p class="muted">Versi sekarang memakai aturan lokal (penggantian frasa, variasi kalimat, pemecahan kalimat panjang). Versi parafrase penuh dengan model bahasa akan aktif otomatis setelah backend tersedia - halaman ini sudah menyiapkan jalurnya.</p>
+  </div>
+
+<script>
+// Diisi nanti saat backend LLM tersedia, contoh: 'https://api.gamersonline.web.id/api/humanize'
+var HUMANIZER_API = 'https://quick-tools-api.imvtd7d59.workers.dev/api/humanize';
+var inputEl = document.getElementById('hzInput');
+var statusEl = document.getElementById('hzStatus');
+var resultEl = document.getElementById('hzResult');
+
+function say(msg) { statusEl.textContent = msg || ''; }
+
+var CLICHES = [
+  [/\bselain itu\b/gi, ['di samping itu', 'lagi pula', 'tak hanya itu']],
+  [/\bpenting untuk dicatat\b/gi, ['perlu diingat', 'catat juga', 'jangan lewatkan']],
+  [/\boleh karena itu\b/gi, ['karena itu', 'makanya', 'jadi']],
+  [/\bdengan demikian\b/gi, ['jadi', 'alhasil']],
+  [/\bsangat penting\b/gi, ['krusial', 'penting banget', 'kunci']],
+  [/\bdalam dunia yang serba cepat\b/gi, ['di zaman sekarang', 'saat ini']],
+  [/\bmari kita telusuri\b/gi, ['kita lihat', 'ayo cek']],
+  [/\bpada akhirnya\b/gi, ['ujungnya', 'akhirnya']],
+  [/\bsecara keseluruhan\b/gi, ['keseluruhan', 'umumnya']],
+  [/\bsebagai model bahasa\b/gi, ['']],
+  [/\btidak hanya\b/gi, ['bukan cuma']],
+  [/\bmerupakan\b/gi, ['adalah', 'jadi']],
+  [/\bsangat\b/gi, ['amat', 'banget', 'benar-benar']],
+  [/\bberbagai macam\b/gi, ['bermacam', 'banyak']],
+  [/\bdi mana\b/gi, ['tempat', 'saat']]
+];
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function humanizeText(text, style, strength) {
+  var out = text.replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ').trim();
+  CLICHES.forEach(function (pair) {
+    out = out.replace(pair[0], function () { return pick(pair[1]); });
+  });
+  if (style === 'formal') {
+    out = out.replace(/\bbanget\b/gi, 'sekali').replace(/\bkita lihat\b/gi, 'mari kita tinjau');
+  } else if (style === 'santai') {
+    out = out.replace(/\bnamun\b/gi, 'tapi').replace(/\bkarena itu\b/gi, 'makanya');
+  }
+  // Pecah kalimat yang terlalu panjang.
+  if (strength >= 2) {
+    out = out.split(/(?<=[.!?])\s+/).map(function (sentence) {
+      var words = sentence.split(/\s+/).length;
+      if (words > 34) {
+        return sentence.replace(/,\s*(dan|yang|karena|tetapi|tapi)\s+/i, function (m, conj) {
+          return '. ' + (conj.toLowerCase() === 'dan' ? 'Di samping itu, ' : '');
+        }).replace(/\.\s*$/, '.');
+      }
+      return sentence;
+    }).join(' ');
+  }
+  // Variasi pembuka kalimat berulang.
+  if (strength >= 2) {
+    var sentences = out.split(/(?<=[.!?])\s+/);
+    var lastStarter = '';
+    var alternatives = ['Kemudian, ', 'Lalu, ', 'Di sisi lain, ', 'Menariknya, ', 'Setelah itu, '];
+    sentences = sentences.map(function (s) {
+      var starter = (s.split(/\s+/)[0] || '').toLowerCase();
+      if (starter && starter === lastStarter) {
+        s = pick(alternatives) + s.charAt(0).toLowerCase() + s.slice(1);
+      }
+      lastStarter = (s.split(/\s+/)[0] || '').toLowerCase();
+      return s;
+    });
+    out = sentences.join(' ');
+  }
+  if (strength >= 3) {
+    out = out.replace(/\b(dan)\s+(dan)\b/gi, '$1').replace(/\s{2,}/g, ' ');
+  }
+  return out.trim();
+}
+
+document.getElementById('hzRun').addEventListener('click', function () {
+  var text = inputEl.value || '';
+  if (text.trim().length < 30) { say('Teks terlalu pendek - minimal 30 karakter.'); return; }
+  var style = document.getElementById('hzStyle').value;
+  var strength = Number(document.getElementById('hzStrength').value) || 2;
+  var runBtn = document.getElementById('hzRun');
+  runBtn.disabled = true;
+  say(HUMANIZER_API ? 'Memproses dengan model bahasa…' : 'Memproses dengan aturan lokal…');
+  var local = function () {
+    var result = humanizeText(text, style, strength);
+    resultEl.textContent = result;
+    resultEl.hidden = false;
+    runBtn.disabled = false;
+    say('Selesai. ' + result.length + ' karakter.');
+  };
+  if (HUMANIZER_API) {
+    fetch(HUMANIZER_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, style: style, strength: strength }) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.text) { resultEl.textContent = data.text; resultEl.hidden = false; say('Selesai (model bahasa).'); }
+        else local();
+      })
+      .catch(local)
+      .then(function () { runBtn.disabled = false; });
+  } else {
+    local();
+  }
+});
+
+document.getElementById('hzCopy').addEventListener('click', function () {
+  if (!resultEl.hidden && navigator.clipboard) {
+    navigator.clipboard.writeText(resultEl.innerText).then(function () { say('Hasil disalin.'); }).catch(function () { say('Copy gagal, pilih manual.'); });
+  }
+});
+</script>
+</main></body>
+</html>
