@@ -253,6 +253,15 @@
   .tile-icon--subs  { background: linear-gradient(135deg, #a5b4fc, #4f46e5); }
   .tile-icon--json  { background: linear-gradient(135deg, #94a3b8, #475569); }
   .tile-icon--reel  { background: linear-gradient(135deg, #38bdf8, #9333ea); }
+  .tile-icon--pasfoto  { background: linear-gradient(135deg, #f472b6, #2563eb); }
+  .tile-icon--tts  { background: linear-gradient(135deg, #34d399, #0891b2); }
+  .tile-icon--gempa  { background: linear-gradient(135deg, #fb923c, #dc2626); }
+  .tile-icon--qrscan  { background: linear-gradient(135deg, #38bdf8, #0369a1); }
+  .tile-icon--screenrec  { background: linear-gradient(135deg, #f472b6, #be185d); }
+  .tile-icon--darurat  { background: linear-gradient(135deg, #f87171, #991b1b); }
+  .tile-icon--invoice  { background: linear-gradient(135deg, #f59e0b, #dc2626); }
+  .tile-icon--speed  { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+  .tile-icon--breach  { background: linear-gradient(135deg, #f87171, #7f1d1d); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -596,6 +605,7 @@
     ]
   }
   </script>
+<link rel="alternate" type="application/rss+xml" title="Gamersonline Technology Desk" href="/feed.xml">
 </head>
 <body>
 <div class="wallpaper" aria-hidden="true"></div>
@@ -971,6 +981,159 @@
           </svg>
         </span>
       </a>
+
+      <a class="tile tile--link" id="pasFotoTile" href="/pas-foto.html">
+        <span class="tile-icon tile-icon--pasfoto" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.2"/><path d="M8.5 7l1.2-2.4h4.6L15.5 7"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tPasFoto">Pas Foto Resmi</strong>
+          <small data-i18n="dPasFoto">Ukuran 2x3, 3x4, 4x6 dan lembar cetak A4</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="ttsTile" href="/text-to-speech.html">
+        <span class="tile-icon tile-icon--tts" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tTts">Text to Speech</strong>
+          <small data-i18n="dTts">Ubah teks jadi suara di browser</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="invoiceTile" href="/invoice-maker.html">
+        <span class="tile-icon tile-icon--invoice" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tInvoice">Invoice dan Kwitansi</strong>
+          <small data-i18n="dInvoice">Buat nota penjualan siap cetak</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="speedTile" href="/speed-test.html">
+        <span class="tile-icon tile-icon--speed" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tSpeed">Tes Kecepatan Internet</strong>
+          <small data-i18n="dSpeed">Cek lemot dari WiFi atau server</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="breachTile" href="/cek-password-bocor.html">
+        <span class="tile-icon tile-icon--breach" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tBreach">Cek Password Bocor</strong>
+          <small data-i18n="dBreach">Tanpa mengirim password utuh</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="gempaTile" href="/info-cuaca.html">
+        <span class="tile-icon tile-icon--gempa" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2-6 4 12 2-6h6"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tGempa">Gempa dan Cuaca</strong>
+          <small data-i18n="dGempa">Gempa BMKG dan cuaca kota</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="qrScanTile" href="/qr-scanner.html">
+        <span class="tile-icon tile-icon--qrscan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3" fill="#fff"/><rect x="13" y="13" width="3" height="3" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tQrScan">QR Scanner</strong>
+          <small data-i18n="dQrScan">Pindai QR code dengan kamera</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="screenRecTile" href="/screen-recorder.html">
+        <span class="tile-icon tile-icon--screenrec" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="10.5" r="2.4" fill="#fff"/><path d="M10 20h4"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tScreenRec">Perekam Layar</strong>
+          <small data-i18n="dScreenRec">Rekam layar jadi WebM atau MP4</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="daruratTile" href="/darurat.html">
+        <span class="tile-icon tile-icon--darurat" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tDarurat">Darurat dan Senter SOS</strong>
+          <small data-i18n="dDarurat">Nomor penting dan senter layar</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
     </div>
 
     <div class="hints">
@@ -1001,6 +1164,15 @@
       <a href="/subtitle-converter.html" data-i18n="gSubs">Konverter Subtitle</a>
       <a href="/json-formatter.html" data-i18n="gJson">JSON Formatter</a>
       <a href="/reel-maker.html" data-i18n="gReel">Reel Maker</a>
+      <a href="/pas-foto.html" data-i18n="gPasFoto">Pas Foto Resmi</a>
+      <a href="/text-to-speech.html" data-i18n="gTts">Text to Speech</a>
+      <a href="/info-cuaca.html" data-i18n="gGempa">Gempa dan Cuaca</a>
+      <a href="/qr-scanner.html" data-i18n="gQrScan">QR Scanner</a>
+      <a href="/screen-recorder.html" data-i18n="gScreenRec">Perekam Layar</a>
+      <a href="/darurat.html" data-i18n="gDarurat">Darurat dan Senter</a>
+      <a href="/invoice-maker.html" data-i18n="gInvoice">Invoice dan Kwitansi</a>
+      <a href="/speed-test.html" data-i18n="gSpeed">Tes Kecepatan</a>
+      <a href="/cek-password-bocor.html" data-i18n="gBreach">Cek Password Bocor</a>
       <a href="/tech/" data-i18n="gTech">Panduan Teknis</a>
     </nav>
   </section>
@@ -1137,9 +1309,24 @@
       tSubs: 'Konverter Subtitle', dSubs: 'SRT ke VTT dan sebaliknya',
       tJson: 'JSON Formatter', dJson: 'Format, minify, dan validasi JSON',
       tReel: 'Reel Maker', dReel: 'Buat video reel dan animasi foto',
+      tPasFoto: 'Pas Foto Resmi', dPasFoto: 'Ukuran 2x3, 3x4, 4x6 dan lembar cetak A4',
+      tTts: 'Text to Speech', dTts: 'Ubah teks jadi suara di browser',
+      tGempa: 'Gempa dan Cuaca', dGempa: 'Gempa BMKG dan cuaca kota',
+      tQrScan: 'QR Scanner', dQrScan: 'Pindai QR code dengan kamera',
+      tScreenRec: 'Perekam Layar', dScreenRec: 'Rekam layar jadi WebM atau MP4',
+      tDarurat: 'Darurat dan Senter SOS', dDarurat: 'Nomor penting dan senter layar',
+      tInvoice: 'Invoice dan Kwitansi', dInvoice: 'Buat nota penjualan siap cetak',
+      tSpeed: 'Tes Kecepatan Internet', dSpeed: 'Cek lemot dari WiFi atau server',
+      tBreach: 'Cek Password Bocor', dBreach: 'Tanpa mengirim password utuh',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gReel: 'Reel Maker',
+      gPasFoto: 'ID Photo Maker', gTts: 'Text to Speech',
+      gGempa: 'Earthquakes and Weather', gQrScan: 'QR Scanner', gScreenRec: 'Screen Recorder', gDarurat: 'Emergency and SOS',
+      gInvoice: 'Invoice and Receipt', gSpeed: 'Speed Test', gBreach: 'Password Breach Check',
+      gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
+      gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
+      gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
       how2: 'Pilih tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, atau Password Generator.',
@@ -1215,6 +1402,15 @@
       tSubs: 'Subtitle Converter', dSubs: 'SRT to VTT and back',
       tJson: 'JSON Formatter', dJson: 'Format, minify, and validate JSON',
       tReel: 'Reel Maker', dReel: 'Make reel videos and animated slideshows',
+      tPasFoto: 'ID Photo Maker', dPasFoto: 'Official 2x3, 3x4, 4x6 sizes and A4 print sheet',
+      tTts: 'Text to Speech', dTts: 'Turn text into voice in your browser',
+      tGempa: 'Earthquakes and Weather', dGempa: 'BMKG quakes and city weather',
+      tQrScan: 'QR Scanner', dQrScan: 'Scan QR codes with your camera',
+      tScreenRec: 'Screen Recorder', dScreenRec: 'Record your screen to WebM or MP4',
+      tDarurat: 'Emergency and SOS Flashlight', dDarurat: 'Important numbers and screen flashlight',
+      tInvoice: 'Invoice and Receipt Maker', dInvoice: 'Printable sales invoices made in browser',
+      tSpeed: 'Internet Speed Test', dSpeed: 'WiFi or server, which is slow?',
+      tBreach: 'Password Breach Check', dBreach: 'Without sending your full password',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gReel: 'Reel Maker',

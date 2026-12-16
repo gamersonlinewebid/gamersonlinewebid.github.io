@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info Gempa BMKG dan Cuaca Open-Meteo Online Gratis</title>
+<meta name="description" content="Lihat gempa terkini BMKG dan cuaca per kota dari API terbuka Open-Meteo langsung di browser: magnitudo, wilayah, kedalaman, suhu, kelembapan, angin, dan prakiraan tujuh hari. Gratis tanpa akun.">
+<meta name="keyword" content="info gempa bmkg hari ini cuaca kota open-meteo gempa terkini indonesia prakiraan cuaca"><meta name="keywords" content="info gempa bmkg hari ini cuaca kota open-meteo gempa terkini indonesia prakiraan cuaca">
+<link rel="canonical" href="https://gamersonline.web.id/info-cuaca.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Info Gempa BMKG dan Cuaca Open-Meteo Online Gratis"><meta property="og:description" content="Lihat gempa terkini BMKG dan cuaca per kota dari API terbuka Open-Meteo langsung di browser: magnitudo, wilayah, kedalaman, suhu, kelembapan, angin, dan prakiraan tujuh hari. Gratis tanpa akun."><meta property="og:url" content="https://gamersonline.web.id/info-cuaca.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px;word-break:break-word}
+video.preview{max-width:100%;width:560px;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:4px;background:#000}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.quake{border:1px solid #d8d2c7;border-left:5px solid #dc2626;background:#fff;border-radius:4px;padding:12px;margin-top:10px}
+.quake strong.mag{font-size:20px;color:#b91c1c}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.wx-day{background:#fff;border:1px solid #d8d2c7;border-radius:4px;padding:10px;text-align:center}
+#flashOverlay{display:none;position:fixed;inset:0;background:#ffffff;z-index:9999}
+.tel-big{font-size:26px;font-weight:900;letter-spacing:.02em}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/info-cuaca.html">Gempa &amp; Cuaca</a><a href="/qr-scanner.html">QR Scanner</a><a href="/darurat.html">Darurat</a></nav>
+  <div class="eyebrow">Info · Gempa dan cuaca · API terbuka</div>
+  <h1>Info Gempa BMKG dan Cuaca Open-Meteo Online Gratis</h1>
+  <p><strong>Info gempa dan cuaca gratis</strong> dari data terbuka: gempa terkini BMKG dan cuaca kota dari Open-Meteo, diambil langsung oleh browsermu saat halaman dibuka dan diperbarui.</p>
+
+  <div class="card">
+    <h2>Gempa Terkini dari BMKG</h2>
+    <button type="button" class="button" id="quakeBtn" style="background:#111">Muat Ulang Data Gempa</button>
+    <div id="quakeList"><p class="fname">Memuat gempa terkini...</p></div>
+    <p class="status" id="quakeStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Data diambil langsung dari API publik BMKG (gempaterkini) oleh browsermu. Informasi ini bukan peringatan resmi; ikuti rilis BMKG dan BPBD daerahmu untuk keadaan darurat.</p>
+  </div>
+  <div class="card">
+    <h2>Cuaca per Kota dari Open-Meteo</h2>
+    <label for="cityInput">Cari kota</label>
+    <input type="text" id="cityInput" maxlength="60" placeholder="Contoh: Semarang, Denpasar, Balikpapan">
+    <button type="button" class="button" id="wxSearchBtn">Cari dan Tampilkan Cuaca</button>
+    <button type="button" class="button" id="geoBtn" style="background:#111">Pakai Lokasiku</button>
+    <p style="margin-top:12px">Preset:
+      <button type="button" class="mini" data-city="-6.2,106.816" style="background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">Jakarta</button>
+      <button type="button" class="mini" data-city="-6.9,107.609" style="background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">Bandung</button>
+      <button type="button" class="mini" data-city="-7.257,112.752" style="background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">Surabaya</button>
+      <button type="button" class="mini" data-city="3.596,98.672" style="background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">Medan</button>
+      <button type="button" class="mini" data-city="-5.147,119.432" style="background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">Makassar</button>
+      <button type="button" class="mini" data-city="-8.65,115.212" style="background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">Denpasar</button>
+    </p>
+    <div id="wxResult"><p class="fname">Memuat cuaca Jakarta...</p></div>
+    <p class="status" id="wxStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Data cuaca berasal dari API terbuka Open-Meteo yang dipanggil langsung oleh browsermu. Untuk peringatan cuaca resmi, ikuti BMKG daerahmu.</p>
+  </div>
+
+<script>
+function el2(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function fmtCoord(c) {
+  var parts = String(c || '').split(',');
+  if (parts.length !== 2) return c || '-';
+  var lat = parseFloat(parts[0]), lon = parseFloat(parts[1]);
+  if (isNaN(lat) || isNaN(lon)) return c;
+  return Math.abs(lat).toFixed(2) + (lat < 0 ? ' LS' : ' LU') + ', ' + Math.abs(lon).toFixed(2) + (lon < 0 ? ' BB' : ' BT');
+}
+async function loadQuakes() {
+  var box = document.getElementById('quakeList');
+  var status = document.getElementById('quakeStatus');
+  box.textContent = '';
+  status.textContent = 'Mengambil data gempa terkini dari BMKG...';
+  try {
+    var res = await fetch('https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('BMKG merespons ' + res.status);
+    var data = await res.json();
+    var list = data && data.Infogempa && data.Infogempa.gempa;
+    if (!Array.isArray(list) || !list.length) throw new Error('format data gempa tidak dikenal');
+    list.slice(0, 15).forEach(function (g) {
+      var card = el2('div', 'quake');
+      var head = el2('div');
+      var mag = el2('strong', 'mag', 'M ' + (g.Magnitude || '-'));
+      head.appendChild(mag);
+      head.appendChild(document.createTextNode(' · ' + fmtCoord(g.Coordinates || ((g.Lintang || '') + ',' + (g.Bujur || '')))));
+      card.appendChild(head);
+      card.appendChild(el2('p', '', g.Wilayah || '-'));
+      var meta = el2('p', 'fname');
+      var when = g.DateTime ? new Date(g.DateTime).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : ((g.Tanggal || '') + ' ' + (g.Jam || ''));
+      meta.textContent = (when || '-') + ' · Kedalaman ' + (g.Kedalaman || '-') + (g.Dirasakan ? ' · Dirasakan: ' + g.Dirasakan : '');
+      card.appendChild(meta);
+      if (g.Potensi) card.appendChild(el2('p', '', 'Potensi: ' + g.Potensi));
+      var coords = String(g.Coordinates || '').split(',');
+      if (coords.length === 2) {
+        var mapLink = el2('a', '', 'Lihat di peta');
+        mapLink.href = 'https://www.google.com/maps?q=' + encodeURIComponent(coords[0].trim() + ',' + coords[1].trim());
+        mapLink.target = '_blank'; mapLink.rel = 'noopener noreferrer';
+        card.appendChild(mapLink);
+      }
+      box.appendChild(card);
+    });
+    status.textContent = 'Data gempa terkini dari BMKG berhasil dimuat. Ikuti informasi resmi BMKG dan BPBD daerahmu untuk tindak lanjut.';
+  } catch (e) {
+    box.appendChild(el2('p', '', 'Data gempa tidak bisa dimuat dari browser ini saat ini.'));
+    var link = el2('a', '', 'Buka situs resmi BMKG untuk info gempa');
+    link.href = 'https://www.bmkg.go.id/gempa';
+    link.target = '_blank'; link.rel = 'noopener noreferrer';
+    box.appendChild(link);
+    status.textContent = 'Pemuatan gempa gagal: ' + (e && e.message ? e.message : 'error jaringan');
+  }
+}
+var WX = {
+  0: 'Cerah', 1: 'Cerah berganti awan', 2: 'Berawan sebagian', 3: 'Mendung', 45: 'Kabut', 48: 'Kabut beku',
+  51: 'Gerimis ringan', 53: 'Gerimis', 55: 'Gerimis lebat', 56: 'Gerimis beku ringan', 57: 'Gerimis beku lebat',
+  61: 'Hujan ringan', 63: 'Hujan sedang', 65: 'Hujan lebat', 66: 'Hujan beku ringan', 67: 'Hujan beku lebat',
+  71: 'Salju ringan', 73: 'Salju sedang', 75: 'Salju lebat', 77: 'Butiran salju',
+  80: 'Hujan lokal ringan', 81: 'Hujan lokal sedang', 82: 'Hujan lokal lebat hebat',
+  85: 'Hujan salju ringan', 86: 'Hujan salju lebat', 95: 'Badai petir', 96: 'Badai petir dengan hujan es', 99: 'Badai petir dengan hujan es lebat'
+};
+async function loadWeather(lat, lon, label) {
+  var status = document.getElementById('wxStatus');
+  var box = document.getElementById('wxResult');
+  box.textContent = '';
+  status.textContent = 'Mengambil data cuaca untuk ' + label + ' dari Open-Meteo...';
+  try {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon
+      + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m'
+      + '&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7';
+    var res = await fetch(url);
+    if (!res.ok) throw new Error('Open-Meteo merespons ' + res.status);
+    var data = await res.json();
+    var cur = data.current || {};
+    var head = el2('p');
+    var strong = el2('strong', '', label + ': ' + (WX[cur.weather_code] || ('Kode cuaca ' + cur.weather_code)));
+    head.appendChild(strong);
+    box.appendChild(head);
+    box.appendChild(el2('p', '', Math.round(cur.temperature_2m) + '°C terasa ' + Math.round(cur.apparent_temperature) + '°C · Kelembapan ' + Math.round(cur.relative_humidity_2m) + '% · Angin ' + Math.round(cur.wind_speed_10m) + ' km/jam'));
+    if (data.daily && data.daily.time) {
+      var grid = el2('div', 'wx-grid');
+      data.daily.time.slice(0, 7).forEach(function (dateStr, i) {
+        var cell = el2('div', 'wx-day');
+        var dayName = '';
+        try { dayName = new Date(dateStr + 'T12:00:00').toLocaleDateString('id-ID', { weekday: 'short' }); } catch (e) { dayName = dateStr; }
+        cell.appendChild(el2('strong', '', dayName));
+        cell.appendChild(el2('div', '', WX[data.daily.weather_code[i]] || '-'));
+        cell.appendChild(el2('div', '', Math.round(data.daily.temperature_2m_max[i]) + '° / ' + Math.round(data.daily.temperature_2m_min[i]) + '°C'));
+        grid.appendChild(cell);
+      });
+      box.appendChild(grid);
+    }
+    status.textContent = 'Data cuaca Open-Meteo berhasil dimuat untuk ' + label + '.';
+  } catch (e) {
+    status.textContent = 'Cuaca gagal dimuat: ' + (e && e.message ? e.message : 'error jaringan');
+  }
+}
+document.getElementById('wxSearchBtn').addEventListener('click', function () {
+  var q = document.getElementById('cityInput').value.trim();
+  var status = document.getElementById('wxStatus');
+  if (!q) { status.textContent = 'Isi nama kota dulu.'; return; }
+  status.textContent = 'Mencari kota...';
+  fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=5&language=id&format=json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var first = data && data.results && data.results[0];
+      if (!first) { status.textContent = 'Kota tidak ditemukan. Coba ejaan lain atau pakai tombol preset.'; return; }
+      loadWeather(first.latitude, first.longitude, first.name + (first.country ? ', ' + first.country : ''));
+    })
+    .catch(function () { status.textContent = 'Pencarian kota gagal. Coba preset kota di bawah.'; });
+});
+document.querySelectorAll('[data-city]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var parts = btn.getAttribute('data-city').split(',');
+    loadWeather(parseFloat(parts[0]), parseFloat(parts[1]), btn.textContent.trim());
+  });
+});
+document.getElementById('geoBtn').addEventListener('click', function () {
+  var status = document.getElementById('wxStatus');
+  if (!navigator.geolocation) { status.textContent = 'Perangkat ini tidak mendukung geolokasi browser.'; return; }
+  status.textContent = 'Meminta lokasi perangkat...';
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    loadWeather(pos.coords.latitude, pos.coords.longitude, 'Lokasimu');
+  }, function () {
+    status.textContent = 'Lokasi ditolak atau tidak tersedia. Pakai pencarian kota atau preset.';
+  });
+});
+document.getElementById('quakeBtn').addEventListener('click', loadQuakes);
+loadQuakes();
+loadWeather(-6.2, 106.816, 'Jakarta');
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Baca gempa terbaru pada bagian atas, perhatikan wilayah dan rasanya.</li>
+      <li>Cari kotamu atau gunakan lokasimu untuk cuaca saat ini dan tujuh hari ke depan.</li>
+      <li>Muat ulang halaman bila ingin data segar, gempa berubah dalam hitungan menit.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Bukan peringatan resmi</h3><p>Halaman ini menampilkan data publik BMKG dan Open-Meteo apa adanya. Untuk keadaan darurat ikuti rilis resmi BMKG dan BPBD daerahmu.</p></div>
+    <div class="card"><h3>Tanpa akun dan kunci</h3><p>Kedua API sumbernya tidak memerlukan kunci dari pengunjung. Browsermu yang memanggilnya langsung, bukan server kami.</p></div>
+    <div class="card"><h3>Selalu perbarui</h3><p>Data gempa berubah cepat. Waktu pada tiap kartu adalah waktu kejadian dari BMKG, bukan waktu kamu membuka halaman ini.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah data gempa ini resmi?</strong> Datanya diambil langsung dari API publik BMKG (gempaterkini) oleh browser pengunjung. Keputusan keselamatan tetap mengikuti kanal resmi BMKG dan BPBD.</p>
+    <p><strong>Kenapa cuaca kotaku salah kota?</strong> Pencarian mengambil hasil pertama Open-Meteo. Tambahkan provinsi atau negara pada nama kota, atau pakai tombol preset dan lokasimu.</p>
+    <p><strong>Apakah lokasi saya dikirim ke server kami?</strong> Tidak. Permintaan cuaca dikirim browsermu langsung ke Open-Meteo, dan permintaan gempa ke BMKG. Server kami tidak mencatatnya.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

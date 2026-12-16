@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Kecepatan Internet Online — Cek Lemotnya Dari WiFi atau Server</title>
+<meta name="description" content="Tes kecepatan unduhan sederhana di browser yang membandingkan jalur ke server kami dengan internet umum Cloudflare, lengkap dengan ping kasar dan kesimpulan awal. Gratis tanpa upload.">
+<meta name="keyword" content="tes kecepatan internet online speed test cek wifi lemot ping unduhan browser"><meta name="keywords" content="tes kecepatan internet online speed test cek wifi lemot ping unduhan browser">
+<link rel="canonical" href="https://gamersonline.web.id/speed-test.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Tes Kecepatan Internet Online — Cek Lemotnya Dari WiFi atau Server"><meta property="og:description" content="Tes kecepatan unduhan sederhana di browser yang membandingkan jalur ke server kami dengan internet umum Cloudflare, lengkap dengan ping kasar dan kesimpulan awal. Gratis tanpa upload."><meta property="og:url" content="https://gamersonline.web.id/speed-test.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],input[type=password],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+#invoicePreview{background:#fff;border:1px solid #111827;color:#111827;padding:26px;margin-top:16px;font-size:14px;line-height:1.5}
+#invoicePreview h3{margin:0 0 2px;font-size:20px}
+#invoicePreview table{width:100%;border-collapse:collapse;margin:14px 0}
+#invoicePreview th,#invoicePreview td{border-bottom:1px solid #d8d2c7;padding:7px 6px;text-align:left;vertical-align:top}
+#invoicePreview th.num,#invoicePreview td.num{text-align:right}
+#invoicePreview .tot{font-weight:800}
+.inv-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.inv-meta{font-size:13px;color:#374151}
+.bar{height:14px;background:#e5e7eb;border-radius:7px;overflow:hidden;margin:8px 0 4px}
+.bar > div{height:100%;background:#2563eb;width:0%}
+@media print{body *{visibility:hidden}#invoicePreview,#invoicePreview *{visibility:visible}#invoicePreview{position:absolute;left:0;top:0;width:100%;border:0;padding:0}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/invoice-maker.html">Invoice</a><a href="/speed-test.html">Tes Kecepatan</a><a href="/cek-password-bocor.html">Cek Password</a></nav>
+  <div class="eyebrow">Internet · Tes kecepatan · Di browser</div>
+  <h1>Tes Kecepatan Internet Online</h1>
+  <p><strong>Tes kecepatan gratis</strong> yang membandingkan unduhan dari server kami sendiri dengan endpoint unduhan umum Cloudflare, supaya kamu bisa melihat apakah lemotnya lebih mungkin dari WiFi atau dari jalur server.</p>
+
+  <div class="card">
+    <h2>Tes Kecepatan dan Latensi</h2>
+    <p>Tes ini membandingkan kecepatan unduhan dari server kami sendiri dengan endpoint unduhan umum Cloudflare, selama enam detik untuk masing-masing. Perbandingan itulah yang membantu menjawab apakah lemotnya dari WiFi atau dari jalur server.</p>
+    <button type="button" class="button" id="speedBtn">Mulai Tes Kecepatan</button>
+    <div class="result">
+      <div>Latensi ke server kami (ping kasar): <strong id="pingVal">belum diuji</strong></div>
+      <div style="margin-top:12px">Kecepatan unduhan dari server kami: <strong id="originSpeed">belum diuji</strong></div>
+      <div class="bar"><div id="originBar"></div></div>
+      <div style="margin-top:8px">Kecepatan internet umum (Cloudflare): <strong id="internetSpeed">belum diuji</strong></div>
+      <div class="bar"><div id="internetBar"></div></div>
+      <p style="margin-top:12px"><strong>Kesimpulan sementara:</strong> <span id="verdict">Klik Mulai Tes Kecepatan untuk melihat hasilnya di sini.</span></p>
+    </div>
+    <p class="status" id="speedStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Hasil adalah perkiraan dari unduhan fetch di browser dan dipengaruhi cache CDN, jumlah tab terbuka, VPN, dan antrian router rumah. Tes ini tidak mengukur kecepatan unggah secara andal.</p>
+  </div>
+
+<script>
+function speedStatus(msg) { document.getElementById('speedStatus').textContent = msg; }
+function setBar(id, pct) {
+  var bar = document.getElementById(id);
+  if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+}
+async function measureLatency(url) {
+  var vals = [];
+  for (var i = 0; i < 3; i++) {
+    var start = performance.now();
+    try {
+      var r = await fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'pingtick=' + Date.now() + '-' + i, { cache: 'no-store' });
+      if (r.body) { try { await r.body.cancel(); } catch (e) {} }
+      vals.push(performance.now() - start);
+    } catch (e) { /* abaikan percobaan gagal */ }
+  }
+  if (!vals.length) return null;
+  vals.sort(function (a, b) { return a - b; });
+  return Math.round(vals[0]);
+}
+async function downloadMbps(url, seconds, workers, onProgress) {
+  var deadline = Date.now() + seconds * 1000;
+  var totalBytes = 0;
+  var stopped = false;
+  async function worker() {
+    var n = 0;
+    while (Date.now() < deadline && !stopped) {
+      try {
+        var r = await fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'dtick=' + Date.now() + '-' + Math.random(), { cache: 'no-store' });
+        if (!r.body) break;
+        var reader = r.body.getReader();
+        while (true) {
+          var part = await reader.read();
+          if (part.done) break;
+          totalBytes += part.value.length;
+          if (Date.now() >= deadline) { stopped = true; try { reader.cancel(); } catch (e) {} break; }
+        }
+      } catch (e) { break; }
+      n++;
+    }
+  }
+  var timers = setInterval(function () {
+    var el = (seconds * 1000 - (deadline - Date.now())) / 1000;
+    var mbps = el > 0.4 ? (totalBytes * 8 / el / 1000000) : 0;
+    if (onProgress) onProgress(mbps, el);
+  }, 300);
+  var jobs = [];
+  for (var i = 0; i < workers; i++) jobs.push(worker());
+  await Promise.all(jobs);
+  clearInterval(timers);
+  return totalBytes * 8 / seconds / 1000000;
+}
+document.getElementById('speedBtn').addEventListener('click', function () {
+  var btn = this;
+  btn.disabled = true;
+  document.getElementById('originSpeed').textContent = 'Menguji...';
+  document.getElementById('internetSpeed').textContent = 'Menunggu...';
+  document.getElementById('verdict').textContent = 'Pengujian berjalan, jangan pindah tab agar hasilnya stabil.';
+  (async function () {
+    try {
+      speedStatus('Mengukur latensi ke server kami...');
+      var ping = await measureLatency('/tech/images/original-2026-12-15-01.png');
+      document.getElementById('pingVal').textContent = ping === null ? 'tidak terukur' : ping + ' ms';
+      speedStatus('Mengukur unduhan dari server kami selama 6 detik...');
+      var origin = await downloadMbps('/tech/images/original-2026-12-15-01.png', 6, 4, function (mbps, el) {
+        document.getElementById('originSpeed').textContent = mbps.toFixed(1) + ' Mbps (' + el.toFixed(1) + ' dtk)';
+        setBar('originBar', Math.min(100, mbps));
+      });
+      document.getElementById('originSpeed').textContent = origin.toFixed(1) + ' Mbps';
+      setBar('originBar', Math.min(100, origin));
+      speedStatus('Mengukur unduhan internet umum lewat Cloudflare selama 6 detik...');
+      var internet = null;
+      try {
+        internet = await downloadMbps('https://speed.cloudflare.com/__down?bytes=5000000', 6, 4, function (mbps2, el2) {
+          document.getElementById('internetSpeed').textContent = mbps2.toFixed(1) + ' Mbps (' + el2.toFixed(1) + ' dtk)';
+          setBar('internetBar', Math.min(100, mbps2));
+        });
+        document.getElementById('internetSpeed').textContent = internet.toFixed(1) + ' Mbps';
+        setBar('internetBar', Math.min(100, internet));
+      } catch (e) { internet = null; }
+      var verdict = '';
+      if (internet === null) {
+        verdict = 'Endpoint internet umum tidak terjangkau dari browser ini, jadi hanya hasil server kami yang bisa dibandingkan. Tes ulang di jaringan lain.';
+      } else if (origin < internet * 0.5 && internet >= 5) {
+        verdict = 'Internet umum jauh lebih kencang daripada jalur ke server kami. Masalahnya kemungkinan pada jalur atau kapasitas server asal, bukan semata WiFi kamu.';
+      } else if (internet < 10) {
+        verdict = 'Keduanya lambat, jadi penyebab paling mungkin adalah koneksi atau WiFi di sisimu. Dekatkan ke router, matikan VPN, lalu tes ulang.';
+      } else if (origin < 10 && internet >= 10) {
+        verdict = 'Internet umum kencang tetapi server kami lambat dari lokasimu. Jarak dan rute jaringan ikut berperan, tunggu hasil tes lain sebelum menyimpulkan.';
+      } else {
+        verdict = 'Tidak terlihat bottleneck jelas antara server kami dan internet umum pada pengukuran ini.';
+      }
+      document.getElementById('verdict').textContent = verdict;
+      speedStatus('Tes selesai. Angka ini perkiraan browser, bukan angka resmi penyedia koneksi.');
+    } catch (e) {
+      speedStatus('Tes gagal: ' + (e && e.message ? e.message : 'error tidak diketahui'));
+    }
+    btn.disabled = false;
+  })();
+});
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Klik Mulai Tes Kecepatan dan biarkan tab ini tetap di depan.</li>
+      <li>Baca ping kasar, kecepatan server kami, dan kecepatan internet umum yang terukur.</li>
+      <li>Bandingkan kesimpulan sementaranya sebelum menyalahkan satu sisi saja.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Bukan speed test resmi ISP</h3><p>Hasil fetch browser sangat dipengaruhi cache CDN, jumlah perangkat di WiFi yang sama, dan beban router rumah.</p></div>
+    <div class="card"><h3>Dua jalur dibandingkan</h3><p>Perbedaan besar antara jalur server kami dan internet umum adalah sinyal masalahnya lebih mungkin di rute server, bukan di WiFi rumah.</p></div>
+    <div class="card"><h3>Tanpa unggah data</h3><p>Tes ini hanya mengunduh data uji. Kecepatan unggah tidak diukur secara andal oleh halaman statis ini.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Kenapa hasilnya berbeda dari speedtest lain?</strong> Endpoint uji, durasi, dan jumlah koneksi paralel berbeda antar layanan. Angka ini perkiraan untuk perbandingan jalur, bukan angka kontrak kecepatan dari penyedia internetmu.</p>
+    <p><strong>Apakah tes ini menghabiskan kuota?</strong> Ya, tes memakai data unduhan selama beberapa detik. Pada paket internet yang kuotanya kecil, pertimbangkan sebelum menjalankan tes berulang.</p>
+    <p><strong>Kenapa internet umum kadang tidak terukur?</strong> Endpoint pihak ketiga bisa menolak atau tidak terjangkau dari browser tertentu. Pada kasus itu halaman hanya menampilkan hasil jalur server kami.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

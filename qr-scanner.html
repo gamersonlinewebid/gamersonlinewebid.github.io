@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Scanner Online Gratis — Pindai QR Code dengan Kamera Browser</title>
+<meta name="description" content="Pindai QR code memakai kamera browser secara gratis: deteksi bawaan BarcodeDetector bila tersedia atau jsQR cadangannya, hasilnya bisa disalin dan tautannya bisa dibuka. Tanpa upload tanpa akun.">
+<meta name="keyword" content="qr scanner online gratis pindai qr code kamera browser barcode detector jsqr"><meta name="keywords" content="qr scanner online gratis pindai qr code kamera browser barcode detector jsqr">
+<link rel="canonical" href="https://gamersonline.web.id/qr-scanner.html">
+<meta property="og:type" content="website"><meta property="og:title" content="QR Scanner Online Gratis — Pindai QR Code dengan Kamera Browser"><meta property="og:description" content="Pindai QR code memakai kamera browser secara gratis: deteksi bawaan BarcodeDetector bila tersedia atau jsQR cadangannya, hasilnya bisa disalin dan tautannya bisa dibuka. Tanpa upload tanpa akun."><meta property="og:url" content="https://gamersonline.web.id/qr-scanner.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px;word-break:break-word}
+video.preview{max-width:100%;width:560px;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:4px;background:#000}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.quake{border:1px solid #d8d2c7;border-left:5px solid #dc2626;background:#fff;border-radius:4px;padding:12px;margin-top:10px}
+.quake strong.mag{font-size:20px;color:#b91c1c}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.wx-day{background:#fff;border:1px solid #d8d2c7;border-radius:4px;padding:10px;text-align:center}
+#flashOverlay{display:none;position:fixed;inset:0;background:#ffffff;z-index:9999}
+.tel-big{font-size:26px;font-weight:900;letter-spacing:.02em}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/info-cuaca.html">Gempa &amp; Cuaca</a><a href="/qr-scanner.html">QR Scanner</a><a href="/darurat.html">Darurat</a></nav>
+  <div class="eyebrow">Tools · QR Scanner · Kamera browser</div>
+  <h1>QR Scanner Online Gratis</h1>
+  <p><strong>QR Scanner gratis</strong> yang memindai kode QR lewat kamera browsermu secara langsung. Hasilnya ditampilkan sebagai teks yang bisa disalin, dan tautan langsung bisa dibuka.</p>
+
+  <div class="card">
+    <h2>Pindai QR dengan Kamera</h2>
+    <video id="qrVideo" class="preview" playsinline muted aria-label="Pratinjau kamera pemindai QR"></video>
+    <canvas id="qrCanvas" width="640" height="480" style="display:none" aria-hidden="true"></canvas>
+    <button type="button" class="button" id="qrStartBtn">Mulai Pindai QR</button>
+    <button type="button" class="button" id="qrStopBtn" style="background:#111">Berhenti</button>
+    <p class="status" id="qrStatus" role="status" aria-live="polite"></p>
+    <div class="result" id="qrResult" aria-live="polite">Hasil pindaian akan muncul di sini. Kamera hanya dipakai di halaman ini dan gambarnya tidak dikirim ke server kami.</div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+var qrStream = null, qrTimer = null, qrDetector = null;
+function qrStatus(msg) { document.getElementById('qrStatus').textContent = msg; }
+function stopScan() {
+  if (qrTimer) { clearInterval(qrTimer); qrTimer = null; }
+  if (qrStream) { qrStream.getTracks().forEach(function (t) { t.stop(); }); qrStream = null; }
+  var v = document.getElementById('qrVideo');
+  v.srcObject = null;
+}
+function showQrResult(text) {
+  stopScan();
+  var box = document.getElementById('qrResult');
+  box.textContent = '';
+  var p = document.createElement('p');
+  p.textContent = text;
+  p.style.wordBreak = 'break-all';
+  box.appendChild(p);
+  if (/^https?:\/\//i.test(text)) {
+    var a = document.createElement('a');
+    a.href = text;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = 'Buka tautan ini';
+    box.appendChild(a);
+  }
+  var copyBtn = document.createElement('button');
+  copyBtn.type = 'button'; copyBtn.className = 'mini'; copyBtn.textContent = 'Salin Hasil';
+  copyBtn.style.marginLeft = '10px';
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { qrStatus('Hasil disalin ke clipboard.'); }).catch(function () { qrStatus('Gagal menyalin otomatis. Pilih teks hasil lalu salin manual.'); });
+    } else {
+      qrStatus('Browser ini tidak mendukung salin otomatis.');
+    }
+  });
+  box.appendChild(copyBtn);
+  qrStatus('QR terdeteksi. Kamera dimatikan.');
+}
+function scanFrame(video) {
+  if (qrDetector) {
+    qrDetector.detect(video).then(function (codes) {
+      if (codes && codes.length && codes[0].rawValue) showQrResult(codes[0].rawValue);
+    }).catch(function () {});
+    return;
+  }
+  if (typeof jsQR === 'undefined') return;
+  var cv = document.getElementById('qrCanvas');
+  var w = Math.min(720, video.videoWidth || 640);
+  var h = Math.round((video.videoHeight || 480) * (w / Math.max(1, video.videoWidth || 640)));
+  cv.width = w; cv.height = h;
+  var ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(video, 0, 0, w, h);
+  try {
+    var img = ctx.getImageData(0, 0, w, h);
+    var code = jsQR(img.data, w, h);
+    if (code && code.data) showQrResult(code.data);
+  } catch (e) { /* frame belum siap */ }
+}
+document.getElementById('qrStartBtn').addEventListener('click', function () {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    qrStatus('Browser ini tidak mendukung akses kamera. Coba Chrome atau Edge terbaru lewat HTTPS.');
+    return;
+  }
+  qrStatus('Meminta izin kamera...');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (stream) {
+    qrStream = stream;
+    var video = document.getElementById('qrVideo');
+    video.srcObject = stream;
+    return video.play().then(function () { return video; });
+  }).then(function (video) {
+    if ('BarcodeDetector' in window) {
+      try { qrDetector = new BarcodeDetector({ formats: ['qr_code'] }); }
+      catch (e) { qrDetector = null; }
+    }
+    qrStatus(qrDetector ? 'Memindai dengan BarcodeDetector bawaan browser. Arahkan kamera ke QR.' : 'Memindai dengan jsQR. Arahkan kamera ke QR.');
+    scanFrame(video);
+    qrTimer = setInterval(function () { scanFrame(video); }, 350);
+  }).catch(function () {
+    qrStatus('Kamera ditolak atau tidak tersedia. Izinkan akses kamera lalu coba lagi, atau pindai lewat aplikasi kamera ponselmu.');
+  });
+});
+document.getElementById('qrStopBtn').addEventListener('click', function () {
+  stopScan();
+  qrStatus('Pemindaian dihentikan.');
+});
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Klik Mulai Pindai QR dan izinkan akses kamera saat browser meminta.</li>
+      <li>Arahkan kamera ke kode QR sampai hasilnya muncul dan kamera otomatis berhenti.</li>
+      <li>Salin hasil teksnya atau buka tautannya bila hasil berupa URL.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Privasi kamera</h3><p>Video kamera diproses di perangkatmu untuk deteksi QR. Halaman ini tidak mengunggah gambar kamera ke server kami.</p></div>
+    <div class="card"><h3>Dua mesin deteksi</h3><p>Browser berbasis Chromium memakai BarcodeDetector bawaan. Browser lain memakai jsQR dari CDN sebagai cadangan deteksi frame kamera.</p></div>
+    <div class="card"><h3>HTTPS wajib</h3><p>Akses kamera modern mensyaratkan konteks aman. Halaman ini dibuka lewat HTTPS seperti halaman situs lainnya.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Kenapa kamera tidak mau menyala?</strong> Periksa izin kamera pada browser dan pastikan tidak ada aplikasi lain yang sedang memakai kamera. Browser tanpa dukungan getUserMedia tidak bisa memindai di halaman ini.</p>
+    <p><strong>Apakah hasil pindaian dikirim ke server?</strong> Tidak. Frame video diproses lokal untuk menemukan pola QR, lalu hanya teks hasilnya yang ditampilkan kepadamu.</p>
+    <p><strong>Apakah semua jenis barcode bisa?</strong> Alat ini khusus QR code. Barcode garis satu dimensi tidak ditargetkan oleh halaman ini.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info Darurat dan Senter SOS Online — Nomor Penting Indonesia Siap Panggil</title>
+<meta name="description" content="Halaman darurat statis berisi nomor penting Indonesia yang bisa langsung dipanggil, ditambah senter layar dan mode SOS berkedip dari browser. Tetap terbaca saat server lambat, tanpa akun.">
+<meta name="keyword" content="info darurat nomor penting indonesia 112 110 113 ambulans pemadam senter sos layar"><meta name="keywords" content="info darurat nomor penting indonesia 112 110 113 ambulans pemadam senter sos layar">
+<link rel="canonical" href="https://gamersonline.web.id/darurat.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Info Darurat dan Senter SOS Online — Nomor Penting Indonesia Siap Panggil"><meta property="og:description" content="Halaman darurat statis berisi nomor penting Indonesia yang bisa langsung dipanggil, ditambah senter layar dan mode SOS berkedip dari browser. Tetap terbaca saat server lambat, tanpa akun."><meta property="og:url" content="https://gamersonline.web.id/darurat.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px;word-break:break-word}
+video.preview{max-width:100%;width:560px;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:4px;background:#000}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.quake{border:1px solid #d8d2c7;border-left:5px solid #dc2626;background:#fff;border-radius:4px;padding:12px;margin-top:10px}
+.quake strong.mag{font-size:20px;color:#b91c1c}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.wx-day{background:#fff;border:1px solid #d8d2c7;border-radius:4px;padding:10px;text-align:center}
+#flashOverlay{display:none;position:fixed;inset:0;background:#ffffff;z-index:9999}
+.tel-big{font-size:26px;font-weight:900;letter-spacing:.02em}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/info-cuaca.html">Gempa &amp; Cuaca</a><a href="/qr-scanner.html">QR Scanner</a><a href="/darurat.html">Darurat</a></nav>
+  <div class="eyebrow">Darurat · Nomor penting · Senter SOS</div>
+  <h1>Info Darurat dan Senter SOS Online</h1>
+  <p><strong>Halaman darurat statis</strong> berisi nomor penting Indonesia yang bisa langsung dipanggil dari ponsel, ditambah senter layar dan mode SOS berkedip. Halaman ini sengaja sederhana supaya tetap terbaca saat jaringan sedang lambat.</p>
+
+  <div class="card">
+    <h2>Senter Layar dan SOS</h2>
+    <p>Saat lampu padam, layar ponsel yang dibuat putih menyala penuh bisa menjadi senter darurat. Mode SOS berkedip mengikuti pola titik-titik-dash berulang.</p>
+    <label for="flashMode">Mode senter</label>
+    <select id="flashMode">
+      <option value="steady">Terang tetap</option>
+      <option value="sos">SOS berkedip</option>
+    </select>
+    <button type="button" class="button" id="flashBtn">Nyalakan Senter Layar</button>
+    <p class="status" id="flashStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Peringatan: kedipan terang bisa mengganggu bagi sebagian orang yang sensitif terhadap cahaya berkelip. Gunakan seperlunya dan jauhkan dari mata.</p>
+    <div id="flashOverlay" aria-hidden="true"></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Darurat Terpadu</h3><p class="tel-big">112</p><p>Nomor darurat terpadu yang berlaku di sejumlah daerah dan dapat dihubungi dari ponsel GSM. Cakupan layanannya berbeda per daerah.</p><p><a class="button" href="tel:112">Panggil 112</a></p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Kepolisian</h3><p class="tel-big">110</p><p>Laporan kriminalitas dan keadaan darurat keamanan.</p><p><a class="button" href="tel:110">Panggil 110</a></p></div>
+    <div class="card"><h3>Pemadam Kebakaran</h3><p class="tel-big">113</p><p>Laporan kebakaran dan penyelamatan dari api.</p><p><a class="button" href="tel:113">Panggil 113</a></p></div>
+    <div class="card"><h3>Ambulans Gawat Darurat</h3><p class="tel-big">118</p><p>Memanggil ambulans darurat, umumnya diteruskan ke layanan rumah sakit atau PSC daerah.</p><p><a class="button" href="tel:118">Panggil 118</a></p></div>
+    <div class="card"><h3>Layanan Kesehatan Kemenkes</h3><p class="tel-big">119</p><p>Layanan kesehatan kegawatdaruratan PSC Kemenkes pada daerah yang mengaktifkannya.</p><p><a class="button" href="tel:119">Panggil 119</a></p></div>
+    <div class="card"><h3>PLN Gangguan Listrik</h3><p class="tel-big">123</p><p>Laporan gangguan listrik dan padam dari PLN.</p><p><a class="button" href="tel:123">Panggil 123</a></p></div>
+    <div class="card"><h3>Sahabat Perempuan dan Anak</h3><p class="tel-big">129</p><p>Hotline KemenPPPA untuk kekerasan terhadap perempuan dan anak.</p><p><a class="button" href="tel:129">Panggil 129</a></p></div>
+  </div>
+
+<script>
+var flashTimer = null, flashOn = false;
+function stopFlash() {
+  if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; }
+  var ov = document.getElementById('flashOverlay');
+  ov.style.display = 'none';
+  flashOn = false;
+  document.getElementById('flashBtn').textContent = 'Nyalakan Senter Layar';
+  document.getElementById('flashStatus').textContent = 'Senter mati.';
+}
+function sosStep(i, ov) {
+  if (!flashOn) return;
+  var pattern = [220, 180, 220, 180, 220, 620, 220, 180, 220, 180, 220, 900];
+  var on = i % 2 === 0;
+  ov.style.opacity = on ? '1' : '0';
+  flashTimer = setTimeout(function () { sosStep(i + 1, ov); }, pattern[i % pattern.length]);
+}
+document.getElementById('flashBtn').addEventListener('click', function () {
+  var ov = document.getElementById('flashOverlay');
+  if (flashOn) { stopFlash(); return; }
+  flashOn = true;
+  ov.style.display = 'block';
+  this.textContent = 'Matikan Senter Layar';
+  var mode = document.getElementById('flashMode').value;
+  if (mode === 'sos') {
+    document.getElementById('flashStatus').textContent = 'Mode SOS berkedip. Ketuk layar putih atau tombol matikan untuk berhenti.';
+    ov.style.opacity = '1';
+    sosStep(0, ov);
+  } else {
+    ov.style.opacity = '1';
+    document.getElementById('flashStatus').textContent = 'Layar putih menyala penuh. Ketuk layar putih atau tombol matikan untuk berhenti.';
+  }
+});
+document.getElementById('flashOverlay').addEventListener('click', stopFlash);
+document.getElementById('flashMode').addEventListener('change', function () {
+  if (flashOn) { stopFlash(); document.getElementById('flashBtn').click(); }
+});
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Tekan tombol panggil pada kartu nomor yang dibutuhkan.</li>
+      <li>Bila lampu padam, nyalakan senter layar lalu ketuk layar untuk mematikan.</li>
+      <li>Simpan atau bagikan halaman ini sebelum bepergian ke daerah baru.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Selalu perbarui nomor daerahmu</h3><p>Cakupan layanan seperti 112 berbeda antar daerah. Nomor pada halaman ini adalah pintu masuk umum dan layanan lokal tetap menjadi rujukan utama.</p></div>
+    <div class="card"><h3>Tetap berfungsi offline setelah terbuka</h3><p>Setelah halaman pertama kali termuat, daftar nomor ini terbaca tanpa perlu mengambil data baru dari server mana pun.</p></div>
+    <div class="card"><h3>Bukan pengganti bantuan resmi</h3><p>Untuk kejadian nyata hubungi layanan darurat daerahmu dan ikuti arahan petugas. Halaman ini hanya mempercepat akses ke nomornya.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah nomor di sini selalu berlaku?</strong> Nomor darurat umum seperti 110, 112, 113, 118, 119, dan 123 adalah nomor yang dipublikasikan luas di Indonesia, tetapi ketersediaan dan pengalihannya bisa berbeda per daerah. Periksa nomor pemda dan rumah sakit setempat sebagai pelengkap.</p>
+    <p><strong>Apakah senter layar memakai lampu flash kamera?</strong> Tidak. Senter ini hanya menyalakan layar putih dengan kecerahan penuh dari browser, tanpa akses flash kamera.</p>
+    <p><strong>Amankah kedipan SOS untuk semua orang?</strong> Orang yang sensitif terhadap cahaya berkelip sebaiknya tidak memakai mode SOS dan langsung memakai mode terang tetap.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

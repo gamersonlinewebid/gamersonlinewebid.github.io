@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to Speech Online Gratis — Ubah Teks Jadi Suara di Browser</title>
+<meta name="description" content="Ubah teks menjadi suara langsung di browser memakai mesin text to speech bawaan perangkat. Pilih suara Indonesia bila tersedia, atur kecepatan dan nada, gratis tanpa server tanpa akun.">
+<meta name="keyword" content="text to speech online gratis ubah teks jadi suara speech synthesis browser indonesia"><meta name="keywords" content="text to speech online gratis ubah teks jadi suara speech synthesis browser indonesia">
+<link rel="canonical" href="https://gamersonline.web.id/text-to-speech.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Text to Speech Online Gratis — Ubah Teks Jadi Suara di Browser"><meta property="og:description" content="Ubah teks menjadi suara langsung di browser memakai mesin text to speech bawaan perangkat. Pilih suara Indonesia bila tersedia, atur kecepatan dan nada, gratis tanpa server tanpa akun."><meta property="og:url" content="https://gamersonline.web.id/text-to-speech.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],input[type=range],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+canvas.preview{max-width:340px;width:100%;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:4px;background:#fff}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">PDF</a><a href="/image-tools.html">Gambar</a><a href="/pas-foto.html">Pas Foto</a><a href="/text-to-speech.html">Text to Speech</a></nav>
+  <div class="eyebrow">Suara · Text to Speech · Di browser</div>
+  <h1>Text to Speech Online Gratis</h1>
+  <p><strong>Text to Speech gratis</strong> yang mengubah teks menjadi suara memakai mesin bawaan browser dan perangkatmu, tanpa server dan tanpa biaya. Pilih suara yang tersedia, atur kecepatan dan nada, lalu klik Putar.</p>
+
+  <div class="card">
+    <h2>Ubah Teks Menjadi Suara</h2>
+    <label for="ttsText">Teks yang akan dibacakan</label>
+    <textarea id="ttsText" rows="7" style="width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit" placeholder="Tempel atau ketik teks di sini, lalu klik Putar"></textarea>
+    <p class="fname" id="charCount">0 karakter</p>
+    <label for="voiceSelect">Suara browser</label>
+    <select id="voiceSelect"><option value="0">Memuat daftar suara...</option></select>
+    <div class="row2">
+      <div><label for="rateInput">Kecepatan bicara: <span id="rateVal">1.0x</span></label><input type="range" id="rateInput" min="0.5" max="2" step="0.1" value="1"></div>
+      <div><label for="pitchInput">Nada suara: <span id="pitchVal">1.0</span></label><input type="range" id="pitchInput" min="0.5" max="1.5" step="0.1" value="1"></div>
+    </div>
+    <label for="volInput">Volume: <span id="volVal">100%</span></label>
+    <input type="range" id="volInput" min="0" max="1" step="0.1" value="1">
+    <button type="button" class="button" id="speakBtn">Putar Suara</button>
+    <button type="button" class="button" id="pauseBtn" style="background:#111">Jeda</button>
+    <button type="button" class="button" id="stopBtn" style="background:#111">Berhenti</button>
+    <button type="button" class="button" id="sampleBtn" style="background:#334155">Isi Contoh</button>
+    <p class="status" id="ttsStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Suara memakai mesin text to speech bawaan browser dan perangkatmu, jadi daftar suara dan kualitasnya berbeda antar browser. Beberapa suara Chrome diakses lewat jaringan. Halaman ini tidak bisa mengunduh hasil suara menjadi MP3 karena browser tidak menyediakan file audionya.</p>
+  </div>
+
+<script>
+var ttsVoices = [];
+function ttsStatus(msg) { document.getElementById('ttsStatus').textContent = msg; }
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  ttsVoices = window.speechSynthesis.getVoices();
+  var sel = document.getElementById('voiceSelect');
+  sel.textContent = '';
+  if (!ttsVoices.length) return;
+  var preferred = 0;
+  ttsVoices.forEach(function (v, i) {
+    var o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = v.name + ' (' + v.lang + ')' + (v.default ? ' — default' : '');
+    sel.appendChild(o);
+    if (!preferred && (v.lang || '').toLowerCase().indexOf('id') === 0) preferred = i;
+  });
+  sel.selectedIndex = preferred;
+}
+function chunkText(text) {
+  var sentences = text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [text];
+  var chunks = [], cur = '';
+  sentences.forEach(function (part) {
+    var p = part.trim();
+    if (!p) return;
+    if (cur && (cur.length + p.length + 1) > 180) { chunks.push(cur); cur = p; }
+    else cur = cur ? cur + ' ' + p : p;
+    while (cur.length > 220) { chunks.push(cur.slice(0, 220)); cur = cur.slice(220).trim(); }
+  });
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+function sliderVal(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 1 : v; }
+function updateSliderLabels() {
+  document.getElementById('rateVal').textContent = sliderVal('rateInput').toFixed(1) + 'x';
+  document.getElementById('pitchVal').textContent = sliderVal('pitchInput').toFixed(1);
+  document.getElementById('volVal').textContent = Math.round(sliderVal('volInput') * 100) + '%';
+}
+['rateInput', 'pitchInput', 'volInput'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', updateSliderLabels);
+});
+document.getElementById('ttsText').addEventListener('input', function () {
+  document.getElementById('charCount').textContent = this.value.length + ' karakter';
+});
+document.getElementById('sampleBtn').addEventListener('click', function () {
+  document.getElementById('ttsText').value = 'Halo, selamat datang di alat text to speech. Tempel teks apa saja lalu klik putar, dan suara akan dibacakan oleh browser kamu.';
+  document.getElementById('ttsText').dispatchEvent(new Event('input', { bubbles: true }));
+});
+document.getElementById('speakBtn').addEventListener('click', function () {
+  if (!('speechSynthesis' in window)) { ttsStatus('Browser ini tidak mendukung text to speech bawaan. Coba Chrome atau Edge terbaru.'); return; }
+  var text = document.getElementById('ttsText').value.trim();
+  if (!text) { ttsStatus('Tulis teksnya dulu di kotak atas.'); return; }
+  window.speechSynthesis.cancel();
+  var chunks = chunkText(text);
+  var voice = ttsVoices[parseInt(document.getElementById('voiceSelect').value, 10)];
+  chunks.forEach(function (chunk, i) {
+    var u = new SpeechSynthesisUtterance(chunk);
+    if (voice) u.voice = voice;
+    u.rate = sliderVal('rateInput');
+    u.pitch = sliderVal('pitchInput');
+    u.volume = sliderVal('volInput');
+    if (i === 0) u.onstart = function () { ttsStatus('Berbicara... ' + chunks.length + ' bagian teks.'); };
+    if (i === chunks.length - 1) {
+      u.onend = function () { ttsStatus('Selesai dibacakan.'); document.getElementById('pauseBtn').textContent = 'Jeda'; };
+      u.onerror = function () { ttsStatus('Pembacaan terhenti karena error browser.'); };
+    }
+    window.speechSynthesis.speak(u);
+  });
+});
+document.getElementById('pauseBtn').addEventListener('click', function () {
+  if (!('speechSynthesis' in window)) return;
+  if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+    this.textContent = 'Jeda';
+    ttsStatus('Dilanjutkan.');
+  } else {
+    window.speechSynthesis.pause();
+    this.textContent = 'Lanjut';
+    ttsStatus('Dijeda.');
+  }
+});
+document.getElementById('stopBtn').addEventListener('click', function () {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  document.getElementById('pauseBtn').textContent = 'Jeda';
+  ttsStatus('Pembacaan dihentikan.');
+});
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  setTimeout(loadVoices, 600);
+} else {
+  ttsStatus('Browser ini tidak mendukung text to speech bawaan. Coba Chrome atau Edge terbaru.');
+}
+updateSliderLabels();
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Tempel atau ketik teks, atau klik Isi Contoh untuk mencoba.</li>
+      <li>Pilih suara dari daftar suara browsermu, utamakan yang berlabel id bila ada.</li>
+      <li>Atur kecepatan, nada, dan volume, lalu klik Putar Suara.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Tanpa server dan biaya</h3><p>Suara dihasilkan oleh browser di perangkatmu, jadi tidak ada antrean server dan tidak ada kuota berbayar dari kami.</p></div>
+    <div class="card"><h3>Suara tergantung perangkat</h3><p>Daftar suara berbeda antar sistem operasi dan browser. Beberapa suara Chrome diambil lewat jaringan saat dipakai pertama kali.</p></div>
+    <div class="card"><h3>Tidak bisa unduh MP3</h3><p>Browser tidak menyediakan file audio dari text to speech bawaannya, jadi halaman ini hanya memutar suara secara langsung.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah teks saya dikirim ke server kami?</strong> Tidak. Teks dibaca oleh mesin suara di perangkatmu sendiri lewat antarmuka speechSynthesis browser.</p>
+    <p><strong>Kenapa suara Indonesianya tidak ada?</strong> Daftar suara mengikuti yang terpasang pada browser dan sistem operasimu. Pasang paket bahasa Indonesia pada sistem bila tersedia, lalu muat ulang halaman.</p>
+    <p><strong>Bisakah hasilnya disimpan menjadi MP3?</strong> Tidak bisa langsung dari halaman ini, karena browser tidak memberi akses ke file audio hasil ucapannya. Untuk rekaman, gunakan perekam layar perangkatmu saat suara diputar.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

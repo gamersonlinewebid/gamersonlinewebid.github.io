@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Recorder Online Gratis — Rekam Layar Browser Jadi WebM</title>
+<meta name="description" content="Rekam layar, tab, atau jendela browser memakai getDisplayMedia dan MediaRecorder lalu unduh sebagai WebM atau MP4. Gratis tanpa akun, rekaman tidak melewati server.">
+<meta name="keyword" content="screen recorder online gratis rekam layar browser webm getDisplayMedia media recorder"><meta name="keywords" content="screen recorder online gratis rekam layar browser webm getDisplayMedia media recorder">
+<link rel="canonical" href="https://gamersonline.web.id/screen-recorder.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Screen Recorder Online Gratis — Rekam Layar Browser Jadi WebM"><meta property="og:description" content="Rekam layar, tab, atau jendela browser memakai getDisplayMedia dan MediaRecorder lalu unduh sebagai WebM atau MP4. Gratis tanpa akun, rekaman tidak melewati server."><meta property="og:url" content="https://gamersonline.web.id/screen-recorder.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px;word-break:break-word}
+video.preview{max-width:100%;width:560px;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:4px;background:#000}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.quake{border:1px solid #d8d2c7;border-left:5px solid #dc2626;background:#fff;border-radius:4px;padding:12px;margin-top:10px}
+.quake strong.mag{font-size:20px;color:#b91c1c}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.wx-day{background:#fff;border:1px solid #d8d2c7;border-radius:4px;padding:10px;text-align:center}
+#flashOverlay{display:none;position:fixed;inset:0;background:#ffffff;z-index:9999}
+.tel-big{font-size:26px;font-weight:900;letter-spacing:.02em}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/info-cuaca.html">Gempa &amp; Cuaca</a><a href="/qr-scanner.html">QR Scanner</a><a href="/darurat.html">Darurat</a></nav>
+  <div class="eyebrow">Video · Perekam layar · Di browser</div>
+  <h1>Screen Recorder Online Gratis</h1>
+  <p><strong>Screen Recorder gratis</strong> untuk merekam layar, tab, atau jendela browser menjadi file WebM atau MP4 langsung di perangkatmu. Cocok untuk tutorial, bukti bug, dan catatan langkah.</p>
+
+  <div class="card">
+    <h2>Rekam Layar Browser</h2>
+    <p>Rekam satu tab, jendela, atau seluruh layar untuk tutorial, bukti bug, dan catatan langkah. Rekaman dibuat di browser dan diunduh sebagai WebM atau MP4, tidak melewati server kami.</p>
+    <button type="button" class="button" id="recStartBtn">Mulai Rekam Layar</button>
+    <button type="button" class="button" id="recStopBtn" style="background:#111" disabled>Berhenti dan Unduh</button>
+    <p class="status" id="recStatus" role="status" aria-live="polite"></p>
+    <div class="result" id="recResult">Hasil rekaman dan tautan unduhannya akan muncul di sini setelah berhenti.</div>
+    <p class="muted">Suara sistem dan mikrofon tidak direkam oleh alat ini. Browser akan meminta izin memilih layar, tab, atau jendela yang dibagikan.</p>
+  </div>
+
+<script>
+var recStream = null, recRecorder = null, recChunks = [], recStartAt = 0, recTimer = null;
+function recStatus(msg) { document.getElementById('recStatus').textContent = msg; }
+function fmtElapsed(ms) {
+  var s = Math.floor(ms / 1000);
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+function stopTracks() {
+  if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
+}
+document.getElementById('recStartBtn').addEventListener('click', function () {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+    recStatus('Browser ini tidak mendukung perekaman layar. Coba Chrome atau Edge terbaru di desktop.');
+    return;
+  }
+  var btn = this;
+  btn.disabled = true;
+  recStatus('Meminta izin berbagi layar...');
+  navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (stream) {
+    recStream = stream;
+    var mime = '';
+    var candidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    for (var i = 0; i < candidates.length; i++) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(candidates[i])) { mime = candidates[i]; break; }
+    }
+    if (!mime) throw new Error('browser tidak mendukung perekaman WebM atau MP4');
+    recChunks = [];
+    recRecorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+    recRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+    recRecorder.onstop = function () {
+      if (recTimer) { clearInterval(recTimer); recTimer = null; }
+      stopTracks();
+      var ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+      var blob = new Blob(recChunks, { type: mime.split(';')[0] });
+      var url = URL.createObjectURL(blob);
+      var box = document.getElementById('recResult');
+      box.textContent = '';
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'rekaman-layar.' + ext;
+      a.textContent = 'Unduh rekaman-layar.' + ext + ' (' + Math.round(blob.size / 1024) + ' KB)';
+      box.appendChild(a);
+      var prev = document.createElement('video');
+      prev.controls = true;
+      prev.src = url;
+      prev.style.cssText = 'display:block;max-width:100%;margin-top:12px;border:1px solid #d8d2c7;border-radius:4px;background:#000';
+      box.appendChild(prev);
+      recStatus('Selesai. Klik tautan unduhan di bawah untuk menyimpan rekaman.');
+      btn.disabled = false;
+      document.getElementById('recStopBtn').disabled = true;
+    };
+    stream.getVideoTracks().forEach(function (track) {
+      track.addEventListener('ended', function () { if (recRecorder && recRecorder.state === 'recording') recRecorder.stop(); });
+    });
+    recRecorder.start(500);
+    recStartAt = performance.now();
+    document.getElementById('recStopBtn').disabled = false;
+    recStatus('Merekam... 00:00. Jangan tutup tab ini selama perekaman.');
+    recTimer = setInterval(function () {
+      recStatus('Merekam... ' + fmtElapsed(performance.now() - recStartAt) + '. Jangan tutup tab ini selama perekaman.');
+    }, 500);
+  }).catch(function (e) {
+    btn.disabled = false;
+    recStatus('Perekaman gagal dimulai: ' + (e && e.name === 'NotAllowedError' ? 'izin berbagi layar ditolak.' : (e && e.message ? e.message : 'error tidak diketahui')));
+  });
+});
+document.getElementById('recStopBtn').addEventListener('click', function () {
+  if (recRecorder && recRecorder.state === 'recording') recRecorder.stop();
+});
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Klik Mulai Rekam Layar dan pilih tab, jendela, atau layar yang dibagikan.</li>
+      <li>Lakukan langkah yang mau direkam, lalu klik Berhenti dan Unduh.</li>
+      <li>Klik tautan hasil untuk menyimpan rekaman dan memutarnya kembali.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Bukan alat unggah</h3><p>Rekaman digabung di browser oleh MediaRecorder dan hanya tersimpan bila kamu mengunduhnya. Tidak ada salinan di server kami.</p></div>
+    <div class="card"><h3>Tanpa audio sistem</h3><p>Perekaman ini hanya video layar. Suara mikrofon dan audio sistem tidak ikut direkam pada versi ini.</p></div>
+    <div class="card"><h3>Ukuran file mengikuti durasi</h3><p>Rekaman panjang menghasilkan file besar. Potong rekaman saat berhenti agar unduhan tetap wajar untuk perangkatmu.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Browser apa yang bisa merekam layar?</strong> Chrome dan Edge terbaru di desktop paling andal untuk getDisplayMedia dan MediaRecorder. Browser lain bisa tidak mendukung atau tanpa pilihan bagikan layar.</p>
+    <p><strong>Apakah yang direkam bisa langsung diunggah?</strong> Tidak. File rekaman hanya ada di perangkatmu sampai kamu mengunduhnya dan mengunggahnya sendiri ke tujuan pilihanmu.</p>
+    <p><strong>Kenapa rekaman berhenti sendiri?</strong> Berhenti berbagi layar di dialog browser atau menutup tab akan mengakhiri trek video, dan halaman ini menerjemahkannya menjadi berhenti merekam lalu menyiapkan unduhan.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152446e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

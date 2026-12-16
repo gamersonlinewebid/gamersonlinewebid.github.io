@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice dan Kwitansi Online Gratis — Buat Nota Penjualan Siap Cetak</title>
+<meta name="description" content="Buat invoice dan kwitansi online gratis langsung di browser: tambah item, diskon, pajak, ongkir, total dan terbilang otomatis, lalu cetak atau simpan PDF. Tanpa akun dan tanpa upload.">
+<meta name="keyword" content="invoice maker online gratis kwitansi online nota penjualan cetak invoice online indonesia"><meta name="keywords" content="invoice maker online gratis kwitansi online nota penjualan cetak invoice online indonesia">
+<link rel="canonical" href="https://gamersonline.web.id/invoice-maker.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Invoice dan Kwitansi Online Gratis — Buat Nota Penjualan Siap Cetak"><meta property="og:description" content="Buat invoice dan kwitansi online gratis langsung di browser: tambah item, diskon, pajak, ongkir, total dan terbilang otomatis, lalu cetak atau simpan PDF. Tanpa akun dan tanpa upload."><meta property="og:url" content="https://gamersonline.web.id/invoice-maker.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],input[type=password],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+#invoicePreview{background:#fff;border:1px solid #111827;color:#111827;padding:26px;margin-top:16px;font-size:14px;line-height:1.5}
+#invoicePreview h3{margin:0 0 2px;font-size:20px}
+#invoicePreview table{width:100%;border-collapse:collapse;margin:14px 0}
+#invoicePreview th,#invoicePreview td{border-bottom:1px solid #d8d2c7;padding:7px 6px;text-align:left;vertical-align:top}
+#invoicePreview th.num,#invoicePreview td.num{text-align:right}
+#invoicePreview .tot{font-weight:800}
+.inv-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.inv-meta{font-size:13px;color:#374151}
+.bar{height:14px;background:#e5e7eb;border-radius:7px;overflow:hidden;margin:8px 0 4px}
+.bar > div{height:100%;background:#2563eb;width:0%}
+@media print{body *{visibility:hidden}#invoicePreview,#invoicePreview *{visibility:visible}#invoicePreview{position:absolute;left:0;top:0;width:100%;border:0;padding:0}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/invoice-maker.html">Invoice</a><a href="/speed-test.html">Tes Kecepatan</a><a href="/cek-password-bocor.html">Cek Password</a></nav>
+  <div class="eyebrow">Bisnis · Invoice dan kwitansi · Di browser</div>
+  <h1>Invoice dan Kwitansi Online Gratis</h1>
+  <p><strong>Invoice Maker gratis</strong> untuk penjual online dan UMKM: susun item, harga, diskon, pajak, dan ongkir, lalu cetak dokumennya atau simpan sebagai PDF lewat dialog cetak browser. Semua data hanya di perangkatmu.</p>
+
+  <div class="card">
+    <h2>Data Invoice atau Kwitansi</h2>
+    <div class="row2">
+      <div><label for="docType">Jenis dokumen</label>
+        <select id="docType"><option value="invoice">Invoice (penagihan)</option><option value="kwitansi">Kwitansi (bukti terima)</option></select></div>
+      <div><label for="docNo">Nomor dokumen</label><input type="text" id="docNo"></div>
+    </div>
+    <label for="sellerName">Nama toko atau penjual</label>
+    <input type="text" id="sellerName" maxlength="80" placeholder="Contoh: Toko Berkah Jaya">
+    <div class="row2">
+      <div><label for="sellerAddr">Alamat penjual</label><input type="text" id="sellerAddr" maxlength="140"></div>
+      <div><label for="sellerPhone">Telepon atau WhatsApp penjual</label><input type="text" id="sellerPhone" maxlength="40"></div>
+    </div>
+    <div class="row2">
+      <div><label for="docDate">Tanggal</label><input type="date" id="docDate"></div>
+      <div><label for="buyerName">Nama pembeli atau penerima</label><input type="text" id="buyerName" maxlength="80" placeholder="Contoh: Budi Santoso"></div>
+    </div>
+    <h3 style="margin-top:20px">Item dan harga</h3>
+    <div id="itemRows"></div>
+    <button type="button" class="button" id="addItemBtn" style="background:#111">Tambah Baris Item</button>
+    <div class="row2">
+      <div><label for="discInput">Diskon (%)</label><input type="number" id="discInput" min="0" max="100" step="0.5" value="0"></div>
+      <div><label for="taxInput">Pajak atau PPN (%)</label><input type="number" id="taxInput" min="0" step="0.5" value="0"></div>
+    </div>
+    <label for="shipInput">Ongkir atau biaya lain (Rp)</label>
+    <input type="number" id="shipInput" min="0" step="1000" value="0">
+    <label for="docNote">Catatan tambahan (opsional)</label>
+    <input type="text" id="docNote" maxlength="200" placeholder="Contoh: Pembayaran transfer BCA a.n. Toko Berkah Jaya">
+    <div id="invoicePreview" aria-label="Pratinjau dokumen"></div>
+    <button type="button" class="button" id="printBtn">Cetak atau Simpan PDF</button>
+    <p class="status" id="invStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Dokumen dibuat dan dihitung di browser perangkatmu. Cetak memakai dialog cetak browser, pilih printer atau simpan sebagai PDF di sana. Alat ini bukan software akuntansi dan tidak menyimpan data penjualanmu.</p>
+  </div>
+
+<script>
+var invItems = [
+  { name: 'Jasa / produk 1', qty: 1, price: 100000 },
+  { name: '', qty: 1, price: 0 }
+];
+function fmtIDR(v) {
+  try { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(v); }
+  catch (e) { return 'Rp ' + Math.round(v); }
+}
+function spellSmall(n) {
+  var u = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  if (n < 12) return u[n];
+  if (n < 20) return spellSmall(n - 10) + ' belas';
+  if (n < 100) return spellSmall(Math.floor(n / 10)) + ' puluh' + (n % 10 ? ' ' + spellSmall(n % 10) : '');
+  if (n < 200) return 'seratus' + (n % 100 ? ' ' + spellSmall(n % 100) : '');
+  if (n < 1000) return spellSmall(Math.floor(n / 100)) + ' ratus' + (n % 100 ? ' ' + spellSmall(n % 100) : '');
+  return '';
+}
+function terbilang(n) {
+  n = Math.floor(Math.abs(n));
+  if (n === 0) return 'Nol';
+  var scales = [[1000000000000, 'triliun'], [1000000000, 'miliar'], [1000000, 'juta'], [1000, 'ribu']];
+  var out = '';
+  for (var i = 0; i < scales.length; i++) {
+    var q = Math.floor(n / scales[i][0]);
+    if (q > 0) {
+      if (scales[i][0] === 1000 && q === 1) out += 'seribu ';
+      else out += spellSmall(q) + ' ' + scales[i][1] + ' ';
+      n = n % scales[i][0];
+    }
+  }
+  out += spellSmall(n);
+  out = out.trim();
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
+function renderItemRows() {
+  var box = document.getElementById('itemRows');
+  box.textContent = '';
+  invItems.forEach(function (item, idx) {
+    var row = document.createElement('div');
+    row.className = 'row3';
+    var cellName = document.createElement('div');
+    var lblName = document.createElement('label'); lblName.textContent = 'Nama item / jasa';
+    var inName = document.createElement('input'); inName.type = 'text'; inName.value = item.name;
+    inName.addEventListener('input', function () { invItems[idx].name = inName.value; renderPreview(); });
+    cellName.appendChild(lblName); cellName.appendChild(inName);
+    var cellQty = document.createElement('div');
+    var lblQty = document.createElement('label'); lblQty.textContent = 'Qty';
+    var inQty = document.createElement('input'); inQty.type = 'number'; inQty.min = '0'; inQty.step = '1'; inQty.value = item.qty;
+    inQty.addEventListener('input', function () { invItems[idx].qty = parseFloat(inQty.value) || 0; renderPreview(); });
+    cellQty.appendChild(lblQty); cellQty.appendChild(inQty);
+    var cellPrice = document.createElement('div');
+    var lblPrice = document.createElement('label'); lblPrice.textContent = 'Harga satuan (Rp)';
+    var inPrice = document.createElement('input'); inPrice.type = 'number'; inPrice.min = '0'; inPrice.step = '1000'; inPrice.value = item.price;
+    inPrice.addEventListener('input', function () { invItems[idx].price = parseFloat(inPrice.value) || 0; renderPreview(); });
+    cellPrice.appendChild(lblPrice); cellPrice.appendChild(inPrice);
+    row.appendChild(cellName); row.appendChild(cellQty); row.appendChild(cellPrice);
+    if (invItems.length > 1) {
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'mini'; del.textContent = 'Hapus baris';
+      del.addEventListener('click', function () { invItems.splice(idx, 1); renderItemRows(); renderPreview(); });
+      row.appendChild(del);
+    }
+    box.appendChild(row);
+  });
+}
+function computeTotals() {
+  var subtotal = 0;
+  invItems.forEach(function (it) { subtotal += (it.qty || 0) * (it.price || 0); });
+  var discPct = parseFloat(document.getElementById('discInput').value) || 0;
+  var discount = subtotal * discPct / 100;
+  var taxPct = parseFloat(document.getElementById('taxInput').value) || 0;
+  var tax = (subtotal - discount) * taxPct / 100;
+  var ship = parseFloat(document.getElementById('shipInput').value) || 0;
+  var total = subtotal - discount + tax + ship;
+  return { subtotal: subtotal, discount: discount, tax: tax, ship: ship, total: total, discPct: discPct, taxPct: taxPct };
+}
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function renderPreview() {
+  var box = document.getElementById('invoicePreview');
+  box.textContent = '';
+  var head = el('div', 'inv-head');
+  var left = el('div');
+  left.appendChild(el('h3', '', document.getElementById('docType').value === 'kwitansi' ? 'KWITANSI' : 'INVOICE'));
+  left.appendChild(el('p', '', document.getElementById('sellerName').value || 'Nama Toko / Penjual'));
+  var sellerInfo = [document.getElementById('sellerAddr').value, document.getElementById('sellerPhone').value].filter(Boolean).join(' · ');
+  if (sellerInfo) left.appendChild(el('p', 'inv-meta', sellerInfo));
+  var right = el('div', 'inv-meta');
+  right.appendChild(el('div', '', 'Nomor: ' + (document.getElementById('docNo').value || '-')));
+  right.appendChild(el('div', '', 'Tanggal: ' + (document.getElementById('docDate').value || '-')));
+  head.appendChild(left); head.appendChild(right);
+  box.appendChild(head);
+  box.appendChild(el('p', '', (document.getElementById('docType').value === 'kwitansi' ? 'Telah diterima dari: ' : 'Ditagihkan kepada: ') + (document.getElementById('buyerName').value || '-')));
+  var table = document.createElement('table');
+  var thead = document.createElement('thead');
+  var hrow = document.createElement('tr');
+  ['Item', 'Qty', 'Harga', 'Jumlah'].forEach(function (h, i) {
+    var th = document.createElement('th');
+    th.textContent = h;
+    if (i > 0) th.className = 'num';
+    hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);
+  table.appendChild(thead);
+  var tbody = document.createElement('tbody');
+  invItems.forEach(function (it) {
+    if (!it.name && !it.qty && !it.price) return;
+    var tr = document.createElement('tr');
+    var cells = [it.name || '-', String(it.qty), fmtIDR(it.price), fmtIDR((it.qty || 0) * (it.price || 0))];
+    cells.forEach(function (c, i) {
+      var td = document.createElement('td');
+      if (i > 0) td.className = 'num';
+      td.textContent = c;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  box.appendChild(table);
+  var t = computeTotals();
+  var lines = [
+    ['Subtotal', fmtIDR(t.subtotal)],
+    ['Diskon (' + t.discPct + '%)', '- ' + fmtIDR(t.discount)],
+    ['Pajak (' + t.taxPct + '%)', fmtIDR(t.tax)],
+    ['Ongkir', fmtIDR(t.ship)]
+  ];
+  lines.forEach(function (pair) {
+    var row = el('div', '');
+    row.style.display = 'flex'; row.style.justifyContent = 'space-between';
+    row.appendChild(el('span', '', pair[0]));
+    row.appendChild(el('span', '', pair[1]));
+    box.appendChild(row);
+  });
+  var totRow = el('div', 'tot');
+  totRow.style.display = 'flex'; totRow.style.justifyContent = 'space-between';
+  totRow.style.marginTop = '8px'; totRow.style.borderTop = '2px solid #111827'; totRow.style.paddingTop = '8px';
+  totRow.appendChild(el('span', '', 'TOTAL'));
+  totRow.appendChild(el('span', '', fmtIDR(t.total)));
+  box.appendChild(totRow);
+  var words = el('p', '', 'Terbilang: ' + terbilang(Math.round(t.total)) + ' rupiah.');
+  words.style.fontStyle = 'italic';
+  box.appendChild(words);
+  var note = document.getElementById('docNote').value;
+  if (note) box.appendChild(el('p', 'inv-meta', note));
+  var sign = el('p', '', 'Hormat kami,');
+  sign.style.marginTop = '28px';
+  box.appendChild(sign);
+  box.appendChild(el('p', '', document.getElementById('sellerName').value || ''));
+  document.getElementById('invStatus').textContent = 'Total saat ini ' + fmtIDR(t.total) + '. Pratinjau mengikuti semua isian.';
+}
+document.getElementById('addItemBtn').addEventListener('click', function () {
+  invItems.push({ name: '', qty: 1, price: 0 });
+  renderItemRows(); renderPreview();
+});
+document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+['docType', 'sellerName', 'sellerAddr', 'sellerPhone', 'docNo', 'docDate', 'buyerName', 'discInput', 'taxInput', 'shipInput', 'docNote'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', renderPreview);
+  document.getElementById(id).addEventListener('change', renderPreview);
+});
+(function () {
+  var today = new Date();
+  var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  document.getElementById('docDate').value = iso;
+  document.getElementById('docNo').value = 'INV-' + iso.replace(/-/g, '') + '-001';
+})();
+renderItemRows();
+renderPreview();
+</script>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Isi nama toko, nomor dokumen, tanggal, dan nama pembeli.</li>
+      <li>Tambahkan baris item beserta qty dan harga satuannya, atur diskon, pajak, dan ongkir.</li>
+      <li>Periksa pratinjau dan totalnya, lalu klik Cetak atau Simpan PDF.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Terbilang otomatis</h3><p>Total diterjemahkan menjadi kata bahasa Indonesia, membantu kwitansi manual dan bukti pembayaran yang perlu dibaca keras.</p></div>
+    <div class="card"><h3>Dua jenis dokumen</h3><p>Pilih Invoice untuk penagihan atau Kwitansi untuk bukti penerimaan pembayaran, judul dan kalimat pembukanya menyesuaikan.</p></div>
+    <div class="card"><h3>Tanpa simpan data</h3><p>Tidak ada data penjualan yang dikirim atau disimpan. Muatan ulang halaman mengosongkan isian, jadi simpan salinan PDF untuk arsip.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Bisakah menyimpan sebagai PDF?</strong> Ya, lewat tombol cetak browser pilih printer tujuan simpan sebagai PDF. Hasilnya persis pratinjau dokumen ini.</p>
+    <p><strong>Apakah ada pajak otomatis?</strong> Kolom pajak adalah isian manual dalam persen. Tetapkan tarif sesuai ketentuan yang berlaku untuk usahamu, halaman ini tidak menghitung kewajiban pajakmu.</p>
+    <p><strong>Apakah data saya tersimpan di server?</strong> Tidak. Seluruh penghitungan dan pratinjau berjalan di browser perangkatmu.</p>
+  </div>
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main></body></html>

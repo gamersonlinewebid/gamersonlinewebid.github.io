@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Gamersonline Technology Desk</title>
+    <link>https://gamersonline.web.id/tech/</link>
+    <atom:link href="https://gamersonline.web.id/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Artikel teknis original dan kurasi teknologi terbaru dari Gamersonline Technology Desk.</description>
+    <language>id</language>
+    <lastBuildDate>Tue, 15 Dec 2026 08:56:51 -0000</lastBuildDate>
+    <item>
+      <title>DeepSeek V4.1 Flash 1214 kini tersedia di Workers AI dengan alias otomatis</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-15-05.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-15-05.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 14 Desember 2026 mengumumkan DeepSeek V4.1 Flash 1214 pada Workers AI. Model MoE multimodal 552B ini mengaktifkan 8B parameter saat prefill dan 16B saat decode, dengan konteks 1.048.576 token.</description>
+    </item>
+    <item>
+      <title>Latency K2 Consume turun 19 persen pada p99 tanpa perubahan dari pengguna</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-15-04.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-15-04.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 14 Desember 2026 mengumumkan request Consume K2 kini memiliki latency p99 19 persen lebih rendah, didorong fase perencanaan baca yang turun dari 0,90 menjadi 0,51 detik.</description>
+    </item>
+    <item>
+      <title>Browser Run kini merender WebGL hanya pada sesi lab Chrome 159</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-15-03.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-15-03.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 14 Desember 2026 mengumumkan Browser Run menjalankan Chrome 159 dengan WebGL pada sesi lab memakai SwiftShader dalam sandbox tambahan, sementara sesi standar tetap mengembalikan null.</description>
+    </item>
+    <item>
+      <title>Watermark layar Browser Isolation masuk beta untuk melindungi data sensitif</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-15-02.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-15-02.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 14 Desember 2026 mengumumkan watermark terlihat pada Browser Isolation versi beta. Identitas pengguna ter-overlay di seluruh viewport sehingga tangkapan layar yang dipotong pun tetap terlacak.</description>
+    </item>
+    <item>
+      <title>Portal MCP Cloudflare kini meneruskan Skills over MCP ke klien</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-15-01.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-15-01.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 14 Desember 2026 mengumumkan portal MCP server kini meneruskan ekstensi MCP Skills. Pengguna dapat menemukan instruksi workflow dan membaca file pendukung dari server upstream melalui portal yang sama.</description>
+    </item>
+    <item>
+      <title>Git log graph: membaca riwayat cabang dan merge dalam satu garis</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-10.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-10.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Kombinasi --oneline, --graph, --decorate, dan --all pada git log menggambar struktur cabang dan merge dalam teks. Cara membaca riwayat repo yang bercabang tanpa membuka alat grafis.</description>
+    </item>
+    <item>
+      <title>Systemd-analyze security: skor eksposur hardening tiap unit layanan</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-09.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-09.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Sub-perintah security pada systemd-analyze menilai konfigurasi hardening tiap unit dan mencetak skor eksposurnya. Cara memakai skor itu sebagai daftar periksa layanan Linux, bukan vonis akhir.</description>
+    </item>
+    <item>
+      <title>Ssh -G: lihat konfigurasi SSH efektif setelah aturan Host dan Match</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-08.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-08.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Opsi -G pada ssh mencetak konfigurasi efektif setelah blok Host dan Match dievaluasi lalu keluar. Cara memastikan hostname, pengguna, port, dan file identitas yang benar-benar dipakai ssh.</description>
+    </item>
+    <item>
+      <title>PostgreSQL EXPLAIN: baca rencana query sebelum menyalahkan indeks</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-07.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-07.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>EXPLAIN pada PostgreSQL menampilkan rencana eksekusi query yang dipilih perencana tanpa menjalankannya, dan EXPLAIN ANALYZE menjalankannya dengan waktu nyata. Cara membaca rencana untuk diagnosis query lambat.</description>
+    </item>
+    <item>
+      <title>Robots.txt: periksa aturan crawl situsmu di root domain</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-06.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-06.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>File robots.txt pada root domain memberi tahu crawler bagian mana yang boleh atau tidak boleh dirayapi. Cara memeriksa isi dan lokasinya dengan curl berdasarkan dokumentasi Google.</description>
+    </item>
+    <item>
+      <title>Sha256sum -c: buktikan file unduhan utuh dengan checksum resminya</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-05.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-05.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>sha256sum menghitung sidik jari SHA-256 file, dan opsi -c memverifikasinya terhadap daftar checksum resmi. Cara memastikan file unduhan tidak rusak atau tertukar sebelum dipakai.</description>
+    </item>
+    <item>
+      <title>Curl --resolve: uji satu IP asal langsung dengan hostname tetap utuh</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-04.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-04.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Opsi --resolve pada curl memetakan pasangan host dan port tertentu ke alamat IP pilihan Anda. Cara menguji satu server asal langsung tanpa mengubah DNS dan tanpa kehilangan Host maupun SNI.</description>
+    </item>
+    <item>
+      <title>Git blame: melacak penulis terakhir tiap baris tanpa menuduh orang</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-03.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-03.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>git blame menganotasi tiap baris file dengan commit dan penulis terakhir yang mengubahnya. Cara memakai blame untuk menemukan konteks perubahan, bukan mencari kambing hitam.</description>
+    </item>
+    <item>
+      <title>Get-MpComputerStatus: cek status Windows Defender dari PowerShell</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-02.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-02.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Cmdlet Get-MpComputerStatus melaporkan status antimalware Microsoft Defender pada komputer Windows. Cara memeriksa apakah antivirus dan perlindungan real-time benar-benar aktif.</description>
+    </item>
+    <item>
+      <title>Timedatectl: periksa sinkronisasi jam NTP Linux sebelum menyalahkan log</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-15-01.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-15-01.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:00:00 -0000</pubDate>
+      <description>timedatectl menampilkan waktu lokal, kondisi sinkronisasi jam sistem, dan status layanan sinkronisasi waktu. Cara memeriksa apakah jam Linux benar-benar tersinkronisasi NTP.</description>
+    </item>
+    <item>
+      <title>WAF Release 2026-12-09: deserialisasi ASP.NET naik ke Block, rule Atlassian digabung</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-14-05.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-14-05.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 9 Desember 2026 merinci WAF release reguler: deteksi Microsoft ASP.NET Deserialization CVE-2026-131914 naik dari Log ke Block dan rule beta Atlassian digabung ke aslinya.</description>
+    </item>
+    <item>
+      <title>Cloudflare CLI cf 1.0 GA: satu CLI untuk manusia dan coding agent dengan dry-run</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-14-04.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-14-04.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 8 Desember 2026 mengumumkan cf 1.0 generally available sebagai CLI default semua proyek Cloudflare, dengan lebih dari 2900 perintah dari skema API dan dukungan --dry-run.</description>
+    </item>
+    <item>
+      <title>Shell Container tanpa kunci SSH lewat cf containers ssh dan Wrangler</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-14-03.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-14-03.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 8 Desember 2026: cf containers ssh dan wrangler containers ssh membuka shell di Container berjalan tanpa kunci SSH untuk kebijakan durable_object.</description>
+    </item>
+    <item>
+      <title>Snapshot Container Cloudflare kini bisa di-list, diambil, dan dihapus lewat API</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-14-02.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-14-02.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 8 Desember 2026: snapshot Container dapat di-list, di-get, dan dihapus dengan cf CLI dan API, termasuk menghapus snapshot yang tidak lagi diperlukan sebelum kedaluwarsa.</description>
+    </item>
+    <item>
+      <title>Cloudflare RUM kini bisa dimuat lewat Zaraz dengan persetujuan pengunjung</title>
+      <link>https://gamersonline.web.id/tech/curated-2026-12-14-01.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/curated-2026-12-14-01.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Changelog Cloudflare 9 Desember 2026 mengumumkan RUM tersedia di Zaraz: beacon Real User Monitoring dimuat lewat Zaraz dan bisa digate oleh consent management.</description>
+    </item>
+    <item>
+      <title>Journalctl prioritas: saring log err ke atas agar error pertama tidak tenggelam</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-10.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-10.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Opsi -p atau --priority pada journalctl menyaring pesan berdasarkan tingkat prioritas dari emerg sampai debug. Cara membaca log systemd hanya error ke atas saat insiden.</description>
+    </item>
+    <item>
+      <title>Audit port mendengar dengan ss -tlnp: setiap soket harus bisa dijelaskan</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-09.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-09.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Perintah ss -tlnp mencantumkan soket TCP yang mendengar beserta proses pemiliknya. Cara mengaudit port terbuka Linux dan mencocokkannya dengan layanan yang memang Anda jalankan.</description>
+    </item>
+    <item>
+      <title>Systemctl --failed: daftar unit yang gagal sejak boot dalam satu perintah</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-08.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-08.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Opsi --failed pada systemctl menyaring unit yang berada dalam keadaan gagal. Cara membaca daftar unit gagal systemd sebagai pintu masuk pertama diagnosis layanan Linux.</description>
+    </item>
+    <item>
+      <title>mysqladmin ping dan status: bukti cepat server database menjawab dan bebannya</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-07.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-07.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>mysqladmin ping memeriksa server menjawab, dan mysqladmin status melaporkan uptime, thread, dan jumlah query. Cara memakai keduanya sebagai cek kesehatan awal MySQL atau MariaDB.</description>
+    </item>
+    <item>
+      <title>Periksa security.txt situsmu: Contact dan Expires pada /.well-known/security.txt</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-06.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-06.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>RFC 9116 menetapkan security.txt pada /.well-known/security.txt dengan field Contact dan Expires. Cara memeriksa file kontak keamanan situs dan masa berlakunya dengan curl.</description>
+    </item>
+    <item>
+      <title>rclone check sebelum sync: bandingkan sumber dan tujuan tanpa mengubah apa pun</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-05.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-05.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>rclone check membandingkan isi sumber dan tujuan, biasanya berdasarkan hash, dan melaporkan perbedaan tanpa mengubah keduanya. Cara memeriksa replika cloud sebelum menjalankan sync yang menghapus.</description>
+    </item>
+    <item>
+      <title>ssh-add -l dan -L: lihat identitas yang dibawa ssh-agent tanpa membuka private key</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-04.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-04.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>ssh-add -l mencantumkan fingerprint semua identitas pada ssh-agent, dan -L menampilkan parameter kunci publiknya. Cara memeriksa key mana yang sedang ditawarkan klien SSH Anda.</description>
+    </item>
+    <item>
+      <title>winget upgrade: lihat aplikasi usang lalu naikkan satu per satu atau sekaligus</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-03.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-03.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Perintah winget upgrade tanpa argumen menampilkan aplikasi yang perlu diperbarui, dan winget upgrade --all menaikkan semuanya. Cara memperbarui aplikasi Windows dari terminal dengan terkendali.</description>
+    </item>
+    <item>
+      <title>git worktree: banyak folder kerja dari satu repo tanpa clone berulang</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-02.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-02.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>git worktree menambahkan folder kerja tambahan dari repo yang sama untuk branch berbeda. Cara membuat, mendaftar, dan menghapus worktree dengan aman saat bekerja paralel.</description>
+    </item>
+    <item>
+      <title>Uji DNS-over-HTTPS dengan curl --doh-url: jalur resolver yang berbeda</title>
+      <link>https://gamersonline.web.id/tech/original-2026-12-14-01.html</link>
+      <guid isPermaLink="true">https://gamersonline.web.id/tech/original-2026-12-14-01.html</guid>
+      <pubDate>Mon, 14 Dec 2026 02:00:00 -0000</pubDate>
+      <description>Opsi --doh-url pada curl mengalihkan query DNS lewat resolver DNS-over-HTTPS pilihan Anda. Cara membandingkan hasil resolusi DoH dengan DNS biasa untuk diagnosis resolver.</description>
+    </item>
+  </channel>
+</rss>
