@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background Remover Online Gratis — Hapus Latar Gambar di Browser</title>
+<meta name="description" content="Hapus background foto langsung di browser tanpa upload ke server. Gratis, tanpa akun, hasil PNG transparan siap diunduh.">
+<meta name="keyword" content="background remover, hapus background, hapus latar foto, png transparan, background remover gratis">
+<meta name="keywords" content="background remover, hapus background, hapus latar foto, png transparan, background remover gratis">
+<link rel="canonical" href="https://gamersonline.web.id/background-remover.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Background Remover Online Gratis — Hapus Latar Gambar di Browser">
+<meta property="og:description" content="Hapus background foto langsung di browser tanpa upload ke server. Gratis, tanpa akun, hasil PNG transparan siap diunduh.">
+<meta property="og:url" content="https://gamersonline.web.id/background-remover.html">
+<meta name="theme-color" content="#0a0b0e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file]{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.preview{max-width:100%;height:auto;display:block;margin-top:14px;border:1px solid #d8d2c7;border-radius:4px;background:repeating-conic-gradient(#eee 0% 25%, #fff 0% 50%) 50% / 20px 20px}
+.muted{color:#5f5b54;font-size:13px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a><a href="/pdf-tools.html">PDF</a></nav>
+  <div class="eyebrow">Gambar · AI di browser · Gratis</div>
+  <h1>Background Remover Online Gratis</h1>
+  <p><strong>Hapus latar belakang foto</strong> langsung di browser kamu. Model AI berjalan di perangkatmu, jadi gambar tidak pernah dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Hapus background gambar</h2>
+    <label for="bgFile">Pilih gambar (JPG/PNG/WebP)</label>
+    <input type="file" id="bgFile" accept="image/*">
+    <button type="button" class="button" id="bgRun" disabled>Hapus Background</button>
+    <p class="status" id="bgStatus" role="status" aria-live="polite"></p>
+    <img id="bgPreview" class="preview" alt="Pratinjau gambar asli" hidden>
+    <img id="bgResult" class="preview" alt="Hasil gambar tanpa background" hidden>
+    <button type="button" class="button" id="bgDownload" hidden style="background:#047857">Unduh PNG Transparan</button>
+    <p class="muted">Pertama kali dipakai, model AI (beberapa puluh MB) diunduh sekali dari CDN lalu disimpan cache browser. Setelah itu prosesnya cepat dan bisa offline.</p>
+  </div>
+
+<script type="module">
+var fileInput = document.getElementById('bgFile');
+var runBtn = document.getElementById('bgRun');
+var statusEl = document.getElementById('bgStatus');
+var previewEl = document.getElementById('bgPreview');
+var resultEl = document.getElementById('bgResult');
+var downloadBtn = document.getElementById('bgDownload');
+var selected = null;
+var resultUrl = '';
+
+function say(msg) { statusEl.textContent = msg || ''; }
+
+fileInput.addEventListener('change', function () {
+  selected = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+  runBtn.disabled = !selected;
+  resultEl.hidden = true;
+  downloadBtn.hidden = true;
+  if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = ''; }
+  if (selected) {
+    previewEl.src = URL.createObjectURL(selected);
+    previewEl.hidden = false;
+    say('Gambar siap: ' + selected.name + ' (' + Math.round(selected.size / 1024) + ' KB).');
+  } else {
+    previewEl.hidden = true;
+  }
+});
+
+runBtn.addEventListener('click', async function () {
+  if (!selected) return;
+  runBtn.disabled = true;
+  say('Menyiapkan model AI… pertama kali bisa agak lama.');
+  try {
+    var mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal/+esm');
+    var blob = await mod.removeBackground(selected, {
+      progress: function (key, current, total) {
+        if (total) say('Memuat ' + key + ': ' + Math.round((current / total) * 100) + '%');
+      }
+    });
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    resultUrl = URL.createObjectURL(blob);
+    resultEl.src = resultUrl;
+    resultEl.hidden = false;
+    downloadBtn.hidden = false;
+    say('Selesai. Background dihapus, hasilnya PNG transparan.');
+  } catch (err) {
+    say('Gagal: ' + (err && err.message ? err.message : 'coba gambar lain atau refresh halaman.'));
+  } finally {
+    runBtn.disabled = false;
+  }
+});
+
+downloadBtn.addEventListener('click', function () {
+  if (!resultUrl) return;
+  var a = document.createElement('a');
+  a.href = resultUrl;
+  a.download = 'tanpa-background.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
+</script>
+</main></body>
+</html>

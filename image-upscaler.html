@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upscaler Gambar Online Gratis — Perbesar Foto 2x / 4x di Browser</title>
+<meta name="description" content="Perbesar gambar 2x atau 4x langsung di browser dengan smoothing bertahap dan opsi sharpen. Gratis, tanpa upload, hasil bisa diunduh.">
+<meta name="keyword" content="upscaler gambar, perbesar gambar, upscale foto, image upscaler online, perbesar foto tanpa pecah">
+<meta name="keywords" content="upscaler gambar, perbesar gambar, upscale foto, image upscaler online, perbesar foto tanpa pecah">
+<link rel="canonical" href="https://gamersonline.web.id/image-upscaler.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Upscaler Gambar Online Gratis — Perbesar Foto 2x / 4x di Browser">
+<meta property="og:description" content="Perbesar gambar 2x atau 4x langsung di browser dengan smoothing bertahap dan opsi sharpen. Gratis, tanpa upload, hasil bisa diunduh.">
+<meta property="og:url" content="https://gamersonline.web.id/image-upscaler.html">
+<meta name="theme-color" content="#0a0b0e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+canvas.preview{max-width:100%;height:auto;display:block;margin-top:14px;border:1px solid #d8d2c7;border-radius:4px}
+.muted{color:#5f5b54;font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Gambar</a><a href="/media-tools.html">Media</a><a href="/pdf-tools.html">PDF</a></nav>
+  <div class="eyebrow">Gambar · Di browser · Gratis</div>
+  <h1>Upscaler Gambar Online Gratis</h1>
+  <p><strong>Perbesar gambar</strong> tanpa upload: proses berjalan di browser dengan penskalaan bertahap supaya hasilnya lebih halus, plus opsi pertajam (sharpen).</p>
+
+  <div class="card">
+    <h2>Perbesar gambar 2x / 4x</h2>
+    <label for="upFile">Pilih gambar</label>
+    <input type="file" id="upFile" accept="image/*">
+    <div class="row2">
+      <div>
+        <label for="upScale">Skala</label>
+        <select id="upScale"><option value="2">2x</option><option value="4">4x</option></select>
+      </div>
+      <div>
+        <label for="upSharpen">Pertajam</label>
+        <select id="upSharpen"><option value="0">Tidak</option><option value="1" selected>Sedang</option><option value="2">Kuat</option></select>
+      </div>
+    </div>
+    <button type="button" class="button" id="upRun" disabled>Proses Upscale</button>
+    <p class="status" id="upStatus" role="status" aria-live="polite"></p>
+    <canvas id="upCanvas" class="preview" hidden></canvas>
+    <button type="button" class="button" id="upDownload" hidden style="background:#047857">Unduh Hasil PNG</button>
+    <p class="muted">Catatan: ini upscale kualitas tinggi berbasis canvas, bukan AI generatif. Untuk foto yang sangat kecil, detail baru tetap tidak bisa diciptakan dari nol.</p>
+  </div>
+
+<script>
+var fileInput = document.getElementById('upFile');
+var runBtn = document.getElementById('upRun');
+var statusEl = document.getElementById('upStatus');
+var canvas = document.getElementById('upCanvas');
+var downloadBtn = document.getElementById('upDownload');
+var image = new Image();
+var loaded = false;
+
+function say(msg) { statusEl.textContent = msg || ''; }
+
+fileInput.addEventListener('change', function () {
+  var file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  var url = URL.createObjectURL(file);
+  image.onload = function () {
+    loaded = true;
+    runBtn.disabled = false;
+    canvas.hidden = true;
+    downloadBtn.hidden = true;
+    say('Siap: ' + image.width + '×' + image.height + ' piksel.');
+  };
+  image.src = url;
+});
+
+function sharpen(ctx, width, height, strength) {
+  var src = ctx.getImageData(0, 0, width, height);
+  var out = ctx.createImageData(width, height);
+  var data = src.data, res = out.data;
+  var k = strength / 10;
+  for (var y = 0; y < height; y++) {
+    for (var x = 0; x < width; x++) {
+      var i = (y * width + x) * 4;
+      for (var c = 0; c < 3; c++) {
+        var center = data[i + c] * (1 + 4 * k);
+        var sum = 0;
+        if (x > 0) sum += data[i - 4 + c];
+        if (x < width - 1) sum += data[i + 4 + c];
+        if (y > 0) sum += data[i - width * 4 + c];
+        if (y < height - 1) sum += data[i + width * 4 + c];
+        res[i + c] = Math.max(0, Math.min(255, center - sum * k));
+      }
+      res[i + 3] = data[i + 3];
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+runBtn.addEventListener('click', function () {
+  if (!loaded) return;
+  runBtn.disabled = true;
+  var factor = Number(document.getElementById('upScale').value) || 2;
+  var sharpenLevel = Number(document.getElementById('upSharpen').value) || 0;
+  var targetW = image.width * factor;
+  var targetH = image.height * factor;
+  if (targetW * targetH > 40000000) {
+    say('Gambar terlalu besar untuk diproses (' + targetW + '×' + targetH + '). Coba gambar lebih kecil.');
+    runBtn.disabled = false;
+    return;
+  }
+  say('Memproses ' + targetW + '×' + targetH + '…');
+  setTimeout(function () {
+    var current = document.createElement('canvas');
+    current.width = image.width;
+    current.height = image.height;
+    current.getContext('2d').drawImage(image, 0, 0);
+    var w = image.width, h = image.height;
+    while (w < targetW) {
+      var nextW = Math.min(w * 2, targetW);
+      var nextH = Math.round(h * (nextW / w));
+      var step = document.createElement('canvas');
+      step.width = nextW;
+      step.height = nextH;
+      var sctx = step.getContext('2d');
+      sctx.imageSmoothingEnabled = true;
+      sctx.imageSmoothingQuality = 'high';
+      sctx.drawImage(current, 0, 0, nextW, nextH);
+      current = step;
+      w = nextW;
+      h = nextH;
+    }
+    canvas.width = current.width;
+    canvas.height = current.height;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(current, 0, 0);
+    if (sharpenLevel > 0) sharpen(ctx, canvas.width, canvas.height, sharpenLevel * 3);
+    canvas.hidden = false;
+    downloadBtn.hidden = false;
+    say('Selesai: ' + canvas.width + '×' + canvas.height + ' piksel.');
+    runBtn.disabled = false;
+  }, 50);
+});
+
+downloadBtn.addEventListener('click', function () {
+  var a = document.createElement('a');
+  a.download = 'upscaled.png';
+  a.href = canvas.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
+</script>
+</main></body>
+</html>

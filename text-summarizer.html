@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringkas Teks Online Gratis — Summarizer Otomatis di Browser</title>
+<meta name="description" content="Ringkas artikel, berita, atau catatan panjang jadi beberapa kalimat penting. Gratis, tanpa akun, teks tidak dikirim ke server.">
+<meta name="keyword" content="ringkas teks, summarizer online, summarizer indonesia, ringkas artikel, text summarizer gratis">
+<meta name="keywords" content="ringkas teks, summarizer online, summarizer indonesia, ringkas artikel, text summarizer gratis">
+<link rel="canonical" href="https://gamersonline.web.id/text-summarizer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ringkas Teks Online Gratis — Summarizer Otomatis di Browser">
+<meta property="og:description" content="Ringkas artikel, berita, atau catatan panjang jadi beberapa kalimat penting. Gratis, tanpa akun, teks tidak dikirim ke server.">
+<meta property="og:url" content="https://gamersonline.web.id/text-summarizer.html">
+<meta name="theme-color" content="#0a0b0e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+textarea,select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:15px;line-height:1.7}
+.muted{color:#5f5b54;font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/tech/">Tech Desk</a><a href="/json-formatter.html">JSON</a><a href="/temp-mail.html">Temp Mail</a></nav>
+  <div class="eyebrow">Teks · Di browser · Gratis</div>
+  <h1>Ringkas Teks Online Gratis</h1>
+  <p><strong>Summarizer ekstraktif</strong>: menilai kalimat berdasarkan kata yang paling sering muncul, lalu menampilkan kalimat terpenting sesuai urutan aslinya. Cocok untuk artikel panjang, berita, atau catatan rapat.</p>
+
+  <div class="card">
+    <h2>Ringkas teks panjang</h2>
+    <label for="sumInput">Tempel teks (minimal beberapa paragraf)</label>
+    <textarea id="sumInput" rows="12" placeholder="Tempel artikel atau catatan di sini…"></textarea>
+    <div class="row2">
+      <div>
+        <label for="sumLength">Panjang ringkasan</label>
+        <select id="sumLength">
+          <option value="3">3 kalimat</option>
+          <option value="5" selected>5 kalimat</option>
+          <option value="8">8 kalimat</option>
+          <option value="10">10 kalimat</option>
+        </select>
+      </div>
+      <div>
+        <label for="sumMode">Mode</label>
+        <select id="sumMode">
+          <option value="rank" selected>Ringkasan biasa</option>
+          <option value="bullets">Poin-poin</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="button" id="sumRun">Ringkas</button>
+    <button type="button" class="button" id="sumCopy" style="background:#111">Salin Hasil</button>
+    <p class="status" id="sumStatus" role="status" aria-live="polite"></p>
+    <div class="result" id="sumResult" hidden></div>
+    <p class="muted">Ringkasan ekstraktif memilih kalimat dari teksmu - tidak mengarang kalimat baru. Semua proses terjadi di browser.</p>
+  </div>
+
+<script>
+var inputEl = document.getElementById('sumInput');
+var statusEl = document.getElementById('sumStatus');
+var resultEl = document.getElementById('sumResult');
+
+var STOPWORDS = ['yang','dan','di','ke','dari','untuk','dengan','pada','ini','itu','adalah','akan','juga','atau','tidak','bisa','sudah','lebih','kita','kamu','mereka','saya','aku','sebagai','oleh','dalam','karena','jadi','ada','banyak','para','serta','tanpa','saat','masih','harus','satu','dua','the','and','of','to','in','for','with','on','is','are','was','were','this','that','it','as','by','at','from','or','not','be','have','has','had','but','they','you','we','i','a','an','will','can'];
+
+function say(msg) { statusEl.textContent = msg || ''; }
+
+function splitSentences(text) {
+  var clean = text.replace(/\s+/g, ' ').trim();
+  var parts = clean.split(/(?<=[.!?])\s+(?=[A-Z0-9"'“])/);
+  if (parts.length < 3) parts = clean.split(/(?<=[.!?])\s+/);
+  return parts.map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 30; });
+}
+
+function words(text) {
+  return (text.toLowerCase().match(/[a-zà-ÿ0-9]+/g) || []).filter(function (w) { return w.length > 2 && STOPWORDS.indexOf(w) === -1; });
+}
+
+document.getElementById('sumRun').addEventListener('click', function () {
+  var text = inputEl.value || '';
+  var want = Number(document.getElementById('sumLength').value) || 5;
+  var mode = document.getElementById('sumMode').value;
+  if (text.trim().length < 200) {
+    say('Teks terlalu pendek. Tempel minimal 200 karakter.');
+    return;
+  }
+  var sentences = splitSentences(text);
+  if (sentences.length < 2) {
+    say('Tidak bisa memecah kalimat. Coba teks dengan tanda baca lengkap.');
+    return;
+  }
+  var freq = {};
+  words(text).forEach(function (w) { freq[w] = (freq[w] || 0) + 1; });
+  var maxFreq = 1;
+  Object.keys(freq).forEach(function (k) { if (freq[k] > maxFreq) maxFreq = freq[k]; });
+
+  var scored = sentences.map(function (s, i) {
+    var ws = words(s);
+    var score = 0;
+    ws.forEach(function (w) { score += (freq[w] || 0) / maxFreq; });
+    score = ws.length ? score / Math.sqrt(ws.length) : 0;
+    if (i < 2) score *= 1.15;
+    if (/[0-9]/.test(s)) score *= 1.05;
+    return { i: i, s: s, score: score };
+  });
+
+  var picked = scored.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, Math.min(want, scored.length));
+  picked.sort(function (a, b) { return a.i - b.i; });
+
+  resultEl.textContent = '';
+  if (mode === 'bullets') {
+    var ul = document.createElement('ul');
+    picked.forEach(function (p) {
+      var li = document.createElement('li');
+      li.textContent = p.s;
+      ul.appendChild(li);
+    });
+    resultEl.appendChild(ul);
+  } else {
+    picked.forEach(function (p) {
+      var para = document.createElement('p');
+      para.textContent = p.s;
+      resultEl.appendChild(para);
+    });
+  }
+  resultEl.hidden = false;
+  say('Ringkasan dari ' + sentences.length + ' kalimat, diambil ' + picked.length + '.');
+});
+
+document.getElementById('sumCopy').addEventListener('click', function () {
+  if (!resultEl.hidden && navigator.clipboard) {
+    navigator.clipboard.writeText(resultEl.innerText).then(function () { say('Ringkasan disalin.'); }).catch(function () { say('Copy gagal, pilih manual.'); });
+  }
+});
+</script>
+</main></body>
+</html>

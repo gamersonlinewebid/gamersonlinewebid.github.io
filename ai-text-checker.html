@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Text Checker Online Gratis — Indikasi Teks Buatan AI di Browser</title>
+<meta name="description" content="Cek indikasi teks buatan AI dari variasi panjang kalimat, keragaman kata, dan frasa khas. Gratis di browser. Hasil bersifat indikatif, bukan bukti.">
+<meta name="keyword" content="ai detector, cek teks ai, ai text checker, deteksi chatgpt, teks buatan ai">
+<meta name="keywords" content="ai detector, cek teks ai, ai text checker, deteksi chatgpt, teks buatan ai">
+<link rel="canonical" href="https://gamersonline.web.id/ai-text-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Text Checker Online Gratis — Indikasi Teks Buatan AI di Browser">
+<meta property="og:description" content="Cek indikasi teks buatan AI dari variasi panjang kalimat, keragaman kata, dan frasa khas. Gratis di browser. Hasil bersifat indikatif, bukan bukti.">
+<meta property="og:url" content="https://gamersonline.web.id/ai-text-checker.html">
+<meta name="theme-color" content="#0a0b0e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.score{font-size:40px;font-weight:800;margin:10px 0 0}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+.meter{height:12px;border-radius:999px;background:#e6e1d6;margin-top:10px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:#047857;transition:width .4s}
+.details{margin-top:14px;font-size:14px}
+.details li{margin:6px 0}
+.warn{background:#fff7ed;border:1px solid #fdba74;border-radius:4px;padding:12px;margin-top:14px;font-size:14px}
+.muted{color:#5f5b54;font-size:13px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/tech/">Tech Desk</a><a href="/json-formatter.html">JSON</a><a href="/text-summarizer.html">Summarizer</a></nav>
+  <div class="eyebrow">Teks · Heuristik · Gratis</div>
+  <h1>AI Text Checker</h1>
+  <p>Perkiraan kasar apakah sebuah teks punya <strong>ciri gaya tulisan AI</strong>, dihitung dari pola statistik: variasi panjang kalimat, keragaman kata, frasa yang sering muncul di output model bahasa, dan pengulangan pembuka kalimat.</p>
+
+  <div class="card">
+    <h2>Cek indikasi teks AI</h2>
+    <label for="aiInput">Tempel teks yang mau dicek</label>
+    <textarea id="aiInput" rows="10" placeholder="Tempel paragraf atau artikel di sini…"></textarea>
+    <button type="button" class="button" id="aiRun">Analisis</button>
+    <p class="status" id="aiStatus" role="status" aria-live="polite"></p>
+    <div id="aiOutput" hidden>
+      <p class="score" id="aiScore">0%</p>
+      <span class="badge" id="aiBadge" style="background:#047857">Indikasi rendah</span>
+      <div class="meter"><span id="aiMeter"></span></div>
+      <ul class="details" id="aiDetails"></ul>
+    </div>
+    <div class="warn"><strong>Penting:</strong> ini bukan detektor AI yang akurat. Hasilnya heuristik dan bisa salah untuk puisi, bahasa formal, atau teks non-native speaker. Jangan pakai untuk menuduh orang atau menilai akademik - pakai sebagai gambaran gaya saja.</div>
+    <p class="muted">Semua analisis berjalan di browser; teks tidak dikirim ke mana pun.</p>
+  </div>
+
+<script>
+var AI_PHRASES = ['sebagai model bahasa','penting untuk dicatat','selain itu','oleh karena itu','secara keseluruhan','dalam dunia yang serba cepat','mari kita telusuri','pada akhirnya','sangat penting','tidak hanya','tetapi juga','it is important to note','in conclusion','moreover','furthermore','overall','delve into','in today’s fast-paced world'];
+
+function say(msg) { document.getElementById('aiStatus').textContent = msg || ''; }
+
+document.getElementById('aiRun').addEventListener('click', function () {
+  var text = document.getElementById('aiInput').value || '';
+  if (text.trim().length < 120) {
+    say('Teks terlalu pendek - minimal 120 karakter untuk hasil yang sedikit bermakna.');
+    return;
+  }
+  say('');
+  var lower = text.toLowerCase();
+  var sentences = (text.match(/[^.!?\n]+[.!?]?/g) || []).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 15; });
+  var lens = sentences.map(function (s) { return s.split(/\s+/).length; });
+  var mean = lens.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, lens.length);
+  var variance = lens.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / Math.max(1, lens.length);
+  var stdev = Math.sqrt(variance);
+  var burstiness = mean ? stdev / mean : 0;
+
+  var tokens = lower.match(/[a-zà-ÿ0-9]+/g) || [];
+  var unique = new Set(tokens).size;
+  var ttr = tokens.length ? unique / tokens.length : 0;
+
+  var phraseHits = AI_PHRASES.filter(function (p) { return lower.indexOf(p) !== -1; });
+
+  var starters = {};
+  sentences.forEach(function (s) { var w = (s.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-zà-ÿ]/g, ''); if (w) starters[w] = (starters[w] || 0) + 1; });
+  var repeatedStarters = Object.keys(starters).filter(function (k) { return starters[k] > 1; });
+
+  var dashes = (text.match(/[—–]/g) || []).length;
+  var longSentRatio = lens.filter(function (l) { return l > 28; }).length / Math.max(1, lens.length);
+
+  var scoreParts = [];
+  if (burstiness < 0.35) scoreParts.push(['Variasi panjang kalimat rendah (' + Math.round(burstiness * 100) + '%) - kalimat terasa seragam', 20]);
+  else if (burstiness < 0.5) scoreParts.push(['Variasi panjang kalimat sedang (' + Math.round(burstiness * 100) + '%)', 10]);
+  else scoreParts.push(['Variasi panjang kalimat tinggi (' + Math.round(burstiness * 100) + '%) - lebih mirip tulisan manusia', 0]);
+
+  if (ttr < 0.45) scoreParts.push(['Keragaman kata rendah (' + Math.round(ttr * 100) + '%) - banyak pengulangan', 20]);
+  else if (ttr < 0.55) scoreParts.push(['Keragaman kata sedang (' + Math.round(ttr * 100) + '%)', 10]);
+  else scoreParts.push(['Keragaman kata tinggi (' + Math.round(ttr * 100) + '%)', 0]);
+
+  scoreParts.push([phraseHits.length ? 'Frasa khas AI ditemukan: ' + phraseHits.join(', ') : 'Tidak ada frasa khas AI yang cocok', Math.min(30, phraseHits.length * 10)]);
+  scoreParts.push([repeatedStarters.length ? 'Pembuka kalimat berulang: ' + repeatedStarters.join(', ') : 'Pembuka kalimat bervariasi', Math.min(15, repeatedStarters.length * 5)]);
+  scoreParts.push([dashes > sentences.length / 3 ? 'Banyak tanda pisah panjang (' + dashes + ') - gaya khas model bahasa' : 'Pemakaian tanda pisah wajar', dashes > sentences.length / 3 ? 10 : 0]);
+  scoreParts.push([longSentRatio > 0.6 ? 'Mayoritas kalimat panjang dan seragam' : 'Panjang kalimat wajar', longSentRatio > 0.6 ? 10 : 0]);
+
+  var total = Math.max(0, Math.min(100, scoreParts.reduce(function (a, p) { return a + p[1]; }, 0)));
+  var badge = total >= 55 ? ['Indikasi tinggi', '#b91c1c'] : total >= 30 ? ['Indikasi sedang', '#b45309'] : ['Indikasi rendah', '#047857'];
+
+  document.getElementById('aiScore').textContent = total + '%';
+  var b = document.getElementById('aiBadge');
+  b.textContent = badge[0];
+  b.style.background = badge[1];
+  var meter = document.getElementById('aiMeter');
+  meter.style.width = total + '%';
+  meter.style.background = badge[1];
+  var ul = document.getElementById('aiDetails');
+  ul.textContent = '';
+  scoreParts.forEach(function (p) {
+    var li = document.createElement('li');
+    li.textContent = p[0] + (p[1] ? ' (+' + p[1] + ')' : '');
+    ul.appendChild(li);
+  });
+  document.getElementById('aiOutput').hidden = false;
+});
+</script>
+</main></body>
+</html>
