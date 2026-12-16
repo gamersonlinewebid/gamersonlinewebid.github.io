@@ -1801,16 +1801,21 @@
     card.appendChild(loading);
     resultEl.appendChild(card);
 
-    fetchWithTimeout('/api/info?v=' + encodeURIComponent(id), 30000, { headers: { 'Accept': 'application/json' } })
+    fetchWithTimeout('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), 15000, { headers: { 'Accept': 'application/json' } })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok) throw new Error((data && data.error) || ('Server error (' + res.status + ')'));
+          if (!res.ok) throw new Error((data && data.error) || ('YouTube error (' + res.status + ')'));
           return data;
         });
       })
       .then(function (info) {
         loading.remove();
-        buildYtUi(card, normalized, id, info);
+        buildYtUi(card, normalized, id, {
+          title: info.title || 'YouTube video',
+          duration: 0,
+          heights: [360, 480, 720, 1080],
+          mp3_bitrates: [128, 192, 320]
+        });
       })
       .catch(function (err) {
         loading.remove();
@@ -1922,7 +1927,7 @@
     dlBtn.type = 'button';
     dlBtn.className = 'dl-btn';
     dlBtn.appendChild(svgIcon(ICON_DL));
-    dlBtn.appendChild(document.createTextNode('Download'));
+    dlBtn.appendChild(document.createTextNode('Copy yt-dlp command'));
 
     var progress = document.createElement('div');
     progress.className = 'progress';
@@ -1932,14 +1937,31 @@
 
     var note = document.createElement('div');
     note.className = 'dl-note';
-    note.textContent = info._fallback ? ('Info server tidak tersedia (' + (info._err || 'error') + '). Kamu masih bisa preview & pakai tombol alternatif download.') : 'Pilih format & kualitas, lalu klik Download.';
+    note.textContent = 'Download langsung tidak tersedia di hosting statis. Pilih format & kualitas, lalu salin perintah yt-dlp dan jalankan di komputer kamu.';
 
     var chips = document.createElement('div');
     chips.className = 'chips';
     chips.appendChild(linkChip('Open on YouTube', 'https://www.youtube.com/watch?v=' + encodeURIComponent(id), ICON_EXTERNAL));
 
+    function ytDlpCommand() {
+      var q = select.value;
+      var url = '"https://www.youtube.com/watch?v=' + id + '"';
+      if (mode === 'mp3') {
+        return 'yt-dlp -x --audio-format mp3 --audio-quality ' + q + 'K ' + url;
+      }
+      return 'yt-dlp -f "bv*[height<=' + q + ']+ba/b[height<=' + q + ']" ' + url;
+    }
     dlBtn.addEventListener('click', function () {
-      startDownload(id, mode, select.value, dlBtn, progress, bar, note, null);
+      var cmd = ytDlpCommand();
+      var show = function () { note.textContent = 'Perintah siap: ' + cmd; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(function () {
+          note.textContent = 'Perintah disalin ke clipboard: ' + cmd;
+        }).catch(show);
+      } else {
+        show();
+      }
+      setStatus('Jalankan perintah itu di komputer kamu untuk mengunduh.');
     });
 
     var altRow = document.createElement('div');

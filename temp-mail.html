@@ -153,23 +153,74 @@
     };
     return map[code] || "Gagal menghubungi penyedia. Coba lagi.";
   }
-  function api(path, options) {
-    var opts = options || {};
-    var headers = { "Accept": "application/json" };
-    if (state.token) { headers["X-TempMail-Token"] = state.token; }
-    if (opts.method === "POST") { headers["Content-Type"] = "application/json"; }
-    return fetch("/api/tempmail" + path, {
-      method: opts.method || "GET",
-      headers: headers,
-      body: opts.body,
+  // Inbox sementara langsung ke Guerrilla Mail (CORS terbuka), tanpa backend.
+  var GM_BASE = "https://api.guerrillamail.com/ajax.php";
+  var gmSid = "";
+  function gmCall(params) {
+    var qs = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+    }).join("&");
+    return fetch(GM_BASE + "?" + qs, {
+      headers: { "Accept": "application/json" },
       credentials: "omit",
       cache: "no-store"
     }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok) { throw new Error(data && data.error ? data.error : "http_" + res.status); }
-        return data;
-      });
+      if (!res.ok) { throw new Error("http_" + res.status); }
+      return res.json();
+    }).then(function (data) {
+      if (data && data.error) { throw new Error(String(data.error)); }
+      return data;
     });
+  }
+  function htmlToText(html) {
+    var div = document.createElement("div");
+    div.innerHTML = String(html || "");
+    return String(div.innerText || div.textContent || "").trim();
+  }
+  function api(path, options) {
+    var opts = options || {};
+    if (opts.method === "POST" && path === "/inbox") {
+      return gmCall({ f: "get_email_address", ip: "127.0.0.1", agent: "QuickTools" }).then(function (data) {
+        gmSid = data.sid_token || "";
+        return { address: data.email_addr || "", token: gmSid, accountId: data.email_addr || "", provider: "guerrillamail" };
+      });
+    }
+    if (opts.method === "DELETE" && path.indexOf("/inbox/") === 0) {
+      return gmCall({ f: "forget_me", sid_token: gmSid }).then(function () { return { deleted: true }; });
+    }
+    if (path === "/messages") {
+      return gmCall({ f: "check_email", seq: "0", sid_token: gmSid }).then(function (data) {
+        var list = data.list || [];
+        return {
+          messages: list.map(function (m) {
+            return {
+              id: String(m.mail_id || ""),
+              from: m.mail_from || "",
+              subject: m.mail_subject || "",
+              intro: m.mail_excerpt || "",
+              createdAt: m.mail_date || "",
+              seen: Number(m.mail_read) > 0
+            };
+          }),
+          total: typeof data.count === "number" ? data.count : list.length
+        };
+      });
+    }
+    if (path.indexOf("/message/") === 0) {
+      var id = decodeURIComponent(path.slice("/message/".length));
+      return gmCall({ f: "fetch_email", email_id: id, sid_token: gmSid }).then(function (data) {
+        var body = String(data.mail_body || "");
+        return {
+          id: id,
+          from: data.mail_from || "",
+          subject: data.mail_subject || "",
+          createdAt: data.mail_date || "",
+          text: htmlToText(body).slice(0, 20000),
+          htmlAvailable: /<[a-z][\s\S]*>/i.test(body)
+        };
+      });
+    }
+    return Promise.reject(new Error("unknown_route"));
   }
   function stopTimer() {
     if (state.timer) { window.clearInterval(state.timer); state.timer = 0; }
