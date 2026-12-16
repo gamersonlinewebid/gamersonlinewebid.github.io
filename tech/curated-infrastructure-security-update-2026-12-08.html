@@ -51,7 +51,8 @@
 <ul><li><strong>R2 Standard:</strong> <code>$0.015 / GB-month</code> → <code>$0.0185 / GB-month</code>.</li><li><strong>New pay-as-you-go:</strong> subscribe/re-subscribe <strong>on or after Jan 1, 2027</strong> pay new rate from start.</li><li><strong>Existing pay-as-you-go:</strong> subscriptions started before Jan 1, 2027 keep <code>$0.015</code> until <strong>March 15, 2027</strong>, then <code>$0.0185</code>.</li><li><strong>Contract customers:</strong> current contract rate until renewal.</li><li><strong>No change:</strong> Infrequent Access <code>$0.01/GB-month</code>, operations, retrieval, other listed rates; <strong>egress remains free</strong>.</li></ul><p>High-bandwidth reserved + higher shared-network throughput available; contact sales/account team. Current bandwidth limits do not change.</p><p><strong>Practical check:</strong> usage GB-month + class A/B + Infrequent Access retrieval + contract + new/existing status + egress + bandwidth. Cek <a href="/tech/backup-website-database.html">backup cost + restore</a> kalau R2 dipakai storage.</p>
 <h2>2. HashiCorp HCSEC-2026-64 — CI security investigation</h2><p><strong>Source:</strong> <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844" rel="noopener noreferrer" target="_blank">HashiCorp security bulletin HCSEC-2026-64</a>, published Dec 7, 2026. Sumber + rekomendasi diringkas; assessment “no evidence” bukan jaminan saya independently verified.</p><ul><li>On Dec 5, 2026 HashiCorp identified potentially malicious activity involving CI systems + started investigation/containment.</li><li>Investigate potential unauthorized access to credentials used in software build, signing, + distribution + impact on published software.</li><li>Credentials are being identified + rotated; restrictions on new releases while investigation + validation + remediation.</li><li><strong>According to HashiCorp, no evidence published community or enterprise HashiCorp releases have been compromised.</strong> Assessment + investigation ongoing + updates pending.</li></ul><h3>Recommended precautions</h3><ul><li>Review activity logs + indicators in official bulletin; correlate timestamps + requests + recent changes.</li><li>Pin Terraform dependencies + use dependency lock + official distribution + Terraform Registry.</li><li>Temporarily avoid automated upgrades of Terraform, providers, + other HashiCorp software while investigation + credential remediation.</li><li>Verify versions + checksums + signatures + package origin + permissions + secrets + backup + rollback.</li><li>Rotate secrets kalau ada evidence exposure + verify release integrity + CI access + audit + communication kalau perlu.</li></ul><p><strong>Jangan menjalankan perintah atau mengunduh replacement dari komentar/konten tidak resmi.</strong> <a href="/tech/ssh-key-git-clone.html">Secret key safety</a> · <a href="/tech/log-aplikasi-error-pertama.html">Log + redacted evidence</a> · <a href="/tech/backup-website-database.html">Backup + rollback</a></p>
 
-            <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
+            <section id="comments"></section>
+<section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
       <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + verified + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
       <div class="share-actions">
         <button type="button" id="shareNative" class="button" data-share-title="Curated Infrastructure + Security Update" data-share-url="https://gamersonline.web.id/tech/curated-infrastructure-security-update-2026-12-08.html">Share</button>
@@ -81,39 +82,7 @@
       <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
     </section>
 
-<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
-      <h2>Komentar</h2>
-      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
-      <div class="comments-layout">
-        <div class="comment-rules">
-          <h3>Aturan aman</h3>
-          <ul>
-            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
-            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
-            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
-            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
-            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
-          </ul>
-        </div>
-        <div class="comment-panel">
-          <div id="commentAuth" class="comment-auth"></div>
-          <form id="commentForm" class="comment-form" novalidate>
-            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
-            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
-            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
-            <div id="commentCaptcha" class="cf-turnstile"></div>
-            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
-            <div class="comment-actions">
-              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
-              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
-            </div>
-          </form>
-        </div>
-      </div>
-      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
-      <h3>Komentar disetujui</h3>
-      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
-    </section>
+
 </main>
 <footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
 </div>
