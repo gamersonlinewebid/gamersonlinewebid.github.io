@@ -251,3 +251,22 @@
 3. `curated-2026-12-16-06.html` — **splitgate 2 postmortem 1047 games matchmaking kembali empulse tech debt unreal engine 5** · `viral-2026-12-16-06` · `curated-2026-12-16-06.png` · matching `viral-2026-12-16-06.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
 4. `curated-2026-12-16-07.html` — **subnautica 2 creative director contingency plan cerita early access 5 million copies gallegos** · `viral-2026-12-16-07` · `curated-2026-12-16-07.png` · matching `viral-2026-12-16-07.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
 5. `curated-2026-12-16-08.html` — **xbox labs rust pc app 60% faster 1.7 seconds memory 70% less xbox insiders preview** · `viral-2026-12-16-08` · `curated-2026-12-16-08.png` · matching `viral-2026-12-16-08.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+
+## Batch 2026-12-17
+
+### Original — 10
+1. `original-2026-12-17-01.html` — **OpenSSH 10.6 scp -R deprecation remote to remote copy migrasi aman**
+2. `original-2026-12-17-02.html` — **OpenSSH 10.6p2 password authentication bypass musl PAM sshd keamanan**
+3. `original-2026-12-17-03.html` — **nginx 1.31.11 CVE-2026-137663 CVE-2026-141128 update keamanan**
+4. `original-2026-12-17-04.html` — **WarnWeakCrypto sshd post quantum mldsa44 ed25519 log audit**
+5. `original-2026-12-17-05.html` — **curl 8.24.0 NTLM removed common name fallback TLS migration**
+6. `original-2026-12-17-06.html` — **Node.js 26.15.0 24.24.0 22.24.0 LTS December 2026 release**
+7. `original-2026-12-17-07.html` — **curl retry Retry-After retry-max-time 8.24 workaround**
+8. `original-2026-12-17-08.html` — **Python 3.15.3 3.14.11 December 2026 end of life 3.10**
+9. `original-2026-12-17-09.html` — **curl 8.24 --hsts ipfs ipns gateway HSTS**
+10. `original-2026-12-17-10.html` — **ssh-keygen hexdump mode OpenSSH 10.6 key blob documentation**
+
+### Curated — 2
+1. `curated-2026-12-17-01.html` — **OpenSSH 10.6p2 curated security patch musl PAM**
+2. `curated-2026-12-17-02.html` — **nginx 1.31.11 curated CVE worker process HTTP/3**

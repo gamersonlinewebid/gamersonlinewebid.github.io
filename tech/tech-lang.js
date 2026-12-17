@@ -10,8 +10,8 @@
       leadKicker: 'Kurasi · AI · Dec 8, 2026', leadTitle: 'Google Nano Banana 3 bisa mencocokkan gaya kustom',
       leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
       leadBody: 'Ini kurasi laporan, bukan test independent. Artikel original memuat checklist konsistensi + hallucination + copyright + attribution + commercial use + source rights + private data.',
-      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>92 artikel original</strong> + verification + rollback',
-      curatedTitle: 'Update kurasi', curatedSubtitle: '43 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
+      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>102 artikel original</strong> + verification + rollback',
+      curatedTitle: 'Update kurasi', curatedSubtitle: '45 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
     },
     en: {
@@ -21,8 +21,8 @@
       leadKicker: 'Curated · AI · Dec 8, 2026', leadTitle: 'Google’s Nano Banana 3 can match a custom style',
       leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
       leadBody: 'This is a curated reading of reports, not an independent test. The original article lists practical checks for consistency, hallucination, copyright, attribution, commercial use, source rights, and private data.',
-      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>92 original articles</strong> + verification + rollback',
-      curatedTitle: 'Curated update', curatedSubtitle: '43 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
+      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>102 original articles</strong> + verification + rollback',
+      curatedTitle: 'Curated update', curatedSubtitle: '45 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Read', sourceChecked: 'Source checked', openQuickTools: 'Open Quick Tools'
     }
   };
@@ -164,7 +164,19 @@
       "/tech/curated-2026-12-16-06.html": "1047 Games bongkar kegagalan Splitgate 2: matchmaking kembali dan pelajaran tech debt",
       "/tech/curated-2026-12-16-07.html": "Kreatif Subnautica 2 siapkan rencana cerita A B C bila early access gagal enam bulan",
       "/tech/curated-2026-12-16-08.html": "Xbox Labs tulis ulang aplikasi PC di Rust, klaim muat 60 persen lebih cepat dan memori 70 persen lebih hemat",
-    },
+
+      "/tech/original-2026-12-17-01.html": "OpenSSH 10.6: scp -R mulai diperingatkan, migrate sebelum dihapus",
+      "/tech/original-2026-12-17-02.html": "sshd 10.6p2: workaround password auth bypass di sistem musl tanpa PAM",
+      "/tech/original-2026-12-17-03.html": "nginx 1.31.11: patch lima CVE worker process, apa yang perlu dicek",
+      "/tech/original-2026-12-17-04.html": "sshd WarnWeakCrypto: deteksi key agreement yang tidak post-quantum",
+      "/tech/original-2026-12-17-05.html": "curl 8.24.0: NTLM dihapus dan fallback Common Name tak lagi dipakai",
+      "/tech/original-2026-12-17-06.html": "Node.js LTS Desember 2026: pilih 26.15.0, 24.24.0, atau 22.24.0",
+      "/tech/original-2026-12-17-07.html": "curl --retry dan Retry-After: hindari efek retry yang memperpanjang serangan server",
+      "/tech/original-2026-12-17-08.html": "Python 3.15.3 dan 3.14.11: mana yang aman untuk produksi Desember 2026",
+      "/tech/original-2026-12-17-09.html": "curl --hsts sekarang berlaku untuk ipfs:// dan ipns:// gateway",
+      "/tech/original-2026-12-17-10.html": "OpenSSH 10.6: ssh-keygen hexdump untuk mendokumentasikan kunci tanpa membocorkan private key",
+      "/tech/curated-2026-12-17-01.html": "OpenSSH 10.6p2: kenapa rilis kecil tetap penting",
+      "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: pelajaran dari lima CVE di worker process",    },
     en: {
       '/tech/wifi-tidak-konek.html': 'How to fix Wi-Fi not connecting + ping, IP & DNS tests',
       '/tech/dns-dhcp.html': 'DNS vs DHCP + safe DNS reset',
@@ -301,7 +313,19 @@
       "/tech/curated-2026-12-16-06.html": "1047 Games lays out what went wrong with Splitgate 2: matchmaking returns and tech-debt lessons",
       "/tech/curated-2026-12-16-07.html": "Subnautica 2 creative director kept A, B, C story contingency plans if early access failed",
       "/tech/curated-2026-12-16-08.html": "Xbox Labs rewrote the PC app in Rust, claiming 60 percent faster loads and 70 percent less memory",
-    }
+
+      "/tech/original-2026-12-17-01.html": "OpenSSH 10.6: scp -R deprecation warning, migrate before removal",
+      "/tech/original-2026-12-17-02.html": "sshd 10.6p2: password auth bypass workaround on musl without PAM",
+      "/tech/original-2026-12-17-03.html": "nginx 1.31.11: five worker-process CVEs patched, what to check",
+      "/tech/original-2026-12-17-04.html": "sshd WarnWeakCrypto: detect non-post-quantum key agreement",
+      "/tech/original-2026-12-17-05.html": "curl 8.24.0: NTLM removed and Common Name fallback dropped",
+      "/tech/original-2026-12-17-06.html": "Node.js LTS December 2026: choose 26.15.0, 24.24.0, or 22.24.0",
+      "/tech/original-2026-12-17-07.html": "curl --retry and Retry-After: avoid retries that prolong a server attack",
+      "/tech/original-2026-12-17-08.html": "Python 3.15.3 and 3.14.11: which is safe for production in December 2026",
+      "/tech/original-2026-12-17-09.html": "curl --hsts now applies to ipfs:// and ipns:// gateway requests",
+      "/tech/original-2026-12-17-10.html": "OpenSSH 10.6: ssh-keygen hexdump to document keys without leaking private keys",
+      "/tech/curated-2026-12-17-01.html": "OpenSSH 10.6p2: why a small release still matters",
+      "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: lessons from five worker-process CVEs",    }
   };
 
   var HREF_I18N = {
@@ -317,11 +341,23 @@
     '/tech/backup-restore-htaccess.html','/tech/password-manager.html',
     '/tech/windows-11-slow-pc.html','/tech/windows-11-disk-cleanup.html','/tech/linux-disk-space-cleanup.html','/tech/git-common-errors.html',
     '/tech/website-slow-page-speed.html','/tech/cloudflare-cache-troubleshooting.html','/tech/email-account-security.html','/tech/wi-fi-slow-not-disconnected.html',
-    '/tech/backup-cloud-storage-safety.html','/tech/browser-slow-extensions.html'
+    '/tech/backup-cloud-storage-safety.html','/tech/browser-slow-extensions.html',
+    "/tech/original-2026-12-17-01.html",
+    "/tech/original-2026-12-17-02.html",
+    "/tech/original-2026-12-17-03.html",
+    "/tech/original-2026-12-17-04.html",
+    "/tech/original-2026-12-17-05.html",
+    "/tech/original-2026-12-17-06.html",
+    "/tech/original-2026-12-17-07.html",
+    "/tech/original-2026-12-17-08.html",
+    "/tech/original-2026-12-17-09.html",
+    "/tech/original-2026-12-17-10.html",
   ];
   var CURATED_HREFS = [
     '/tech/curated-tech-update-2026-12-08.html','/tech/curated-infrastructure-security-update-2026-12-08.html',
-    '/tech/curated-data-center-update-2026-12-08.html','/tech/curated-cloudflare-agents-update-2026-12-08.html'
+    '/tech/curated-data-center-update-2026-12-08.html','/tech/curated-cloudflare-agents-update-2026-12-08.html',
+    "/tech/curated-2026-12-17-01.html",
+    "/tech/curated-2026-12-17-02.html",
   ];
 
   function readLang() {
