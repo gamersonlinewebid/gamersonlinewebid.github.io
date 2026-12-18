@@ -29,6 +29,18 @@
 
   var ARTICLE_TITLES = {
     id: {
+      '/tech/original-2026-12-18-01.html': 'Cara membersihkan cache DNS Windows + flushdns + pengecekan resolver',
+      '/tech/original-2026-12-18-02.html': 'Cara mengonfigurasi Git global user + email + signature + identitas',
+      '/tech/original-2026-12-18-03.html': 'Cara setup Node.js LTS + npm global + nvm + versi manager',
+      '/tech/original-2026-12-18-04.html': 'Cara backup dan restore PostgreSQL + pg_dump + pg_restore + verify',
+      '/tech/original-2026-12-18-05.html': 'Cara mengoptimalkan gambar website + lossless + lossy + WebP + PNG',
+      '/tech/original-2026-12-18-06.html': 'Cara setting Apache virtual host + document root + server alias + rewrite',
+      '/tech/original-2026-12-18-07.html': 'Cara troubleshoot memory Linux + free + top + htop + swap + analysis',
+      '/tech/original-2026-12-18-08.html': 'cara migrate database MySQL ke MariaDB + dump + restore + check',
+      '/tech/original-2026-12-18-09.html': 'Cara secure PHP configuration + open_basedir + disable_functions + permissions',
+      '/tech/original-2026-12-18-10.html': 'Cara monitoring server dengan htop + iftop + nethogs + real-time analysis',
+      '/tech/curated-2026-12-18-01.html': 'Update keamanan Cloudflare Desember 2026 + CVE + patch recommendations',
+      '/tech/curated-2026-12-18-02.html': 'Rilis Node.js 22 LTS + fitur baru + perbaikan performa',
       '/tech/wifi-tidak-konek.html': 'Cara memperbaiki Wi-Fi tidak konek + test ping, IP & DNS',
       '/tech/dns-dhcp.html': 'DNS vs DHCP + cara reset DNS aman',
       '/tech/screenshot-error-windows.html': 'Cara screenshot error Windows + membaca pesan error',
@@ -178,6 +190,18 @@
       "/tech/curated-2026-12-17-01.html": "OpenSSH 10.6p2: kenapa rilis kecil tetap penting",
       "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: pelajaran dari lima CVE di worker process",    },
     en: {
+      '/tech/original-2026-12-18-01.html': 'How to clear Windows DNS cache + flushdns + resolver check',
+      '/tech/original-2026-12-18-02.html': 'How to configure Git global user + email + signature + identity',
+      '/tech/original-2026-12-18-03.html': 'How to setup Node.js LTS + npm global + nvm + version manager',
+      '/tech/original-2026-12-18-04.html': 'How to backup and restore PostgreSQL + pg_dump + pg_restore + verify',
+      '/tech/original-2026-12-18-05.html': 'How to optimize website images + lossless + lossy + WebP + PNG',
+      '/tech/original-2026-12-18-06.html': 'How to set Apache virtual host + document root + server alias + rewrite',
+      '/tech/original-2026-12-18-07.html': 'How to troubleshoot Linux memory + free + top + htop + swap + analysis',
+      '/tech/original-2026-12-18-08.html': 'How to migrate database MySQL to MariaDB + dump + restore + check',
+      '/tech/original-2026-12-18-09.html': 'How to secure PHP configuration + open_basedir + disable_functions + permissions',
+      '/tech/original-2026-12-18-10.html': 'How to monitor server with htop + iftop + nethogs + real-time analysis',
+      '/tech/curated-2026-12-18-01.html': 'Cloudflare security update December 2026 + CVE + patch recommendations',
+      '/tech/curated-2026-12-18-02.html': 'Node.js 22 LTS release + new features + performance improvement',
       '/tech/wifi-tidak-konek.html': 'How to fix Wi-Fi not connecting + ping, IP & DNS tests',
       '/tech/dns-dhcp.html': 'DNS vs DHCP + safe DNS reset',
       '/tech/screenshot-error-windows.html': 'How to screenshot + read errors on Windows',
@@ -392,7 +416,7 @@
 
     // Technology hub translations
     var lead=document.querySelector('.lead-story'); 
-    if (lead && document.querySelector('.ticker') && document.querySelector('.news-grid')) {
+    if (lead && !lead.hasAttribute('data-hero-auto') && document.querySelector('.ticker') && document.querySelector('.news-grid')) {
       var leadKicker=lead.querySelector('.kicker'); if (leadKicker) leadKicker.textContent=t(lang,'leadKicker');
       var leadTitle=lead.querySelector('h2 a, h1 a'); if (leadTitle) leadTitle.textContent=t(lang,'leadTitle');
       var paras=lead.querySelectorAll('p'); 
@@ -402,8 +426,8 @@
 });
       if (leadPs[0]) leadPs[0].textContent=t(lang,'leadBody');
       var leadMore=lead.querySelector('.byline a'); if (leadMore) leadMore.textContent=t(lang,'leadMore');
-      var most=document.querySelector('.lead-side .kicker'); if (most) most.textContent=t(lang,'mostUseful');
     }
+    var most=document.querySelector('.lead-side .kicker'); if (most) most.textContent=t(lang,'mostUseful');
     var sections=document.querySelectorAll('.section-head');
     if (sections[0]) { var h=sections[0].querySelector('h2'); var p=sections[0].querySelector('p'); if(h)h.textContent=t(lang,'originalTitle'); if(p)p.innerHTML=t(lang,'originalCount'); }
     // Find section heads by ids instead of relying only on order.
@@ -418,7 +442,7 @@
       var href=el.getAttribute('href'); if (!href || !titles[href]) return;
       // Only replace title links, not ticker/footer/source links with same destination.
       var inHeadline=el.closest('h1,h2,h3,.lead-story,.headline-list,.news-card');
-      if (inHeadline && !el.closest('.lead-story')) el.textContent=titles[href];
+      if (inHeadline) el.textContent=titles[href];
     });
     ORIGINAL_HREFS.forEach(function(href){ document.querySelectorAll('.news-card h3 a[href="' + href + '"]').forEach(function(el){ if(titles[href]) el.textContent=titles[href]; }); });
     CURATED_HREFS.forEach(function(href){ document.querySelectorAll('.news-card h3 a[href="' + href + '"]').forEach(function(el){ if(titles[href]) el.textContent=titles[href]; }); });
@@ -426,6 +450,7 @@
     // Article pages: translate title + kicker + navigation; body remains original unless separately provided.
     var article=document.querySelector('.article-main'); 
     if (article) { var path=window.location.pathname; if (titles[path]) { var ah=article.querySelector('h1'); if(ah) ah.textContent=titles[path]; } }
+    document.dispatchEvent(new CustomEvent('techlangchange', { detail: { lang: lang } }));
   }
 
   function ensureGameNav() {
@@ -440,6 +465,8 @@
     a.textContent = 'Game';
     if (toolsLink) nav.insertBefore(a, toolsLink); else nav.appendChild(a);
   }
+
+  window.QT_TECH_TITLES = ARTICLE_TITLES;
 
   ensureGameNav();
   var current=readLang(); applyTechLang(current);

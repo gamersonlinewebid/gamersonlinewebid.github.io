@@ -5,7 +5,7 @@
 <title>Technology News — Networking, Software, Security + Curated Updates</title>
 <meta name="description" content="Technology news + original guides + curated updates untuk networking, Windows, Linux, website, backup, SSH, logs, keamanan, password, AI + infrastructure.">
 <meta name="keyword" content="technology news quick tools networking windows linux website backup ssh logs security infrastructure curated original"><meta name="keywords" content="technology news quick tools networking windows linux website backup ssh logs security infrastructure curated original">
-<link rel="canonical" href="https://gamersonline.web.id/tech/"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1">
+<link rel="canonical" href="https://gamersonline.web.id/tech/"><link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
 <meta name="theme-color" content="#090909">
 <link rel="alternate" type="application/rss+xml" title="Gamersonline Technology Desk" href="/feed.xml">
 </head>
@@ -13,7 +13,7 @@
 
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <div class="edition"><span data-i18n="technologyDesk">Technology Desk</span><strong>Dec 8, 2026</strong></div>
+    <div class="edition"><span data-i18n="technologyDesk">Technology Desk</span><strong id="techDate">Dec 18, 2026</strong></div>
     <div class="brand">
       <h1><a href="/tech/">Gamersonline</a></h1>
       <p class="tagline" data-i18n="tagline">Technology · Networking · Software · Game</p>
@@ -45,11 +45,18 @@
 
 <main class="wrap">
   <section class="lead-grid" aria-label="Top stories">
-    <article class="lead-story">
-      <p class="kicker">Security · SSH</p>
-      <h2><a href="/tech/original-2026-12-17-01.html">OpenSSH 10.6: scp -R mulai diperingatkan, migrate sebelum dihapus</a></h2>
-      <p class="dek">Flag -R remote-to-remote diperingatkan pada 10.6; pakai scp -3 + verifikasi.</p>
-      <div class="byline"><span>Original</span><a href="/tech/original-2026-12-17-01.html">Read analysis →</a></div>
+    <article class="lead-story" id="leadStory" data-hero-auto>
+      <p class="kicker" id="leadKicker">Kurasi · Cloudflare · 18 Dec 2026</p>
+      <h2><a id="leadTitle" href="/tech/curated-2026-12-18-01.html">Update keamanan Cloudflare Desember 2026 + CVE + patch recommendations</a></h2>
+      <p class="dek" id="leadDek">Update keamanan Cloudflare Desember 2026 termasuk CVE-2026-43415 (HTTP/2 privilege escalation), CVE-2026-45333 (path traversal), dan patch untuk Workers KV.</p>
+      <p id="leadBody">Panduan update konfigurasi + verify + rollback.</p>
+      <div class="byline"><span id="leadTag">Curated update</span><span id="leadSource">Source: Cloudflare</span><a id="leadMore" href="/tech/curated-2026-12-18-01.html">Baca analisis →</a></div>
+      <div class="lead-controls" id="leadControls" hidden>
+        <button type="button" class="lead-btn" id="leadPrev" aria-label="Sorotan sebelumnya">←</button>
+        <span class="lead-dots" id="leadDots"></span>
+        <button type="button" class="lead-btn" id="leadNext" aria-label="Sorotan berikutnya">→</button>
+        <button type="button" class="lead-btn lead-pause" id="leadPause" aria-pressed="false">Pause</button>
+      </div>
     </article>
     <aside class="lead-side">
       <div class="kicker">Most useful</div>
@@ -477,5 +484,6 @@
   setInterval(fitAds,2000);
   fitAds();
 })();
-</script><script src="/tech/tech-lang.js?v=5"></script><script src="/tech/tech-comments.js?v=3"></script><script src="/tech/tech-share.js?v=1"></script>
-</body></html></html>
+</script><script src="/tech/tech-lang.js?v=6"></script><script src="/tech/tech-comments.js?v=3"></script><script src="/tech/tech-share.js?v=1"></script>
+<script src="/tech/tech-hero.js?v=1"></script>
+</body></html>
