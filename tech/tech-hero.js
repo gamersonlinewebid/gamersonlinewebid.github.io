@@ -26,6 +26,7 @@
       curated: 'Kurasi sumber publik: takeaway original, sumber dicek, dan batasan.',
       viral: 'Sorotan viral: cek sumber dan sudut pandang jujur, tanpa klaim berlebihan.',
       update: 'Update terbaru dari Technology Desk.',
+      latest: 'Terbaru',
       read: 'Baca →',
       tagOriginal: 'Original',
       tagCurated: 'Curated',
@@ -42,6 +43,7 @@
       curated: 'Curated from public sources: original takeaway, sources checked, and limits.',
       viral: 'Viral spotlight: source checked and an honest angle, without overclaiming.',
       update: 'Latest update from the Technology Desk.',
+      latest: 'Latest',
       read: 'Read →',
       tagOriginal: 'Original',
       tagCurated: 'Curated',
@@ -135,6 +137,23 @@
       else if (!pool[k].dek) pool[k].dek = ticker[k].dek;
     });
 
+    var all = window.QT_TECH_TITLES;
+    var byLang = all && all[lang()];
+    if (byLang) {
+      Object.keys(byLang).forEach(function (href) {
+        if (pool[href] || !/^\/tech\/.+\.html$/.test(href)) return;
+        pool[href] = {
+          href: href,
+          title: byLang[href],
+          kicker: '',
+          dek: '',
+          kind: 'update',
+          date: dateOf(href),
+          num: numOf(href)
+        };
+      });
+    }
+
     return Object.keys(pool).map(function (k) { return pool[k]; })
       .filter(function (s) { return s.title; })
       .sort(function (a, b) {
@@ -154,7 +173,7 @@
     if (!s) return;
     els.title.textContent = s.title;
     els.title.setAttribute('href', s.href);
-    els.kicker.textContent = s.kicker || t('update');
+    els.kicker.textContent = s.kicker || (t('latest') + (s.date ? ' · ' + fmtDate(s.date) : ''));
     els.dek.textContent = s.dek;
     els.dek.hidden = !s.dek;
     els.body.textContent = t(s.kind === 'curated' ? 'curated' : (s.kind === 'viral' ? 'viral' : (s.kind === 'original' ? 'original' : 'update')));
