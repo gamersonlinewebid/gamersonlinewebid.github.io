@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UUID Generator - Generate UUID v4 secara acak</title>
+<meta name="description" content="UUID Generator - Generate UUID v4 secara aman langsung di browser tanpa server. Copy ke clipboard dengan satu klik.">
+<meta name="keyword" content="uuid generator v4 acak browser">
+<meta name="keyword" content="generate uuid secara acak tool online">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamersonline.web.id/uuid-generator.html">
+<meta property="og:title" content="UUID Generator - Generate UUID v4 secara acak">
+<meta property="og:description" content="Generate UUID v4 secara aman di browser, tanpa data keluar ke server.">
+<meta property="og:url" content="https://gamersonline.web.id/uuid-generator.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body class="article-page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;">
+<main style="text-align:center;padding:2rem;background:#fff;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1);max-width:620px;width:100%;box-sizing:border-box;">
+  <h1 style="margin-top:0;">UUID Generator</h1>
+  <p style="font-size:.9rem;color:#6c757d;margin-top:-6px;">Generate UUID v4 secara acak langsung di browser, tanpa data keluar ke server.</p>
+
+  <div style="margin:1.5rem 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;">
+    <input type="text" id="uuidInput" readonly aria-label="Hasil UUID" style="flex:1 1 260px;min-width:0;border:2px dashed #dee2e6;border-radius:4px;font-size:1.05rem;padding:.6rem;font-family:monospace;background:#f8f9fa;color:#343a40;outline:none;" maxlength="36">
+    <button type="button" id="copyBtn" style="padding:.6rem 1rem;background:#28a745;color:#fff;border:none;border-radius:4px;font-size:.9rem;cursor:pointer;">Copy</button>
+  </div>
+
+  <button type="button" id="genBtn" style="padding:.7rem 1.4rem;background:#007bff;color:#fff;border:none;border-radius:4px;font-size:1rem;cursor:pointer;">Generate UUID</button>
+  <p id="statusMsg" role="status" aria-live="polite" style="margin-top:1rem;font-size:.9rem;color:#28a745;min-height:1.2em;"></p>
+
+  <hr style="margin:1.5rem 0;border:none;border-top:1px solid #e9ecef;">
+  <p style="font-size:.8rem;color:#6c757d;margin:0;">Total generated: <span id="totalGen">0</span></p>
+  <p style="font-size:.8rem;color:#6c757d;margin:4px 0 0;">Generated locally only, never sent to server.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('uuidInput');
+  var status = document.getElementById('statusMsg');
+  var totalEl = document.getElementById('totalGen');
+  var total = 0;
+  try { total = parseInt(localStorage.getItem('uuid_total_gen') || '0', 10) || 0; } catch (e) { total = 0; }
+  totalEl.textContent = String(total);
+
+  function newUUID() {
+    if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    if (window.crypto && typeof crypto.getRandomValues === 'function') {
+      var b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      b[6] = (b[6] & 0x0f) | 0x40;
+      b[8] = (b[8] & 0x3f) | 0x80;
+      var h = '';
+      for (var i = 0; i < 16; i++) h += ('0' + b[i].toString(16)).slice(-2);
+      return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+    }
+    return '';
+  }
+
+  function show(msg) {
+    status.textContent = msg;
+    setTimeout(function () { if (status.textContent === msg) status.textContent = ''; }, 2500);
+  }
+
+  function copy() {
+    if (!input.value) return;
+    input.select();
+    input.setSelectionRange(0, input.value.length);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(input.value).then(function () { show('Tersalin ke clipboard.'); }, function () { show('Salin manual: Ctrl+C.'); });
+    } else {
+      try { document.execCommand('copy'); show('Tersalin ke clipboard.'); } catch (e) { show('Salin manual: Ctrl+C.'); }
+    }
+  }
+
+  function generate() {
+    var u = newUUID();
+    if (!u) { show('Browser ini tidak mendukung generator aman.'); return; }
+    input.value = u;
+    total++;
+    totalEl.textContent = String(total);
+    try { localStorage.setItem('uuid_total_gen', String(total)); } catch (e) {}
+    show('UUID baru dibuat.');
+  }
+
+  document.getElementById('genBtn').addEventListener('click', generate);
+  document.getElementById('copyBtn').addEventListener('click', copy);
+  input.addEventListener('dblclick', copy);
+  generate();
+})();
+</script>
+</body>
+</html>

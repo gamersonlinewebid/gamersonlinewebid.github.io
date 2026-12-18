@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash Generator - SHA-1, SHA-256, SHA-384, SHA-512</title>
+<meta name="description" content="Hash generator gratis di browser: hitung SHA-1, SHA-256, SHA-384, atau SHA-512 dari teks atau file, lalu bandingkan hasilnya dengan hash yang diharapkan.">
+<meta name="keyword" content="hash generator sha256 sha1 sha512 online">
+<meta name="keyword" content="cek hash file checksum browser">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamersonline.web.id/hash-generator.html">
+<meta property="og:title" content="Hash Generator - SHA-1, SHA-256, SHA-384, SHA-512">
+<meta property="og:description" content="Hitung hash teks atau file dengan Web Crypto, lalu bandingkan hasilnya. Tanpa upload ke server.">
+<meta property="og:url" content="https://gamersonline.web.id/hash-generator.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body class="article-page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;">
+<main style="padding:2rem;background:#fff;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1);max-width:760px;width:100%;box-sizing:border-box;">
+  <h1 style="margin-top:0;">Hash Generator</h1>
+  <p style="font-size:.9rem;color:#6c757d;margin-top:-6px;">Hitung hash teks atau file dengan Web Crypto di browser. Isi file tidak dikirim ke server.</p>
+
+  <label for="algo" style="display:block;font-weight:700;margin:1rem 0 .35rem;">Algoritma</label>
+  <select id="algo" style="width:100%;padding:.6rem;border:1px solid #ced4da;border-radius:4px;font-size:1rem;box-sizing:border-box;">
+    <option value="SHA-256" selected>SHA-256</option>
+    <option value="SHA-1">SHA-1</option>
+    <option value="SHA-384">SHA-384</option>
+    <option value="SHA-512">SHA-512</option>
+  </select>
+
+  <label for="textInput" style="display:block;font-weight:700;margin:1rem 0 .35rem;">Teks</label>
+  <textarea id="textInput" rows="4" placeholder="Tempel teks di sini..." style="width:100%;padding:.6rem;border:1px solid #ced4da;border-radius:4px;font-family:monospace;font-size:.95rem;box-sizing:border-box;resize:vertical;"></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:.6rem;">
+    <button type="button" id="hashTextBtn" style="padding:.6rem 1.1rem;background:#007bff;color:#fff;border:none;border-radius:4px;font-size:.95rem;cursor:pointer;">Hash teks</button>
+    <button type="button" id="clearBtn" style="padding:.6rem 1.1rem;background:#6c757d;color:#fff;border:none;border-radius:4px;font-size:.95rem;cursor:pointer;">Hapus</button>
+  </div>
+
+  <label for="fileInput" style="display:block;font-weight:700;margin:1.25rem 0 .35rem;">File</label>
+  <input type="file" id="fileInput" style="width:100%;padding:.4rem;border:1px dashed #ced4da;border-radius:4px;box-sizing:border-box;background:#f8f9fa;">
+  <p style="font-size:.8rem;color:#6c757d;margin:.35rem 0 0;">File besar diproses di memori browser; batas praktis tergantung RAM perangkat.</p>
+
+  <p id="statusMsg" role="status" aria-live="polite" style="min-height:1.3em;font-size:.9rem;color:#28a745;margin:.9rem 0 .4rem;"></p>
+
+  <label for="hashOutput" style="display:block;font-weight:700;margin:.5rem 0 .35rem;">Hash</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <input type="text" id="hashOutput" readonly aria-label="Hasil hash" style="flex:1 1 300px;min-width:0;padding:.6rem;border:1px solid #ced4da;border-radius:4px;font-family:monospace;font-size:.9rem;background:#f8f9fa;">
+    <button type="button" id="copyBtn" style="padding:.6rem 1.1rem;background:#28a745;color:#fff;border:none;border-radius:4px;font-size:.95rem;cursor:pointer;">Copy</button>
+  </div>
+
+  <label for="compareInput" style="display:block;font-weight:700;margin:1rem 0 .35rem;">Bandingkan dengan hash yang diharapkan</label>
+  <input type="text" id="compareInput" placeholder="Tempel hash pembanding..." autocomplete="off" spellcheck="false" style="width:100%;padding:.6rem;border:1px solid #ced4da;border-radius:4px;font-family:monospace;font-size:.9rem;box-sizing:border-box;">
+  <p id="compareMsg" role="status" aria-live="polite" style="font-size:.9rem;min-height:1.2em;margin:.4rem 0 0;"></p>
+
+  <p style="font-size:.8rem;color:#6c757d;margin-top:1rem;">Catatan: MD5 tidak disediakan Web Crypto di browser, jadi tidak ditampilkan di sini. Jangan pakai MD5 atau SHA-1 untuk password atau tanda tangan baru.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var algo = document.getElementById('algo');
+  var textInput = document.getElementById('textInput');
+  var fileInput = document.getElementById('fileInput');
+  var output = document.getElementById('hashOutput');
+  var status = document.getElementById('statusMsg');
+  var compareInput = document.getElementById('compareInput');
+  var compareMsg = document.getElementById('compareMsg');
+
+  function supported() { return !!(window.crypto && crypto.subtle && window.TextEncoder); }
+  function show(el, msg, color) { el.textContent = msg; el.style.color = color || '#28a745'; }
+  function hex(buffer) {
+    var bytes = new Uint8Array(buffer);
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += ('0' + bytes[i].toString(16)).slice(-2);
+    return s;
+  }
+  function checkCompare() {
+    var expected = compareInput.value.trim().toLowerCase().replace(/\s+/g, '');
+    var actual = output.value.trim().toLowerCase();
+    if (!expected || !actual) { compareMsg.textContent = ''; return; }
+    if (expected === actual) show(compareMsg, 'Cocok: hash sama.', '#28a745');
+    else show(compareMsg, 'Tidak cocok: hash berbeda.', '#dc3545');
+  }
+  async function digest(data) {
+    if (!supported()) throw new Error('Browser ini tidak mendukung Web Crypto, atau halaman tidak dibuka lewat HTTPS.');
+    return crypto.subtle.digest(algo.value, data);
+  }
+  async function hashText() {
+    try {
+      var data = new TextEncoder().encode(textInput.value);
+      output.value = hex(await digest(data));
+      show(status, 'Hash teks dibuat dengan ' + algo.value + '.');
+      checkCompare();
+    } catch (e) { show(status, e.message || 'Gagal membuat hash.', '#dc3545'); }
+  }
+  async function hashFile() {
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) { show(status, 'Pilih file dulu.', '#dc3545'); return; }
+    try {
+      show(status, 'Membaca ' + file.name + ' (' + file.size.toLocaleString('id-ID') + ' byte)...', '#6c757d');
+      var buf = await file.arrayBuffer();
+      output.value = hex(await digest(buf));
+      show(status, 'Hash file ' + file.name + ' dibuat dengan ' + algo.value + '.');
+      checkCompare();
+    } catch (e) { show(status, e.message || 'Gagal membaca file.', '#dc3545'); }
+  }
+  function copyHash() {
+    if (!output.value) return;
+    output.select();
+    output.setSelectionRange(0, output.value.length);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(output.value).then(function () { show(status, 'Hash tersalin.'); }, function () { show(status, 'Salin manual: Ctrl+C.', '#dc3545'); });
+    } else {
+      try { document.execCommand('copy'); show(status, 'Hash tersalin.'); } catch (e) { show(status, 'Salin manual: Ctrl+C.', '#dc3545'); }
+    }
+  }
+
+  document.getElementById('hashTextBtn').addEventListener('click', hashText);
+  document.getElementById('copyBtn').addEventListener('click', copyHash);
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    textInput.value = ''; fileInput.value = ''; output.value = ''; compareInput.value = '';
+    compareMsg.textContent = ''; status.textContent = '';
+  });
+  fileInput.addEventListener('change', hashFile);
+  compareInput.addEventListener('input', checkCompare);
+  algo.addEventListener('change', function () {
+    if (output.value) { if (fileInput.files && fileInput.files[0]) hashFile(); else hashText(); }
+  });
+
+  if (!supported()) show(status, 'Web Crypto tidak tersedia. Buka halaman ini lewat HTTPS.', '#dc3545');
+})();
+</script>
+</body>
+</html>

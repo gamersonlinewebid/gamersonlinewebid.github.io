@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Subnet IP - CIDR, Netmask, Range Host</title>
+<meta name="description" content="Kalkulator subnet IPv4 gratis: hitung network, broadcast, netmask, wildcard, host pertama dan terakhir, total alamat, serta host usable dari CIDR seperti 192.168.1.10/24.">
+<meta name="keyword" content="kalkulator subnet ip cidr netmask">
+<meta name="keyword" content="subnet calculator ipv4 network broadcast host">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamersonline.web.id/subnet-calculator.html">
+<meta property="og:title" content="Kalkulator Subnet IP - CIDR, Netmask, Range Host">
+<meta property="og:description" content="Hitung network, broadcast, netmask, dan range host dari CIDR IPv4 langsung di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/subnet-calculator.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body class="article-page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;">
+<main style="padding:2rem;background:#fff;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1);max-width:760px;width:100%;box-sizing:border-box;">
+  <h1 style="margin-top:0;">Kalkulator Subnet IP</h1>
+  <p style="font-size:.9rem;color:#6c757d;margin-top:-6px;">Masukkan IP dengan prefix CIDR, misalnya 192.168.1.10/24. Semua dihitung di browser.</p>
+
+  <form id="subnetForm" style="display:flex;gap:8px;flex-wrap:wrap;margin:1.25rem 0;">
+    <input type="text" id="cidrInput" value="192.168.1.10/24" aria-label="Alamat IP dan prefix CIDR" placeholder="192.168.1.10/24" inputmode="decimal" autocomplete="off" spellcheck="false" style="flex:1 1 260px;min-width:0;padding:.65rem;border:1px solid #ced4da;border-radius:4px;font-family:monospace;font-size:1rem;">
+    <button type="submit" style="padding:.65rem 1.2rem;background:#007bff;color:#fff;border:none;border-radius:4px;font-size:1rem;cursor:pointer;">Hitung</button>
+  </form>
+  <p id="errorMsg" role="alert" style="color:#dc3545;font-size:.9rem;min-height:1.2em;margin:.25rem 0;"></p>
+
+  <table style="width:100%;border-collapse:collapse;font-size:.95rem;">
+    <tbody id="resultBody">
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;width:45%;">Alamat IP</th><td id="rIp" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Prefix / CIDR</th><td id="rPrefix" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Netmask</th><td id="rMask" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Wildcard</th><td id="rWildcard" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Network</th><td id="rNetwork" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Broadcast</th><td id="rBroadcast" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Host pertama</th><td id="rFirst" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Host terakhir</th><td id="rLast" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Total alamat</th><td id="rTotal" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Host usable</th><td id="rUsable" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">IP biner</th><td id="rBinIp" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;font-size:.8rem;word-break:break-all;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;">Mask biner</th><td id="rBinMask" style="padding:8px;font-family:monospace;font-size:.8rem;word-break:break-all;">-</td></tr>
+    </tbody>
+  </table>
+  <p id="noteMsg" style="font-size:.85rem;color:#6c757d;margin-top:1rem;"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('cidrInput');
+  var err = document.getElementById('errorMsg');
+  var note = document.getElementById('noteMsg');
+
+  function ipToInt(ip) {
+    var parts = ip.split('.');
+    if (parts.length !== 4) return null;
+    var n = 0;
+    for (var i = 0; i < 4; i++) {
+      var p = parts[i];
+      if (!/^\d{1,3}$/.test(p)) return null;
+      var v = parseInt(p, 10);
+      if (v > 255) return null;
+      n = n * 256 + v;
+    }
+    return n >>> 0;
+  }
+  function intToIp(n) {
+    return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+  }
+  function toBinary(n) {
+    var s = '';
+    for (var i = 31; i >= 0; i--) {
+      s += ((n >>> i) & 1) ? '1' : '0';
+      if (i % 8 === 0 && i > 0) s += '.';
+    }
+    return s;
+  }
+  function set(id, value) { document.getElementById(id).textContent = value; }
+
+  function calculate(raw) {
+    var m = raw.trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})(?:\/(\d{1,2}))?$/);
+    if (!m) { err.textContent = 'Format tidak valid. Contoh: 192.168.1.10/24'; return; }
+    var ip = ipToInt(m[1]);
+    if (ip === null) { err.textContent = 'Alamat IPv4 tidak valid.'; return; }
+    var prefix = m[2] === undefined ? 24 : parseInt(m[2], 10);
+    if (prefix > 32) { err.textContent = 'Prefix harus 0 sampai 32.'; return; }
+    err.textContent = '';
+
+    var mask = prefix === 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) >>> 0;
+    var wildcard = (~mask) >>> 0;
+    var network = (ip & mask) >>> 0;
+    var broadcast = (network | wildcard) >>> 0;
+    var total = Math.pow(2, 32 - prefix);
+    var usable = prefix >= 31 ? total : total - 2;
+    var first = prefix >= 31 ? network : network + 1;
+    var last = prefix >= 31 ? broadcast : broadcast - 1;
+
+    set('rIp', intToIp(ip));
+    set('rPrefix', '/' + prefix + ' (' + prefix + ' bit)');
+    set('rMask', intToIp(mask));
+    set('rWildcard', intToIp(wildcard));
+    set('rNetwork', intToIp(network) + '/' + prefix);
+    set('rBroadcast', intToIp(broadcast));
+    set('rFirst', intToIp(first));
+    set('rLast', intToIp(last));
+    set('rTotal', total.toLocaleString('id-ID'));
+    set('rUsable', usable.toLocaleString('id-ID'));
+    set('rBinIp', toBinary(ip));
+    set('rBinMask', toBinary(mask));
+
+    if (prefix === 31) note.textContent = '/31: RFC 3021 untuk link point-to-point, kedua alamat bisa dipakai.';
+    else if (prefix === 32) note.textContent = '/32: satu alamat saja, biasanya untuk host route atau loopback.';
+    else if (prefix === 0) note.textContent = '/0: seluruh ruang IPv4, bukan dipakai untuk jaringan biasa.';
+    else note.textContent = 'Rumus host usable = total alamat - 2 (network + broadcast).';
+  }
+
+  document.getElementById('subnetForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    calculate(input.value);
+  });
+  calculate(input.value);
+})();
+</script>
+</body>
+</html>
