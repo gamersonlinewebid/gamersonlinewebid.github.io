@@ -29,6 +29,9 @@
 
   var ARTICLE_TITLES = {
     id: {
+      '/tech/original-2026-12-19-01.html': 'Cara mount USB flash drive di Linux + fstab + unmount aman',
+      '/tech/original-2026-12-19-02.html': 'Lupa password root MySQL atau MariaDB? Reset aman + verifikasi akses',
+      '/tech/original-2026-12-19-03.html': 'Disk mau mati? Cek SMART dengan smartctl sebelum kehilangan data',
       '/tech/original-2026-12-18-01.html': 'Cara membersihkan cache DNS Windows + flushdns + pengecekan resolver',
       '/tech/original-2026-12-18-02.html': 'Cara mengonfigurasi Git global user + email + signature + identitas',
       '/tech/original-2026-12-18-03.html': 'Cara setup Node.js LTS + npm global + nvm + versi manager',
@@ -190,6 +193,9 @@
       "/tech/curated-2026-12-17-01.html": "OpenSSH 10.6p2: kenapa rilis kecil tetap penting",
       "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: pelajaran dari lima CVE di worker process",    },
     en: {
+      '/tech/original-2026-12-19-01.html': 'How to mount a USB flash drive on Linux + fstab + safe unmount',
+      '/tech/original-2026-12-19-02.html': 'Forgot MySQL or MariaDB root password? Safe reset + access verification',
+      '/tech/original-2026-12-19-03.html': 'Disk dying? Check SMART with smartctl before losing data',
       '/tech/original-2026-12-18-01.html': 'How to clear Windows DNS cache + flushdns + resolver check',
       '/tech/original-2026-12-18-02.html': 'How to configure Git global user + email + signature + identity',
       '/tech/original-2026-12-18-03.html': 'How to setup Node.js LTS + npm global + nvm + version manager',

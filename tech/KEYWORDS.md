@@ -270,3 +270,37 @@
 ### Curated — 2
 1. `curated-2026-12-17-01.html` — **OpenSSH 10.6p2 curated security patch musl PAM**
 2. `curated-2026-12-17-02.html` — **nginx 1.31.11 curated CVE worker process HTTP/3**
+
+## Batch 2026-12-18 — 10 original + 2 curated + 5 Viral ( Hari ke-18 )
+
+### Original — 10
+1. `original-2026-12-18-01.html` — **cara membersihkan cache DNS Windows + flushdns + pengecekan resolver**
+2. `original-2026-12-18-02.html` — **cara mengonfigurasi Git global user + email + signature + identitas**
+3. `original-2026-12-18-03.html` — **cara setup Node.js LTS + npm global + nvm + versi manager**
+4. `original-2026-12-18-04.html` — **cara backup dan restore PostgreSQL + pg_dump + pg_restore + verify**
+5. `original-2026-12-18-05.html` — **cara mengoptimalkan gambar website + lossless + lossy + WebP + PNG**
+6. `original-2026-12-18-06.html` — **cara setting Apache virtual host + document root + server alias + rewrite**
+7. `original-2026-12-18-07.html` — **cara troubleshoot memory Linux + free + top + htop + swap + analysis**
+8. `original-2026-12-18-08.html` — **cara migrate database MySQL ke MariaDB + dump + restore + check**
+9. `original-2026-12-18-09.html` — **cara secure PHP configuration + open_basedir + disable_functions + permissions**
+10. `original-2026-12-18-10.html` — **cara monitoring server dengan htop + iftop + nethogs + real-time analysis**
+
+### Curated — 2
+1. `curated-2026-12-18-01.html` — **Update keamanan Cloudflare Desember 2026 + CVE + patch recommendations**
+2. `curated-2026-12-18-02.html` — **Rilis Node.js 22 LTS + fitur baru + perbaikan performa**
+
+### Viral Spotlight — 5
+1. `original-2026-12-18-01.html` — **cache DNS Windows flush** · `viral-2026-12-18-01` · matching `viral-2026-12-18-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+2. `original-2026-12-18-03.html` — **Node.js LTS setup** · `viral-2026-12-18-02` · matching `viral-2026-12-18-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+3. `original-2026-12-18-05.html` — **gambar website optimize** · `viral-2026-12-18-03` · matching `viral-2026-12-18-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+4. `original-2026-12-18-07.html` — **monitoring server htop** · `viral-2026-12-18-04` · matching `viral-2026-12-18-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+5. `original-2026-12-18-10.html` — **monitoring server real-time** · `viral-2026-12-18-05` · matching `viral-2026-12-18-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam + permission + aturan komunitas.
+
+## Batch 2026-12-19
+
+Catatan: hanya 3 original yang dibuat pada putaran ini; web search tidak tersedia sehingga curated baru dengan sumber terverifikasi belum dibuat. Sisa kuota dilaporkan, bukan dipaksakan.
+
+### Original - 3
+1. `original-2026-12-19-01.html` - **mount usb linux lsblk blkid fstab umount nofail**
+2. `original-2026-12-19-02.html` - **reset password root mysql mariadb skip grant tables recovery**
+3. `original-2026-12-19-03.html` - **smartctl smart attributes disk health reallocated pending sector**
