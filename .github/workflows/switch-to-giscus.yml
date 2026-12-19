@@ -1,8 +1,6 @@
 name: Switch tech comments to giscus
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
