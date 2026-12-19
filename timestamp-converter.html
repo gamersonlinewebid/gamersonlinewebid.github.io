@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timestamp Converter - Epoch ke Tanggal dan Sebaliknya</title>
+<meta name="description" content="Konversi Unix timestamp (epoch detik atau milidetik) ke tanggal lokal, UTC, dan ISO 8601, atau ubah tanggal menjadi epoch. Gratis dan diproses di browser.">
+<meta name="keyword" content="timestamp converter epoch to date unix time">
+<meta name="keyword" content="konversi epoch ke tanggal iso 8601">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamersonline.web.id/timestamp-converter.html">
+<meta property="og:title" content="Timestamp Converter - Epoch ke Tanggal dan Sebaliknya">
+<meta property="og:description" content="Konversi Unix timestamp ke tanggal lokal, UTC, dan ISO 8601, atau sebaliknya.">
+<meta property="og:url" content="https://gamersonline.web.id/timestamp-converter.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
+<link rel="stylesheet" href="/tech/tech-article.css?v=news1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body class="article-page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;">
+<main style="padding:2rem;background:#fff;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1);max-width:720px;width:100%;box-sizing:border-box;">
+  <h1 style="margin-top:0;">Timestamp Converter</h1>
+  <p style="font-size:.9rem;color:#6c757d;margin-top:-6px;">Masukkan epoch (detik/milidetik) atau tanggal, lalu lihat semua formatnya. Diproses di browser.</p>
+
+  <form id="tsForm" style="display:flex;gap:8px;flex-wrap:wrap;margin:1.25rem 0;">
+    <input type="text" id="tsInput" aria-label="Timestamp atau tanggal" placeholder="1766100000 atau 2026-12-18 12:00" autocomplete="off" spellcheck="false" style="flex:1 1 260px;min-width:0;padding:.65rem;border:1px solid #ced4da;border-radius:4px;font-family:monospace;font-size:1rem;">
+    <button type="submit" style="padding:.65rem 1.2rem;background:#007bff;color:#fff;border:none;border-radius:4px;font-size:1rem;cursor:pointer;">Konversi</button>
+    <button type="button" id="nowBtn" style="padding:.65rem 1.2rem;background:#6c757d;color:#fff;border:none;border-radius:4px;font-size:1rem;cursor:pointer;">Sekarang</button>
+  </form>
+  <p id="errorMsg" role="alert" style="color:#dc3545;font-size:.9rem;min-height:1.2em;margin:.25rem 0;"></p>
+
+  <table style="width:100%;border-collapse:collapse;font-size:.95rem;">
+    <tbody>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;width:42%;">Epoch detik</th><td id="rSec" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;word-break:break-all;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Epoch milidetik</th><td id="rMs" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;word-break:break-all;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">ISO 8601 (UTC)</th><td id="rIso" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;word-break:break-all;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">Waktu lokal</th><td id="rLocal" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;word-break:break-all;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e9ecef;">UTC</th><td id="rUtc" style="padding:8px;border-bottom:1px solid #e9ecef;font-family:monospace;word-break:break-all;">-</td></tr>
+      <tr><th style="text-align:left;padding:8px;">Relatif</th><td id="rRel" style="padding:8px;font-family:monospace;">-</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.8rem;color:#6c757d;margin-top:1rem;">Zona waktu mengikuti pengaturan perangkat. Epoch 10 digit = detik, 13 digit = milidetik.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('tsInput');
+  var err = document.getElementById('errorMsg');
+  function set(id, v) { document.getElementById(id).textContent = v; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function parse(v) {
+    v = v.trim();
+    if (!v) return null;
+    if (/^-?\d{9,13}$/.test(v)) {
+      var n = Number(v);
+      if (v.replace('-', '').length <= 10) n = n * 1000;
+      var d = new Date(n);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    var d2 = new Date(v);
+    return isNaN(d2.getTime()) ? null : d2;
+  }
+  function relative(d) {
+    var diff = Math.round((d.getTime() - Date.now()) / 1000);
+    var abs = Math.abs(diff);
+    var val, unit;
+    if (abs < 60) { val = abs; unit = 'detik'; }
+    else if (abs < 3600) { val = Math.round(abs / 60); unit = 'menit'; }
+    else if (abs < 86400) { val = Math.round(abs / 3600); unit = 'jam'; }
+    else if (abs < 2592000) { val = Math.round(abs / 86400); unit = 'hari'; }
+    else if (abs < 31536000) { val = Math.round(abs / 2592000); unit = 'bulan'; }
+    else { val = Math.round(abs / 31536000); unit = 'tahun'; }
+    return diff < 0 ? val + ' ' + unit + ' lalu' : (diff > 0 ? 'dalam ' + val + ' ' + unit : 'sekarang');
+  }
+  function convert() {
+    var d = parse(input.value);
+    if (!d) { err.textContent = 'Format tidak dikenali. Contoh: 1766100000 atau 2026-12-18 12:00'; return; }
+    err.textContent = '';
+    var ms = d.getTime();
+    set('rSec', String(Math.floor(ms / 1000)));
+    set('rMs', String(ms));
+    set('rIso', d.toISOString());
+    set('rLocal', d.toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'medium' }));
+    set('rUtc', d.toUTCString());
+    set('rRel', relative(d));
+  }
+  document.getElementById('tsForm').addEventListener('submit', function (e) { e.preventDefault(); convert(); });
+  document.getElementById('nowBtn').addEventListener('click', function () {
+    input.value = String(Math.floor(Date.now() / 1000));
+    convert();
+  });
+  input.value = String(Math.floor(Date.now() / 1000));
+  convert();
+})();
+</script>
+</body>
+</html>
