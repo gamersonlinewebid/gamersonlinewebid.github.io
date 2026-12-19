@@ -263,6 +263,9 @@
   .tile-icon--invoice  { background: linear-gradient(135deg, #f59e0b, #dc2626); }
   .tile-icon--speed  { background: linear-gradient(135deg, #38bdf8, #2563eb); }
   .tile-icon--breach  { background: linear-gradient(135deg, #f87171, #7f1d1d); }
+  .tile-icon--compress  { background: linear-gradient(135deg, #34d399, #0f766e); }
+  .tile-icon--typing  { background: linear-gradient(135deg, #a78bfa, #6d28d9); }
+  .tile-icon--profile  { background: linear-gradient(135deg, #fbbf24, #db2777); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1135,6 +1138,57 @@
           </svg>
         </span>
       </a>
+
+      <a class="tile tile--link" id="compressTile" href="/kompres-foto.html">
+        <span class="tile-icon tile-icon--compress" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/><path d="M12 8v1.5M12 14.5V16"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tKompres">Kompres Foto ke KB</strong>
+          <small data-i18n="dKompres">Perkecil foto ke target KB di browser</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="typingTile" href="/tes-kecepatan-ketik.html">
+        <span class="tile-icon tile-icon--typing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M7 14h10"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tTyping">Tes Kecepatan Ketik</strong>
+          <small data-i18n="dTyping">Ukur WPM, CPM, dan akurasi mengetik</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="profileTile" href="/foto-profil.html">
+        <span class="tile-icon tile-icon--profile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tProfile">Foto Profil</strong>
+          <small data-i18n="dProfile">Buat avatar bulat atau persegi siap pakai</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
     </div>
 
     <div class="hints">
@@ -1179,6 +1233,9 @@
       <a href="/invoice-maker.html" data-i18n="gInvoice">Invoice dan Kwitansi</a>
       <a href="/speed-test.html" data-i18n="gSpeed">Tes Kecepatan</a>
       <a href="/cek-password-bocor.html" data-i18n="gBreach">Cek Password Bocor</a>
+      <a href="/kompres-foto.html" data-i18n="gKompres">Kompres Foto ke KB</a>
+      <a href="/tes-kecepatan-ketik.html" data-i18n="gTyping">Tes Kecepatan Ketik</a>
+      <a href="/foto-profil.html" data-i18n="gProfile">Foto Profil</a>
       <a href="/tech/" data-i18n="gTech">Panduan Teknis</a>
     </nav>
   </section>
@@ -1324,6 +1381,9 @@
       tInvoice: 'Invoice dan Kwitansi', dInvoice: 'Buat nota penjualan siap cetak',
       tSpeed: 'Tes Kecepatan Internet', dSpeed: 'Cek lemot dari WiFi atau server',
       tBreach: 'Cek Password Bocor', dBreach: 'Tanpa mengirim password utuh',
+      tKompres: 'Kompres Foto ke KB', dKompres: 'Perkecil foto ke target KB di browser',
+      tTyping: 'Tes Kecepatan Ketik', dTyping: 'Ukur WPM, CPM, dan akurasi mengetik',
+      tProfile: 'Foto Profil', dProfile: 'Buat avatar bulat atau persegi siap pakai',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1334,6 +1394,7 @@
       gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
       gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
       gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
+      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
       how2: 'Pilih tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, atau Password Generator.',
@@ -1418,10 +1479,14 @@
       tInvoice: 'Invoice and Receipt Maker', dInvoice: 'Printable sales invoices made in browser',
       tSpeed: 'Internet Speed Test', dSpeed: 'WiFi or server, which is slow?',
       tBreach: 'Password Breach Check', dBreach: 'Without sending your full password',
+      tKompres: 'Compress Photo to KB', dKompres: 'Shrink photos to a target KB in your browser',
+      tTyping: 'Typing Speed Test', dTyping: 'Measure WPM, CPM, and typing accuracy',
+      tProfile: 'Profile Photo', dProfile: 'Make a round or square avatar ready to use',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
       gReel: 'Reel Maker',
+      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo',
       howTitle: 'How it works',
       how1: 'Paste a link/text into the field above — or hit <em>Paste</em>.',
       how2: 'Pick a tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, or Password Generator.',
@@ -2700,3 +2765,5 @@
   });
 })();
 </script>
+</body>
+</html>
