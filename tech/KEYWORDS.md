@@ -298,9 +298,16 @@
 
 ## Batch 2026-12-19
 
-Catatan: hanya 3 original yang dibuat pada putaran ini; web search tidak tersedia sehingga curated baru dengan sumber terverifikasi belum dibuat. Sisa kuota dilaporkan, bukan dipaksakan.
+Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber berita terverifikasi) sedang tidak tersedia (HTTP 402). Kuota curated dilaporkan, bukan difabrikasi.
 
-### Original - 3
+### Original - 10
 1. `original-2026-12-19-01.html` - **mount usb linux lsblk blkid fstab umount nofail**
 2. `original-2026-12-19-02.html` - **reset password root mysql mariadb skip grant tables recovery**
 3. `original-2026-12-19-03.html` - **smartctl smart attributes disk health reallocated pending sector**
+4. `original-2026-12-19-04.html` - **cek port windows netstat ano get-nettcpconnection get-process pid**
+5. `original-2026-12-19-05.html` - **w32tm sinkron jam windows ntp resync time.windows.com**
+6. `original-2026-12-19-06.html` - **robocopy backup windows dry run /L log /E /MIR restore**
+7. `original-2026-12-19-07.html` - **fstrim trim ssd linux discard lsblk -D**
+8. `original-2026-12-19-08.html` - **docker system df prune image container volume cleanup disk**
+9. `original-2026-12-19-09.html` - **systemctl set-property memorymax service systemd cgroup oom**
+10. `original-2026-12-19-10.html` - **restore point windows checkpoint-computer system protection rstrui**
