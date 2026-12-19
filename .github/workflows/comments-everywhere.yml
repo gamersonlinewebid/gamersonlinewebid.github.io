@@ -1,8 +1,6 @@
 name: Add comments to every page
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
