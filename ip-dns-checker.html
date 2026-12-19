@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IP & DNS Checker - Cek IP, DNS, dan Informasi Browser</title><meta name="description" content="IP & DNS Checker - Cek alamat IP publik, informasi DNS, user agent, dan detail browser secara gratis di browser tanpa server."><meta name="keyword" content="ip dns checker cek ip publik browser"><meta name="keyword" content="cek dns user agent browser info gratis"><meta name="robots" content="index,follow"><link rel="canonical" href="https://gamersonline.web.id/ip-dns-checker.html"><meta property="og:title" content="IP & DNS Checker - Cek IP, DNS, dan Informasi Browser"><meta property="og:description" content="IP & DNS Checker - Cek alamat IP publik, informasi DNS, user agent, dan detail browser secara gratis di browser tanpa server."><meta property="og:url" content="https://gamersonline.web.id/ip-dns-checker.html"><meta property="og:image" content="https://gamersonline.web.id/images/ip-dns-checker.png"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/minimal-font-awesome.min.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script></head><body class="article-page" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-color, #f8f9fa); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><div style="text-align: center; padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 700px;"><h1><i class="fa-solid fa-network-wired"></i> IP & DNS Checker</h1><div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; min-height: 300px; display: flex; flex-direction: column; justify-content: center;"><h3>Alamat IP Publik</h3><p id="publicIP" style="font-family: monospace; word-break: break-all; min-height: 2rem;">Memuat...</p><p id="ipInfo" style="font-size: 0.8rem; color: #6c757d; margin-top: 0.5rem;"></p><hr style="margin: 1rem 0; border: none; border-top: 1px solid #e9ecef;"><h3>Informasi DNS</h3><p id="dnsInfo" style="font-family: monospace; min-height: 3rem;">Memuat...</p><p id="dnsDetails" style="font-size: 0.8rem; color: #6c757d; margin-top: 0.5rem;"></p><hr style="margin: 1rem 0; border: none; border-top: 1px solid #e9ecef;"><h3>Detail Browser</h3><p id="browserInfo" style="font-family: monospace; min-height: 3rem;">Memuat...</p><p id="browserDetails" style="font-size: 0.8rem; color: #6c757d; margin-top: 0.5rem;"></p></div><button id="refreshBtn" style="padding: 0.75rem 1.5rem; background: #007bff; color: white; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer;">Refresh</button><p id="statusMsg" style="margin-top: 1rem; font-size: 0.9rem; color: #6c757d; display: none;"></p></div><script>
+// IP and DNS checker - client side only
+function updateInfo() {
+  // Fetch public IP using a reliable service
+  fetch('https://api64.ipify.org?format=json')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('publicIP').textContent = data.ip;
+    })
+    .catch(() => {
+      document.getElementById('publicIP').textContent = 'Tidak dapat diambil';
+    });
+  
+  // DNS information
+  fetch('https://dns.google/resolve/gamersonline.web.id')
+    .then(response => response.json())
+    .then(data => {
+      const answers = data.Answer || [];
+      let ipAddrs = '';
+      let details = '';
+      answers.forEach(record => {
+        if (record.type === 'A' || record.type === 'AAAA') {
+          ipAddrs += record.value + '\n';
+        }
+      });
+      document.getElementById('dnsInfo').textContent = ipAddrs || 'Tidak ada record DNS';
+      document.getElementById('dnsDetails').textContent = 'Server: ' + (data.server || 'dns.google');
+    })
+    .catch(() => {
+      document.getElementById('dnsInfo').textContent = 'Error mengambil DNS';
+    });
+  
+  // Browser information
+  const ua = navigator.userAgent;
+  const app = navigator.appName;
+  const platform = navigator.platform;
+  const languages = navigator.languages || [];
+  
+  document.getElementById('browserInfo').textContent = `User Agent: ${ua.substring(0, 100)}...`;
+  document.getElementById('browserDetails').textContent = `Browser: ${app}\nPlatform: ${platform}\nLanguages: ${languages.join(', ')}`;
+}
+
+// Refresh button
+document.getElementById('refreshBtn').addEventListener('click', updateInfo);
+
+// Initial load
+updateInfo();
+</script></body></html>
