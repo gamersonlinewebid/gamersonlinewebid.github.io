@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Kecepatan Ketik Online — Ukur WPM, CPM, dan Akurasi Mengetik</title>
+<meta name="description" content="Tes kecepatan ketik online gratis dalam 15, 30, atau 60 detik. Ukur WPM, CPM, dan akurasi mengetik langsung di browser dengan teks Bahasa Indonesia, tanpa akun dan tanpa server.">
+<meta name="keyword" content="tes kecepatan ketik online, typing test indonesia, cek wpm, tes mengetik cepat, ukur kecepatan mengetik">
+<meta name="keywords" content="tes kecepatan ketik online, typing test indonesia, cek wpm, tes mengetik cepat, ukur kecepatan mengetik">
+<link rel="canonical" href="https://gamersonline.web.id/tes-kecepatan-ketik.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tes Kecepatan Ketik Online — Ukur WPM, CPM, dan Akurasi">
+<meta property="og:description" content="Tes kecepatan ketik 15, 30, atau 60 detik dengan teks Bahasa Indonesia. Lihat WPM, CPM, dan akurasi langsung di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/tes-kecepatan-ketik.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.topbar > div{flex:1 1 150px;min-width:0}
+.topbar .mini{align-self:end;height:42px}
+.passage{font:500 19px/1.85 Georgia,"Times New Roman",serif;background:#f7f5ef;border:1px solid #d8d2c7;border-radius:6px;padding:18px;white-space:pre-wrap;word-break:break-word;user-select:none;min-height:120px}
+.ch{border-radius:2px}
+.ch--ok{color:#047857}
+.ch--bad{color:#b91c1c;background:#fee2e2;text-decoration:underline}
+.ch--cur{background:#fde68a;box-shadow:inset 0 0 0 2px #f59e0b}
+textarea#tkInput{min-height:110px;resize:vertical;font-size:16px;line-height:1.6;margin-top:10px}
+textarea#tkInput:disabled{background:#f1efe9;color:#5f5b54}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:#fff;border:1px solid #d8d2c7;border-radius:6px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.2;color:#111}
+.stat span{font-size:11px;color:#5f5b54;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:14px;margin-top:14px;font-size:14px;line-height:1.7}
+.result strong{font-size:17px}
+.result[hidden]{display:none}
+.best{font-size:13px;color:#5f5b54;margin:8px 0 0}
+@media(max-width:640px){.passage{font-size:17px;padding:14px}.stat b{font-size:20px}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/kompres-foto.html">Kompres Foto</a><a href="/foto-profil.html">Foto Profil</a><a href="/pas-foto.html">Pas Foto</a></nav>
+  <div class="eyebrow">Mengetik · Tes kecepatan · Di browser</div>
+  <h1>Tes Kecepatan Ketik Online</h1>
+  <p><strong>Ukur kecepatan mengetikmu</strong> dalam 15, 30, atau 60 detik memakai teks Bahasa Indonesia. Tes ini menghitung WPM (kata per menit), CPM (karakter per menit), dan akurasi secara langsung di browser, tanpa akun dan tanpa server.</p>
+
+  <div class="card">
+    <h2>Tes Mengetik Cepat</h2>
+    <div class="topbar">
+      <div>
+        <label for="tkDur">Durasi tes</label>
+        <select id="tkDur">
+          <option value="15">15 detik</option>
+          <option value="30" selected>30 detik</option>
+          <option value="60">60 detik</option>
+        </select>
+      </div>
+      <div>
+        <label for="tkSample">Pilihan teks</label>
+        <select id="tkSample">
+          <option value="0">Acak</option>
+          <option value="1">Teks 1 — Latihan mengetik</option>
+          <option value="2">Teks 2 — Belajar teknologi</option>
+          <option value="3">Teks 3 — Halaman web</option>
+        </select>
+      </div>
+      <button type="button" class="mini" id="tkReset">Mulai Ulang</button>
+    </div>
+
+    <div class="passage" id="tkPassage" aria-label="Teks untuk diketik"></div>
+
+    <label for="tkInput">Ketik teks di atas di sini</label>
+    <textarea id="tkInput" rows="4" placeholder="Mulai mengetik di sini — timer berjalan otomatis pada huruf pertama…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="tkStatus"></textarea>
+
+    <div class="statgrid" aria-live="off">
+      <div class="stat"><b id="tkTime">30.0</b><span>Detik</span></div>
+      <div class="stat"><b id="tkWpm">0</b><span>WPM</span></div>
+      <div class="stat"><b id="tkAcc">100%</b><span>Akurasi</span></div>
+    </div>
+
+    <p class="status" id="tkStatus" role="status" aria-live="polite"></p>
+    <div class="result" id="tkResult" hidden></div>
+    <p class="best" id="tkBest"></p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih durasi tes 15, 30, atau 60 detik dan pilih teks latihan bila mau.</li>
+      <li>Klik kolom ketik di bawah teks, lalu mulai mengetik. Timer langsung berjalan pada huruf pertama.</li>
+      <li>Huruf yang benar berwarna hijau, huruf yang salah berwarna merah.</li>
+      <li>Setelah waktu habis, lihat hasil WPM, CPM, dan akurasi. Klik <em>Mulai Ulang</em> untuk mencoba lagi.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Apa itu WPM?</h3><p>WPM adalah jumlah kata per menit. Satu kata dihitung setara lima karakter benar, lalu dibagi waktu mengetik efektif dalam menit.</p></div>
+    <div class="card"><h3>Akurasi lebih penting</h3><p>Kecepatan tanpa ketepatan sering harus diperbaiki ulang. Latih dulu akurasi tinggi, biasanya kecepatan akan naik sendiri.</p></div>
+    <div class="card"><h3>Sekali lagi, tanpa server</h3><p>Semua perhitungan berjalan di browser. Rekor terbaik hanya disimpan di penyimpanan lokal perangkatmu.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Berapa WPM yang tergolong cepat?</strong> Untuk mengetik sehari-hari, 40–60 WPM sudah nyaman. Pengetik terlatih bisa mencapai 70 WPM atau lebih dengan akurasi tetap tinggi.</p>
+    <p><strong>Apakah hasil tersimpan di server?</strong> Tidak. Skor dan rekor terbaik hanya tersimpan di localStorage browser perangkatmu, tidak dikirim ke mana pun.</p>
+    <p><strong>Kenapa tidak bisa paste?</strong> Tempel (paste) dimatikan agar tes mengukur kecepatan mengetikmu sendiri, bukan hasil salinan.</p>
+    <p><strong>Apakah tes ini bisa di HP?</strong> Bisa. Papan ketik virtual di ponsel biasanya lebih lambat daripada papan ketik fisik, jadi bandingkan hasil pada perangkat yang sama.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var SAMPLES = [
+    'Mengetik cepat bukan hanya soal kecepatan jari, tetapi juga ketenangan membaca kalimat berikutnya. Saat kamu berlatih setiap hari, tangan mulai hafal posisi huruf di papan ketik. Kesalahan kecil akan berkurang bila kamu fokus pada ketepatan sebelum mengejar kecepatan.',
+    'Teknologi bergerak cepat dan menuntut kita terus belajar. Mulailah dari kebiasaan sederhana seperti membaca dokumentasi, mencatat istilah baru, lalu mencoba langkah kecil di perangkat sendiri. Dengan cara itu, rasa percaya diri tumbuh perlahan tanpa perlu terburu-buru.',
+    'Sebuah halaman web yang baik memuat informasi dengan jelas, ringan dibuka, dan nyaman dibaca di layar kecil. Pengunjung datang untuk mencari jawaban, lalu kembali lagi jika pengalamannya menyenangkan. Karena itu, kecepatan, kerapian, dan kejujuran konten selalu penting.'
+  ];
+  var passage = document.getElementById('tkPassage');
+  var input = document.getElementById('tkInput');
+  var durSel = document.getElementById('tkDur');
+  var sampleSel = document.getElementById('tkSample');
+  var timeEl = document.getElementById('tkTime');
+  var wpmEl = document.getElementById('tkWpm');
+  var accEl = document.getElementById('tkAcc');
+  var statusEl = document.getElementById('tkStatus');
+  var resultEl = document.getElementById('tkResult');
+  var bestEl = document.getElementById('tkBest');
+  var chars = [];
+  var sample = '';
+  var duration = 30;
+  var running = false;
+  var finished = false;
+  var startedAt = 0;
+  var timerId = null;
+  var lastIndex = -1;
+
+  function buildSpans(text) {
+    passage.textContent = '';
+    chars = [];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < text.length; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'ch';
+      sp.textContent = text.charAt(i);
+      frag.appendChild(sp);
+      chars.push(sp);
+    }
+    passage.appendChild(frag);
+  }
+  function pickSample(forceIndex) {
+    var pick = -1;
+    var sel = parseInt(sampleSel.value, 10);
+    if (sel >= 1 && sel <= SAMPLES.length) {
+      pick = sel - 1;
+    } else {
+      var prev = SAMPLES.indexOf(sample);
+      do { pick = Math.floor(Math.random() * SAMPLES.length); } while (SAMPLES.length > 1 && pick === prev);
+    }
+    sample = SAMPLES[pick];
+    buildSpans(sample);
+  }
+  function readBest() {
+    try {
+      var v = parseFloat(localStorage.getItem('tk_best_wpm') || '0');
+      if (v > 0) bestEl.textContent = 'Rekor terbaikmu: ' + Math.round(v) + ' WPM.';
+      else bestEl.textContent = '';
+    } catch (e) { bestEl.textContent = ''; }
+  }
+  function resetTest(keepSample) {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    running = false;
+    finished = false;
+    startedAt = 0;
+    lastIndex = -1;
+    duration = parseInt(durSel.value, 10) || 30;
+    input.disabled = false;
+    input.value = '';
+    resultEl.hidden = true;
+    statusEl.textContent = '';
+    timeEl.textContent = duration.toFixed(1);
+    wpmEl.textContent = '0';
+    accEl.textContent = '100%';
+    if (!keepSample) pickSample();
+    else buildSpans(sample);
+    readBest();
+  }
+  function paint(typed) {
+    var n = Math.min(typed.length, sample.length);
+    for (var i = 0; i < sample.length; i++) {
+      var sp = chars[i];
+      var cls = 'ch';
+      if (i < n) cls += typed.charAt(i) === sample.charAt(i) ? ' ch--ok' : ' ch--bad';
+      else if (i === n && !finished) cls += ' ch--cur';
+      if (sp.className !== cls) sp.className = cls;
+    }
+    lastIndex = n;
+  }
+  function stats(typed, elapsedSec) {
+    var correct = 0;
+    var n = Math.min(typed.length, sample.length);
+    for (var i = 0; i < n; i++) if (typed.charAt(i) === sample.charAt(i)) correct++;
+    var mins = Math.max(elapsedSec, 0.1) / 60;
+    var wpm = Math.round((correct / 5) / mins);
+    var cpm = Math.round(correct / mins);
+    var acc = typed.length > 0 ? Math.round((correct / typed.length) * 1000) / 10 : 100;
+    return { correct: correct, wrong: typed.length - correct, wpm: wpm, cpm: cpm, acc: acc };
+  }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    running = false;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    input.disabled = true;
+    var typed = input.value;
+    var elapsed = Math.min(duration, Math.max(0.1, (Date.now() - startedAt) / 1000));
+    var s = stats(typed, elapsed);
+    timeEl.textContent = '0.0';
+    wpmEl.textContent = String(s.wpm);
+    accEl.textContent = s.acc.toFixed(1) + '%';
+    paint(typed);
+    resultEl.textContent = '';
+    var title = document.createElement('strong');
+    title.textContent = 'Hasil: ' + s.wpm + ' WPM · ' + s.cpm + ' CPM · akurasi ' + s.acc.toFixed(1) + '%';
+    resultEl.appendChild(title);
+    var line = document.createElement('div');
+    line.textContent = 'Karakter benar: ' + s.correct + ', salah: ' + s.wrong + ', waktu: ' + elapsed.toFixed(1) + ' detik. ' + (s.acc >= 95 && s.wpm >= 40 ? 'Mantap, kecepatan dan ketepatanmu seimbang!' : 'Terus latih ketepatan sebelum menambah kecepatan.');
+    resultEl.appendChild(line);
+    resultEl.hidden = false;
+    statusEl.textContent = typed.length >= sample.length ? 'Teks selesai diketik!' : 'Waktu habis. Klik Mulai Ulang untuk mencoba lagi.';
+    try {
+      var best = parseFloat(localStorage.getItem('tk_best_wpm') || '0');
+      if (s.wpm > best) {
+        localStorage.setItem('tk_best_wpm', String(s.wpm));
+        bestEl.textContent = 'Rekor baru! Terbaikmu sekarang ' + s.wpm + ' WPM.';
+      } else {
+        readBest();
+      }
+    } catch (e) {}
+  }
+  function tick() {
+    if (!running) return;
+    var elapsed = (Date.now() - startedAt) / 1000;
+    var remain = duration - elapsed;
+    if (remain <= 0) { finish(); return; }
+    timeEl.textContent = remain.toFixed(1);
+    var typed = input.value;
+    var s = stats(typed, elapsed);
+    wpmEl.textContent = String(s.wpm);
+    accEl.textContent = s.acc.toFixed(1) + '%';
+  }
+  input.addEventListener('paste', function (e) { e.preventDefault(); statusEl.textContent = 'Paste dimatikan agar tes mengukur ketikanmu sendiri.'; });
+  input.addEventListener('input', function () {
+    if (finished) return;
+    var typed = input.value;
+    if (typed.length > sample.length) {
+      typed = typed.slice(0, sample.length);
+      input.value = typed;
+    }
+    if (!running && typed.length > 0) {
+      running = true;
+      startedAt = Date.now();
+      statusEl.textContent = 'Tes berjalan…';
+      timerId = setInterval(tick, 100);
+    }
+    paint(typed);
+    if (running) {
+      var elapsed = (Date.now() - startedAt) / 1000;
+      var s = stats(typed, elapsed);
+      wpmEl.textContent = String(s.wpm);
+      accEl.textContent = s.acc.toFixed(1) + '%';
+    }
+    if (typed.length >= sample.length) finish();
+  });
+  durSel.addEventListener('change', function () { resetTest(true); });
+  sampleSel.addEventListener('change', function () { resetTest(false); });
+  document.getElementById('tkReset').addEventListener('click', function () {
+    resetTest(false);
+    input.focus();
+  });
+  resetTest(false);
+})();
+</script>
+</body>
+</html>

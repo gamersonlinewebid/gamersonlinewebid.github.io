@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Foto Profil Online Gratis — Crop Lingkaran &amp; Persegi untuk Avatar</title>
+<meta name="description" content="Buat foto profil bulat atau persegi langsung di browser: pangkas, atur zoom, geser posisi, cerahkan, lalu unduh PNG transparan atau JPG 512px untuk WhatsApp, Instagram, dan LinkedIn. Gratis tanpa upload.">
+<meta name="keyword" content="buat foto profil online, crop foto profil bulat, avatar maker, edit foto profil wa ig linkedin gratis, foto profil 1:1">
+<meta name="keywords" content="buat foto profil online, crop foto profil bulat, avatar maker, edit foto profil wa ig linkedin gratis, foto profil 1:1">
+<link rel="canonical" href="https://gamersonline.web.id/foto-profil.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buat Foto Profil Online Gratis — Crop Lingkaran &amp; Persegi untuk Avatar">
+<meta property="og:description" content="Pangkas foto jadi avatar bulat atau persegi, atur zoom dan pencahayaan, lalu unduh PNG transparan atau JPG. Semua di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/foto-profil.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+input[type=range]{width:100%;accent-color:#b91c1c}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.range-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.range-row output{font-size:12px;font-weight:700;color:#5f5b54;min-width:44px;text-align:right}
+.stage{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.canvas-wrap{background:repeating-conic-gradient(#e9e4db 0 25%, #fff 0 50%) 50%/22px 22px;border:1px solid #d8d2c7;border-radius:6px;padding:10px;flex:1 1 260px;max-width:340px}
+canvas#fpCanvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none;border-radius:4px}
+canvas#fpCanvas:active{cursor:grabbing}
+.side{flex:1 1 160px;min-width:150px}
+.side h3{margin:0 0 8px;font-size:14px}
+.avatar-demo{display:flex;align-items:center;gap:12px;background:#f7f5ef;border:1px solid #d8d2c7;border-radius:6px;padding:10px;margin-bottom:12px}
+.avatar-demo canvas{width:60px;height:60px;border-radius:50%;background:repeating-conic-gradient(#e9e4db 0 25%, #fff 0 50%) 50%/14px 14px;border:1px solid #d8d2c7;flex:0 0 auto}
+.avatar-demo div{font-size:12px;color:#5f5b54;line-height:1.45}
+.avatar-demo strong{display:block;font-size:13px;color:#111}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pas-foto.html">Pas Foto</a><a href="/kompres-foto.html">Kompres Foto</a><a href="/image-tools.html">Konverter Gambar</a></nav>
+  <div class="eyebrow">Foto · Avatar · Di browser</div>
+  <h1>Buat Foto Profil Online Gratis</h1>
+  <p><strong>Buat foto profil bulat atau persegi</strong> langsung dari browsermu. Pilih foto, atur zoom dan posisi, tambahkan sedikit kecerahan bila perlu, lalu unduh avatar PNG transparan atau JPG siap pakai untuk WhatsApp, Instagram, LinkedIn, dan lainnya. Foto tidak dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Editor Foto Profil</h2>
+    <label for="fpFile">Pilih foto dari perangkat</label>
+    <input type="file" id="fpFile" accept="image/*">
+    <p class="fname" id="fpFileName">Belum ada foto dipilih.</p>
+
+    <div class="row3">
+      <div>
+        <label for="fpShape">Bentuk foto</label>
+        <select id="fpShape">
+          <option value="circle" selected>Lingkaran</option>
+          <option value="rounded">Persegi membulat</option>
+          <option value="square">Persegi penuh</option>
+        </select>
+      </div>
+      <div>
+        <label for="fpSize">Ukuran hasil</label>
+        <select id="fpSize">
+          <option value="512" selected>512 × 512 px (standar)</option>
+          <option value="1024">1024 × 1024 px (HD)</option>
+          <option value="256">256 × 256 px (hemat)</option>
+        </select>
+      </div>
+      <div>
+        <label for="fpFormat">Format file</label>
+        <select id="fpFormat">
+          <option value="image/png" selected>PNG (latar transparan)</option>
+          <option value="image/jpeg">JPG (latar putih)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2" style="margin-top:12px">
+      <div>
+        <label for="fpZoom">Zoom foto</label>
+        <div class="range-row">
+          <input type="range" id="fpZoom" min="100" max="300" step="5" value="100">
+          <output id="fpZoomVal" for="fpZoom">100%</output>
+        </div>
+      </div>
+      <div>
+        <label for="fpBright">Kecerahan</label>
+        <div class="range-row">
+          <input type="range" id="fpBright" min="50" max="160" step="5" value="100">
+          <output id="fpBrightVal" for="fpBright">100%</output>
+        </div>
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="fpPanX">Geser horizontal</label>
+        <div class="range-row">
+          <input type="range" id="fpPanX" min="-50" max="50" step="1" value="0">
+          <output id="fpPanXVal" for="fpPanX">0</output>
+        </div>
+      </div>
+      <div>
+        <label for="fpPanY">Geser vertikal</label>
+        <div class="range-row">
+          <input type="range" id="fpPanY" min="-50" max="50" step="1" value="0">
+          <output id="fpPanYVal" for="fpPanY">0</output>
+        </div>
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="fpContrast">Kontras</label>
+        <div class="range-row">
+          <input type="range" id="fpContrast" min="50" max="160" step="5" value="100">
+          <output id="fpContrastVal" for="fpContrast">100%</output>
+        </div>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <p class="muted" style="margin:0;font-size:12px">Tarik foto di pratinjau untuk menggeser posisinya.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="canvas-wrap">
+        <canvas id="fpCanvas" width="512" height="512" aria-label="Pratinjau foto profil"></canvas>
+      </div>
+      <div class="side">
+        <h3>Pratinjau avatar</h3>
+        <div class="avatar-demo">
+          <canvas id="fpSmall" width="120" height="120" aria-label="Pratinjau ukuran kecil"></canvas>
+          <div><strong>Penampilan di chat</strong>Lingkaran kecil ini menunjukkan bagaimana foto terlihat setelah dipotong platform.</div>
+        </div>
+        <p class="muted" style="font-size:12px;margin:0">Pratinjau mengikuti bentuk, zoom, dan pencahayaan yang kamu atur. Area di luar lingkaran transparan pada file PNG.</p>
+      </div>
+    </div>
+
+    <button type="button" class="button" id="fpDownload" disabled>Unduh Foto Profil</button>
+    <p class="status" id="fpStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Alat ini memangkas dan mengubah ukuran foto secara lokal di browser. Ia tidak menghapus latar belakang otomatis dan tidak mengirim foto ke server.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih foto yang wajahnya jelas dan terang dari perangkatmu.</li>
+      <li>Pilih bentuk lingkaran, persegi membulat, atau persegi penuh sesuai platform.</li>
+      <li>Atur zoom, geser foto dengan slider atau tarik langsung di pratinjau, lalu sesuaikan kecerahan dan kontras.</li>
+      <li>Pilih ukuran dan format, lalu klik <em>Unduh Foto Profil</em>.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Ukuran yang disarankan</h3><p>Banyak platform menampilkan foto profil dalam kotak kecil. Ukuran 512 × 512 px sudah tajam untuk sebagian besar kebutuhan; 1024 × 1024 px berguna untuk layar beresolusi tinggi.</p></div>
+    <div class="card"><h3>PNG transparan atau JPG?</h3><p>PNG menyimpan area di luar lingkaran sebagai transparan, cocok untuk avatar dengan latar bebas. JPG mengisi area luar dengan putih dan lebih ringan untuk diunggah.</p></div>
+    <div class="card"><h3>Foto tetap lokal</h3><p>Semua pemangkasan dan pengunduhan diproses memakai canvas di perangkatmu. Tidak ada foto yang diunggah ke server.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah foto saya dikirim ke server?</strong> Tidak. Foto dibaca dan digambar ulang di browser perangkatmu sendiri.</p>
+    <p><strong>Apakah foto bisa dilihat utuh di lingkaran?</strong> Gunakan zoom dan geser sampai wajah berada di tengah. Mode ini selalu memotong mengikuti bentuk yang dipilih, seperti crop foto profil pada umumnya.</p>
+    <p><strong>Kenapa area luar lingkaran hitam?</strong> Pada format JPG tidak ada transparansi, jadi area luar diisi putih. Pilih PNG jika ingin latar transparan.</p>
+    <p><strong>Apakah kualitas foto turun?</strong> Foto diperkecil atau dipangkas sesuai ukuran hasil. Untuk hasil terbaik, mulai dari foto beresolusi tinggi.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var img = null;
+  var fileName = 'foto';
+  var cv = document.getElementById('fpCanvas');
+  var small = document.getElementById('fpSmall');
+  var fileEl = document.getElementById('fpFile');
+  var shapeEl = document.getElementById('fpShape');
+  var sizeEl = document.getElementById('fpSize');
+  var formatEl = document.getElementById('fpFormat');
+  var zoomEl = document.getElementById('fpZoom');
+  var panXEl = document.getElementById('fpPanX');
+  var panYEl = document.getElementById('fpPanY');
+  var brightEl = document.getElementById('fpBright');
+  var contrastEl = document.getElementById('fpContrast');
+  var statusEl = document.getElementById('fpStatus');
+  var dlBtn = document.getElementById('fpDownload');
+  var labels = {
+    fpZoom: document.getElementById('fpZoomVal'),
+    fpPanX: document.getElementById('fpPanXVal'),
+    fpPanY: document.getElementById('fpPanYVal'),
+    fpBright: document.getElementById('fpBrightVal'),
+    fpContrast: document.getElementById('fpContrastVal')
+  };
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function updateLabels() {
+    labels.fpZoom.textContent = zoomEl.value + '%';
+    labels.fpPanX.textContent = panXEl.value;
+    labels.fpPanY.textContent = panYEl.value;
+    labels.fpBright.textContent = brightEl.value + '%';
+    labels.fpContrast.textContent = contrastEl.value + '%';
+  }
+  function shapePath(ctx, size, shape) {
+    ctx.beginPath();
+    if (shape === 'circle') {
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+    } else if (shape === 'rounded') {
+      var r = size * 0.2;
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.arcTo(size, 0, size, r, r);
+      ctx.lineTo(size, size - r);
+      ctx.arcTo(size, size, size - r, size, r);
+      ctx.lineTo(r, size);
+      ctx.arcTo(0, size, 0, size - r, r);
+      ctx.lineTo(0, r);
+      ctx.arcTo(0, 0, r, 0, r);
+    } else {
+      ctx.rect(0, 0, size, size);
+    }
+    ctx.closePath();
+  }
+  function draw() {
+    var size = parseInt(sizeEl.value, 10) || 512;
+    if (cv.width !== size) { cv.width = size; cv.height = size; }
+    var ctx = cv.getContext('2d');
+    var shape = shapeEl.value;
+    var isJpg = formatEl.value === 'image/jpeg';
+    ctx.clearRect(0, 0, size, size);
+    if (isJpg) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size); }
+    ctx.save();
+    shapePath(ctx, size, shape);
+    ctx.clip();
+    if (!img) {
+      ctx.fillStyle = '#ece7dd';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#8a857c';
+      ctx.font = 'bold ' + Math.round(size * 0.05) + 'px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Pilih foto untuk mulai', size / 2, size / 2);
+      ctx.restore();
+      drawSmall();
+      return;
+    }
+    var zoom = (parseFloat(zoomEl.value) || 100) / 100;
+    var base = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+    var dw = img.naturalWidth * base * zoom;
+    var dh = img.naturalHeight * base * zoom;
+    var dx = (size - dw) / 2 + ((parseFloat(panXEl.value) || 0) / 100) * size;
+    var dy = (size - dh) / 2 + ((parseFloat(panYEl.value) || 0) / 100) * size;
+    try {
+      ctx.filter = 'brightness(' + ((parseFloat(brightEl.value) || 100) / 100) + ') contrast(' + ((parseFloat(contrastEl.value) || 100) / 100) + ')';
+    } catch (e) {}
+    ctx.drawImage(img, dx, dy, dw, dh);
+    try { ctx.filter = 'none'; } catch (e) {}
+    ctx.restore();
+    drawSmall();
+  }
+  function drawSmall() {
+    var sctx = small.getContext('2d');
+    sctx.clearRect(0, 0, small.width, small.height);
+    sctx.drawImage(cv, 0, 0, small.width, small.height);
+  }
+  function baseName(n) {
+    var s = String(n || 'foto').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+    return s || 'foto';
+  }
+  fileEl.addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0) {
+      statusEl.textContent = 'File yang dipilih bukan gambar. Pilih foto JPG, PNG, atau WebP.';
+      return;
+    }
+    fileName = file.name || 'foto';
+    document.getElementById('fpFileName').textContent = file.name;
+    statusEl.textContent = 'Membaca foto…';
+    var url = URL.createObjectURL(file);
+    var tmp = new Image();
+    tmp.onload = function () {
+      URL.revokeObjectURL(url);
+      img = tmp;
+      zoomEl.value = '100';
+      panXEl.value = '0';
+      panYEl.value = '0';
+      brightEl.value = '100';
+      contrastEl.value = '100';
+      updateLabels();
+      dlBtn.disabled = false;
+      draw();
+      statusEl.textContent = 'Foto dimuat (' + tmp.naturalWidth + '×' + tmp.naturalHeight + ' px). Atur posisi dan pencahayaan, lalu unduh.';
+    };
+    tmp.onerror = function () {
+      URL.revokeObjectURL(url);
+      statusEl.textContent = 'File itu tidak bisa dibaca sebagai gambar. Coba foto lain.';
+    };
+    tmp.src = url;
+  });
+  ['input', 'change'].forEach(function (evt) {
+    [shapeEl, sizeEl, formatEl, zoomEl, panXEl, panYEl, brightEl, contrastEl].forEach(function (el) {
+      el.addEventListener(evt, function () { updateLabels(); draw(); });
+    });
+  });
+  var drag = null;
+  cv.addEventListener('pointerdown', function (e) {
+    if (!img) return;
+    drag = { x: e.clientX, y: e.clientY, px: parseFloat(panXEl.value) || 0, py: parseFloat(panYEl.value) || 0 };
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+    var dx = ((e.clientX - drag.x) / rect.width) * 100;
+    var dy = ((e.clientY - drag.y) / rect.height) * 100;
+    panXEl.value = String(Math.round(clamp(drag.px + dx, -50, 50)));
+    panYEl.value = String(Math.round(clamp(drag.py + dy, -50, 50)));
+    updateLabels();
+    draw();
+  });
+  function endDrag() { drag = null; }
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+  dlBtn.addEventListener('click', function () {
+    if (!img) return;
+    var size = parseInt(sizeEl.value, 10) || 512;
+    var mime = formatEl.value === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+    var ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+    var outName = 'foto-profil-' + size + '-' + baseName(fileName) + '.' + ext;
+    dlBtn.disabled = true;
+    statusEl.textContent = 'Menyiapkan file…';
+    cv.toBlob(function (blob) {
+      dlBtn.disabled = false;
+      if (!blob) { statusEl.textContent = 'Gagal membuat file. Coba format lain.'; return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = outName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      statusEl.textContent = 'Selesai. ' + outName + ' (' + Math.round(blob.size / 1024) + ' KB) sudah diunduh.';
+    }, mime, 0.94);
+  });
+  updateLabels();
+  draw();
+})();
+</script>
+</body>
+</html>

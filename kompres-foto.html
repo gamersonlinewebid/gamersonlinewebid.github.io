@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompres Foto ke Ukuran KB Online — Perkecil JPG, PNG, WebP Tanpa Upload</title>
+<meta name="description" content="Kompres foto ke ukuran KB tertentu (100 KB, 200 KB, 500 KB, 1 MB) langsung di browser. Perkecil ukuran JPG, PNG, atau WebP tanpa upload, tanpa akun, dan gratis.">
+<meta name="keyword" content="kompres foto ke ukuran kb, compress jpg online, kompres gambar 100 kb 200 kb, perkecil ukuran foto online, kompress foto tanpa upload">
+<meta name="keywords" content="kompres foto ke ukuran kb, compress jpg online, kompres gambar 100 kb 200 kb, perkecil ukuran foto online, kompress foto tanpa upload">
+<link rel="canonical" href="https://gamersonline.web.id/kompres-foto.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kompres Foto ke Ukuran KB Online — Perkecil JPG, PNG, WebP Tanpa Upload">
+<meta property="og:description" content="Kompres foto ke target KB tertentu langsung di browser. Atur ukuran JPG, PNG, atau WebP tanpa upload dan tanpa akun.">
+<meta property="og:url" content="https://gamersonline.web.id/kompres-foto.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=file],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:wait}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+button.mini:disabled{opacity:.5;cursor:not-allowed}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.result{background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7}
+.result strong{font-size:16px}
+.fname{font-size:13px;color:#5f5b54;margin-top:6px;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid #d8d2c7;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#111}
+.chip:hover{border-color:#b91c1c;color:#b91c1c}
+canvas.preview{max-width:100%;max-height:340px;height:auto;display:block;margin:14px auto;border:1px solid #d8d2c7;border-radius:4px;background:#fff}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Konverter Gambar</a><a href="/pas-foto.html">Pas Foto</a><a href="/tes-kecepatan-ketik.html">Tes Ketik</a></nav>
+  <div class="eyebrow">Foto · Kompres ukuran · Di browser</div>
+  <h1>Kompres Foto ke Ukuran KB Online</h1>
+  <p><strong>Kompres foto ke ukuran KB tertentu</strong> seperti 100 KB, 200 KB, 500 KB, atau 1 MB langsung di browser. Pilih foto JPG, PNG, atau WebP, atur target ukuran, lalu unduh hasilnya. Foto tidak dikirim ke server dan tidak perlu akun.</p>
+
+  <div class="card">
+    <h2>Perkecil Foto Sesuai Target KB</h2>
+    <label for="kfFile">Pilih foto dari perangkat</label>
+    <input type="file" id="kfFile" accept="image/*">
+    <p class="fname" id="kfFileName">Belum ada foto dipilih.</p>
+
+    <div class="row2">
+      <div>
+        <label for="kfTarget">Target ukuran file (KB)</label>
+        <input type="number" id="kfTarget" min="10" max="10240" step="10" value="200" inputmode="numeric">
+        <div class="chips" aria-label="Pilihan target cepat">
+          <button type="button" class="chip" data-kb="100">100 KB</button>
+          <button type="button" class="chip" data-kb="200">200 KB</button>
+          <button type="button" class="chip" data-kb="500">500 KB</button>
+          <button type="button" class="chip" data-kb="1024">1 MB</button>
+        </div>
+      </div>
+      <div>
+        <label for="kfFormat">Format hasil</label>
+        <select id="kfFormat">
+          <option value="image/jpeg" selected>JPG (paling kompatibel)</option>
+          <option value="image/webp">WebP (lebih kecil)</option>
+        </select>
+        <label for="kfMaxW">Lebar maksimal hasil (px, opsional)</label>
+        <input type="number" id="kfMaxW" min="100" max="8000" step="10" placeholder="Otomatis mengikuti foto">
+      </div>
+    </div>
+
+    <button type="button" class="button" id="kfGo" disabled>Kompres Sekarang</button>
+    <p class="status" id="kfStatus" role="status" aria-live="polite"></p>
+
+    <div class="result" id="kfResult" hidden></div>
+    <canvas id="kfCanvas" class="preview" width="640" height="360" aria-label="Pratinjau hasil kompres"></canvas>
+    <button type="button" class="button" id="kfDownload" disabled style="background:#047857">Unduh Hasil Kompres</button>
+    <p class="muted">Semua proses berjalan di browser perangkatmu. Kualitas foto diturunkan secukupnya agar mendekati target KB; jika target terlalu kecil, dimensi foto ikut diperkecil otomatis.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih foto JPG, PNG, atau WebP dari perangkatmu.</li>
+      <li>Tulis target ukuran dalam KB, atau klik salah satu pilihan cepat 100 KB, 200 KB, 500 KB, atau 1 MB.</li>
+      <li>Pilih format hasil JPG atau WebP. Isi lebar maksimal bila ingin foto juga diperkecil dimensinya.</li>
+      <li>Klik <em>Kompres Sekarang</em>, cek hasilnya, lalu klik <em>Unduh Hasil Kompres</em>.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Cocok untuk formulir online</h3><p>Banyak portal pendaftaran membatasi foto 100–500 KB. Alat ini mengecilkan file sampai mendekati batas tersebut dengan menyesuaikan kualitas dan dimensi.</p></div>
+    <div class="card"><h3>JPG, PNG, dan WebP</h3><p>Foto PNG atau WebP tetap bisa dikompres karena hasil akhirnya diubah ke JPG atau WebP. JPG umumnya paling kecil dan paling luas dukungannya.</p></div>
+    <div class="card"><h3>Tanpa upload</h3><p>Foto diproses memakai canvas di perangkatmu sendiri, jadi foto pribadi tidak dikirim ke server mana pun.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah foto saya dikirim ke server?</strong> Tidak. Pembacaan file, pengecilan dimensi, dan kompresi dilakukan browser di perangkatmu.</p>
+    <p><strong>Kenapa hasil tidak persis sama dengan target KB?</strong> Kompresi lossy memilih kualitas terdekat di bawah target. Hasil biasanya sedikit di bawah target agar aman terhadap batas unggah.</p>
+    <p><strong>Kenapa target sangat kecil sulit dicapai?</strong> Ada batas minimum ukuran foto pada dimensi tertentu. Bila target terlalu kecil, alat ini memperkecil dimensi foto secara bertahap. Untuk hasil terbaik, pakai target 100 KB atau lebih.</p>
+    <p><strong>Apakah foto bisa pecah atau buram?</strong> Bisa, kalau target terlalu kecil atau foto aslinya kecil. Periksa pratinjau sebelum mengunduh.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var state = { img: null, name: 'foto', origSize: 0, blob: null, outName: '', outW: 0, outH: 0, outQ: 0, outType: 'image/jpeg' };
+  function el(id) { return document.getElementById(id); }
+  function fmt(b) {
+    if (b >= 1048576) return (b / 1048576).toFixed(2) + ' MB';
+    if (b >= 1024) return (b / 1024).toFixed(1) + ' KB';
+    return b + ' B';
+  }
+  function status(msg) { el('kfStatus').textContent = msg; }
+  function baseName(n) {
+    var s = String(n || 'foto').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+    return s || 'foto';
+  }
+  function drawPreview(blob) {
+    var cv = el('kfCanvas');
+    var ctx = cv.getContext('2d');
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var maxW = 640, maxH = 360;
+      var s = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight, 1);
+      cv.width = Math.max(1, Math.round(img.naturalWidth * s));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * s));
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); };
+    img.src = url;
+  }
+  function showResult(msg, cls) {
+    var box = el('kfResult');
+    box.textContent = '';
+    box.hidden = false;
+    var strong = document.createElement('strong');
+    strong.textContent = msg;
+    box.appendChild(strong);
+    box.appendChild(document.createElement('br'));
+    var span = document.createElement('span');
+    span.textContent = cls;
+    box.appendChild(span);
+  }
+  function canvasToBlob(cv, mime, q) {
+    return new Promise(function (resolve) {
+      try {
+        cv.toBlob(function (b) { resolve(b || null); }, mime, q);
+      } catch (e) { resolve(null); }
+    });
+  }
+  function makeCanvas(img, w, h) {
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    return cv;
+  }
+  async function compress() {
+    var img = state.img;
+    if (!img) { status('Pilih foto dulu.'); return; }
+    var targetKB = parseFloat(el('kfTarget').value);
+    if (!(targetKB >= 10 && targetKB <= 10240)) { status('Masukkan target antara 10 dan 10240 KB.'); return; }
+    var targetBytes = Math.round(targetKB * 1024);
+    var mime = el('kfFormat').value === 'image/webp' ? 'image/webp' : 'image/jpeg';
+    var maxW = parseInt(el('kfMaxW').value, 10);
+    if (isNaN(maxW) || maxW <= 0) maxW = 0;
+    var cap = Math.max(img.naturalWidth, img.naturalHeight);
+    var baseScale = Math.min(1, 8192 / cap);
+    if (maxW > 0 && img.naturalWidth > maxW) baseScale = Math.min(baseScale, maxW / img.naturalWidth);
+    el('kfGo').disabled = true;
+    el('kfDownload').disabled = true;
+    status('Memproses kompresi…');
+    await new Promise(function (r) { setTimeout(r, 30); });
+    var scale = baseScale;
+    var best = null, bestW = 0, bestH = 0, bestQ = 0;
+    var smallest = null, smallW = 0, smallH = 0;
+    for (var round = 0; round < 12; round++) {
+      var w = Math.max(32, Math.round(img.naturalWidth * scale));
+      var h = Math.max(32, Math.round(img.naturalHeight * scale));
+      var cv = makeCanvas(img, w, h);
+      var low = await canvasToBlob(cv, mime, 0.05);
+      if (!low) {
+        if (mime === 'image/webp') { mime = 'image/jpeg'; low = await canvasToBlob(cv, 'image/jpeg', 0.05); }
+        if (!low) { status('Browser ini tidak bisa mengekspor gambar. Coba format JPG.'); el('kfGo').disabled = false; return; }
+      }
+      if (mime === 'image/webp' && low.type !== 'image/webp') mime = 'image/jpeg';
+      if (!smallest || low.size < smallest.size) { smallest = low; smallW = w; smallH = h; }
+      if (low.size <= targetBytes) {
+        var lo = 0.05, hi = 0.95, bq = 0.05, bb = low;
+        for (var i = 0; i < 7; i++) {
+          var mid = (lo + hi) / 2;
+          var b = await canvasToBlob(cv, mime, mid);
+          if (b && b.size <= targetBytes) { bq = mid; bb = b; lo = mid; } else { hi = mid; }
+        }
+        best = bb; bestW = w; bestH = h; bestQ = bq;
+        break;
+      }
+      scale *= 0.82;
+      if (Math.min(img.naturalWidth * scale, img.naturalHeight * scale) < 64) break;
+    }
+    var chosen = best || smallest;
+    var cw = best ? bestW : smallW;
+    var ch = best ? bestH : smallH;
+    var cq = best ? bestQ : 0.05;
+    if (!chosen) {
+      status('Gagal membuat hasil kompresi. Coba foto lain atau format JPG.');
+      el('kfGo').disabled = false;
+      return;
+    }
+    state.blob = chosen;
+    state.outW = cw; state.outH = ch; state.outQ = cq; state.outType = chosen.type || mime;
+    var ext = state.outType === 'image/webp' ? 'webp' : 'jpg';
+    state.outName = 'kompres-' + Math.round(targetKB) + 'kb-' + baseName(state.name) + '.' + ext;
+    drawPreview(chosen);
+    var pct = state.origSize > 0 ? Math.round((1 - chosen.size / state.origSize) * 100) : 0;
+    if (best) {
+      showResult(fmt(chosen.size) + ' dari ' + fmt(state.origSize), 'Dimensi ' + cw + '×' + ch + ' px, kualitas ' + Math.round(cq * 100) + '%, hemat ' + (pct > 0 ? pct : 0) + '% dari file asli.');
+      status('Selesai. Hasil ' + fmt(chosen.size) + ' mendekati target ' + Math.round(targetKB) + ' KB.');
+    } else {
+      showResult(fmt(chosen.size) + ' (target tidak tercapai)', 'Dimensi minimum yang masih layak: ' + cw + '×' + ch + ' px. Coba target lebih besar, misalnya 100 KB atau lebih.');
+      status('Target ' + Math.round(targetKB) + ' KB terlalu kecil untuk foto ini. Hasil terkecil ' + fmt(chosen.size) + '.');
+    }
+    el('kfDownload').disabled = false;
+    el('kfGo').disabled = false;
+  }
+  el('kfFile').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0) {
+      status('File yang dipilih bukan gambar. Pilih JPG, PNG, atau WebP.');
+      return;
+    }
+    state.name = file.name || 'foto';
+    state.origSize = file.size;
+    state.blob = null;
+    el('kfFileName').textContent = file.name + ' · ' + fmt(file.size);
+    el('kfDownload').disabled = true;
+    el('kfResult').hidden = true;
+    el('kfGo').disabled = true;
+    status('Membaca foto…');
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      state.img = img;
+      el('kfGo').disabled = false;
+      var cv = el('kfCanvas');
+      var ctx = cv.getContext('2d');
+      var s = Math.min(640 / img.naturalWidth, 360 / img.naturalHeight, 1);
+      cv.width = Math.max(1, Math.round(img.naturalWidth * s));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * s));
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      status('Foto dimuat (' + img.naturalWidth + '×' + img.naturalHeight + ' px, ' + fmt(file.size) + '). Atur target lalu klik Kompres Sekarang.');
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      state.img = null;
+      el('kfGo').disabled = true;
+      status('File itu tidak bisa dibaca sebagai gambar. Coba foto lain.');
+    };
+    img.src = url;
+  });
+  el('kfGo').addEventListener('click', function () { compress(); });
+  el('kfDownload').addEventListener('click', function () {
+    if (!state.blob) return;
+    var a = document.createElement('a');
+    var url = URL.createObjectURL(state.blob);
+    a.href = url;
+    a.download = state.outName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    status('Mengunduh ' + state.outName + ' (' + fmt(state.blob.size) + ').');
+  });
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function () {
+      el('kfTarget').value = this.getAttribute('data-kb');
+    });
+  }
+})();
+</script>
+</body>
+</html>
