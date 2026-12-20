@@ -315,3 +315,10 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 ### Curated - 2
 1. `curated-2026-12-19-01.html` - **Node.js 26.15.1 patch kritis JSON.parse (CVE-2026-143945) upgrade aman** - sumber: nodejs.org advisory 2026-12-17.
 2. `curated-2026-12-19-02.html` - **Cloudflare Workers OIDC bindings federated_credentials oidc_tokens tanpa API key statis** - sumber: blog.cloudflare.com 2026-12-16.
+
+### Viral Spotlight - 5
+1. `original-2026-12-19-01.html` - **mount usb linux lsblk fstab umount** · `viral-2026-12-19-01` · matching `viral-2026-12-19-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+2. `original-2026-12-19-03.html` - **smartctl smart attributes disk health** · `viral-2026-12-19-02` · matching `viral-2026-12-19-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+3. `original-2026-12-19-06.html` - **robocopy backup windows dry run** · `viral-2026-12-19-03` · matching `viral-2026-12-19-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+4. `original-2026-12-19-08.html` - **docker system df prune cleanup** · `viral-2026-12-19-04` · matching `viral-2026-12-19-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+5. `original-2026-12-19-09.html` - **systemd memorymax cgroup oom** · `viral-2026-12-19-05` · matching `viral-2026-12-19-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
