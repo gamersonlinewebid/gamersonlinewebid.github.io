@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguji Regex Online — Uji Pattern, Flag, Grup, dan Replace</title>
+<meta name="description" content="Uji regular expression langsung di browser: lihat semua match, grup tangkapan, posisi, dan hasil replace. Lengkap dengan flag g i m s u y dan contoh pattern umum.">
+<meta name="keyword" content="regex tester online uji regular expression">
+<meta name="keywords" content="regex tester online uji regular expression, replace regex grup tangkapan">
+<link rel="canonical" href="https://gamersonline.web.id/penguji-regex.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Penguji Regex Online — Uji Pattern, Flag, Grup, Replace">
+<meta property="og:description" content="Lihat match, grup, posisi, dan hasil replace dari regex-mu. Diproses di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/penguji-regex.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=text]{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+textarea{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:12px}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin:0 6px 6px 0}
+button.mini:hover{background:#b91c1c}
+.status{min-height:22px;font-size:14px;margin-top:8px}
+.status.err{color:#b91c1c;font-weight:700}
+.status.ok{color:#047857;font-weight:700}
+.flags{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0;font-size:13px}
+.flags label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:600}
+.flags code{background:#e9e3d8;border-radius:3px;padding:0 4px}
+.highlight{background:#faf8f3;border:1px solid #d8d2c7;border-radius:5px;padding:12px;min-height:80px;max-height:320px;overflow:auto;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.highlight mark{border-radius:2px;padding:0 1px;color:#111}
+.highlight mark:nth-of-type(odd){background:#fde68a}
+.highlight mark:nth-of-type(even){background:#bfdbfe}
+.matches{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.matches th,.matches td{border-bottom:1px solid #eee9df;padding:6px 8px;text-align:left;vertical-align:top}
+.matches th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5f5b54}
+.matches td code{background:#e9e3d8;border-radius:3px;padding:1px 4px;word-break:break-all}
+.matches .idx{color:#5f5b54;font-variant-numeric:tabular-nums}
+.empty{color:#5f5b54;font-size:13px;margin:8px 0}
+.cheat{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cheat button{border:1px solid #d8d2c7;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#111}
+.cheat button:hover{border-color:#b91c1c;color:#b91c1c}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out-box{background:#0f1115;color:#e5e7eb;border:1px solid #2a2f3a;border-radius:4px;padding:10px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;min-height:60px;max-height:220px;overflow:auto;margin-top:6px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pembanding-teks.html">Pembanding Teks</a><a href="/json-formatter.html">JSON Formatter</a><a href="/csv-ke-json.html">CSV ke JSON</a></nav>
+  <div class="eyebrow">Developer · Regex · Di browser</div>
+  <h1>Penguji Regex</h1>
+  <p>Uji <strong>regular expression</strong> secara langsung: lihat semua match yang disorot, grup tangkapan, posisi, dan hasil <em>replace</em>. Mendukung flag g, i, m, s, u, dan y, berjalan di browser tanpa mengirim teksmu ke server.</p>
+
+  <div class="card">
+    <h2>Uji Pattern</h2>
+    <label for="rePattern">Pattern (tanpa garis miring)</label>
+    <input type="text" id="rePattern" value="(\w+)@(\w+)\.(\w+)" placeholder="contoh: (\w+)@(\w+)\.(\w+)" spellcheck="false" autocomplete="off">
+    <div class="flags" id="reFlags">
+      <label><input type="checkbox" value="g" checked> <code>g</code> global</label>
+      <label><input type="checkbox" value="i"> <code>i</code> case-insensitive</label>
+      <label><input type="checkbox" value="m"> <code>m</code> multiline</label>
+      <label><input type="checkbox" value="s"> <code>s</code> dotAll</label>
+      <label><input type="checkbox" value="u"> <code>u</code> unicode</label>
+      <label><input type="checkbox" value="y"> <code>y</code> sticky</label>
+    </div>
+    <div class="row2" style="margin-top:12px">
+      <div>
+        <label for="reText">Teks uji</label>
+        <textarea id="reText" rows="9" spellcheck="false">Hubungi admin@example.com atau sales@toko.co.id besok.
+Nomor cadangan: 0812-3456-7890</textarea>
+      </div>
+      <div>
+        <label for="reReplace">Ganti dengan (untuk preview replace)</label>
+        <textarea id="reReplace" rows="3" spellcheck="false">[$1 di $2]</textarea>
+        <label>Hasil replace</label>
+        <div class="out-box" id="reReplaceOut" aria-live="polite">-</div>
+      </div>
+    </div>
+    <p class="status" id="reStatus" role="status" aria-live="polite"></p>
+    <div class="highlight" id="reHighlight" aria-label="Teks dengan match disorot"></div>
+
+    <h3 style="margin-top:18px">Daftar match</h3>
+    <table class="matches">
+      <thead><tr><th>#</th><th>Match</th><th>Posisi</th><th>Grup</th></tr></thead>
+      <tbody id="reMatches"><tr><td colspan="4" class="empty">Belum ada match.</td></tr></tbody>
+    </table>
+    <button type="button" class="mini" id="reCopy">Salin match JSON</button>
+
+    <h3 style="margin-top:15px">Contoh pattern</h3>
+    <div class="cheat" id="reCheat">
+      <button type="button" data-p="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}" data-f="gi">Email</button>
+      <button type="button" data-p="https?://[^\s]+" data-f="gi">URL</button>
+      <button type="button" data-p="\b\d{4}-\d{2}-\d{2}\b" data-f="g">Tanggal ISO</button>
+      <button type="button" data-p="(?:\+62|62|0)8[1-9][0-9 -]{6,12}" data-f="g">Nomor HP Indonesia</button>
+      <button type="button" data-p="\b\d{1,3}(?:\.\d{3})+\b" data-f="g">Angka ribuan</button>
+      <button type="button" data-p="#[A-Za-z0-9_]+" data-f="g">Hashtag</button>
+      <button type="button" data-p="(?&lt;=#)[A-Fa-f0-9]{3,6}\b" data-f="g">Kode hex setelah #</button>
+      <button type="button" data-p="^(\d+)\s*[-.]\s*(\d+)$" data-f="gm">Dua angka per baris</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Isi pattern tanpa <code>/</code> di awal dan akhir, lalu pilih flag yang dibutuhkan.</li>
+      <li>Tempel teks uji. Match langsung disorot dan muncul di tabel dengan grup tangkapannya.</li>
+      <li>Isi kolom replace untuk melihat hasil penggantian, termasuk <code>$1</code>, <code>$2</code>, dan <code>$&amp;</code>.</li>
+      <li>Salin match JSON bila perlu dipakai di kode atau pengujian.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Kenapa dua kotak hasil?</h3><p>Kotak sorotan menunjukkan semua match, sedangkan hasil replace mengikuti flag yang kamu pilih. Tanpa flag <code>g</code>, replace hanya mengubah match pertama.</p></div>
+    <div class="card"><h3>Grup bernama</h3><p>Pattern seperti <code>(?&lt;tahun&gt;\d{4})</code> menghasilkan grup bernama. Nama grup ditampilkan bersama nilainya di kolom Grup.</p></div>
+    <div class="card"><h3>Hati-hati backtracking</h3><p>Pattern yang terlalu rakus pada teks sangat panjang bisa membuat browser lambat. Mulai dari teks kecil saat menyusun regex.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah teks saya dikirim ke server?</strong> Tidak. RegExp dijalankan di tab browser ini.</p>
+    <p><strong>Kenapa pattern tidak valid?</strong> Periksa tanda kurung, tanda kurung siku, dan escape. Pesan error di bawah kolom pattern menyebut posisi masalah bila tersedia.</p>
+    <p><strong>Apakah mendukung lookbehind?</strong> Browser modern mendukung <code>(?&lt;=...)</code> dan <code>(?&lt;!...)</code>. Browser lama bisa gagal, jadi uji di target yang dipakai.</p>
+    <p><strong>Bagaimana menangani banyak match?</strong> Aktifkan flag <code>g</code>; alat ini juga mencegah loop tak berujung pada match kosong.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var patternEl = document.getElementById('rePattern');
+  var textEl = document.getElementById('reText');
+  var replaceEl = document.getElementById('reReplace');
+  var hlEl = document.getElementById('reHighlight');
+  var statusEl = document.getElementById('reStatus');
+  var matchesBody = document.getElementById('reMatches');
+  var replaceOut = document.getElementById('reReplaceOut');
+  var lastMatches = [];
+  var timer = null;
+
+  function flags() {
+    return [...document.querySelectorAll('#reFlags input:checked')].map(function (c) { return c.value; }).join('');
+  }
+  function status(msg, cls) { statusEl.textContent = msg; statusEl.className = 'status' + (cls ? ' ' + cls : ''); }
+  function renderHighlight(text, matches) {
+    hlEl.textContent = '';
+    var pos = 0;
+    matches.forEach(function (m) {
+      if (m.index > pos) hlEl.appendChild(document.createTextNode(text.slice(pos, m.index)));
+      var mark = document.createElement('mark');
+      mark.textContent = m.value === '' ? '\u200b' : m.value;
+      hlEl.appendChild(mark);
+      pos = m.index + m.value.length;
+      if (m.value === '') pos = m.index + 1;
+    });
+    if (pos < text.length) hlEl.appendChild(document.createTextNode(text.slice(pos)));
+    if (!text) hlEl.appendChild(document.createTextNode('Teks uji kosong.'));
+  }
+  function renderMatches(matches) {
+    matchesBody.textContent = '';
+    if (!matches.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td'); td.colSpan = 4; td.className = 'empty'; td.textContent = 'Tidak ada match.';
+      tr.appendChild(td); matchesBody.appendChild(tr); return;
+    }
+    matches.slice(0, 500).forEach(function (m, i) {
+      var tr = document.createElement('tr');
+      var n = document.createElement('td'); n.className = 'idx'; n.textContent = String(i + 1);
+      var v = document.createElement('td');
+      var code = document.createElement('code'); code.textContent = m.value === '' ? '(kosong)' : m.value;
+      v.appendChild(code);
+      var p = document.createElement('td'); p.className = 'idx'; p.textContent = String(m.index);
+      var g = document.createElement('td');
+      if (m.groups.length) {
+        m.groups.forEach(function (grp, gi) {
+          var c = document.createElement('code');
+          c.textContent = (m.names && m.names[gi] ? m.names[gi] + ': ' : '$' + (gi + 1) + ': ') + (grp === undefined ? 'undefined' : grp);
+          g.appendChild(c); g.appendChild(document.createTextNode(' '));
+        });
+      } else { g.textContent = '—'; }
+      tr.appendChild(n); tr.appendChild(v); tr.appendChild(p); tr.appendChild(g);
+      matchesBody.appendChild(tr);
+    });
+  }
+  function run() {
+    var pattern = patternEl.value;
+    if (!pattern) {
+      status('Isi pattern dulu.', 'err');
+      hlEl.textContent = ''; matchesBody.textContent = ''; replaceOut.textContent = '-';
+      lastMatches = [];
+      return;
+    }
+    var f = flags();
+    var re;
+    try { re = new RegExp(pattern, f); }
+    catch (e) { status('Pattern tidak valid: ' + e.message, 'err'); return; }
+    var text = textEl.value;
+    var gre;
+    try { gre = new RegExp(pattern, f.indexOf('g') >= 0 ? f : f + 'g'); }
+    catch (e2) { gre = re; }
+    var matches = [], m, guard = 0;
+    while ((m = gre.exec(text)) !== null && guard++ < 5000) {
+      var names = m.groups ? Object.keys(m.groups) : null;
+      matches.push({ index: m.index, value: m[0], groups: m.slice(1), names: names });
+      if (m[0] === '') gre.lastIndex++;
+    }
+    lastMatches = matches;
+    renderHighlight(text, matches);
+    renderMatches(matches);
+    var repl = '';
+    try { repl = text.replace(re, replaceEl.value); }
+    catch (e3) { repl = 'Gagal replace: ' + e3.message; }
+    replaceOut.textContent = repl || '(hasil kosong)';
+    status(matches.length + ' match ditemukan dengan flag "' + f + '".', 'ok');
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(run, 250); }
+  patternEl.addEventListener('input', schedule);
+  textEl.addEventListener('input', schedule);
+  replaceEl.addEventListener('input', schedule);
+  document.querySelectorAll('#reFlags input').forEach(function (c) { c.addEventListener('change', run); });
+  document.getElementById('reCopy').addEventListener('click', function () {
+    var data = JSON.stringify(lastMatches, null, 2);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(data).then(function () { status('Match JSON disalin.', 'ok'); }, function () { status('Clipboard diblokir.', 'err'); });
+    } else status('Clipboard tidak tersedia.', 'err');
+  });
+  document.querySelectorAll('#reCheat button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      patternEl.value = b.getAttribute('data-p');
+      var want = b.getAttribute('data-f') || 'g';
+      document.querySelectorAll('#reFlags input').forEach(function (c) { c.checked = want.indexOf(c.value) >= 0; });
+      run();
+    });
+  });
+  run();
+})();
+</script>
+</body>
+</html>
