@@ -11,7 +11,7 @@
       leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
       leadBody: 'Ini kurasi laporan, bukan test independent. Artikel original memuat checklist konsistensi + hallucination + copyright + attribution + commercial use + source rights + private data.',
       leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>102 artikel original</strong> + verification + rollback',
-      curatedTitle: 'Update kurasi', curatedSubtitle: '45 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
+      curatedTitle: 'Update kurasi', curatedSubtitle: '49 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
     },
     en: {
@@ -22,7 +22,7 @@
       leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
       leadBody: 'This is a curated reading of reports, not an independent test. The original article lists practical checks for consistency, hallucination, copyright, attribution, commercial use, source rights, and private data.',
       leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>102 original articles</strong> + verification + rollback',
-      curatedTitle: 'Curated update', curatedSubtitle: '45 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
+      curatedTitle: 'Curated update', curatedSubtitle: '49 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Read', sourceChecked: 'Source checked', openQuickTools: 'Open Quick Tools'
     }
   };
@@ -51,6 +51,8 @@
       '/tech/original-2026-12-18-10.html': 'Cara monitoring server dengan htop + iftop + nethogs + real-time analysis',
       '/tech/curated-2026-12-18-01.html': 'Update keamanan Cloudflare Desember 2026 + CVE + patch recommendations',
       '/tech/curated-2026-12-18-02.html': 'Rilis Node.js 22 LTS + fitur baru + perbaikan performa',
+      '/tech/curated-2026-12-19-01.html': 'Node.js 26.15.1: patch kritis JSON.parse + upgrade aman',
+      '/tech/curated-2026-12-19-02.html': 'Workers OIDC bindings: cloud tanpa API key statis',
       '/tech/wifi-tidak-konek.html': 'Cara memperbaiki Wi-Fi tidak konek + test ping, IP & DNS',
       '/tech/dns-dhcp.html': 'DNS vs DHCP + cara reset DNS aman',
       '/tech/screenshot-error-windows.html': 'Cara screenshot error Windows + membaca pesan error',
@@ -222,6 +224,8 @@
       '/tech/original-2026-12-18-10.html': 'How to monitor server with htop + iftop + nethogs + real-time analysis',
       '/tech/curated-2026-12-18-01.html': 'Cloudflare security update December 2026 + CVE + patch recommendations',
       '/tech/curated-2026-12-18-02.html': 'Node.js 22 LTS release + new features + performance improvement',
+      '/tech/curated-2026-12-19-01.html': 'Node.js 26.15.1: critical JSON.parse patch + safe upgrade',
+      '/tech/curated-2026-12-19-02.html': 'Workers OIDC bindings: cloud access without static API keys',
       '/tech/wifi-tidak-konek.html': 'How to fix Wi-Fi not connecting + ping, IP & DNS tests',
       '/tech/dns-dhcp.html': 'DNS vs DHCP + safe DNS reset',
       '/tech/screenshot-error-windows.html': 'How to screenshot + read errors on Windows',

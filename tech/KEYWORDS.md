@@ -311,3 +311,7 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 8. `original-2026-12-19-08.html` - **docker system df prune image container volume cleanup disk**
 9. `original-2026-12-19-09.html` - **systemctl set-property memorymax service systemd cgroup oom**
 10. `original-2026-12-19-10.html` - **restore point windows checkpoint-computer system protection rstrui**
+
+### Curated - 2
+1. `curated-2026-12-19-01.html` - **Node.js 26.15.1 patch kritis JSON.parse (CVE-2026-143945) upgrade aman** - sumber: nodejs.org advisory 2026-12-17.
+2. `curated-2026-12-19-02.html` - **Cloudflare Workers OIDC bindings federated_credentials oidc_tokens tanpa API key statis** - sumber: blog.cloudflare.com 2026-12-16.
