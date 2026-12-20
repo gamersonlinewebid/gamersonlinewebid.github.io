@@ -276,6 +276,8 @@
   .tile-icon--watermark  { background: linear-gradient(135deg, #2dd4bf, #b45309); }
   .tile-icon--signature  { background: linear-gradient(135deg, #60a5fa, #7e22ce); }
   .tile-icon--regex  { background: linear-gradient(135deg, #fb923c, #b91c1c); }
+  .tile-icon--ocr  { background: linear-gradient(135deg, #34d399, #0891b2); }
+  .tile-icon--heic  { background: linear-gradient(135deg, #fb7185, #c026d3); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1369,6 +1371,40 @@
           </svg>
         </span>
       </a>
+
+      <a class="tile tile--link" id="ocrTile" href="/ocr-gambar.html">
+        <span class="tile-icon tile-icon--ocr" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h5M8 15h7"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tOcr">OCR Gambar ke Teks</strong>
+          <small data-i18n="dOcr">Ambil teks dari foto dan screenshot</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="heicTile" href="/heic-ke-jpg.html">
+        <span class="tile-icon tile-icon--heic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 16l5-4 4 3 3-2 6 4"/><path d="M15 3l3 3-3 3"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tHeic">HEIC ke JPG</strong>
+          <small data-i18n="dHeic">Ubah foto iPhone jadi JPG atau PNG</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
     </div>
 
     <div class="hints">
@@ -1426,6 +1462,8 @@
       <a href="/watermark-foto.html" data-i18n="gWatermark">Watermark Foto</a>
       <a href="/tanda-tangan.html" data-i18n="gSignature">Tanda Tangan PNG</a>
       <a href="/penguji-regex.html" data-i18n="gRegex">Penguji Regex</a>
+      <a href="/ocr-gambar.html" data-i18n="gOcr">OCR Gambar</a>
+      <a href="/heic-ke-jpg.html" data-i18n="gHeic">HEIC ke JPG</a>
       <a href="/tech/" data-i18n="gTech">Panduan Teknis</a>
     </nav>
   </section>
@@ -1584,6 +1622,8 @@
       tWatermark: 'Watermark Foto', dWatermark: 'Teks atau logo untuk foto jualan',
       tSignature: 'Tanda Tangan PNG', dSignature: 'Gambar atau rapikan tanda tangan transparan',
       tRegex: 'Penguji Regex', dRegex: 'Match, grup, dan replace langsung',
+      tOcr: 'OCR Gambar ke Teks', dOcr: 'Ambil teks dari foto dan screenshot',
+      tHeic: 'HEIC ke JPG', dHeic: 'Ubah foto iPhone jadi JPG atau PNG',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1594,7 +1634,7 @@
       gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
       gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
       gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
-      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten', gFavicon: 'Favicon', gWatermark: 'Watermark Foto', gSignature: 'Tanda Tangan', gRegex: 'Penguji Regex',
+      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten', gFavicon: 'Favicon', gWatermark: 'Watermark Foto', gSignature: 'Tanda Tangan', gRegex: 'Penguji Regex', gOcr: 'OCR Gambar', gHeic: 'HEIC ke JPG',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
       how2: 'Pilih tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, atau Password Generator.',
@@ -1692,11 +1732,13 @@
       tWatermark: 'Photo Watermark', dWatermark: 'Text or logo for product photos',
       tSignature: 'Signature PNG', dSignature: 'Draw or clean a transparent signature',
       tRegex: 'Regex Tester', dRegex: 'Matches, groups, and replace live',
+      tOcr: 'Image to Text (OCR)', dOcr: 'Pull text out of photos and screenshots',
+      tHeic: 'HEIC to JPG', dHeic: 'Convert iPhone photos to JPG or PNG',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
       gReel: 'Reel Maker',
-      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter', gStudio: 'Content Studio', gFavicon: 'Favicon', gWatermark: 'Photo Watermark', gSignature: 'Signature', gRegex: 'Regex Tester',
+      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter', gStudio: 'Content Studio', gFavicon: 'Favicon', gWatermark: 'Photo Watermark', gSignature: 'Signature', gRegex: 'Regex Tester', gOcr: 'Image OCR', gHeic: 'HEIC to JPG',
       howTitle: 'How it works',
       how1: 'Paste a link/text into the field above — or hit <em>Paste</em>.',
       how2: 'Pick a tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, or Password Generator.',
