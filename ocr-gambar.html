@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR Gambar Online — Ekstrak Teks dari Foto (Indonesia &amp; Inggris)</title>
+<meta name="description" content="Ambil teks dari gambar, screenshot, atau foto dokumen dengan OCR di browser. Pilih bahasa Indonesia/Inggris, lihat progres, lalu salin atau unduh hasilnya. Tanpa upload ke server.">
+<meta name="keyword" content="ocr gambar online ekstrak teks foto">
+<meta name="keywords" content="ocr gambar online ekstrak teks foto, image to text indonesia browser">
+<link rel="canonical" href="https://gamersonline.web.id/ocr-gambar.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OCR Gambar Online — Ekstrak Teks dari Foto">
+<meta property="og:description" content="OCR di browser untuk bahasa Indonesia dan Inggris, tanpa upload.">
+<meta property="og:url" content="https://gamersonline.web.id/ocr-gambar.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+textarea{font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;min-height:180px}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:14px}
+button.button:disabled{opacity:.55;cursor:wait}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:0 8px 8px 0}
+button.mini:hover{background:#b91c1c}
+button.mini:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:22px;font-size:14px;margin-top:10px}
+.status.err{color:#b91c1c;font-weight:700}
+.status.ok{color:#047857;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:13px;color:#3b3731}
+.opts label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:600}
+img.preview{display:block;max-width:100%;max-height:300px;margin:12px auto;border:1px solid #d8d2c7;border-radius:6px;background:#fff}
+.progress{height:12px;background:#e7e2d8;border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.progress > i{display:block;height:100%;width:0%;background:#b91c1c;border-radius:6px;transition:width .2s}
+.meta{font-size:12.5px;color:#5f5b54;margin-top:6px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pdf-tools.html">Alat PDF</a><a href="/image-tools.html">Konverter Gambar</a><a href="/penghitung-kata.html">Penghitung Kata</a></nav>
+  <div class="eyebrow">Dokumen · OCR · Di browser</div>
+  <h1>OCR Gambar ke Teks</h1>
+  <p>Ambil <strong>teks dari gambar</strong>, screenshot, atau foto dokumen dengan OCR (optical character recognition) yang berjalan di browser. Pilih bahasa Indonesia, Inggris, atau keduanya, lalu salin hasilnya. Gambar tidak dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Ekstrak Teks dari Gambar</h2>
+    <label for="ocrFile">Pilih gambar (JPG, PNG, WebP, BMP)</label>
+    <input type="file" id="ocrFile" accept="image/*">
+    <div class="row2" style="margin-top:8px">
+      <div><label for="ocrLang">Bahasa teks</label>
+        <select id="ocrLang">
+          <option value="ind" selected>Indonesia</option>
+          <option value="eng">Inggris</option>
+          <option value="ind+eng">Indonesia + Inggris</option>
+        </select></div>
+      <div><label for="ocrScale">Ukuran teks di gambar</label>
+        <select id="ocrScale"><option value="1" selected>Normal</option><option value="2">Kecil (perbesar 2×)</option></select></div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="ocrGray"> Ubah ke abu-abu + kontras sebelum OCR</label>
+    </div>
+    <img class="preview" id="ocrPreview" alt="Pratinjau gambar" hidden>
+    <button type="button" class="button" id="ocrGo" disabled>Ekstrak Teks</button>
+    <div class="progress" aria-hidden="true"><i id="ocrBar"></i></div>
+    <p class="status" id="ocrStatus" role="status" aria-live="polite"></p>
+    <label for="ocrOut">Hasil teks</label>
+    <textarea id="ocrOut" rows="9" spellcheck="false" placeholder="Hasil OCR akan muncul di sini…"></textarea>
+    <p class="meta" id="ocrMeta"></p>
+    <button type="button" class="mini" id="ocrCopy" disabled>Salin teks</button>
+    <button type="button" class="mini" id="ocrDownload" disabled>Unduh .txt</button>
+    <p class="muted">Mesin OCR diunduh sekali (beberapa MB) lalu di-cache browser. Akurasi terbaik didapat dari gambar tajam, teks gelap di latar terang, dan tulisan tegak. Ini bukan AI vision: hasil bisa salah, terutama untuk tulisan tangan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih gambar yang berisi teks. Screenshot atau scan biasanya lebih akurat daripada foto miring.</li>
+      <li>Pilih bahasa yang sesuai dan centang perbesar bila teksnya kecil.</li>
+      <li>Klik <em>Ekstrak Teks</em>; proses pertama bisa agak lama karena mesin diunduh.</li>
+      <li>Periksa hasilnya, lalu salin atau unduh sebagai file teks.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Tips akurasi</h3><p>Potong gambar ke area teks saja, pastikan tidak blur, dan hindari latar berpola. Teks 20 px ke atas jauh lebih mudah dikenali.</p></div>
+    <div class="card"><h3>Bahasa memengaruhi hasil</h3><p>Pilih hanya bahasa yang benar-benar ada di gambar agar mesin tidak menebak karakter dari bahasa lain. Untuk campuran Indonesia dan Inggris, pilih keduanya.</p></div>
+    <div class="card"><h3>Privasi</h3><p>Gambar diproses di perangkatmu dengan WebAssembly. Tidak ada unggahan ke server, kecuali mesin OCR yang diambil dari situs ini sendiri.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Kenapa proses pertama lambat?</strong> Mesin OCR dan data bahasa perlu diunduh lalu disimpan cache. Proses berikutnya jauh lebih cepat.</p>
+    <p><strong>Bisa membaca tulisan tangan?</strong> Sangat terbatas dan sering salah. OCR ini dioptimalkan untuk teks cetak.</p>
+    <p><strong>Apakah teks otomatis rapi?</strong> Tidak; baris, spasi, dan urutan kolom bisa kacau. Selalu periksa ulang hasilnya.</p>
+    <p><strong>Apakah gambar saya dikirim ke server?</strong> Tidak. Hanya file mesin OCR yang diambil dari situs ini, lalu diproses lokal di browser.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script src="/vendor/ocr/tesseract.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var file = null;
+  var fileEl = document.getElementById('ocrFile');
+  var goBtn = document.getElementById('ocrGo');
+  var outEl = document.getElementById('ocrOut');
+  var statusEl = document.getElementById('ocrStatus');
+  var barEl = document.getElementById('ocrBar');
+  var metaEl = document.getElementById('ocrMeta');
+  var previewEl = document.getElementById('ocrPreview');
+  var copyBtn = document.getElementById('ocrCopy');
+  var dlBtn = document.getElementById('ocrDownload');
+  var running = false;
+
+  function status(msg, cls) { statusEl.textContent = msg; statusEl.className = 'status' + (cls ? ' ' + cls : ''); }
+  function progress(pct) { barEl.style.width = Math.max(0, Math.min(100, pct)) + '%'; }
+  function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB'; }
+
+  fileEl.addEventListener('change', function () {
+    file = this.files && this.files[0] || null;
+    outEl.value = '';
+    metaEl.textContent = '';
+    copyBtn.disabled = true; dlBtn.disabled = true;
+    if (!file) { goBtn.disabled = true; previewEl.hidden = true; status('Belum ada gambar dipilih.'); return; }
+    if (file.type && file.type.indexOf('image/') !== 0) { goBtn.disabled = true; status('File itu bukan gambar.', 'err'); return; }
+    var url = URL.createObjectURL(file);
+    previewEl.src = url;
+    previewEl.hidden = false;
+    previewEl.onload = function () { URL.revokeObjectURL(url); };
+    goBtn.disabled = false;
+    status('Gambar siap (' + fmtSize(file.size) + '). Klik Ekstrak Teks.');
+  });
+
+  function preprocess(img, scale, gray) {
+    var cv = document.createElement('canvas');
+    cv.width = Math.round(img.naturalWidth * scale);
+    cv.height = Math.round(img.naturalHeight * scale);
+    var ctx = cv.getContext('2d');
+    if (gray) ctx.filter = 'grayscale(1) contrast(1.35)';
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/png');
+  }
+
+  goBtn.addEventListener('click', async function () {
+    if (!file || running) return;
+    if (typeof Tesseract === 'undefined') { status('Mesin OCR gagal dimuat. Muat ulang halaman.', 'err'); return; }
+    running = true;
+    goBtn.disabled = true;
+    copyBtn.disabled = true; dlBtn.disabled = true;
+    outEl.value = '';
+    metaEl.textContent = '';
+    progress(0);
+    status('Menyiapkan mesin OCR…');
+    var worker = null;
+    try {
+      var langs = document.getElementById('ocrLang').value;
+      worker = await Tesseract.createWorker(langs, 1, {
+        workerPath: '/vendor/ocr/worker.min.js',
+        corePath: '/vendor/ocr',
+        langPath: '/vendor/ocr',
+        workerBlobURL: true,
+        logger: function (m) {
+          var pct = m.progress ? Math.round(m.progress * 100) : 0;
+          if (m.status === 'recognizing text') { progress(pct); status('Mengenali teks… ' + pct + '%'); }
+          else { status('Memuat: ' + m.status + (pct ? ' ' + pct + '%' : '') + '…'); progress(Math.min(60, pct * 0.6)); }
+        }
+      });
+      var scale = parseFloat(document.getElementById('ocrScale').value) || 1;
+      var gray = document.getElementById('ocrGray').checked;
+      var input = file;
+      if (scale !== 1 || gray) {
+        var url = URL.createObjectURL(file);
+        var img = await new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = url; });
+        input = preprocess(img, scale, gray);
+        URL.revokeObjectURL(url);
+      }
+      var result = await worker.recognize(input);
+      var text = (result.data.text || '').trim();
+      outEl.value = text;
+      var conf = result.data.confidence;
+      metaEl.textContent = 'Kepercayaan OCR: ' + (typeof conf === 'number' ? conf.toFixed(1) : conf) + '% · ' + text.length + ' karakter · ' + text.split(/\s+/).filter(Boolean).length + ' kata.';
+      copyBtn.disabled = !text; dlBtn.disabled = !text;
+      progress(100);
+      status(text ? 'Selesai. Periksa hasil sebelum dipakai.' : 'Tidak ada teks yang terdeteksi. Coba gambar lebih tajam atau bahasa lain.', text ? 'ok' : 'err');
+    } catch (e) {
+      status('Gagal memproses OCR: ' + (e && e.message ? e.message : 'error tidak diketahui'), 'err');
+    } finally {
+      if (worker) { try { await worker.terminate(); } catch (e) {} }
+      running = false;
+      goBtn.disabled = false;
+    }
+  });
+  copyBtn.addEventListener('click', function () {
+    if (!outEl.value) return;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(outEl.value).then(function () { status('Teks disalin.', 'ok'); }, function () { status('Clipboard diblokir; salin manual.', 'err'); });
+    else { outEl.select(); status('Clipboard tidak tersedia; teks dipilih, tekan Ctrl+C.', 'err'); }
+  });
+  dlBtn.addEventListener('click', function () {
+    if (!outEl.value) return;
+    var blob = new Blob([outEl.value], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'hasil-ocr.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+})();
+</script>
+</body>
+</html>
