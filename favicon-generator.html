@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon Generator Online — Buat ICO, PNG, Apple Touch Icon &amp; Manifest</title>
+<meta name="description" content="Buat favicon lengkap dari satu gambar: favicon.ico multi-ukuran, PNG 16-512 px, apple-touch-icon, ikon Android, dan manifest.json. Semua di browser tanpa upload.">
+<meta name="keyword" content="favicon generator ico png manifest">
+<meta name="keywords" content="favicon generator ico png manifest, buat apple touch icon android icon">
+<link rel="canonical" href="https://gamersonline.web.id/favicon-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Favicon Generator Online — ICO, PNG, Apple Touch Icon">
+<meta property="og:description" content="Satu gambar menjadi favicon.ico, PNG berbagai ukuran, apple-touch-icon, dan manifest.json.">
+<meta property="og:url" content="https://gamersonline.web.id/favicon-generator.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=file],input[type=color],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=color]{height:42px;padding:3px}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin:0 6px 6px 0}
+button.mini:hover{background:#b91c1c}
+button.mini:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:22px;font-size:14px;margin-top:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.icon-card{border:1px solid #d8d2c7;border-radius:6px;background:#fff;padding:10px;text-align:center}
+.icon-card .preview{height:64px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#e9e4db 0 25%, #fff 0 50%) 50%/14px 14px;border-radius:4px;margin-bottom:6px}
+.icon-card img{image-rendering:auto;max-width:64px;max-height:64px}
+.icon-card b{display:block;font-size:12.5px}
+.icon-card span{display:block;font-size:11px;color:#5f5b54;margin-bottom:6px}
+.codebox{width:100%;min-height:74px;background:#0f1115;color:#e5e7eb;border:1px solid #2a2f3a;border-radius:4px;padding:10px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;box-sizing:border-box;margin-top:6px}
+.note{font-size:12.5px;color:#5f5b54;margin-top:6px}
+@media(max-width:640px){.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Konverter Gambar</a><a href="/foto-profil.html">Foto Profil</a><a href="/exif-cleaner.html">Pembersih Metadata</a></nav>
+  <div class="eyebrow">Website · Ikon · Di browser</div>
+  <h1>Favicon Generator</h1>
+  <p>Ubah satu gambar menjadi paket <strong>favicon</strong> lengkap: <code>favicon.ico</code> multi-ukuran, PNG 16–512 px, <code>apple-touch-icon</code>, ikon Android, dan <code>manifest.json</code>. Semua dibuat di browser, gambar tidak diunggah ke server.</p>
+
+  <div class="card">
+    <h2>Buat Paket Favicon</h2>
+    <label for="fvFile">Pilih gambar (disarankan persegi, minimal 512×512)</label>
+    <input type="file" id="fvFile" accept="image/*">
+    <div class="row3" style="margin-top:8px">
+      <div><label for="fvName">Nama situs (untuk manifest)</label><input type="text" id="fvName" placeholder="Contoh: Gamersonline" value="Gamersonline"></div>
+      <div><label for="fvTheme">Warna tema</label><input type="color" id="fvTheme" value="#0a0b0e"></div>
+      <div><label for="fvBg">Latar ikon Apple/Android</label><input type="color" id="fvBg" value="#ffffff"></div>
+    </div>
+    <button type="button" class="button" id="fvGo" disabled>Buat Semua Ikon</button>
+    <p class="status" id="fvStatus" role="status" aria-live="polite"></p>
+    <div class="icons" id="fvOut"></div>
+
+    <h3 style="margin-top:20px">Snippet HTML untuk &lt;head&gt;</h3>
+    <div class="codebox" id="fvHtml">Pilih gambar dulu, lalu klik Buat Semua Ikon.</div>
+    <button type="button" class="mini" id="fvCopyHtml" disabled>Salin snippet</button>
+    <h3 style="margin-top:14px">manifest.json</h3>
+    <div class="codebox" id="fvManifest">-</div>
+    <button type="button" class="mini" id="fvDownloadManifest" disabled>Unduh manifest.json</button>
+    <p class="note">Ikon PNG transparan dipakai untuk favicon. Apple touch icon dan ikon Android diberi latar warna yang kamu pilih karena banyak platform menampilkannya tanpa transparansi.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Siapkan logo persegi (PNG transparan atau JPG). Ukuran 512×512 ke atas paling tajam.</li>
+      <li>Pilih gambar, isi nama situs, warna tema, dan warna latar ikon.</li>
+      <li>Klik <em>Buat Semua Ikon</em>, lalu unduh tiap file yang dibutuhkan.</li>
+      <li>Letakkan di root situs dan tempel snippet HTML ke bagian <code>&lt;head&gt;</code>.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Kenapa banyak ukuran?</h3><p>Tab browser, bookmark, homescreen Android, dan ikon Apple memakai ukuran berbeda. Menyediakan beberapa ukuran mencegah ikon buram.</p></div>
+    <div class="card"><h3>ICO tetap penting</h3><p>Sebagian browser dan aplikasi lama meminta <code>favicon.ico</code> di root. File ICO di sini memuat ukuran 16, 32, dan 48 px.</p></div>
+    <div class="card"><h3>Semua lokal</h3><p>Gambar diproses memakai canvas di perangkatmu; tidak ada unggahan ke server.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Bisa memakai SVG?</strong> Browser mendukung SVG sebagai favicon, tetapi generator ini menerima gambar raster lalu membuat PNG/ICO. Untuk logo SVG, ekspor dulu menjadi PNG 512 px.</p>
+    <p><strong>Kenapa ikon kecil terlihat buram?</strong> Detail halus hilang saat diperkecil. Gunakan logo sederhana dengan bentuk tebal untuk ukuran 16–32 px.</p>
+    <p><strong>Di mana file diletakkan?</strong> Biasanya di root situs, lalu rujuk lewat tag <code>&lt;link rel="icon"&gt;</code> yang dihasilkan di atas.</p>
+    <p><strong>Apakah manifest wajib?</strong> Tidak, tetapi berguna untuk PWA dan homescreen Android.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var img = null;
+  var generated = [];
+  var fileEl = document.getElementById('fvFile');
+  var goBtn = document.getElementById('fvGo');
+  var outEl = document.getElementById('fvOut');
+  var statusEl = document.getElementById('fvStatus');
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; }
+  function status(m) { statusEl.textContent = m; }
+  function resizeSquare(source, size, bg) {
+    var cv = document.createElement('canvas'); cv.width = size; cv.height = size;
+    var ctx = cv.getContext('2d');
+    if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size); }
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    // step-down for quality
+    var cur = source, cs = source.width;
+    while (cs > size * 2) {
+      var half = document.createElement('canvas'); half.width = Math.max(size, Math.round(cs / 2)); half.height = half.width;
+      var hctx = half.getContext('2d'); hctx.imageSmoothingQuality = 'high';
+      hctx.drawImage(cur, 0, 0, half.width, half.height);
+      cur = half; cs = half.width;
+    }
+    ctx.drawImage(cur, 0, 0, size, size);
+    return cv;
+  }
+  function canvasBlob(cv) { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); }
+  function makeIco(pngs) {
+    // pngs: array of {size, bytes: Uint8Array}
+    var count = pngs.length;
+    var header = new Uint8Array(6 + 16 * count);
+    var dv = new DataView(header.buffer);
+    dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, count, true);
+    var offset = header.length;
+    var total = offset;
+    pngs.forEach(function (p, i) {
+      var e = 6 + i * 16;
+      header[e] = p.size >= 256 ? 0 : p.size;
+      header[e + 1] = p.size >= 256 ? 0 : p.size;
+      header[e + 2] = 0; header[e + 3] = 0;
+      dv.setUint16(e + 4, 1, true);
+      dv.setUint16(e + 6, 32, true);
+      dv.setUint32(e + 8, p.bytes.length, true);
+      dv.setUint32(e + 12, offset, true);
+      offset += p.bytes.length;
+      total += p.bytes.length;
+    });
+    var out = new Uint8Array(total);
+    out.set(header, 0);
+    var pos = header.length;
+    pngs.forEach(function (p) { out.set(p.bytes, pos); pos += p.bytes.length; });
+    return out;
+  }
+  function downloadBytes(name, bytes, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+  function addIcon(label, sub, size, blob, filename, mime) {
+    var card = el('div', 'icon-card');
+    var prev = el('div', 'preview');
+    var im = document.createElement('img');
+    im.alt = 'Pratinjau ' + label; im.width = Math.min(size, 64); im.height = Math.min(size, 64);
+    im.src = URL.createObjectURL(blob);
+    prev.appendChild(im);
+    card.appendChild(prev);
+    card.appendChild(el('b', null, label));
+    card.appendChild(el('span', null, sub));
+    var btn = el('button', 'mini', 'Unduh');
+    btn.type = 'button';
+    btn.addEventListener('click', function () { downloadBytes(filename, blob, mime); });
+    card.appendChild(btn);
+    outEl.appendChild(card);
+    generated.push({ label: label, filename: filename, blob: blob });
+  }
+  fileEl.addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (f.type && f.type.indexOf('image/') !== 0) { status('File yang dipilih bukan gambar.'); return; }
+    var url = URL.createObjectURL(f);
+    var tmp = new Image();
+    tmp.onload = function () {
+      URL.revokeObjectURL(url);
+      img = tmp;
+      goBtn.disabled = false;
+      status('Gambar dimuat (' + tmp.naturalWidth + '×' + tmp.naturalHeight + ' px). Klik Buat Semua Ikon.');
+    };
+    tmp.onerror = function () { URL.revokeObjectURL(url); status('Gambar tidak bisa dibaca.'); };
+    tmp.src = url;
+  });
+  goBtn.addEventListener('click', async function () {
+    if (!img) return;
+    goBtn.disabled = true;
+    outEl.textContent = '';
+    generated = [];
+    status('Membuat ikon…');
+    var bg = document.getElementById('fvBg').value;
+    var sizes = [16, 32, 48, 180, 192, 512];
+    var blobs = {};
+    for (var i = 0; i < sizes.length; i++) {
+      var s = sizes[i];
+      var useBg = (s === 180 || s === 192 || s === 512) ? bg : null;
+      var cv = resizeSquare(img, s, useBg);
+      blobs[s] = await canvasBlob(cv);
+    }
+    addIcon('favicon-16.png', '16 × 16', 16, blobs[16], 'favicon-16x16.png', 'image/png');
+    addIcon('favicon-32.png', '32 × 32', 32, blobs[32], 'favicon-32x32.png', 'image/png');
+    addIcon('favicon-48.png', '48 × 48', 48, blobs[48], 'favicon-48x48.png', 'image/png');
+    addIcon('apple-touch-icon.png', '180 × 180', 180, blobs[180], 'apple-touch-icon.png', 'image/png');
+    addIcon('android-192.png', '192 × 192', 192, blobs[192], 'android-chrome-192x192.png', 'image/png');
+    addIcon('android-512.png', '512 × 512', 512, blobs[512], 'android-chrome-512x512.png', 'image/png');
+    // ICO with 16/32/48
+    var pngs = [];
+    for (var j = 0; j < [16, 32, 48].length; j++) {
+      var sz = [16, 32, 48][j];
+      var buf = new Uint8Array(await blobs[sz].arrayBuffer());
+      pngs.push({ size: sz, bytes: buf });
+    }
+    var ico = makeIco(pngs);
+    addIcon('favicon.ico', '16 + 32 + 48', 48, new Blob([ico], { type: 'image/x-icon' }), 'favicon.ico', 'image/x-icon');
+    var htmlSnippet = '<link rel="icon" href="/favicon.ico" sizes="any">\n' +
+      '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n' +
+      '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">\n' +
+      '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n' +
+      '<link rel="manifest" href="/site.webmanifest">';
+    document.getElementById('fvHtml').textContent = htmlSnippet;
+    document.getElementById('fvCopyHtml').disabled = false;
+    var manifest = {
+      name: document.getElementById('fvName').value.trim() || 'Situs',
+      short_name: (document.getElementById('fvName').value.trim() || 'Situs').slice(0, 12),
+      icons: [
+        { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' }
+      ],
+      theme_color: document.getElementById('fvTheme').value,
+      background_color: bg,
+      display: 'standalone'
+    };
+    document.getElementById('fvManifest').textContent = JSON.stringify(manifest, null, 2);
+    document.getElementById('fvDownloadManifest').disabled = false;
+    status('Selesai: ' + generated.length + ' file ikon siap diunduh satu per satu.');
+    goBtn.disabled = false;
+  });
+  document.getElementById('fvCopyHtml').addEventListener('click', function () {
+    var text = document.getElementById('fvHtml').textContent;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { status('Snippet HTML disalin.'); }, function () { status('Clipboard diblokir; salin manual.'); });
+    else status('Clipboard tidak tersedia; salin manual.');
+  });
+  document.getElementById('fvDownloadManifest').addEventListener('click', function () {
+    downloadBytes('site.webmanifest', new TextEncoder().encode(document.getElementById('fvManifest').textContent), 'application/manifest+json');
+  });
+})();
+</script>
+</body>
+</html>

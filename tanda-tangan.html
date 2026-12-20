@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuat Tanda Tangan PNG Online — Gambar atau Hapus Latar Foto</title>
+<meta name="description" content="Buat tanda tangan digital PNG transparan: gambar langsung dengan mouse atau sentuh, atau unggah foto tanda tangan lalu hapus latar putihnya. Gratis di browser.">
+<meta name="keyword" content="buat tanda tangan png transparan online">
+<meta name="keywords" content="buat tanda tangan png transparan online, hapus latar tanda tangan foto">
+<link rel="canonical" href="https://gamersonline.web.id/tanda-tangan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pembuat Tanda Tangan PNG Online">
+<meta property="og:description" content="Gambar tanda tangan atau unggah fotonya, rapikan, lalu unduh PNG transparan.">
+<meta property="og:url" content="https://gamersonline.web.id/tanda-tangan.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],input[type=color],input[type=text]{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=color]{height:42px;padding:3px}
+input[type=range]{width:100%;accent-color:#b91c1c}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;margin:0 6px 6px 0}
+button.mini:hover{background:#b91c1c}
+button.mini:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+.status{min-height:22px;font-size:14px;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.range-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.range-row output{font-size:12px;font-weight:700;color:#5f5b54;min-width:40px;text-align:right}
+canvas#sigCanvas{display:block;width:100%;height:auto;border:1px solid #d8d2c7;border-radius:6px;background:#fff;cursor:crosshair;touch-action:none;margin-top:8px}
+.preview-wrap{margin-top:12px;background:repeating-conic-gradient(#e9e4db 0 25%, #fff 0 50%) 50%/18px 18px;border:1px solid #d8d2c7;border-radius:6px;padding:10px;text-align:center}
+canvas#sigPreview{max-width:100%;height:auto;display:inline-block}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.mode{border:1px solid #d8d2c7;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.mode[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pas-foto.html">Pas Foto</a><a href="/watermark-foto.html">Watermark Foto</a><a href="/exif-cleaner.html">Pembersih Metadata</a></nav>
+  <div class="eyebrow">Dokumen · Tanda tangan · Di browser</div>
+  <h1>Pembuat Tanda Tangan PNG</h1>
+  <p>Buat <strong>tanda tangan digital transparan</strong> untuk dokumen, invoice, atau surat: gambar langsung dengan mouse atau layar sentuh, atau unggah foto tanda tangan lalu hapus latar putihnya. Hasilnya diunduh sebagai PNG transparan tanpa dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Buat Tanda Tangan</h2>
+    <div class="modes" role="group" aria-label="Mode">
+      <button type="button" class="mode" id="modeDraw" aria-pressed="true">Gambar langsung</button>
+      <button type="button" class="mode" id="modeUpload" aria-pressed="false">Unggah foto tanda tangan</button>
+    </div>
+
+    <div id="drawBox">
+      <div class="row2">
+        <div><label for="sigColor">Warna tinta</label><input type="color" id="sigColor" value="#111111"></div>
+        <div><label for="sigWidth">Ketebalan pena</label><div class="range-row"><input type="range" id="sigWidth" min="1" max="12" step="1" value="4"><output id="sigWidthVal" for="sigWidth">4</output></div></div>
+      </div>
+      <label for="sigCanvas">Area tanda tangan (gambar di sini)</label>
+      <canvas id="sigCanvas" width="800" height="300" aria-label="Area gambar tanda tangan"></canvas>
+      <div style="margin-top:8px">
+        <button type="button" class="mini ghost" id="sigUndo">Undo</button>
+        <button type="button" class="mini ghost" id="sigClear">Hapus semua</button>
+        <button type="button" class="mini" id="sigProcess" disabled>Rapikan &amp; Pratinjau</button>
+      </div>
+    </div>
+
+    <div id="uploadBox" hidden>
+      <label for="sigFile">Pilih foto tanda tangan (latar putih/terang)</label>
+      <input type="file" id="sigFile" accept="image/*">
+      <label for="sigTolerance">Toleransi latar terang: <span id="sigTolVal">180</span></label>
+      <input type="range" id="sigTolerance" min="80" max="250" step="5" value="180">
+      <p class="muted">Piksel yang lebih terang dari nilai ini dibuat transparan. Turunkan bila tanda tangan pudar, naikkan bila latar masih terlihat.</p>
+      <button type="button" class="mini" id="sigProcessUpload" disabled>Rapikan &amp; Pratinjau</button>
+    </div>
+
+    <h3 style="margin-top:18px">Pratinjau hasil transparan</h3>
+    <div class="preview-wrap"><canvas id="sigPreview" width="480" height="180" aria-label="Pratinjau tanda tangan transparan"></canvas></div>
+    <div style="margin-top:10px">
+      <button type="button" class="mini" id="sigDownloadPng" disabled>Unduh PNG transparan</button>
+      <button type="button" class="mini ghost" id="sigDownloadJpg" disabled>Unduh JPG putih</button>
+    </div>
+    <p class="status" id="sigStatus" role="status" aria-live="polite"></p>
+    <p class="muted">Tanda tangan digital seperti ini bukan tanda tangan elektronik tersertifikasi. Untuk dokumen resmi, ikuti ketentuan instansi terkait.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih <em>Gambar langsung</em>, lalu tulis tanda tangan di kotak putih (mouse, trackpad, atau jari di layar sentuh).</li>
+      <li>Atau pilih <em>Unggah foto tanda tangan</em>, ambil foto tanda tangan di kertas putih, lalu atur toleransi sampai latar bersih.</li>
+      <li>Klik <em>Rapikan &amp; Pratinjau</em> untuk memangkas area kosong dan melihat hasil transparan.</li>
+      <li>Unduh PNG transparan (untuk dokumen) atau JPG putih (untuk cetak cepat).</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>PNG transparan</h3><p>PNG menyimpan latar transparan sehingga tanda tangan bisa ditempel di atas surat atau invoice tanpa kotak putih.</p></div>
+    <div class="card"><h3>Foto yang baik</h3><p>Gunakan kertas putih polos, cahaya merata, dan tanda tangan gelap. Foto miring tetap bisa dipakai selama latarnya terang.</p></div>
+    <div class="card"><h3>Tetap lokal</h3><p>Gambar diproses canvas di perangkatmu; tidak ada unggahan ke server.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah hasilnya benar-benar transparan?</strong> Ya untuk PNG; latar di luar goresan tinta dibuat transparan. JPG selalu punya latar (putih).</p>
+    <p><strong>Kenapa tanda tangan hilang sebagian?</strong> Toleransi terlalu tinggi. Turunkan nilai dan pratinjau lagi.</p>
+    <p><strong>Bisa memperbaiki tanda tangan yang miring?</strong> Alat ini tidak memutar otomatis; ambil ulang foto lebih tegak atau gunakan alat gambar untuk menulis ulang.</p>
+    <p><strong>Apakah aman untuk dokumen resmi?</strong> Tanda tangan gambar bukan tanda tangan elektronik tersertifikasi; cek aturan pihak yang menerima dokumen.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var drawCv = document.getElementById('sigCanvas');
+  var dctx = drawCv.getContext('2d');
+  var prevCv = document.getElementById('sigPreview');
+  var pctx = prevCv.getContext('2d');
+  var statusEl = document.getElementById('sigStatus');
+  var strokes = [];
+  var cur = null;
+  var uploaded = null;
+  var processed = null;
+  var mode = 'draw';
+
+  function $(id) { return document.getElementById(id); }
+  function status(m) { statusEl.textContent = m; }
+  function clearDraw(white) {
+    dctx.save();
+    dctx.fillStyle = '#ffffff';
+    dctx.fillRect(0, 0, drawCv.width, drawCv.height);
+    dctx.restore();
+    redrawStrokes();
+  }
+  function strokePath(points) {
+    if (points.length < 2) {
+      if (points.length === 1) { dctx.beginPath(); dctx.arc(points[0].x, points[0].y, 0.5, 0, 7); dctx.fill(); }
+      return;
+    }
+    dctx.beginPath();
+    dctx.moveTo(points[0].x, points[0].y);
+    for (var i = 1; i < points.length - 1; i++) {
+      var mx = (points[i].x + points[i + 1].x) / 2;
+      var my = (points[i].y + points[i + 1].y) / 2;
+      dctx.quadraticCurveTo(points[i].x, points[i].y, mx, my);
+    }
+    var last = points[points.length - 1];
+    dctx.lineTo(last.x, last.y);
+    dctx.stroke();
+  }
+  function redrawStrokes() {
+    strokes.forEach(function (s) {
+      dctx.strokeStyle = s.color; dctx.fillStyle = s.color;
+      dctx.lineWidth = s.width; dctx.lineCap = 'round'; dctx.lineJoin = 'round';
+      strokePath(s.points);
+    });
+  }
+  function pos(e) {
+    var r = drawCv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (drawCv.width / r.width), y: (e.clientY - r.top) * (drawCv.height / r.height) };
+  }
+  drawCv.addEventListener('pointerdown', function (e) {
+    if (mode !== 'draw') return;
+    try { drawCv.setPointerCapture(e.pointerId); } catch (err) {}
+    cur = { color: $('sigColor').value, width: parseInt($('sigWidth').value, 10), points: [pos(e)] };
+    strokes.push(cur);
+    $('sigProcess').disabled = false;
+    e.preventDefault();
+  });
+  drawCv.addEventListener('pointermove', function (e) {
+    if (!cur) return;
+    cur.points.push(pos(e));
+    dctx.strokeStyle = cur.color; dctx.lineWidth = cur.width; dctx.lineCap = 'round'; dctx.lineJoin = 'round';
+    var pts = cur.points;
+    if (pts.length >= 2) {
+      dctx.beginPath();
+      var a = pts[pts.length - 2], b = pts[pts.length - 1];
+      dctx.moveTo(a.x, a.y); dctx.lineTo(b.x, b.y); dctx.stroke();
+    }
+    e.preventDefault();
+  });
+  function endStroke() { cur = null; }
+  drawCv.addEventListener('pointerup', endStroke);
+  drawCv.addEventListener('pointercancel', endStroke);
+  drawCv.addEventListener('pointerleave', endStroke);
+  $('sigUndo').addEventListener('click', function () { strokes.pop(); clearDraw(); if (!strokes.length) $('sigProcess').disabled = true; });
+  $('sigClear').addEventListener('click', function () { strokes = []; clearDraw(); $('sigProcess').disabled = true; processed = null; $('sigDownloadPng').disabled = true; $('sigDownloadJpg').disabled = true; pctx.clearRect(0, 0, prevCv.width, prevCv.height); });
+  $('sigWidth').addEventListener('input', function () { $('sigWidthVal').textContent = this.value; });
+  $('modeDraw').addEventListener('click', function () { setMode('draw'); });
+  $('modeUpload').addEventListener('click', function () { setMode('upload'); });
+  function setMode(m) {
+    mode = m;
+    $('modeDraw').setAttribute('aria-pressed', String(m === 'draw'));
+    $('modeUpload').setAttribute('aria-pressed', String(m === 'upload'));
+    $('drawBox').hidden = m !== 'draw';
+    $('uploadBox').hidden = m !== 'upload';
+  }
+  $('sigFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function () { uploaded = im; URL.revokeObjectURL(url); $('sigProcessUpload').disabled = false; status('Foto tanda tangan dimuat (' + im.naturalWidth + '×' + im.naturalHeight + '). Atur toleransi lalu pratinjau.'); };
+    im.onerror = function () { URL.revokeObjectURL(url); status('Gambar tidak bisa dibaca.'); };
+    im.src = url;
+  });
+  $('sigTolerance').addEventListener('input', function () { $('sigTolVal').textContent = this.value; });
+
+  function makeTransparentFromImage(im, tol) {
+    var cv = document.createElement('canvas');
+    cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(im, 0, 0);
+    var data = ctx.getImageData(0, 0, cv.width, cv.height);
+    var px = data.data;
+    for (var i = 0; i < px.length; i += 4) {
+      var r = px[i], g = px[i + 1], b = px[i + 2];
+      var lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      if (lum >= tol) { px[i + 3] = 0; }
+      else { px[i + 3] = Math.min(255, Math.round((tol - lum) / tol * 255 * 1.6)); }
+    }
+    ctx.putImageData(data, 0, 0);
+    return cv;
+  }
+  function cropToContent(cv, pad) {
+    var ctx = cv.getContext('2d');
+    var data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    var minX = cv.width, minY = cv.height, maxX = -1, maxY = -1;
+    for (var y = 0; y < cv.height; y++) {
+      for (var x = 0; x < cv.width; x++) {
+        if (data[(y * cv.width + x) * 4 + 3] > 8) {
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return null;
+    var w = maxX - minX + 1, h = maxY - minY + 1;
+    var out = document.createElement('canvas');
+    out.width = Math.min(1600, w + pad * 2); out.height = Math.min(800, h + pad * 2);
+    out.getContext('2d').drawImage(cv, minX, minY, w, h, pad, pad, w, h);
+    return out;
+  }
+  function processDraw() {
+    if (!strokes.length) { status('Belum ada goresan tanda tangan.'); return; }
+    var tmp = document.createElement('canvas');
+    tmp.width = drawCv.width; tmp.height = drawCv.height;
+    var tctx = tmp.getContext('2d');
+    strokes.forEach(function (s) {
+      tctx.strokeStyle = s.color; tctx.fillStyle = s.color; tctx.lineWidth = s.width; tctx.lineCap = 'round'; tctx.lineJoin = 'round';
+      var pts = s.points;
+      if (pts.length === 1) { tctx.beginPath(); tctx.arc(pts[0].x, pts[0].y, s.width / 2, 0, 7); tctx.fill(); return; }
+      tctx.beginPath(); tctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length - 1; i++) {
+        var mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
+        tctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+      }
+      var last = pts[pts.length - 1]; tctx.lineTo(last.x, last.y); tctx.stroke();
+    });
+    processed = cropToContent(tmp, 16);
+    if (!processed) { status('Goresan terlalu tipis untuk diproses.'); return; }
+    showPreview();
+    status('Pratinjau siap: ' + processed.width + '×' + processed.height + ' px. Unduh PNG transparan bila cocok.');
+  }
+  function processUpload() {
+    if (!uploaded) { status('Pilih foto tanda tangan dulu.'); return; }
+    var tol = parseInt($('sigTolerance').value, 10);
+    var cv = makeTransparentFromImage(uploaded, tol);
+    processed = cropToContent(cv, 16);
+    if (!processed) { status('Tidak ada tinta yang terdeteksi. Turunkan toleransi.'); return; }
+    showPreview();
+    status('Pratinjau siap: ' + processed.width + '×' + processed.height + ' px. Turunkan toleransi bila tinta ikut hilang.');
+  }
+  function showPreview() {
+    var maxW = 480, maxH = 180;
+    var s = Math.min(maxW / processed.width, maxH / processed.height, 1);
+    prevCv.width = Math.max(1, Math.round(processed.width * s));
+    prevCv.height = Math.max(1, Math.round(processed.height * s));
+    pctx.clearRect(0, 0, prevCv.width, prevCv.height);
+    pctx.imageSmoothingQuality = 'high';
+    pctx.drawImage(processed, 0, 0, prevCv.width, prevCv.height);
+    $('sigDownloadPng').disabled = false;
+    $('sigDownloadJpg').disabled = false;
+  }
+  $('sigProcess').addEventListener('click', processDraw);
+  $('sigProcessUpload').addEventListener('click', processUpload);
+  function dl(mime, ext, name) {
+    if (!processed) return;
+    var cv = document.createElement('canvas');
+    cv.width = processed.width; cv.height = processed.height;
+    var ctx = cv.getContext('2d');
+    if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    ctx.drawImage(processed, 0, 0);
+    cv.toBlob(function (blob) {
+      if (!blob) { status('Gagal membuat file.'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = name + '.' + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      status('Selesai. ' + name + '.' + ext + ' (' + Math.round(blob.size / 1024) + ' KB) diunduh.');
+    }, mime, 0.95);
+  }
+  $('sigDownloadPng').addEventListener('click', function () { dl('image/png', 'png', 'tanda-tangan'); });
+  $('sigDownloadJpg').addEventListener('click', function () { dl('image/jpeg', 'jpg', 'tanda-tangan-putih'); });
+  clearDraw(true);
+})();
+</script>
+</body>
+</html>
