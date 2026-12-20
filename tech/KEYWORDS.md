@@ -322,3 +322,21 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 3. `original-2026-12-19-06.html` - **robocopy backup windows dry run** · `viral-2026-12-19-03` · matching `viral-2026-12-19-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
 4. `original-2026-12-19-08.html` - **docker system df prune cleanup** · `viral-2026-12-19-04` · matching `viral-2026-12-19-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
 5. `original-2026-12-19-09.html` - **systemd memorymax cgroup oom** · `viral-2026-12-19-05` · matching `viral-2026-12-19-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+
+## Batch 2026-12-20
+
+### Original - 10
+1. `original-2026-12-20-01.html` - **tmux sesi ssh detach reattach log pane**
+2. `original-2026-12-20-02.html` - **dism restorehealth sfc scannow windows repair**
+3. `original-2026-12-20-03.html` - **dig +trace delegasi dns authoritative**
+4. `original-2026-12-20-04.html` - **ssh proxyjump bastion jump host**
+5. `original-2026-12-20-05.html` - **certbot renew dry-run deploy hook tls**
+6. `original-2026-12-20-06.html` - **rsync link-dest snapshot hardlink backup**
+7. `original-2026-12-20-07.html` - **cron debug log path flock**
+8. `original-2026-12-20-08.html` - **setfacl getfacl setgid shared directory**
+9. `original-2026-12-20-09.html` - **git bisect run commit regresi**
+10. `original-2026-12-20-10.html` - **chmod 600 ssh key env aws kubeconfig audit**
+
+### Curated - 2
+1. `curated-2026-12-20-01.html` - **rpki outage bgp validator trust anchor rfc 10097** - sumber resmi dicek 2026-12-20.
+2. `curated-2026-12-20-02.html` - **pgbouncer 1.26.2 cve security upgrade** - sumber resmi dicek 2026-12-20.
