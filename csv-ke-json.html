@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV ke JSON Online — Konversi Tabel CSV Jadi JSON di Browser</title>
+<meta name="description" content="Ubah CSV menjadi JSON langsung di browser: pilih pemisah koma, titik koma, atau tab, pakai baris header, dan unduh hasilnya. Tanpa upload, tanpa akun.">
+<meta name="keyword" content="csv ke json online konverter">
+<meta name="keywords" content="csv ke json online konverter, ubah csv jadi json browser">
+<link rel="canonical" href="https://gamersonline.web.id/csv-ke-json.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSV ke JSON Online — Konversi Tabel CSV Jadi JSON">
+<meta property="og:description" content="Konversi CSV ke JSON di browser dengan pilihan pemisah dan header.">
+<meta property="og:url" content="https://gamersonline.web.id/csv-ke-json.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+textarea{font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-right:8px}
+button.mini:disabled{opacity:.5;cursor:not-allowed}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;color:#3b3731}
+.opts label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:600}
+.out{width:100%;min-height:180px;background:#0f1115;color:#e5e7eb;border:1px solid #2a2f3a;border-radius:4px;padding:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;box-sizing:border-box}
+@media(max-width:640px){.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/json-formatter.html">JSON Formatter</a><a href="/pembanding-teks.html">Pembanding Teks</a><a href="/penghitung-kata.html">Penghitung Kata</a></nav>
+  <div class="eyebrow">Data · CSV · Di browser</div>
+  <h1>CSV ke JSON</h1>
+  <p>Tempel isi CSV atau pilih file <code>.csv</code>, lalu ubah menjadi <strong>JSON</strong> yang rapi. Pemisah, baris header, dan format output bisa diatur; semua diproses di browser tanpa upload.</p>
+
+  <div class="card">
+    <h2>Konversi Tabel CSV</h2>
+    <label for="csvFile">Pilih file CSV (opsional)</label>
+    <input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv,text/plain">
+    <label for="csvInput">Atau tempel CSV di sini</label>
+    <textarea id="csvInput" rows="8" placeholder="nama,kota,umur&#10;Ana,Jakarta,24&#10;Budi,&quot;Bandung, Jawa Barat&quot;,31" spellcheck="false"></textarea>
+    <div class="row3" style="margin-top:8px">
+      <div>
+        <label for="csvSep">Pemisah kolom</label>
+        <select id="csvSep">
+          <option value="auto" selected>Deteksi otomatis</option>
+          <option value=",">Koma (,)</option>
+          <option value=";">Titik koma (;)</option>
+          <option value="\t">Tab</option>
+          <option value="|">Pipa (|)</option>
+        </select>
+      </div>
+      <div>
+        <label for="csvIndent">Format JSON</label>
+        <select id="csvIndent">
+          <option value="2" selected>Rapi (2 spasi)</option>
+          <option value="4">Rapi (4 spasi)</option>
+          <option value="0">Minified</option>
+        </select>
+      </div>
+      <div>
+        <label for="csvMode">Bentuk hasil</label>
+        <select id="csvMode">
+          <option value="objects" selected>Array of objects (pakai header)</option>
+          <option value="arrays">Array of arrays</option>
+        </select>
+      </div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="csvHeader" checked> Baris pertama adalah header</label>
+      <label><input type="checkbox" id="csvTypes"> Ubah angka/boolean otomatis</label>
+      <label><input type="checkbox" id="csvSkipEmpty" checked> Lewati baris kosong</label>
+    </div>
+    <button type="button" class="button" id="csvGo">Konversi ke JSON</button>
+    <p class="status" id="csvStatus" role="status" aria-live="polite"></p>
+    <div style="margin-top:12px">
+      <button type="button" class="mini" id="csvCopy" disabled>Salin JSON</button>
+      <button type="button" class="mini" id="csvDownload" disabled>Unduh .json</button>
+    </div>
+    <div class="out" id="csvOut" aria-label="Hasil JSON"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih file CSV atau tempel isinya ke kotak teks.</li>
+      <li>Pastikan pemisah terdeteksi benar (koma, titik koma, atau tab).</li>
+      <li>Centang header bila baris pertama berisi nama kolom.</li>
+      <li>Klik <em>Konversi ke JSON</em>, lalu salin atau unduh hasilnya.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Kutip yang benar</h3><p>Kolom yang berisi pemisah atau baris baru harus diapit tanda kutip ganda, dan tanda kutip di dalamnya ditulis dua kali. Parser di sini mengikuti aturan CSV standar itu.</p></div>
+    <div class="card"><h3>Header duplikat</h3><p>Kalau dua kolom punya nama header sama, kolom kedua menimpa yang pertama di objek JSON. Ganti namanya dulu di CSV agar tidak ada data yang hilang.</p></div>
+    <div class="card"><h3>Data tetap lokal</h3><p>File dan teks diproses di perangkatmu; tidak ada yang dikirim ke server.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah angka otomatis jadi number?</strong> Hanya kalau opsi <em>Ubah angka/boolean otomatis</em> dicentang. Default-nya semua nilai tetap string agar kode pos atau nomor telepon tidak kehilangan nol di depan.</p>
+    <p><strong>Bisa untuk titik koma?</strong> Bisa; pilih pemisah titik koma atau biarkan deteksi otomatis.</p>
+    <p><strong>Kenapa hasil deteksi pemisah salah?</strong> Isi CSV yang semua kolomnya diapit kutip bisa membingungkan deteksi otomatis. Pilih pemisah secara manual.</p>
+    <p><strong>Apakah file saya diunggah?</strong> Tidak, pembacaan file dilakukan di browser lewat FileReader.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('csvInput');
+  var fileEl = document.getElementById('csvFile');
+  var sepEl = document.getElementById('csvSep');
+  var indentEl = document.getElementById('csvIndent');
+  var modeEl = document.getElementById('csvMode');
+  var headerEl = document.getElementById('csvHeader');
+  var typesEl = document.getElementById('csvTypes');
+  var skipEl = document.getElementById('csvSkipEmpty');
+  var outEl = document.getElementById('csvOut');
+  var statusEl = document.getElementById('csvStatus');
+  var copyBtn = document.getElementById('csvCopy');
+  var dlBtn = document.getElementById('csvDownload');
+  var lastJson = '';
+
+  function status(msg) { statusEl.textContent = msg; }
+
+  function detectSep(text) {
+    var first = text.split(/\r?\n/).find(function (l) { return l.trim() !== ''; }) || '';
+    var cands = [',', ';', '\t', '|'];
+    var best = ',', bestCount = -1;
+    cands.forEach(function (c) {
+      var count = 0, inQ = false;
+      for (var i = 0; i < first.length; i++) {
+        var ch = first.charAt(i);
+        if (ch === '"') inQ = !inQ;
+        else if (ch === c && !inQ) count++;
+      }
+      if (count > bestCount) { bestCount = count; best = c; }
+    });
+    return best;
+  }
+
+  // RFC 4180 style parser: quoted fields, escaped quotes, newlines inside quotes
+  function parseCsv(text, sep) {
+    var rows = [], row = [], field = '', inQ = false, i = 0;
+    var t = text.replace(/^\uFEFF/, '');
+    while (i < t.length) {
+      var ch = t.charAt(i);
+      if (inQ) {
+        if (ch === '"') {
+          if (t.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        field += ch; i++; continue;
+      }
+      if (ch === '"') { inQ = true; i++; continue; }
+      if (ch === sep) { row.push(field); field = ''; i++; continue; }
+      if (ch === '\r') { i++; continue; }
+      if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
+      field += ch; i++;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    if (skipEl.checked) {
+      rows = rows.filter(function (r) { return !(r.length === 1 && r[0].trim() === ''); });
+    }
+    return rows;
+  }
+
+  function autoType(v) {
+    var s = v.trim();
+    if (s === '') return v;
+    if (/^-?\d+$/.test(s) && Math.abs(Number(s)) <= Number.MAX_SAFE_INTEGER) return Number(s);
+    if (/^-?\d*\.\d+$/.test(s)) return Number(s);
+    if (/^(true|false)$/i.test(s)) return s.toLowerCase() === 'true';
+    if (/^null$/i.test(s)) return null;
+    return v;
+  }
+
+  function convert() {
+    var text = input.value;
+    if (!text.trim()) { status('Tempel CSV atau pilih file dulu.'); return; }
+    var sep = sepEl.value === 'auto' ? detectSep(text) : (sepEl.value === '\\t' ? '\t' : sepEl.value);
+    var rows = parseCsv(text, sep);
+    if (!rows.length) { status('Tidak ada baris data yang bisa dibaca.'); return; }
+    var header = null;
+    if (headerEl.checked) header = rows.shift().map(function (h, i) { return h.trim() || ('kolom_' + (i + 1)); });
+    var result;
+    if (modeEl.value === 'objects' && header) {
+      result = rows.map(function (r) {
+        var o = {};
+        header.forEach(function (h, i) {
+          var val = r[i] === undefined ? '' : r[i];
+          o[h] = typesEl.checked ? autoType(val) : val;
+        });
+        return o;
+      });
+    } else {
+      result = rows.map(function (r) {
+        return typesEl.checked ? r.map(autoType) : r;
+      });
+      if (header) result.unshift(header);
+    }
+    var indent = parseInt(indentEl.value, 10) || 0;
+    var json = JSON.stringify(result, null, indent || undefined);
+    outEl.textContent = json;
+    lastJson = json;
+    copyBtn.disabled = false;
+    dlBtn.disabled = false;
+    var sepName = sep === '\t' ? 'tab' : sep;
+    status('Berhasil: ' + rows.length + ' baris data, pemisah "' + sepName + '", ' + json.length + ' karakter JSON.');
+  }
+
+  document.getElementById('csvGo').addEventListener('click', convert);
+  fileEl.addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      input.value = String(reader.result || '');
+      status('File dimuat: ' + f.name + ' (' + Math.round(f.size / 1024) + ' KB).');
+    };
+    reader.onerror = function () { status('Gagal membaca file.'); };
+    reader.readAsText(f);
+  });
+  copyBtn.addEventListener('click', function () {
+    if (!lastJson) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(lastJson).then(function () { status('JSON disalin.'); }, function () { status('Clipboard diblokir; unduh file saja.'); });
+    } else { status('Clipboard tidak tersedia; unduh file saja.'); }
+  });
+  dlBtn.addEventListener('click', function () {
+    if (!lastJson) return;
+    var blob = new Blob([lastJson], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'hasil-csv.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+})();
+</script>
+</body>
+</html>
