@@ -272,6 +272,10 @@
   .tile-icon--contrast  { background: linear-gradient(135deg, #a3e635, #0f766e); }
   .tile-icon--words  { background: linear-gradient(135deg, #c084fc, #be123c); }
   .tile-icon--studio  { background: linear-gradient(135deg, #22d3ee, #7c3aed); }
+  .tile-icon--favicon  { background: linear-gradient(135deg, #818cf8, #4338ca); }
+  .tile-icon--watermark  { background: linear-gradient(135deg, #2dd4bf, #b45309); }
+  .tile-icon--signature  { background: linear-gradient(135deg, #60a5fa, #7e22ce); }
+  .tile-icon--regex  { background: linear-gradient(135deg, #fb923c, #b91c1c); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1297,6 +1301,74 @@
           </svg>
         </span>
       </a>
+
+      <a class="tile tile--link" id="faviconTile" href="/favicon-generator.html">
+        <span class="tile-icon tile-icon--favicon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tFavicon">Favicon Generator</strong>
+          <small data-i18n="dFavicon">ICO, PNG, Apple touch icon, manifest</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="watermarkTile" href="/watermark-foto.html">
+        <span class="tile-icon tile-icon--watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l3-3 2.5 2.5L16 10l4 5"/><path d="M8 9h.01"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tWatermark">Watermark Foto</strong>
+          <small data-i18n="dWatermark">Teks atau logo untuk foto jualan</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="signatureTile" href="/tanda-tangan.html">
+        <span class="tile-icon tile-icon--signature" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17c3 0 4-8 7-8s2 6 5 6 3-4 6-4"/><path d="M3 21h18"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tSignature">Tanda Tangan PNG</strong>
+          <small data-i18n="dSignature">Gambar atau rapikan tanda tangan transparan</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="regexTile" href="/penguji-regex.html">
+        <span class="tile-icon tile-icon--regex" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 8v8M4 12h8"/><circle cx="17" cy="9" r="1.6"/><path d="M13 17h8"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tRegex">Penguji Regex</strong>
+          <small data-i18n="dRegex">Match, grup, dan replace langsung</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
     </div>
 
     <div class="hints">
@@ -1350,6 +1422,10 @@
       <a href="/cek-kontras-warna.html" data-i18n="gContrast">Cek Kontras Warna</a>
       <a href="/penghitung-kata.html" data-i18n="gWords">Penghitung Kata</a>
       <a href="/studio-konten.html" data-i18n="gStudio">Studio Konten Shorts</a>
+      <a href="/favicon-generator.html" data-i18n="gFavicon">Favicon Generator</a>
+      <a href="/watermark-foto.html" data-i18n="gWatermark">Watermark Foto</a>
+      <a href="/tanda-tangan.html" data-i18n="gSignature">Tanda Tangan PNG</a>
+      <a href="/penguji-regex.html" data-i18n="gRegex">Penguji Regex</a>
       <a href="/tech/" data-i18n="gTech">Panduan Teknis</a>
     </nav>
   </section>
@@ -1504,6 +1580,10 @@
       tContrast: 'Cek Kontras Warna', dContrast: 'Uji rasio WCAG AA/AAA teks dan latar',
       tWords: 'Penghitung Kata', dWords: 'Hitung kata, karakter, dan waktu baca',
       tStudio: 'Studio Konten Shorts', dStudio: 'Ide, script, shot list, checklist audit',
+      tFavicon: 'Favicon Generator', dFavicon: 'ICO, PNG, Apple touch icon, manifest',
+      tWatermark: 'Watermark Foto', dWatermark: 'Teks atau logo untuk foto jualan',
+      tSignature: 'Tanda Tangan PNG', dSignature: 'Gambar atau rapikan tanda tangan transparan',
+      tRegex: 'Penguji Regex', dRegex: 'Match, grup, dan replace langsung',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1514,7 +1594,7 @@
       gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
       gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
       gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
-      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten',
+      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten', gFavicon: 'Favicon', gWatermark: 'Watermark Foto', gSignature: 'Tanda Tangan', gRegex: 'Penguji Regex',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
       how2: 'Pilih tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, atau Password Generator.',
@@ -1608,11 +1688,15 @@
       tContrast: 'Color Contrast Checker', dContrast: 'Test WCAG AA/AAA ratios for text and background',
       tWords: 'Word Counter', dWords: 'Count words, characters, and reading time',
       tStudio: 'Shorts Content Studio', dStudio: 'Ideas, script, shot list, audit checklist',
+      tFavicon: 'Favicon Generator', dFavicon: 'ICO, PNG, Apple touch icon, manifest',
+      tWatermark: 'Photo Watermark', dWatermark: 'Text or logo for product photos',
+      tSignature: 'Signature PNG', dSignature: 'Draw or clean a transparent signature',
+      tRegex: 'Regex Tester', dRegex: 'Matches, groups, and replace live',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
       gReel: 'Reel Maker',
-      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter', gStudio: 'Content Studio',
+      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter', gStudio: 'Content Studio', gFavicon: 'Favicon', gWatermark: 'Photo Watermark', gSignature: 'Signature', gRegex: 'Regex Tester',
       howTitle: 'How it works',
       how1: 'Paste a link/text into the field above — or hit <em>Paste</em>.',
       how2: 'Pick a tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, or Password Generator.',
