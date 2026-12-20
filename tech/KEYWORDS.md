@@ -340,3 +340,10 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 ### Curated - 2
 1. `curated-2026-12-20-01.html` - **rpki outage bgp validator trust anchor rfc 10097** - sumber resmi dicek 2026-12-20.
 2. `curated-2026-12-20-02.html` - **pgbouncer 1.26.2 cve security upgrade** - sumber resmi dicek 2026-12-20.
+
+### Viral Spotlight - 5
+1. `original-2026-12-20-01.html` - **tmux sesi ssh detach reattach** · `viral-2026-12-20-01` · matching `viral-2026-12-20-01.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+2. `original-2026-12-20-02.html` - **dism restorehealth sfc scannow** · `viral-2026-12-20-02` · matching `viral-2026-12-20-02.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+3. `original-2026-12-20-05.html` - **certbot renew dry-run tls** · `viral-2026-12-20-03` · matching `viral-2026-12-20-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+4. `original-2026-12-20-09.html` - **git bisect run regresi** · `viral-2026-12-20-04` · matching `viral-2026-12-20-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+5. `original-2026-12-20-08.html` - **setfacl setgid shared folder** · `viral-2026-12-20-05` · matching `viral-2026-12-20-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
