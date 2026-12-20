@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Konten Shorts &amp; Reels — Ide, Script, Shot List, Checklist Audit</title>
+<meta name="description" content="Perencana konten YouTube Shorts, TikTok, dan Reels di browser: peramu ide berbasis template, penyusun script + shot list, checklist audit hak cipta/monetisasi, dan penyimpanan proyek lokal dengan ekspor JSON.">
+<meta name="keyword" content="studio konten shorts reels ide script shot list checklist">
+<meta name="keywords" content="studio konten shorts reels ide script shot list checklist, perencana konten video pendek browser">
+<link rel="canonical" href="https://gamersonline.web.id/studio-konten.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Konten Shorts &amp; Reels — Ide, Script, Shot List, Checklist">
+<meta property="og:description" content="Rencanakan konten video pendek: ide, script, shot list, checklist audit, dan proyek tersimpan lokal.">
+<meta property="og:url" content="https://gamersonline.web.id/studio-konten.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=file],select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+textarea{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:0 8px 8px 0}
+button.mini:hover{background:#b91c1c}
+button.mini:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+.status{min-height:22px;font-size:14px;margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tab{border:1px solid #d8d2c7;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:#111}
+.tab[aria-selected="true"]{background:#111;color:#fff;border-color:#111}
+.panel[hidden]{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.idea{border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:12px 14px;margin-top:10px}
+.idea h3{margin:0 0 4px;font-size:16px;line-height:1.35}
+.idea p{margin:0 0 6px;font-size:13.5px;line-height:1.55}
+.idea .tags{font-size:11.5px;color:#5f5b54;margin-bottom:6px}
+.idea .hook{font-style:italic;color:#3b3731}
+.script-out{background:#fff;border:1px solid #d8d2c7;border-radius:4px;padding:14px;margin-top:12px;font-size:14px;line-height:1.65}
+.script-out h3{margin:14px 0 4px;font-size:15px;border-top:1px solid #eee9df;padding-top:10px}
+.script-out h3:first-child{margin-top:0;border-top:0;padding-top:0}
+.script-out .time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#b91c1c;font-weight:700;font-size:12.5px}
+.shot{border-bottom:1px dashed #e7e2d8;padding:6px 0;font-size:13.5px}
+.shot:last-child{border-bottom:0}
+.shot b{display:inline-block;min-width:86px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#5f5b54}
+.checkcat{border:1px solid #d8d2c7;background:#fff;border-radius:4px;padding:12px 14px;margin-top:12px}
+.checkcat h3{margin:0 0 2px;font-size:15px}
+.checkcat p.desc{margin:0 0 8px;font-size:12.5px;color:#5f5b54}
+.checkitem{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-top:1px solid #f1ede4;font-size:13.5px;line-height:1.5}
+.checkitem:first-of-type{border-top:0}
+.checkitem input{margin-top:3px;flex:0 0 auto;width:16px;height:16px;accent-color:#b91c1c}
+.checkitem .g{color:#5f5b54;font-size:12.5px;display:block}
+.crit{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#b91c1c;border:1px solid #fecaca;background:#fef2f2;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px}
+.progress{height:14px;background:#e7e2d8;border-radius:7px;overflow:hidden;margin:10px 0 6px}
+.progress > i{display:block;height:100%;width:0%;background:#047857;border-radius:7px;transition:width .2s}
+.score{font-size:13.5px;font-weight:700}
+.project{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e7e2d8;padding:9px 0;font-size:14px}
+.project .pmeta{min-width:0;flex:1 1 240px}
+.project .pmeta b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project .pmeta span{font-size:12px;color:#5f5b54}
+.empty{color:#5f5b54;font-size:13.5px;margin:8px 0}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/reel-maker.html">Reel Maker</a><a href="/caption-generator.html">Caption Generator</a><a href="/penghitung-kata.html">Penghitung Kata</a></nav>
+  <div class="eyebrow">Konten · Video pendek · Di browser</div>
+  <h1>Studio Konten Shorts dan Reels</h1>
+  <p>Rencanakan konten video pendek dalam satu halaman: <strong>ide dan angle</strong> dari template lokal, <strong>script + shot list</strong> siap rekam, <strong>checklist audit</strong> hak cipta dan monetisasi, serta <strong>penyimpanan proyek</strong> di perangkatmu. Semua berjalan di browser, tanpa akun dan tanpa mengirim datamu ke server.</p>
+
+  <div class="tabs" role="tablist" aria-label="Bagian studio">
+    <button type="button" class="tab" id="tabIdeas" role="tab" aria-selected="true" aria-controls="panelIdeas">1. Ide &amp; Angle</button>
+    <button type="button" class="tab" id="tabScript" role="tab" aria-selected="false" aria-controls="panelScript">2. Script + Shot List</button>
+    <button type="button" class="tab" id="tabAudit" role="tab" aria-selected="false" aria-controls="panelAudit">3. Checklist Audit</button>
+    <button type="button" class="tab" id="tabProjects" role="tab" aria-selected="false" aria-controls="panelProjects">4. Proyek</button>
+  </div>
+
+  <div class="panel" id="panelIdeas" role="tabpanel" aria-labelledby="tabIdeas">
+    <div class="card">
+      <h2>Peramu Ide dan Angle</h2>
+      <div class="row3">
+        <div><label for="inNiche">Niche kanal</label><input type="text" id="inNiche" placeholder="teknologi, kuliner, edukasi…" value="teknologi"></div>
+        <div><label for="inTopic">Topik konten</label><input type="text" id="inTopic" placeholder="mis. backup foto hp"></div>
+        <div><label for="inAudience">Audiens</label><input type="text" id="inAudience" placeholder="pemula, UMKM, pelajar…" value="pemula"></div>
+      </div>
+      <div class="row2">
+        <div><label for="inPlatform">Platform</label>
+          <select id="inPlatform"><option value="YouTube Shorts" selected>YouTube Shorts</option><option value="TikTok">TikTok</option><option value="Facebook Reels">Facebook Reels</option><option value="Instagram Reels">Instagram Reels</option></select></div>
+        <div><label for="inFormat">Format tampil</label>
+          <select id="inFormat"><option value="faceless" selected>Faceless (b-roll / layar)</option><option value="tampil muka">Tampil muka</option></select></div>
+      </div>
+      <button type="button" class="button" id="btnIdeas">Buat Ide</button>
+      <p class="status" id="ideasStatus" role="status" aria-live="polite"></p>
+      <div id="ideasOut"></div>
+      <p class="muted">Generator ini memakai template dan kata kunci lokal, bukan AI. Hasilnya kerangka awal yang perlu kamu sesuaikan dengan pengalamanmu sendiri.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="panelScript" role="tabpanel" aria-labelledby="tabScript" hidden>
+    <div class="card">
+      <h2>Script dan Shot List</h2>
+      <div class="row2">
+        <div><label for="scTitle">Judul / topik</label><input type="text" id="scTitle" placeholder="Pilih ide di tab 1 atau tulis sendiri"></div>
+        <div><label for="scAngle">Angle / sudut cerita</label><input type="text" id="scAngle" placeholder="mis. kesalahan pemula"></div>
+      </div>
+      <div class="row3">
+        <div><label for="scDuration">Durasi</label><select id="scDuration"><option value="30">30 detik</option><option value="45" selected>45 detik</option><option value="60">60 detik</option></select></div>
+        <div><label for="scPlatform">Platform</label><select id="scPlatform"><option>YouTube Shorts</option><option>TikTok</option><option>Facebook Reels</option><option>Instagram Reels</option></select></div>
+        <div><label for="scFormat">Format</label><select id="scFormat"><option value="faceless">Faceless</option><option value="tampil muka">Tampil muka</option></select></div>
+      </div>
+      <button type="button" class="button" id="btnScript">Susun Script</button>
+      <button type="button" class="mini ghost" id="btnScriptCopy" style="margin-left:8px" disabled>Salin script</button>
+      <button type="button" class="mini ghost" id="btnScriptDownload" disabled>Unduh .txt</button>
+      <p class="status" id="scriptStatus" role="status" aria-live="polite"></p>
+      <div class="script-out" id="scriptOut" aria-label="Hasil script"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panelAudit" role="tabpanel" aria-labelledby="tabAudit" hidden>
+    <div class="card">
+      <h2>Checklist Audit Sebelum Upload</h2>
+      <p class="muted" style="margin-top:-4px">Centang yang sudah kamu pastikan. Item bertanda <span class="crit">kritis</span> sebaiknya tidak dilewati sebelum publikasi.</p>
+      <div class="progress" aria-hidden="true"><i id="auditBar"></i></div>
+      <p class="score" id="auditScore" role="status" aria-live="polite">0 dari 0 item dicentang.</p>
+      <p class="status" id="auditStatus"></p>
+      <div id="auditOut"></div>
+      <div style="margin-top:12px">
+        <button type="button" class="mini" id="btnAuditReset">Reset centang</button>
+        <button type="button" class="mini ghost" id="btnAuditCopy">Salin ringkasan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panelProjects" role="tabpanel" aria-labelledby="tabProjects" hidden>
+    <div class="card">
+      <h2>Proyek Tersimpan Lokal</h2>
+      <div class="row2">
+        <div><label for="prName">Nama proyek</label><input type="text" id="prName" placeholder="mis. Shorts backup foto hp"></div>
+        <div><label>&nbsp;</label><button type="button" class="button" id="btnSave" style="margin-top:0">Simpan Proyek</button></div>
+      </div>
+      <p class="status" id="projStatus" role="status" aria-live="polite"></p>
+      <div id="projectList"></div>
+      <div style="margin-top:14px">
+        <button type="button" class="mini" id="btnExport">Ekspor semua JSON</button>
+        <label for="importFile" class="mini ghost" style="display:inline-block;margin:0 8px 8px 0;padding:7px 12px;border:1px solid #d8d2c7;border-radius:4px;cursor:pointer">Impor JSON</label>
+        <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      </div>
+      <p class="muted">Proyek disimpan di localStorage browser ini saja. Menghapus data situs atau memakai mode privat akan menghilangkan daftarnya, jadi ekspor JSON secara berkala.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Isi niche, topik, audiens, platform, dan format di tab Ide, lalu klik <em>Buat Ide</em>.</li>
+      <li>Pilih ide yang paling cocok; judul dan angle-nya otomatis masuk ke tab Script.</li>
+      <li>Susun script + shot list, lalu sesuaikan kalimatnya dengan gaya bicaramu sendiri.</li>
+      <li>Sebelum upload, jalankan checklist audit dan simpan proyek supaya bisa dilanjutkan nanti.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Template lokal, bukan AI</h3><p>Ide dibuat dari pola angle dan isian kata kuncimu. Tidak ada model bahasa di halaman ini, jadi hasilnya bisa diulang dan tidak ada biaya API.</p></div>
+    <div class="card"><h3>Data tetap di perangkat</h3><p>Script, checklist, dan proyek tersimpan di localStorage browsermu. Tidak ada unggahan ke server.</p></div>
+    <div class="card"><h3>Audit bukan jaminan monetisasi</h3><p>Checklist membantu menemukan risiko hak cipta dan kebijakan, tetapi keputusan akhir tetap milik platform.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah ini membuat video otomatis?</strong> Tidak. Ini perencana: ide, script, shot list, dan checklist. Untuk membuat video, gunakan <a href="/reel-maker.html">Reel Maker</a>.</p>
+    <p><strong>Apakah ide saya disimpan di server?</strong> Tidak. Semua data tinggal di localStorage browser ini.</p>
+    <p><strong>Kenapa ide terasa mirip satu sama lain?</strong> Karena generator memakai template angle yang terbatas. Ganti satu variabel (topik, audiens, atau format) dan tambahkan cerita pribadimu agar beda.</p>
+    <p><strong>Apakah checklist menjamin bebas klaim?</strong> Tidak. Ini pengingat praktis, bukan audit hukum atau jaminan dari platform.</p>
+    <p><strong>Bisa dipakai di HP?</strong> Bisa; semua form dan tombol dirancang responsif, walau menulis script panjang lebih nyaman di komputer.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var LS_KEY = 'kk_projects_v1';
+  var current = null;
+  var lastScript = '';
+  var auditState = {};
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function $(id) { return document.getElementById(id); }
+  function setStatus(id, msg) { $(id).textContent = msg; }
+  function escLines(t) { return String(t || '').split('\n').length; }
+
+  // ---------- tabs ----------
+  var TABS = [['tabIdeas','panelIdeas'],['tabScript','panelScript'],['tabAudit','panelAudit'],['tabProjects','panelProjects']];
+  TABS.forEach(function (pair) {
+    $(pair[0]).addEventListener('click', function () {
+      TABS.forEach(function (p) {
+        var isOn = p[0] === pair[0];
+        $(p[0]).setAttribute('aria-selected', String(isOn));
+        $(p[1]).hidden = !isOn;
+      });
+    });
+  });
+  function showTab(tabId, panelId) {
+    TABS.forEach(function (p) {
+      $(p[0]).setAttribute('aria-selected', String(p[0] === tabId));
+      $(p[1]).hidden = !(p[1] === panelId);
+    });
+  }
+
+  // ---------- ideas ----------
+  var ANGLES = [
+    ['Kesalahan pemula', 'Kalau kamu masih melakukan ini saat {topic}, ini alasan kenapa hasilnya tidak maksimal.', ['Kesalahan paling umum', 'Kenapa itu merugikan', 'Perbaikan cepat yang bisa dicoba hari ini']],
+    ['Sebelum vs sesudah', 'Aku bandingkan {topic} cara lama dan cara yang lebih rapi.', ['Kondisi sebelum', 'Satu perubahan kunci', 'Hasil setelah + catatan jujur']],
+    ['Checklist cepat', '{n} hal yang aku cek sebelum {topic} dianggap selesai.', ['Cek yang paling sering dilupakan', 'Cara membuktikannya', 'Kapan boleh berhenti']],
+    ['Mitos vs fakta', 'Ada mitos soal {topic} yang justru bikin repot.', ['Mitos populer', 'Fakta yang sebenarnya', 'Apa yang harus dilakukan']],
+    ['Berapa lama sebenarnya', 'Berapa waktu realistis untuk {topic}? Aku hitung.'] ,
+    ['Tanpa alat mahal', '{topic} ternyata bisa dimulai tanpa alat mahal.', ['Alat minimal', 'Alat gratis yang cukup', 'Kapan baru perlu upgrade']],
+    ['Tiga alat gratis', 'Tiga alat gratis untuk {topic}, plus batasannya.', ['Alat pertama', 'Alat kedua', 'Alat ketiga + kapan jangan dipakai']],
+    ['Kenapa gagal', '{topic} kamu gagal? Cek tiga hal ini dulu.', ['Gejala yang terlihat', 'Penyebab yang sering luput', 'Langkah pemulihan']],
+    ['Cerita satu menit', 'Aku hampir menyerah saat {topic}. Ini yang berubah.', ['Awal masalah', 'Keputusan yang mengubah', 'Pelajaran singkat']],
+    ['Jangan mulai dulu', 'Jangan mulai {topic} sebelum tahu ini.', ['Yang perlu disiapkan', 'Kesalahan yang mahal', 'Langkah pertama yang aman']]
+  ];
+
+  function buildIdeas() {
+    var niche = $('inNiche').value.trim() || 'umum';
+    var topic = $('inTopic').value.trim();
+    var audience = $('inAudience').value.trim() || 'pemula';
+    var platform = $('inPlatform').value;
+    var format = $('inFormat').value;
+    if (!topic) { setStatus('ideasStatus', 'Isi topik konten dulu, misalnya "backup foto hp".'); return; }
+    var out = $('ideasOut');
+    out.textContent = '';
+    ANGLES.forEach(function (a, idx) {
+      var label = a[0];
+      var hook = a[1].replace(/\{topic\}/g, topic).replace(/\{n\}/g, String(3 + (idx % 4)));
+      var bullets = (a[2] || ['Pembuka yang jelas', 'Satu poin utama + contoh', 'Penutup dengan ajakan']).map(function (b) {
+        return b.replace(/\{topic\}/g, topic);
+      });
+      var card = el('div', 'idea');
+      card.appendChild(el('div', 'tags', platform + ' · ' + format + ' · ' + niche + ' · untuk ' + audience + ' · angle ' + (idx + 1)));
+      card.appendChild(el('h3', null, label + ': ' + topic));
+      card.appendChild(el('p', 'hook', 'Hook: ' + hook));
+      var ul = el('ul');
+      ul.style.margin = '4px 0 8px';
+      ul.style.paddingLeft = '20px';
+      bullets.forEach(function (b) { ul.appendChild(el('li', null, b)); });
+      card.appendChild(ul);
+      var use = el('button', 'mini', 'Pakai ide ini');
+      use.type = 'button';
+      use.addEventListener('click', function () {
+        $('scTitle').value = label + ': ' + topic;
+        $('scAngle').value = label;
+        $('scPlatform').value = platform;
+        $('scFormat').value = format;
+        showTab('tabScript', 'panelScript');
+        setStatus('scriptStatus', 'Ide dipakai. Klik Susun Script untuk membuat kerangkanya.');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      card.appendChild(use);
+      out.appendChild(card);
+    });
+    setStatus('ideasStatus', ANGLES.length + ' ide dibuat dari template lokal. Pilih satu untuk lanjut ke script.');
+    current = current || {};
+    current.niche = niche; current.topic = topic; current.audience = audience; current.platform = platform; current.format = format;
+  }
+
+  // ---------- script ----------
+  function fmtTime(sec) {
+    return (sec < 10 ? '0:0' : '0:') + sec;
+  }
+  function buildScript() {
+    var title = $('scTitle').value.trim();
+    var angle = $('scAngle').value.trim() || 'sudut praktis';
+    var dur = parseInt($('scDuration').value, 10) || 45;
+    var platform = $('scPlatform').value;
+    var format = $('scFormat').value;
+    if (!title) { setStatus('scriptStatus', 'Isi judul/topik dulu, atau pilih ide di tab 1.'); return; }
+    var out = $('scriptOut');
+    out.textContent = '';
+    var hookEnd = 3, ctxEnd = Math.round(dur * 0.16), bodyEnd = Math.round(dur * 0.78), proofEnd = Math.round(dur * 0.9);
+    var lines = [];
+    lines.push('JUDUL: ' + title);
+    lines.push('PLATFORM: ' + platform + ' · FORMAT: ' + format + ' · DURASI: ' + dur + ' detik');
+    lines.push('');
+    function section(time, heading, text) {
+      var h = el('h3');
+      h.appendChild(el('span', 'time', time + '  '));
+      h.appendChild(document.createTextNode(heading));
+      out.appendChild(h);
+      out.appendChild(el('p', null, text));
+      lines.push('[' + time + '] ' + heading);
+      lines.push(text);
+      lines.push('');
+    }
+    section(fmtTime(0) + '-' + fmtTime(hookEnd), 'Hook', 'Buka dengan hasil atau pertanyaan: "' + title + '". Langsung tunjukkan apa yang penonton dapat kalau menonton sampai habis. Jangan basa-basi.');
+    section(fmtTime(hookEnd) + '-' + fmtTime(ctxEnd), 'Konteks singkat', 'Siapa yang butuh ini dan kenapa sekarang. Sebut satu contoh nyata yang relate dengan audiens, bukan klaim berlebihan.');
+    section(fmtTime(ctxEnd) + '-' + fmtTime(bodyEnd), 'Isi: 3 poin utama', 'Poin 1: masalah yang sering terjadi. Poin 2: langkah perbaikannya. Poin 3: cara mengecek hasilnya. Satu poin, satu ide, satu bukti.');
+    section(fmtTime(bodyEnd) + '-' + fmtTime(proofEnd), 'Bukti atau batasan', 'Tunjukkan contoh, angka, atau pengalaman pribadi. Sebutkan juga kapan cara ini tidak cocok supaya jujur.');
+    section(fmtTime(proofEnd) + '-' + fmtTime(dur), 'Penutup + CTA', 'Ringkas dalam satu kalimat, lalu ajak satu aksi saja: simpan, komentar pertanyaan spesifik, atau buka alat terkait di situs.');
+
+    var shotH = el('h3', null, 'Shot list');
+    out.appendChild(shotH);
+    var shots = [];
+    var vis = format === 'faceless'
+      ? ['Rekaman layar atau b-roll close-up', 'Teks besar di layar + b-roll pendukung', 'Ilustrasi diagram sederhana', 'Besok: perbandingan sebelum/sesudah']
+      : ['Talking head, framing dada', 'Cut ke objek/contoh di tangan', 'Talking head + teks pendukung', 'Close-up reaksi singkat'];
+    var rows = [
+      ['0-' + hookEnd, vis[0], 'Hook besar, 3-5 kata', 'Suara antusias, tanpa musik keras'],
+      [hookEnd + '-' + ctxEnd, vis[1], 'Satu kalimat konteks', 'Musik pelan mulai'],
+      [ctxEnd + '-' + Math.round((ctxEnd + bodyEnd) / 2), vis[2], 'Poin 1 + angka kunci', 'Suara jelas, jeda tiap poin'],
+      [Math.round((ctxEnd + bodyEnd) / 2) + '-' + bodyEnd, vis[3], 'Poin 2-3', 'Tingkatkan tempo sedikit'],
+      [bodyEnd + '-' + dur, vis[0], 'CTA satu aksi', 'Musik turun lagi']
+    ];
+    rows.forEach(function (r) {
+      var div = el('div', 'shot');
+      div.appendChild(el('b', null, r[0] + ' dtk'));
+      div.appendChild(el('span', null, 'Visual: ' + r[1] + ' · Teks: ' + r[2] + ' · Audio: ' + r[3]));
+      out.appendChild(div);
+      shots.push(r[0] + ' dtk | visual: ' + r[1] + ' | teks: ' + r[2] + ' | audio: ' + r[3]);
+    });
+    var extra = el('h3', null, 'Catatan sebelum rekam');
+    out.appendChild(extra);
+    var ul = el('ul');
+    ['Siapkan 1 hook alternatif cadangan.', 'Rekam vertical 9:16, resolusi penuh perangkat.', 'Sensor data pribadi di layar sebelum merekam.', 'Jangan pakai musik atau klip yang tidak kamu miliki haknya.'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
+    out.appendChild(ul);
+    lines.push('SHOT LIST');
+    shots.forEach(function (s) { lines.push(s); });
+    lastScript = lines.join('\n');
+    $('btnScriptCopy').disabled = false;
+    $('btnScriptDownload').disabled = false;
+    setStatus('scriptStatus', 'Script siap. Sesuaikan kalimatnya dengan gaya bicaramu sebelum rekam.');
+    current = current || {};
+    current.title = title; current.angle = angle; current.script = lastScript;
+  }
+
+  // ---------- checklist ----------
+  var CHECK = [
+    ['copyright', 'Hak Cipta Audio & Visual', 'Cegah klaim Content ID dan strike.', [
+      ['cp_audio_official', 'Audio dari pustaka resmi atau berlisensi komersial', 'YouTube Audio Library, Meta Sound Collection, atau musik asli sendiri.', true],
+      ['cp_visual_source', 'Semua klip/gambar punya sumber dan izin yang jelas', 'Simpan tautan lisensi atau bukti izin di catatan proyek.', true],
+      ['cp_no_reuse', 'Tidak memakai ulang video orang lain mentah-mentah', 'Kutipan singkat harus transformatif dan punya konteks baru.', true],
+      ['cp_credit', 'Kredit dan atribusi sesuai syarat lisensi', 'Beberapa lisensi mewajibkan atribusi di deskripsi.']
+    ]],
+    ['originality', 'Anti-Reused & Nilai Tambah', 'Pastikan ide dan struktur editing benar-benar baru.', [
+      ['or_unique_angle', 'Ada angle atau pengalaman pribadi yang khas', 'Bukan sekadar merangkum konten yang sudah ramai.', true],
+      ['or_own_structure', 'Struktur script disusun sendiri', 'Hook, isi, dan penutup bukan menuang ulang video lain.'],
+      ['or_value', 'Penonton mendapat langkah atau hasil yang bisa dicoba', 'Satu takeaway jelas lebih baik daripada banyak info dangkal.']
+    ]],
+    ['human', 'Sentuhan Manusia', 'Bukti ada kreator manusia di balik narasi.', [
+      ['hu_voice', 'Narasi atau kehadiran manusia terasa jelas', 'Suara sendiri, komentar, atau keputusan editing yang terlihat.'],
+      ['hu_label', 'Konten sintetis diberi label bila memakai AI', 'Ikuti aturan platform soal konten yang dihasilkan AI.', true],
+      ['hu_honest_hook', 'Hook jujur, tidak clickbait menyesatkan', 'Isi video harus memenuhi janji judul.']
+    ]],
+    ['policy', 'Kebijakan YouTube & Meta', 'Kepatuhan dasar sebelum upload.', [
+      ['po_no_harm', 'Tidak ada instruksi berbahaya, penipuan, atau konten terlarang', 'Screen sebelum publikasi.', true],
+      ['po_privacy', 'Tidak menampilkan data pribadi orang lain', 'Blur wajah, nomor, alamat, dan token.', true],
+      ['po_ads', 'Konten ramah pengiklan atau sadar akan pembatasan', 'Kata kasar, kekerasan, dan topik sensitif bisa membatasi monetisasi.'],
+      ['po_accuracy', 'Klaim diperiksa, tidak mengarang sumber', 'Sebutkan sumber bila menyampaikan angka atau fakta.', true]
+    ]]
+  ];
+  function readChecklist() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem('kk_checklist_v1') || '{}'); } catch (e) { raw = {}; }
+    auditState = raw && typeof raw === 'object' ? raw : {};
+  }
+  function saveChecklist() {
+    try { localStorage.setItem('kk_checklist_v1', JSON.stringify(auditState)); } catch (e) {}
+  }
+  function updateAuditScore() {
+    var total = 0, done = 0, critUndone = 0;
+    CHECK.forEach(function (cat) {
+      cat[3].forEach(function (item) {
+        total++;
+        if (auditState[item[0]]) done++;
+        else if (item[3]) critUndone++;
+      });
+    });
+    $('auditScore').textContent = done + ' dari ' + total + ' item dicentang (' + Math.round(done / total * 100) + '%).';
+    $('auditBar').style.width = Math.round(done / total * 100) + '%';
+    $('auditBar').style.background = critUndone ? '#b45309' : '#047857';
+    $('auditStatus').textContent = critUndone ? (critUndone + ' item kritis belum dicentang.') : 'Semua item kritis sudah dicentang.';
+  }
+  function renderChecklist() {
+    var out = $('auditOut');
+    out.textContent = '';
+    CHECK.forEach(function (cat) {
+      var box = el('div', 'checkcat');
+      box.appendChild(el('h3', null, cat[1]));
+      box.appendChild(el('p', 'desc', cat[2]));
+      cat[3].forEach(function (item) {
+        var lab = el('label', 'checkitem');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!auditState[item[0]];
+        cb.addEventListener('change', function () { auditState[item[0]] = cb.checked; saveChecklist(); updateAuditScore(); });
+        var txt = el('span');
+        txt.appendChild(document.createTextNode(item[1]));
+        if (item[3]) txt.appendChild(el('span', 'crit', 'kritis'));
+        txt.appendChild(el('span', 'g', item[2]));
+        lab.appendChild(cb); lab.appendChild(txt);
+        box.appendChild(lab);
+      });
+      out.appendChild(box);
+    });
+    updateAuditScore();
+  }
+  function checklistSummary() {
+    var lines = ['Checklist audit konten - ' + new Date().toLocaleString('id-ID')];
+    CHECK.forEach(function (cat) {
+      lines.push('');
+      lines.push('[' + cat[1] + ']');
+      cat[3].forEach(function (item) { lines.push((auditState[item[0]] ? 'x ' : 'o ') + item[1]); });
+    });
+    var total = 0, done = 0;
+    CHECK.forEach(function (c) { c[3].forEach(function (i) { total++; if (auditState[i[0]]) done++; }); });
+    lines.push('');
+    lines.push('Skor: ' + done + '/' + total);
+    return lines.join('\n');
+  }
+
+  // ---------- projects ----------
+  function readProjects() {
+    try {
+      var v = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+      return Array.isArray(v) ? v.filter(function (p) { return p && typeof p === 'object' && typeof p.name === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+  function writeProjects(list) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+  function renderProjects() {
+    var list = readProjects();
+    var out = $('projectList');
+    out.textContent = '';
+    if (!list.length) { out.appendChild(el('p', 'empty', 'Belum ada proyek tersimpan.')); return; }
+    list.forEach(function (p, idx) {
+      var row = el('div', 'project');
+      var meta = el('div', 'pmeta');
+      meta.appendChild(el('b', null, p.name));
+      meta.appendChild(el('span', null, (p.savedAt ? new Date(p.savedAt).toLocaleString('id-ID') : '') + (p.topic ? ' · ' + p.topic : '')));
+      var actions = el('div');
+      var load = el('button', 'mini', 'Buka'); load.type = 'button';
+      load.addEventListener('click', function () { loadProject(p); });
+      var del = el('button', 'mini ghost', 'Hapus'); del.type = 'button';
+      del.addEventListener('click', function () {
+        var next = readProjects(); next.splice(idx, 1);
+        if (writeProjects(next)) { renderProjects(); setStatus('projStatus', 'Proyek dihapus.'); }
+      });
+      actions.appendChild(load); actions.appendChild(del);
+      row.appendChild(meta); row.appendChild(actions);
+      out.appendChild(row);
+    });
+  }
+  function currentSnapshot() {
+    return {
+      name: $('prName').value.trim(),
+      savedAt: new Date().toISOString(),
+      niche: $('inNiche').value, topic: $('inTopic').value, audience: $('inAudience').value,
+      platform: $('inPlatform').value, format: $('inFormat').value,
+      title: $('scTitle').value, angle: $('scAngle').value, duration: $('scDuration').value,
+      script: lastScript, checklist: auditState
+    };
+  }
+  function loadProject(p) {
+    $('prName').value = p.name || '';
+    $('inNiche').value = p.niche || ''; $('inTopic').value = p.topic || ''; $('inAudience').value = p.audience || '';
+    if (p.platform) $('inPlatform').value = p.platform;
+    if (p.format) $('inFormat').value = p.format;
+    $('scTitle').value = p.title || ''; $('scAngle').value = p.angle || '';
+    if (p.duration) $('scDuration').value = p.duration;
+    if (p.script) {
+      lastScript = p.script;
+      $('scriptOut').textContent = p.script;
+      $('btnScriptCopy').disabled = false; $('btnScriptDownload').disabled = false;
+    }
+    if (p.checklist && typeof p.checklist === 'object') { auditState = p.checklist; saveChecklist(); renderChecklist(); }
+    setStatus('projStatus', 'Proyek "' + p.name + '" dibuka. Periksa tab lain untuk melanjutkan.');
+    showTab('tabProjects', 'panelProjects');
+  }
+  function download(name, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function copyText(text, statusId) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { setStatus(statusId, 'Disalin.'); }, function () { setStatus(statusId, 'Clipboard diblokir; gunakan unduh.'); });
+    } else { setStatus(statusId, 'Clipboard tidak tersedia; gunakan unduh.'); }
+  }
+
+  // ---------- wiring ----------
+  $('btnIdeas').addEventListener('click', buildIdeas);
+  $('btnScript').addEventListener('click', buildScript);
+  $('btnScriptCopy').addEventListener('click', function () { if (lastScript) copyText(lastScript, 'scriptStatus'); });
+  $('btnScriptDownload').addEventListener('click', function () { if (lastScript) download('script-konten.txt', lastScript); });
+  $('btnAuditReset').addEventListener('click', function () {
+    auditState = {}; saveChecklist();
+    document.querySelectorAll('#auditOut input[type=checkbox]').forEach(function (c) { c.checked = false; });
+    updateAuditScore(); setStatus('auditStatus', 'Semua centang direset.');
+  });
+  $('btnAuditCopy').addEventListener('click', function () { copyText(checklistSummary(), 'auditStatus'); });
+  $('btnSave').addEventListener('click', function () {
+    var snap = currentSnapshot();
+    if (!snap.name) { setStatus('projStatus', 'Isi nama proyek dulu.'); return; }
+    var list = readProjects();
+    var dup = list.findIndex(function (p) { return p.name === snap.name; });
+    if (dup >= 0) list[dup] = snap; else list.unshift(snap);
+    if (writeProjects(list)) { renderProjects(); setStatus('projStatus', 'Proyek "' + snap.name + '" disimpan di browser ini.'); }
+    else setStatus('projStatus', 'Penyimpanan browser penuh atau diblokir; coba ekspor JSON.');
+  });
+  $('btnExport').addEventListener('click', function () {
+    download('proyek-konten.json', JSON.stringify(readProjects(), null, 2), 'application/json');
+  });
+  $('importFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data = null;
+      try { data = JSON.parse(String(reader.result || '')); } catch (e) { setStatus('projStatus', 'File itu bukan JSON yang valid.'); return; }
+      if (!Array.isArray(data)) data = [data];
+      var clean = data.filter(function (p) { return p && typeof p === 'object' && typeof p.name === 'string'; });
+      if (!clean.length) { setStatus('projStatus', 'Tidak ada proyek yang bisa dibaca di file itu.'); return; }
+      var list = readProjects().concat(clean);
+      var seen = {};
+      list = list.filter(function (p) { if (seen[p.name]) return false; seen[p.name] = 1; return true; });
+      if (writeProjects(list)) { renderProjects(); setStatus('projStatus', clean.length + ' proyek diimpor.'); }
+      else setStatus('projStatus', 'Penyimpanan penuh; hapus beberapa proyek dulu.');
+    };
+    reader.onerror = function () { setStatus('projStatus', 'Gagal membaca file.'); };
+    reader.readAsText(f);
+  });
+
+  readChecklist();
+  renderChecklist();
+  renderProjects();
+})();
+</script>
+</body>
+</html>
