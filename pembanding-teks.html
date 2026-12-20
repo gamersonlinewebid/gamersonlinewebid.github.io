@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembanding Teks Online — Cek Perbedaan Dua Teks (Diff) di Browser</title>
+<meta name="description" content="Bandingkan dua teks atau kode dan lihat baris yang ditambah, dihapus, atau sama. Diff baris-per-baris berjalan di browser, tanpa upload, dengan opsi abaikan spasi dan huruf besar.">
+<meta name="keyword" content="pembanding teks online diff dua teks">
+<meta name="keywords" content="pembanding teks online diff dua teks, cek perbedaan teks browser">
+<link rel="canonical" href="https://gamersonline.web.id/pembanding-teks.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pembanding Teks Online — Cek Perbedaan Dua Teks">
+<meta property="og:description" content="Lihat baris yang ditambah, dihapus, atau sama antara dua teks. Diproses di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/pembanding-teks.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;box-sizing:border-box}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-right:8px}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;color:#3b3731}
+.opts label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.chip{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;border:1px solid}
+.chip--add{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.chip--del{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.chip--same{background:#f8fafc;color:#475569;border-color:#e2e8f0}
+.diff{margin-top:12px;border:1px solid #d8d2c7;border-radius:4px;overflow:hidden;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:520px;overflow-y:auto;background:#fff}
+.diffline{display:flex;gap:0;border-bottom:1px solid #f1ede4}
+.diffline:last-child{border-bottom:0}
+.diffline .num{flex:0 0 46px;text-align:right;padding:2px 8px;color:#8a857c;background:#faf8f3;user-select:none;font-size:12px}
+.diffline .sign{flex:0 0 22px;text-align:center;font-weight:700;user-select:none}
+.diffline .txt{flex:1 1 auto;padding:2px 10px;white-space:pre-wrap;word-break:break-word;min-width:0}
+.diffline--add{background:#ecfdf5}
+.diffline--add .sign{color:#047857}
+.diffline--del{background:#fef2f2}
+.diffline--del .sign{color:#b91c1c}
+.diffline--same{background:#fff}
+.diffline--same .sign{color:#c7c2b8}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/json-formatter.html">JSON Formatter</a><a href="/penghitung-kata.html">Penghitung Kata</a><a href="/csv-ke-json.html">CSV ke JSON</a></nav>
+  <div class="eyebrow">Teks · Perbandingan · Di browser</div>
+  <h1>Pembanding Teks Online</h1>
+  <p>Tempel dua versi teks, dokumen, atau potongan kode lalu lihat <strong>perbedaannya baris per baris</strong>: mana yang ditambah, dihapus, dan tetap sama. Semua dibandingkan di browser, jadi isi teks tidak dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Bandingkan Dua Teks</h2>
+    <div class="row2">
+      <div>
+        <label for="taA">Teks A (versi lama)</label>
+        <textarea id="taA" rows="8" placeholder="Tempel teks pertama…" spellcheck="false"></textarea>
+      </div>
+      <div>
+        <label for="taB">Teks B (versi baru)</label>
+        <textarea id="taB" rows="8" placeholder="Tempel teks kedua…" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optTrim" checked> Abaikan spasi berlebih</label>
+      <label><input type="checkbox" id="optCase"> Abaikan huruf besar/kecil</label>
+      <label><input type="checkbox" id="optBlank" checked> Lewati baris kosong berlebih</label>
+    </div>
+    <button type="button" class="button" id="diffGo">Bandingkan Teks</button>
+    <p class="status" id="diffStatus" role="status" aria-live="polite"></p>
+    <div class="stats" id="diffStats"></div>
+    <div style="margin-top:6px">
+      <button type="button" class="mini" id="diffCopy" disabled>Salin hasil</button>
+      <button type="button" class="mini" id="diffDownload" disabled>Unduh .txt</button>
+    </div>
+    <div class="diff" id="diffOut" aria-label="Hasil perbandingan"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Tempel versi lama di kotak A dan versi baru di kotak B.</li>
+      <li>Atur opsi bila ingin mengabaikan spasi, huruf besar/kecil, atau baris kosong.</li>
+      <li>Klik <em>Bandingkan Teks</em>, lalu baca baris merah (dihapus) dan hijau (ditambah).</li>
+      <li>Salin hasil atau unduh sebagai file teks untuk catatan.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Cocok untuk apa?</h3><p>Membandingkan draf kontrak, revisi artikel, konfigurasi sebelum-sesudah, atau output log yang berubah setelah deploy.</p></div>
+    <div class="card"><h3>Tanpa upload</h3><p>Dokumen sensitif tetap di perangkatmu karena perbandingan berjalan di JavaScript browser.</p></div>
+    <div class="card"><h3>Batas ukuran</h3><p>Algoritma diff membandingkan baris, sehingga teks sangat panjang bisa lambat. Untuk dokumen ribuan baris, bandingkan per bagian.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah teks saya disimpan?</strong> Tidak. Tidak ada server yang menerima teks; semuanya diproses di tab browser ini.</p>
+    <p><strong>Kenapa hasilnya berbeda dari git diff?</strong> Alat ini membandingkan baris apa adanya setelah opsi dipakai, tanpa konteks atau algoritma khusus git. Untuk baris yang berubah sedikit, hasilnya bisa tampak sebagai satu baris dihapus dan satu baris ditambah.</p>
+    <p><strong>Bisa membandingkan file?</strong> Tempel isi file ke masing-masing kotak. Untuk dokumen biner, gunakan alat khusus.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var MAX_LINES = 1500;
+  var taA = document.getElementById('taA');
+  var taB = document.getElementById('taB');
+  var out = document.getElementById('diffOut');
+  var statsEl = document.getElementById('diffStats');
+  var statusEl = document.getElementById('diffStatus');
+  var copyBtn = document.getElementById('diffCopy');
+  var dlBtn = document.getElementById('diffDownload');
+  var lastLines = [];
+
+  function normalize(line) {
+    var s = line;
+    if (document.getElementById('optTrim').checked) s = s.replace(/[ \t]+/g, ' ').trim();
+    if (document.getElementById('optCase').checked) s = s.toLowerCase();
+    return s;
+  }
+  function splitLines(text) {
+    var lines = text.replace(/\r\n?/g, '\n').split('\n');
+    if (document.getElementById('optBlank').checked) {
+      var prevBlank = false;
+      lines = lines.filter(function (l) {
+        var blank = l.trim() === '';
+        if (blank && prevBlank) return false;
+        prevBlank = blank;
+        return true;
+      });
+    }
+    return lines;
+  }
+  function diffLines(a, b) {
+    var n = a.length, m = b.length;
+    var w = m + 1;
+    var dp = new Uint32Array((n + 1) * w);
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i * w + j] = a[i] === b[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+      }
+    }
+    var res = [];
+    var x = 0, y = 0;
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { res.push({ t: 'same', text: a[x] }); x++; y++; }
+      else if (dp[(x + 1) * w + y] >= dp[x * w + y + 1]) { res.push({ t: 'del', text: a[x] }); x++; }
+      else { res.push({ t: 'add', text: b[y] }); y++; }
+    }
+    while (x < n) { res.push({ t: 'del', text: a[x] }); x++; }
+    while (y < m) { res.push({ t: 'add', text: b[y] }); y++; }
+    return res;
+  }
+  function chip(cls, text) {
+    var s = document.createElement('span');
+    s.className = 'chip ' + cls;
+    s.textContent = text;
+    return s;
+  }
+  function render(result, rawA, rawB) {
+    out.textContent = '';
+    statsEl.textContent = '';
+    var add = 0, del = 0, same = 0;
+    var frag = document.createDocumentFragment();
+    var numA = 1, numB = 1;
+    result.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'diffline diffline--' + r.t;
+      var num = document.createElement('span');
+      num.className = 'num';
+      var sign = document.createElement('span');
+      sign.className = 'sign';
+      var txt = document.createElement('span');
+      txt.className = 'txt';
+      txt.textContent = r.text === '' ? '\u00a0' : r.text;
+      if (r.t === 'add') { add++; num.textContent = String(numB++); sign.textContent = '+'; }
+      else if (r.t === 'del') { del++; num.textContent = String(numA++); sign.textContent = '-'; }
+      else { same++; num.textContent = String(numA++); numB++; sign.textContent = ' '; }
+      row.appendChild(num); row.appendChild(sign); row.appendChild(txt);
+      frag.appendChild(row);
+    });
+    out.appendChild(frag);
+    statsEl.appendChild(chip('chip--add', '+ ' + add + ' ditambah'));
+    statsEl.appendChild(chip('chip--del', '- ' + del + ' dihapus'));
+    statsEl.appendChild(chip('chip--same', '= ' + same + ' sama'));
+    lastLines = result.map(function (r) { return (r.t === 'add' ? '+' : (r.t === 'del' ? '-' : ' ')) + r.text; });
+    copyBtn.disabled = lastLines.length === 0;
+    dlBtn.disabled = lastLines.length === 0;
+  }
+  function run() {
+    var rawA = taA.value, rawB = taB.value;
+    var a = splitLines(rawA).map(normalize);
+    var b = splitLines(rawB).map(normalize);
+    if (a.length > MAX_LINES || b.length > MAX_LINES) {
+      statusEl.textContent = 'Terlalu panjang: maksimal ' + MAX_LINES + ' baris per sisi. Pecah teks menjadi beberapa bagian.';
+      return;
+    }
+    if (!rawA && !rawB) { statusEl.textContent = 'Isi minimal salah satu kotak teks.'; return; }
+    statusEl.textContent = 'Membandingkan…';
+    setTimeout(function () {
+      var result = diffLines(a, b);
+      render(result, rawA, rawB);
+      statusEl.textContent = 'Selesai. ' + result.length + ' baris dibandingkan.';
+    }, 30);
+  }
+  document.getElementById('diffGo').addEventListener('click', run);
+  copyBtn.addEventListener('click', function () {
+    var text = lastLines.join('\n');
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { statusEl.textContent = 'Hasil disalin.'; }, function () { statusEl.textContent = 'Clipboard diblokir; unduh file saja.'; });
+    } else { statusEl.textContent = 'Clipboard tidak tersedia; unduh file saja.'; }
+  });
+  dlBtn.addEventListener('click', function () {
+    var blob = new Blob([lastLines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'perbedaan-teks.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+})();
+</script>
+</body>
+</html>

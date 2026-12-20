@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembersih Metadata Foto Online — Hapus EXIF &amp; GPS Sebelum Dibagikan</title>
+<meta name="description" content="Hapus metadata EXIF, GPS, dan info kamera dari foto langsung di browser. Pilih foto, bersihkan, lalu unduh hasilnya tanpa upload ke server.">
+<meta name="keyword" content="hapus exif foto online, pembersih metadata foto, remove gps foto browser">
+<meta name="keywords" content="hapus exif foto online, pembersih metadata foto, remove gps foto browser">
+<link rel="canonical" href="https://gamersonline.web.id/exif-cleaner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pembersih Metadata Foto Online — Hapus EXIF &amp; GPS">
+<meta property="og:description" content="Bersihkan metadata foto (EXIF, GPS, info kamera) di browser lalu unduh hasilnya. Tanpa upload.">
+<meta property="og:url" content="https://gamersonline.web.id/exif-cleaner.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=file],input[type=number],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit}
+input[type=range]{width:100%;accent-color:#b91c1c}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.button:disabled{opacity:.55;cursor:not-allowed}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+button.mini:disabled{opacity:.5;cursor:not-allowed}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.filelist{margin-top:12px;border-top:1px solid #d8d2c7}
+.fileitem{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e7e2d8;font-size:14px}
+.fileitem .meta{min-width:0;flex:1 1 240px;word-break:break-all}
+.fileitem .meta b{display:block;font-size:13.5px}
+.fileitem .meta span{color:#5f5b54;font-size:12.5px}
+.fileitem .ok{color:#047857;font-weight:700}
+.fileitem .warn{color:#b45309;font-weight:700}
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid #d8d2c7;background:#fff;flex:0 0 auto}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Konverter Gambar</a><a href="/kompres-foto.html">Kompres Foto</a><a href="/foto-profil.html">Foto Profil</a></nav>
+  <div class="eyebrow">Foto · Privasi · Di browser</div>
+  <h1>Pembersih Metadata Foto</h1>
+  <p><strong>Hapus metadata foto</strong> seperti EXIF, GPS lokasi, model kamera, dan tanggal pengambilan sebelum mengirim gambar ke orang lain atau mengunggahnya. Foto diproses ulang di browser, jadi file asli tidak dikirim ke server.</p>
+
+  <div class="card">
+    <h2>Bersihkan EXIF dari Foto</h2>
+    <label for="exFile">Pilih satu atau beberapa foto</label>
+    <input type="file" id="exFile" accept="image/*" multiple>
+    <div class="row2" style="margin-top:8px">
+      <div>
+        <label for="exFormat">Format hasil</label>
+        <select id="exFormat">
+          <option value="image/jpeg" selected>JPG (kecil, kualitas bisa diatur)</option>
+          <option value="image/png">PNG (tanpa kehilangan piksel, file lebih besar)</option>
+          <option value="image/webp">WebP (paling kecil di browser modern)</option>
+        </select>
+      </div>
+      <div>
+        <label for="exQuality">Kualitas JPG/WebP: <span id="exQVal">92</span>%</label>
+        <input type="range" id="exQuality" min="50" max="100" step="1" value="92">
+      </div>
+    </div>
+    <button type="button" class="button" id="exGo" disabled>Bersihkan dan Unduh Semua</button>
+    <p class="status" id="exStatus" role="status" aria-live="polite"></p>
+    <div class="filelist" id="exList"></div>
+    <p class="muted">Catatan: proses ini menggambar ulang foto ke canvas, sehingga EXIF/GPS hilang. Untuk JPG/WebP ada kompresi ulang kecil; PNG mempertahankan piksel tetapi ukurannya bisa jauh lebih besar. Profil warna ICC juga bisa hilang, jadi bandingkan hasilnya sebelum dipakai untuk cetak.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih satu atau beberapa foto dari perangkat.</li>
+      <li>Pilih format hasil dan atur kualitas bila memakai JPG/WebP.</li>
+      <li>Klik <em>Bersihkan dan Unduh Semua</em>. Setiap file diunduh terpisah dengan nama berawalan <em>bersih-</em>.</li>
+      <li>Periksa hasilnya, lalu bagikan versi yang sudah bersih.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Kenapa metadata berbahaya?</h3><p>Foto dari ponsel bisa memuat koordinat GPS, merek dan model kamera, serta waktu pengambilan. Itu bisa mengungkap lokasi rumah atau tempat kerja saat foto dibagikan.</p></div>
+    <div class="card"><h3>Tetap lokal</h3><p>Semua pembacaan file dan penggambaran ulang memakai canvas di perangkatmu. Tidak ada unggahan ke server.</p></div>
+    <div class="card"><h3>Bukan penghapus objek</h3><p>Alat ini hanya menghapus metadata dan mengompres ulang. Isi gambar, orang, atau teks di dalam foto tetap sama.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah metadata benar-benar hilang?</strong> Hasil canvas tidak membawa EXIF dari file asli. Beberapa aplikasi mungkin menambahkan metadata baru saat kamu menyimpannya lagi, jadi periksa sebelum membagikan.</p>
+    <p><strong>Kenapa ukuran file berubah?</strong> JPG/WebP dikompresi ulang sesuai kualitas, sedangkan PNG bisa lebih besar karena kompresinya berbeda dari aslinya.</p>
+    <p><strong>Apakah orientasi foto tetap benar?</strong> Browser modern otomatis memutar foto sesuai orientasi EXIF saat menggambar, sehingga hasilnya biasanya tegak. Bandingkan dengan aslinya kalau ragu.</p>
+    <p><strong>Bisa untuk banyak foto sekaligus?</strong> Bisa, tetapi setiap file diunduh satu per satu dan browser mungkin meminta izin unduhan ganda.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var files = [];
+  var fileEl = document.getElementById('exFile');
+  var goBtn = document.getElementById('exGo');
+  var statusEl = document.getElementById('exStatus');
+  var listEl = document.getElementById('exList');
+  var formatEl = document.getElementById('exFormat');
+  var qualityEl = document.getElementById('exQuality');
+  var qVal = document.getElementById('exQVal');
+
+  function fmt(b) {
+    if (b >= 1048576) return (b / 1048576).toFixed(2) + ' MB';
+    if (b >= 1024) return (b / 1024).toFixed(1) + ' KB';
+    return b + ' B';
+  }
+  function baseName(n) { return String(n || 'foto').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'foto'; }
+  function ext(mime) { return mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg'); }
+  function status(msg) { statusEl.textContent = msg; }
+  function itemFor(f) {
+    var row = document.createElement('div');
+    row.className = 'fileitem';
+    var img = document.createElement('img');
+    img.className = 'thumb';
+    img.alt = 'Pratinjau ' + f.name;
+    var url = URL.createObjectURL(f);
+    img.src = url;
+    img.onload = function () { URL.revokeObjectURL(url); };
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var b = document.createElement('b'); b.textContent = f.name;
+    var sp = document.createElement('span'); sp.textContent = fmt(f.size) + ' · ' + (f.type || 'gambar');
+    meta.appendChild(b); meta.appendChild(sp);
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'mini'; btn.textContent = 'Bersihkan';
+    btn.addEventListener('click', function () { cleanOne(f, btn, sp); });
+    row.appendChild(img); row.appendChild(meta); row.appendChild(btn);
+    listEl.appendChild(row);
+    return { row: row, span: sp, btn: btn };
+  }
+  function cleanOne(f, btn, span) {
+    btn.disabled = true;
+    span.textContent = 'Memproses…';
+    var img = new Image();
+    var url = URL.createObjectURL(f);
+    img.onload = function () {
+      var cv = document.createElement('canvas');
+      cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      var ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      var mime = formatEl.value;
+      var q = (parseInt(qualityEl.value, 10) || 92) / 100;
+      cv.toBlob(function (blob) {
+        if (!blob) { span.textContent = 'Gagal memproses file.'; btn.disabled = false; return; }
+        var a = document.createElement('a');
+        var out = URL.createObjectURL(blob);
+        a.href = out;
+        a.download = 'bersih-' + baseName(f.name) + '.' + ext(blob.type || mime);
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(out); }, 5000);
+        span.textContent = fmt(f.size) + ' → ' + fmt(blob.size) + ' · metadata dihapus';
+        span.className = 'ok';
+        btn.textContent = 'Unduh lagi';
+        btn.disabled = false;
+      }, mime, q);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      span.textContent = 'File tidak bisa dibaca sebagai gambar.';
+      span.className = 'warn';
+      btn.disabled = false;
+    };
+    img.src = url;
+  }
+  fileEl.addEventListener('change', function () {
+    files = Array.prototype.slice.call(this.files || []);
+    listEl.textContent = '';
+    if (!files.length) { goBtn.disabled = true; status('Belum ada foto dipilih.'); return; }
+    files.forEach(itemFor);
+    goBtn.disabled = false;
+    status(files.length + ' foto siap dibersihkan. Semua diproses lokal di browser.');
+  });
+  goBtn.addEventListener('click', function () {
+    var rows = listEl.querySelectorAll('.fileitem');
+    files.forEach(function (f, i) {
+      var row = rows[i];
+      if (!row) return;
+      var btn = row.querySelector('button');
+      var span = row.querySelector('.meta span');
+      if (btn && !btn.disabled) cleanOne(f, btn, span);
+    });
+  });
+  qualityEl.addEventListener('input', function () { qVal.textContent = this.value; });
+})();
+</script>
+</body>
+</html>
