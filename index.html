@@ -266,6 +266,11 @@
   .tile-icon--compress  { background: linear-gradient(135deg, #34d399, #0f766e); }
   .tile-icon--typing  { background: linear-gradient(135deg, #a78bfa, #6d28d9); }
   .tile-icon--profile  { background: linear-gradient(135deg, #fbbf24, #db2777); }
+  .tile-icon--exif  { background: linear-gradient(135deg, #34d399, #0369a1); }
+  .tile-icon--diff  { background: linear-gradient(135deg, #fbbf24, #ea580c); }
+  .tile-icon--csv  { background: linear-gradient(135deg, #60a5fa, #4338ca); }
+  .tile-icon--contrast  { background: linear-gradient(135deg, #a3e635, #0f766e); }
+  .tile-icon--words  { background: linear-gradient(135deg, #c084fc, #be123c); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1189,6 +1194,91 @@
           </svg>
         </span>
       </a>
+
+      <a class="tile tile--link" id="exifTile" href="/exif-cleaner.html">
+        <span class="tile-icon tile-icon--exif" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 16l5-4 4 3 3-2 6 5"/><path d="M17 6l3 3M20 6l-3 3"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tExif">Pembersih Metadata Foto</strong>
+          <small data-i18n="dExif">Hapus EXIF dan GPS sebelum foto dibagikan</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="diffTile" href="/pembanding-teks.html">
+        <span class="tile-icon tile-icon--diff" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/><path d="M6 9h2M6 13h2M16 8h2M16 12h2M16 16h2"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tDiff">Pembanding Teks</strong>
+          <small data-i18n="dDiff">Lihat baris yang ditambah, dihapus, atau sama</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="csvTile" href="/csv-ke-json.html">
+        <span class="tile-icon tile-icon--csv" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tCsv">CSV ke JSON</strong>
+          <small data-i18n="dCsv">Konversi tabel CSV jadi JSON rapi</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="contrastTile" href="/cek-kontras-warna.html">
+        <span class="tile-icon tile-icon--contrast" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tContrast">Cek Kontras Warna</strong>
+          <small data-i18n="dContrast">Uji rasio WCAG AA/AAA teks dan latar</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="wordsTile" href="/penghitung-kata.html">
+        <span class="tile-icon tile-icon--words" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 11h10M4 16h13M4 21h6"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tWords">Penghitung Kata</strong>
+          <small data-i18n="dWords">Hitung kata, karakter, dan waktu baca</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
     </div>
 
     <div class="hints">
@@ -1236,6 +1326,11 @@
       <a href="/kompres-foto.html" data-i18n="gKompres">Kompres Foto ke KB</a>
       <a href="/tes-kecepatan-ketik.html" data-i18n="gTyping">Tes Kecepatan Ketik</a>
       <a href="/foto-profil.html" data-i18n="gProfile">Foto Profil</a>
+      <a href="/exif-cleaner.html" data-i18n="gExif">Pembersih Metadata Foto</a>
+      <a href="/pembanding-teks.html" data-i18n="gDiff">Pembanding Teks</a>
+      <a href="/csv-ke-json.html" data-i18n="gCsv">CSV ke JSON</a>
+      <a href="/cek-kontras-warna.html" data-i18n="gContrast">Cek Kontras Warna</a>
+      <a href="/penghitung-kata.html" data-i18n="gWords">Penghitung Kata</a>
       <a href="/tech/" data-i18n="gTech">Panduan Teknis</a>
     </nav>
   </section>
@@ -1384,6 +1479,11 @@
       tKompres: 'Kompres Foto ke KB', dKompres: 'Perkecil foto ke target KB di browser',
       tTyping: 'Tes Kecepatan Ketik', dTyping: 'Ukur WPM, CPM, dan akurasi mengetik',
       tProfile: 'Foto Profil', dProfile: 'Buat avatar bulat atau persegi siap pakai',
+      tExif: 'Pembersih Metadata Foto', dExif: 'Hapus EXIF dan GPS sebelum foto dibagikan',
+      tDiff: 'Pembanding Teks', dDiff: 'Lihat baris yang ditambah, dihapus, atau sama',
+      tCsv: 'CSV ke JSON', dCsv: 'Konversi tabel CSV jadi JSON rapi',
+      tContrast: 'Cek Kontras Warna', dContrast: 'Uji rasio WCAG AA/AAA teks dan latar',
+      tWords: 'Penghitung Kata', dWords: 'Hitung kata, karakter, dan waktu baca',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1394,7 +1494,7 @@
       gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
       gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
       gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
-      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil',
+      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
       how2: 'Pilih tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, atau Password Generator.',
@@ -1482,11 +1582,16 @@
       tKompres: 'Compress Photo to KB', dKompres: 'Shrink photos to a target KB in your browser',
       tTyping: 'Typing Speed Test', dTyping: 'Measure WPM, CPM, and typing accuracy',
       tProfile: 'Profile Photo', dProfile: 'Make a round or square avatar ready to use',
+      tExif: 'Photo Metadata Cleaner', dExif: 'Strip EXIF and GPS before sharing a photo',
+      tDiff: 'Text Diff', dDiff: 'See lines added, removed, or unchanged',
+      tCsv: 'CSV to JSON', dCsv: 'Convert a CSV table into clean JSON',
+      tContrast: 'Color Contrast Checker', dContrast: 'Test WCAG AA/AAA ratios for text and background',
+      tWords: 'Word Counter', dWords: 'Count words, characters, and reading time',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
       gReel: 'Reel Maker',
-      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo',
+      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter',
       howTitle: 'How it works',
       how1: 'Paste a link/text into the field above — or hit <em>Paste</em>.',
       how2: 'Pick a tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, or Password Generator.',
