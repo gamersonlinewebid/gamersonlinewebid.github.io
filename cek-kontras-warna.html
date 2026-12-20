@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Kontras Warna Online — Uji Rasio WCAG AA/AAA Teks dan Latar</title>
+<meta name="description" content="Periksa kontras warna teks dengan latar memakai standar WCAG: lihat rasio, lolos AA/AAA untuk teks normal dan besar, plus saran warna yang lebih aman. Gratis di browser.">
+<meta name="keyword" content="cek kontras warna wcag aa aaa">
+<meta name="keywords" content="cek kontras warna wcag aa aaa, uji keterbacaan teks latar online">
+<link rel="canonical" href="https://gamersonline.web.id/cek-kontras-warna.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cek Kontras Warna Online — Uji Rasio WCAG AA/AAA">
+<meta property="og:description" content="Hitung rasio kontras teks dan latar, cek lolos AA/AAA, dan dapatkan saran warna.">
+<meta property="og:url" content="https://gamersonline.web.id/cek-kontras-warna.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text]{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-sizing:border-box;text-transform:uppercase}
+input[type=color]{width:100%;height:52px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;padding:3px;cursor:pointer;box-sizing:border-box}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:16px}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-right:8px}
+.status{min-height:22px;font-size:14px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{border:1px solid #d8d2c7;border-radius:6px;padding:22px;margin-top:16px;overflow:hidden}
+.preview .big{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.15;margin:0 0 8px;font-weight:700}
+.preview .normal{font-size:17px;line-height:1.5;margin:0}
+.preview .small{font-size:13px;margin:10px 0 0;opacity:.92}
+.ratio{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.ratio b{font-size:38px;line-height:1}
+.ratio span{color:#5f5b54;font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;border:1px solid}
+.badge.pass{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.badge.fail{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.badge.na{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+.suggest{margin-top:14px;font-size:14px;line-height:1.7}
+.suggest code{background:#e9e3d8;border-radius:3px;padding:1px 5px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.25);vertical-align:-2px;margin-right:5px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pembanding-teks.html">Pembanding Teks</a><a href="/exif-cleaner.html">Pembersih Metadata</a><a href="/penghitung-kata.html">Penghitung Kata</a></nav>
+  <div class="eyebrow">Desain · Aksesibilitas · Di browser</div>
+  <h1>Cek Kontras Warna</h1>
+  <p>Uji apakah <strong>warna teks dan latar</strong> cukup kontras untuk dibaca, mengikuti pedoman WCAG 2. Lihat rasio, status lolos AA/AAA, dan saran warna yang lebih aman. Semua dihitung di browser.</p>
+
+  <div class="card">
+    <h2>Uji Kontras Teks</h2>
+    <div class="row2">
+      <div>
+        <label for="fgPicker">Warna teks</label>
+        <input type="color" id="fgPicker" value="#111111">
+        <label for="fgHex">Hex teks</label>
+        <input type="text" id="fgHex" value="#111111" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+      <div>
+        <label for="bgPicker">Warna latar</label>
+        <input type="color" id="bgPicker" value="#f4f1ea">
+        <label for="bgHex">Hex latar</label>
+        <input type="text" id="bgHex" value="#f4f1ea" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+    </div>
+    <button type="button" class="mini" id="swapBtn" style="margin-top:12px">Tukar teks dan latar</button>
+    <div class="preview" id="preview" aria-label="Pratinjau teks">
+      <p class="big">Contoh judul besar</p>
+      <p class="normal">Teks normal: paragraf ini menunjukkan bagaimana warna pilihanmu terlihat saat dibaca.</p>
+      <p class="small">Teks kecil dan catatan tambahan.</p>
+    </div>
+    <div class="ratio"><b id="ratioVal">–</b><span>rasio kontras (1:1 sampai 21:1)</span></div>
+    <div class="badges" id="badges"></div>
+    <div class="suggest" id="suggest"></div>
+    <p class="status" id="colorStatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih warna teks dan latar lewat pemilih warna atau ketik kode hex.</li>
+      <li>Lihat pratinjau dan rasio kontras yang dihitung otomatis.</li>
+      <li>Periksa badge AA/AAA untuk teks normal, teks besar, dan komponen UI.</li>
+      <li>Kalau gagal, pakai saran warna yang ditampilkan lalu uji lagi.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Angka yang penting</h3><p>WCAG AA meminta rasio minimal 4.5:1 untuk teks normal dan 3:1 untuk teks besar atau komponen antarmuka. AAA menaikkan teks normal ke 7:1.</p></div>
+    <div class="card"><h3>Teks besar</h3><p>Teks dianggap besar bila 18 pt (sekitar 24 px) ke atas, atau 14 pt tebal (sekitar 18.7 px). Itu sebabnya ambangnya lebih longgar.</p></div>
+    <div class="card"><h3>Bukan hanya warna</h3><p>Kontras tinggi tidak menutup masalah buta warna. Jangan mengandalkan warna saja untuk menyampaikan status atau error.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Bagaimana rasio dihitung?</strong> Tiap warna diubah ke luminans relatif (0–1) menurut rumus WCAG, lalu rasio = (luminans terang + 0.05) / (luminans gelap + 0.05).</p>
+    <p><strong>Kenapa hitam-putih 21:1?</strong> Itu rasio maksimum yang mungkin: putih mendekati luminans 1 dan hitam 0, sehingga (1.05)/(0.05) = 21.</p>
+    <p><strong>Apakah saran warna wajib dipakai?</strong> Tidak; itu titik awal yang lolos AA untuk teks normal. Selera desain tetap bisa memilih warna lain selama rasio memenuhi syarat.</p>
+    <p><strong>Apakah gradasi diperhitungkan?</strong> Tidak. Ukur warna solid di titik paling gelap dari gradasi.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var fgPicker = document.getElementById('fgPicker');
+  var bgPicker = document.getElementById('bgPicker');
+  var fgHex = document.getElementById('fgHex');
+  var bgHex = document.getElementById('bgHex');
+  var preview = document.getElementById('preview');
+  var ratioVal = document.getElementById('ratioVal');
+  var badges = document.getElementById('badges');
+  var suggest = document.getElementById('suggest');
+  var statusEl = document.getElementById('colorStatus');
+
+  function parseHex(v) {
+    var s = String(v || '').trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(function (c) { return c + c; }).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+    return { hex: '#' + s.toUpperCase(), r: parseInt(s.slice(0, 2), 16), g: parseInt(s.slice(2, 4), 16), b: parseInt(s.slice(4, 6), 16) };
+  }
+  function toHex(c) {
+    function p(n) { return ('0' + Math.max(0, Math.min(255, Math.round(n))).toString(16)).slice(-2); }
+    return '#' + p(c.r) + p(c.g) + p(c.b);
+  }
+  function luminance(c) {
+    function ch(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+  }
+  function ratio(a, b) {
+    var l1 = luminance(a), l2 = luminance(b);
+    var hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function badge(label, r, threshold) {
+    var s = document.createElement('span');
+    if (r >= threshold) { s.className = 'badge pass'; s.textContent = label + ' lolos (' + threshold + ':1)'; }
+    else { s.className = 'badge fail'; s.textContent = label + ' gagal (' + threshold + ':1)'; }
+    return s;
+  }
+  function mixToward(c, target, amount) {
+    return { r: c.r + (target.r - c.r) * amount, g: c.g + (target.g - c.g) * amount, b: c.b + (target.b - c.b) * amount };
+  }
+  function suggestion(fg, bg) {
+    if (ratio(fg, bg) >= 4.5) {
+      var ok = document.createElement('p');
+      ok.textContent = 'Kontras sudah memenuhi AA untuk teks normal. Tidak ada saran yang diperlukan.';
+      return ok;
+    }
+    var white = { r: 255, g: 255, b: 255 }, black = { r: 0, g: 0, b: 0 };
+    var targetW = null, targetB = null;
+    for (var i = 1; i <= 100; i++) {
+      var t = i / 100;
+      var cw = mixToward(fg, white, t); if (!targetW && ratio(cw, bg) >= 4.5) targetW = cw;
+      var cb = mixToward(fg, black, t); if (!targetB && ratio(cb, bg) >= 4.5) targetB = cb;
+      if (targetW && targetB) break;
+    }
+    if (!targetW) targetW = white;
+    if (!targetB) targetB = black;
+    var p = document.createElement('p');
+    var r1 = ratio(targetW, bg), r2 = ratio(targetB, bg);
+    var best = r1 >= r2 ? targetW : targetB;
+    var bestR = Math.max(r1, r2);
+    p.appendChild(document.createTextNode('Untuk lolos AA teks normal, coba teks '));
+    var sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = toHex(best);
+    p.appendChild(sw);
+    var code = document.createElement('code'); code.textContent = toHex(best);
+    p.appendChild(code);
+    p.appendChild(document.createTextNode(' (rasio ' + bestR.toFixed(2) + ':1).'));
+    return p;
+  }
+  function update() {
+    var fg = parseHex(fgHex.value);
+    var bg = parseHex(bgHex.value);
+    if (!fg || !bg) { statusEl.textContent = 'Kode hex tidak valid. Gunakan format #RRGGBB atau #RGB.'; return; }
+    statusEl.textContent = '';
+    fgPicker.value = fg.hex.toLowerCase();
+    bgPicker.value = bg.hex.toLowerCase();
+    preview.style.background = bg.hex;
+    preview.style.color = fg.hex;
+    var r = ratio(fg, bg);
+    ratioVal.textContent = r.toFixed(2) + ':1';
+    badges.textContent = '';
+    badges.appendChild(badge('AA normal', r, 4.5));
+    badges.appendChild(badge('AAA normal', r, 7));
+    badges.appendChild(badge('AA teks besar', r, 3));
+    badges.appendChild(badge('AAA teks besar', r, 4.5));
+    badges.appendChild(badge('Komponen UI', r, 3));
+    suggest.textContent = '';
+    suggest.appendChild(suggestion(fg, bg));
+  }
+  fgPicker.addEventListener('input', function () { fgHex.value = this.value.toUpperCase(); update(); });
+  bgPicker.addEventListener('input', function () { bgHex.value = this.value.toUpperCase(); update(); });
+  fgHex.addEventListener('input', update);
+  bgHex.addEventListener('input', update);
+  document.getElementById('swapBtn').addEventListener('click', function () {
+    var a = fgHex.value; fgHex.value = bgHex.value; bgHex.value = a; update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

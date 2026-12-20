@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penghitung Kata dan Karakter Online — Statistik Teks, Waktu Baca</title>
+<meta name="description" content="Hitung jumlah kata, karakter, kalimat, paragraf, dan baris secara langsung. Lihat estimasi waktu baca dan bicara serta kata yang paling sering muncul. Gratis di browser.">
+<meta name="keyword" content="penghitung kata karakter online">
+<meta name="keywords" content="penghitung kata karakter online, word counter indonesia waktu baca">
+<link rel="canonical" href="https://gamersonline.web.id/penghitung-kata.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Penghitung Kata dan Karakter Online">
+<meta property="og:description" content="Hitung kata, karakter, kalimat, paragraf, waktu baca, dan frekuensi kata.">
+<meta property="og:url" content="https://gamersonline.web.id/penghitung-kata.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:15px/1.7 inherit;resize:vertical;box-sizing:border-box;min-height:180px}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:0 8px 8px 0}
+button.mini:hover{background:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.stat{background:#fff;border:1px solid #d8d2c7;border-radius:6px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.2;color:#111}
+.stat span{font-size:11px;color:#5f5b54;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.freq{margin-top:14px}
+.freq h3{margin:0 0 6px;font-size:14px}
+.freqrow{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px}
+.freqrow .w{flex:0 0 130px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.freqrow .bar{flex:1 1 auto;background:#e7e2d8;border-radius:5px;height:12px;overflow:hidden}
+.freqrow .bar > i{display:block;height:100%;background:#b91c1c;border-radius:5px}
+.freqrow .n{flex:0 0 34px;text-align:right;color:#5f5b54;font-variant-numeric:tabular-nums}
+.status{min-height:20px;font-size:13px;color:#5f5b54;margin-top:8px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pembanding-teks.html">Pembanding Teks</a><a href="/csv-ke-json.html">CSV ke JSON</a><a href="/cek-kontras-warna.html">Cek Kontras</a></nav>
+  <div class="eyebrow">Teks · Statistik · Di browser</div>
+  <h1>Penghitung Kata dan Karakter</h1>
+  <p>Tempel atau ketik teks, lalu lihat <strong>jumlah kata, karakter, kalimat, paragraf</strong>, estimasi waktu baca dan bicara, serta kata yang paling sering muncul. Semua dihitung langsung di browser tanpa mengirim teks ke server.</p>
+
+  <div class="card">
+    <h2>Teks yang Dihitung</h2>
+    <label for="wcInput">Masukkan teks</label>
+    <textarea id="wcInput" placeholder="Mulai mengetik atau tempel teks di sini…" spellcheck="false"></textarea>
+    <div style="margin-top:10px">
+      <button type="button" class="mini" id="wcUpper">HURUF BESAR</button>
+      <button type="button" class="mini" id="wcLower">huruf kecil</button>
+      <button type="button" class="mini" id="wcTitle">Huruf Kapital Tiap Kata</button>
+      <button type="button" class="mini" id="wcCopy">Salin teks</button>
+      <button type="button" class="mini" id="wcClear">Hapus</button>
+    </div>
+    <div class="stats" aria-live="off">
+      <div class="stat"><b id="stWords">0</b><span>Kata</span></div>
+      <div class="stat"><b id="stChars">0</b><span>Karakter</span></div>
+      <div class="stat"><b id="stCharsNoSpace">0</b><span>Tanpa spasi</span></div>
+      <div class="stat"><b id="stSentences">0</b><span>Kalimat</span></div>
+      <div class="stat"><b id="stParagraphs">0</b><span>Paragraf</span></div>
+      <div class="stat"><b id="stLines">0</b><span>Baris</span></div>
+      <div class="stat"><b id="stRead">0 mnt</b><span>Waktu baca</span></div>
+      <div class="stat"><b id="stSpeak">0 mnt</b><span>Waktu bicara</span></div>
+    </div>
+    <div class="freq">
+      <h3>Kata yang paling sering muncul</h3>
+      <div id="freqList"><p class="status">Belum ada cukup teks.</p></div>
+    </div>
+    <p class="status" id="wcStatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Tempel teks ke kotak di atas; angka langsung diperbarui saat mengetik.</li>
+      <li>Gunakan tombol huruf untuk mengubah kapitalisasi, atau salin teks yang sudah diubah.</li>
+      <li>Lihat estimasi waktu baca (200 kata/menit) dan waktu bicara (130 kata/menit).</li>
+      <li>Gunakan daftar frekuensi untuk menemukan kata yang terlalu sering diulang.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Cocok untuk apa?</h3><p>Menyesuaikan caption, meta description, abstrak, naskah pidato, atau artikel dengan batas jumlah kata.</p></div>
+    <div class="card"><h3>Cara menghitung kata</h3><p>Kata dipisahkan oleh spasi atau baris baru. Tanda baca yang menempel pada kata tidak memecah kata, jadi "jangan-tunda" dihitung satu kata.</p></div>
+    <div class="card"><h3>Tetap lokal</h3><p>Tidak ada unggahan: seluruh perhitungan terjadi di tab browser ini.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah emoji dihitung?</strong> Ya, sebagai karakter; emoji yang sangat kompleks bisa dihitung lebih dari satu unit internal. Jumlah kata tetap mengikuti pemisah spasi.</p>
+    <p><strong>Kenapa waktu baca berbeda dengan waktu bicara?</strong> Membaca rata-rata jauh lebih cepat daripada berbicara; angka 200 dan 130 kata/menit adalah perkiraan umum, bukan patokan pasti.</p>
+    <p><strong>Apakah daftar frekuensi menyertakan semua kata?</strong> Kata sangat pendek dan kata umum seperti "dan", "yang", "di" disaring agar yang muncul lebih bermakna.</p>
+    <p><strong>Apakah teks saya disimpan?</strong> Tidak, tidak ada yang dikirim atau disimpan di server.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var STOP = ('yang dan di ke dari untuk dengan ini itu atau pada juga akan bisa tidak ada dalam adalah sebagai oleh karena sudah lebih bisa saat setelah sebelum hanya ulang buat kamu saya kita mereka dia nya lah kah pun per an the and of to in a is for on with as at by this that it be are was were or from an').split(' ');
+  var input = document.getElementById('wcInput');
+  var statusEl = document.getElementById('wcStatus');
+  var els = {
+    words: document.getElementById('stWords'), chars: document.getElementById('stChars'),
+    noSpace: document.getElementById('stCharsNoSpace'), sentences: document.getElementById('stSentences'),
+    paragraphs: document.getElementById('stParagraphs'), lines: document.getElementById('stLines'),
+    read: document.getElementById('stRead'), speak: document.getElementById('stSpeak')
+  };
+  var freqList = document.getElementById('freqList');
+
+  function countWords(text) {
+    var t = text.trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+  function countSentences(text) {
+    var t = text.trim();
+    if (!t) return 0;
+    var parts = t.split(/[.!?…]+["')\]]*\s+|[.!?…]+$/).filter(function (s) { return s.trim() !== ''; });
+    return parts.length || 1;
+  }
+  function countParagraphs(text) {
+    return text.split(/\n\s*\n/).filter(function (p) { return p.trim() !== ''; }).length;
+  }
+  function freq(text) {
+    var words = text.toLowerCase().match(/[a-zà-ÿ0-9]+/g) || [];
+    var map = {};
+    words.forEach(function (w) {
+      if (w.length < 3 || STOP.indexOf(w) >= 0) return;
+      map[w] = (map[w] || 0) + 1;
+    });
+    return Object.keys(map).map(function (w) { return [w, map[w]]; })
+      .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }).slice(0, 10);
+  }
+  function minutes(n, perMin) {
+    if (!n) return '0 mnt';
+    var m = n / perMin;
+    if (m < 1) return '< 1 mnt';
+    return Math.round(m) + ' mnt';
+  }
+  function render() {
+    var text = input.value;
+    var words = countWords(text);
+    els.words.textContent = String(words);
+    els.chars.textContent = String(text.length);
+    els.noSpace.textContent = String(text.replace(/\s/g, '').length);
+    els.sentences.textContent = String(countSentences(text));
+    els.paragraphs.textContent = String(countParagraphs(text));
+    els.lines.textContent = String(text ? text.split('\n').length : 0);
+    els.read.textContent = words ? minutes(words, 200) : '0 mnt';
+    els.speak.textContent = words ? minutes(words, 130) : '0 mnt';
+    var f = freq(text);
+    freqList.textContent = '';
+    if (!f.length) {
+      var p = document.createElement('p'); p.className = 'status'; p.textContent = 'Belum ada cukup teks.';
+      freqList.appendChild(p); return;
+    }
+    var max = f[0][1];
+    f.forEach(function (pair) {
+      var row = document.createElement('div'); row.className = 'freqrow';
+      var w = document.createElement('span'); w.className = 'w'; w.textContent = pair[0];
+      var bar = document.createElement('span'); bar.className = 'bar';
+      var fill = document.createElement('i'); fill.style.width = Math.max(4, Math.round(pair[1] / max * 100)) + '%';
+      bar.appendChild(fill);
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = String(pair[1]);
+      row.appendChild(w); row.appendChild(bar); row.appendChild(n);
+      freqList.appendChild(row);
+    });
+  }
+  function setStatus(msg) {
+    statusEl.textContent = msg;
+    setTimeout(function () { if (statusEl.textContent === msg) statusEl.textContent = ''; }, 2200);
+  }
+  input.addEventListener('input', render);
+  document.getElementById('wcUpper').addEventListener('click', function () { input.value = input.value.toUpperCase(); render(); });
+  document.getElementById('wcLower').addEventListener('click', function () { input.value = input.value.toLowerCase(); render(); });
+  document.getElementById('wcTitle').addEventListener('click', function () {
+    input.value = input.value.replace(/\S+/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
+    render();
+  });
+  document.getElementById('wcCopy').addEventListener('click', function () {
+    if (!input.value) { setStatus('Tidak ada teks untuk disalin.'); return; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(input.value).then(function () { setStatus('Teks disalin.'); }, function () { setStatus('Clipboard diblokir; pilih manual lalu Ctrl+C.'); });
+    } else { input.select(); setStatus('Clipboard tidak tersedia; teks sudah dipilih, tekan Ctrl+C.'); }
+  });
+  document.getElementById('wcClear').addEventListener('click', function () { input.value = ''; render(); input.focus(); });
+  render();
+})();
+</script>
+</body>
+</html>
