@@ -347,3 +347,28 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 3. `original-2026-12-20-05.html` - **certbot renew dry-run tls** · `viral-2026-12-20-03` · matching `viral-2026-12-20-03.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
 4. `original-2026-12-20-09.html` - **git bisect run regresi** · `viral-2026-12-20-04` · matching `viral-2026-12-20-04.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
 5. `original-2026-12-20-08.html` - **setfacl setgid shared folder** · `viral-2026-12-20-05` · matching `viral-2026-12-20-05.png` · source + verification + limitation · no claim viral + no claim ranking + no claim revenue + no auto-post + no spam.
+
+## Batch 2026-12-21
+
+### Original - 10
+1. `original-2026-12-21-01.html` - **swapfile linux swapon fstab btrfs**
+2. `original-2026-12-21-02.html` - **chkdsk scan repair-volume windows**
+3. `original-2026-12-21-03.html` - **tcpdump filter capture pcap**
+4. `original-2026-12-21-04.html` - **ssh-copy-id authorized_keys restrict from**
+5. `original-2026-12-21-05.html` - **csp report-only content security policy**
+6. `original-2026-12-21-06.html` - **mysqldump single-transaction restore verify**
+7. `original-2026-12-21-07.html` - **last lastb sshd log login**
+8. `original-2026-12-21-08.html` - **umask permissions systemd UMask**
+9. `original-2026-12-21-09.html` - **git clean dry-run untracked stash**
+10. `original-2026-12-21-10.html` - **gpg symmetric encrypt backup**
+
+### Curated - 2
+1. `curated-2026-12-21-01.html` - **cloudflare radar 2026 bot post-quantum rpki** - sumber resmi dicek 2026-12-21.
+2. `curated-2026-12-21-02.html` - **patroni 5.0.0 postgresql ha upgrade** - sumber resmi dicek 2026-12-21.
+
+### Viral Spotlight - 5
+1. `original-2026-12-21-01.html` - `viral-2026-12-21-01` - matching `viral-2026-12-21-01.png` - source + verification + limitation - no claim viral/ranking/revenue.
+2. `original-2026-12-21-03.html` - `viral-2026-12-21-02` - matching `viral-2026-12-21-02.png` - source + verification + limitation - no claim viral/ranking/revenue.
+3. `original-2026-12-21-05.html` - `viral-2026-12-21-03` - matching `viral-2026-12-21-03.png` - source + verification + limitation - no claim viral/ranking/revenue.
+4. `original-2026-12-21-09.html` - `viral-2026-12-21-04` - matching `viral-2026-12-21-04.png` - source + verification + limitation - no claim viral/ranking/revenue.
+5. `original-2026-12-21-10.html` - `viral-2026-12-21-05` - matching `viral-2026-12-21-05.png` - source + verification + limitation - no claim viral/ranking/revenue.
