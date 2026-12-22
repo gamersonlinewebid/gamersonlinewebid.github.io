@@ -8,6 +8,19 @@
 <link rel="canonical" href="https://gamersonline.web.id/tech/"><link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
 <meta name="theme-color" content="#090909">
 <link rel="alternate" type="application/rss+xml" title="Gamersonline Technology Desk" href="/feed.xml">
+<style>
+.fin-marquee{display:flex;align-items:center;gap:0;background:#111;color:#fff;border-radius:6px;margin:14px 0 6px;overflow:hidden;padding:8px 0}
+.fin-label{flex:0 0 auto;background:#b91c1c;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:0 4px 4px 0;margin-right:10px}
+.fin-window{flex:1 1 auto;overflow:hidden;min-width:0}
+.fin-track{display:flex;width:max-content;animation:fin-marquee 60s linear infinite}
+.fin-marquee:hover .fin-track{animation-play-state:paused}
+.fin-item{white-space:nowrap;font-size:13px;padding:0 18px;border-right:1px solid rgba(255,255,255,.18);font-variant-numeric:tabular-nums}
+.fin-item b{font-weight:800;letter-spacing:.03em;margin-right:4px}
+.fin-item em{font-style:normal;font-weight:700;margin-left:6px;font-size:12px}
+.fin-up{color:#4ade80}.fin-down{color:#f87171}.fin-flat{color:#cbd5e1}
+@keyframes fin-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.fin-track{animation:none}.fin-window{overflow-x:auto}}
+</style>
 </head>
 <body><div class="site">
 
@@ -350,6 +363,61 @@
 
     <section id="finance" aria-label="Finance">
     <div class="section-head"><h2>Finance</h2><p>Emas/XAUUSD · saham domestik dan internasional · crypto · risiko · brief 23 Des 2026, bukan saran investasi</p></div>
+    <div class="fin-marquee" title="Harga per 22 Des 2026; bisa tertunda. Bukan saran investasi." aria-label="Harga pasar terbaru, bisa tertunda">
+      <span class="fin-label">Pasar</span>
+      <div class="fin-window"><div class="fin-track" id="finTrack"><span class="fin-item">Memuat harga…</span></div></div>
+    </div>
+    <script>
+    (function () {
+      'use strict';
+      var track = document.getElementById('finTrack');
+      if (!track) return;
+      var fallback = { updated: '2026-12-22', items: [
+        { symbol: 'IHSG', price: 5186.45, changePct: -0.1 },
+        { symbol: 'S&P 500', price: 7349.16, changePct: 0.66 },
+        { symbol: 'BBCA', price: 5975, changePct: 0 },
+        { symbol: 'BBRI', price: 2970, changePct: -1.0 },
+        { symbol: 'AAPL', price: 342.23, changePct: 0.06 },
+        { symbol: 'NVDA', price: 135.34, changePct: -4.31 },
+        { symbol: 'BTC', price: 45276.86, changePct: 0.65 },
+        { symbol: 'XAUUSD', price: 3601.6, changePct: -0.94 }
+      ] };
+      function fmt(n) { return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 }); }
+      function render(data) {
+        var items = data && Array.isArray(data.items) ? data.items : [];
+        if (!items.length) return;
+        track.textContent = '';
+        var frag = document.createDocumentFragment();
+        for (var copy = 0; copy < 2; copy++) {
+          items.forEach(function (it) {
+            var sp = document.createElement('span');
+            sp.className = 'fin-item';
+            var b = document.createElement('b');
+            b.textContent = it.symbol;
+            sp.appendChild(b);
+            sp.appendChild(document.createTextNode(' ' + fmt(it.price)));
+            if (typeof it.changePct === 'number') {
+              var em = document.createElement('em');
+              em.className = it.changePct > 0 ? 'fin-up' : (it.changePct < 0 ? 'fin-down' : 'fin-flat');
+              var pct = Math.abs(it.changePct).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              em.textContent = (it.changePct > 0 ? '▲ +' : (it.changePct < 0 ? '▼ ' : '• ')) + pct + '%';
+              sp.appendChild(em);
+            }
+            frag.appendChild(sp);
+          });
+        }
+        track.appendChild(frag);
+        var host = track.closest('.fin-marquee');
+        if (host && data.updated) host.title = 'Harga per ' + data.updated + '; bisa tertunda. Bukan saran investasi.';
+      }
+      render(fallback);
+      fetch('/tech/finance-prices.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) render(d); })
+        .catch(function () {});
+    })();
+    </script>
+
     <div class="news-grid">
       <article class="news-card"><div class="card-image"><img data-image-topic="finance" src="/tech/images/finance-brief-2026-12-23.png" width="1200" height="675" alt="Ilustrasi original: Finance Brief 23 Desember 2026 · finance-brief-2026-12-23" loading="lazy" decoding="async"></div><div class="card-strip"></div><div class="card-body"><p class="kicker">Finance · Brief Harian</p><h3><a href="/tech/finance-brief-2026-12-23.html">Finance Brief 23 Desember 2026: emas, IHSG, saham, BTC</a></h3><p>Ringkasan lengkap 8 aset: indikator, fundamental, level, skenario besok/swing/panjang, dan batasannya.</p><div class="card-footer"><span>23 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
       <article class="news-card"><div class="card-body"><p class="kicker">Finance · Emas / XAUUSD</p><h3>Emas US$3.601,60: di bawah SMA20 dan SMA50</h3><p>22 Des: RSI 43,6 · SMA20 3.692,7 · SMA50 3.870,1 · ATR 103,3 · bias bearish. Support 3.534, resistance 3.693. Tidak ada prediksi pasti: emas bergantung pada suku bunga riil, dolar, bank sentral, dan geopolitik.</p><div class="card-footer"><span>Data 22 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
