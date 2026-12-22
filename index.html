@@ -278,7 +278,6 @@
   .tile-icon--regex  { background: linear-gradient(135deg, #fb923c, #b91c1c); }
   .tile-icon--ocr  { background: linear-gradient(135deg, #34d399, #0891b2); }
   .tile-icon--heic  { background: linear-gradient(135deg, #fb7185, #c026d3); }
-  .tile-icon--pwgen  { background: linear-gradient(135deg, #f59e0b, #7c3aed); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -773,7 +772,7 @@
         </span>
       </button>
 
-      <button class="tile" id="passTile" type="button">
+      <a class="tile tile--link" id="passTile" href="/generator-password.html">
         <span class="tile-icon tile-icon--pass" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="10" width="14" height="10" rx="2.2"/>
@@ -790,7 +789,7 @@
             <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
           </svg>
         </span>
-      </button>
+      </a>
 
       <button class="tile" id="viralTile" type="button">
         <span class="tile-icon tile-icon--viral" aria-hidden="true">
@@ -1407,22 +1406,7 @@
         </span>
       </a>
 
-      <a class="tile tile--link" id="pwGenTile" href="/generator-password.html">
-        <span class="tile-icon tile-icon--pwgen" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/><path d="M12 16.4V18"/>
-          </svg>
-        </span>
-        <span class="tile-text">
-          <strong data-i18n="tPwGen">Generator Password</strong>
-          <small data-i18n="dPwGen">Password acak kuat dengan meter entropi</small>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-          </svg>
-        </span>
-      </a>
+
     </div>
 
     <div class="hints">
@@ -1476,7 +1460,6 @@
       <a href="/cek-kontras-warna.html" data-i18n="gContrast">Cek Kontras Warna</a>
       <a href="/penghitung-kata.html" data-i18n="gWords">Penghitung Kata</a>
       <a href="/studio-konten.html" data-i18n="gStudio">Studio Konten Shorts</a>
-      <a href="/generator-password.html" data-i18n="gPwGen">Generator Password</a>
       <a href="/favicon-generator.html" data-i18n="gFavicon">Favicon Generator</a>
       <a href="/watermark-foto.html" data-i18n="gWatermark">Watermark Foto</a>
       <a href="/tanda-tangan.html" data-i18n="gSignature">Tanda Tangan PNG</a>
@@ -1636,7 +1619,6 @@
       tCsv: 'CSV ke JSON', dCsv: 'Konversi tabel CSV jadi JSON rapi',
       tContrast: 'Cek Kontras Warna', dContrast: 'Uji rasio WCAG AA/AAA teks dan latar',
       tWords: 'Penghitung Kata', dWords: 'Hitung kata, karakter, dan waktu baca',
-      tPwGen: 'Generator Password', dPwGen: 'Password acak kuat dengan meter entropi',
       tStudio: 'Studio Konten Shorts', dStudio: 'Ide, script, shot list, checklist audit',
       tFavicon: 'Favicon Generator', dFavicon: 'ICO, PNG, Apple touch icon, manifest',
       tWatermark: 'Watermark Foto', dWatermark: 'Teks atau logo untuk foto jualan',
@@ -1654,7 +1636,7 @@
       gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
       gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
       gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
-      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten', gPwGen: 'Generator Password', gFavicon: 'Favicon', gWatermark: 'Watermark Foto', gSignature: 'Tanda Tangan', gRegex: 'Penguji Regex', gOcr: 'OCR Gambar', gHeic: 'HEIC ke JPG',
+      gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten', gFavicon: 'Favicon', gWatermark: 'Watermark Foto', gSignature: 'Tanda Tangan', gRegex: 'Penguji Regex', gOcr: 'OCR Gambar', gHeic: 'HEIC ke JPG',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
       how2: 'Pilih tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, atau Password Generator.',
@@ -1747,7 +1729,6 @@
       tCsv: 'CSV to JSON', dCsv: 'Convert a CSV table into clean JSON',
       tContrast: 'Color Contrast Checker', dContrast: 'Test WCAG AA/AAA ratios for text and background',
       tWords: 'Word Counter', dWords: 'Count words, characters, and reading time',
-      tPwGen: 'Password Generator', dPwGen: 'Strong random passwords with an entropy meter',
       tStudio: 'Shorts Content Studio', dStudio: 'Ideas, script, shot list, audit checklist',
       tFavicon: 'Favicon Generator', dFavicon: 'ICO, PNG, Apple touch icon, manifest',
       tWatermark: 'Photo Watermark', dWatermark: 'Text or logo for product photos',
@@ -1759,7 +1740,7 @@
       gCalc: 'Calculators', gMeme: 'Meme Generator', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
       gReel: 'Reel Maker',
-      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter', gStudio: 'Content Studio', gPwGen: 'Password Generator', gFavicon: 'Favicon', gWatermark: 'Photo Watermark', gSignature: 'Signature', gRegex: 'Regex Tester', gOcr: 'Image OCR', gHeic: 'HEIC to JPG',
+      gKompres: 'Compress Photo to KB', gTyping: 'Typing Speed Test', gProfile: 'Profile Photo', gExif: 'Metadata Cleaner', gDiff: 'Text Diff', gCsv: 'CSV to JSON', gContrast: 'Contrast Check', gWords: 'Word Counter', gStudio: 'Content Studio', gFavicon: 'Favicon', gWatermark: 'Photo Watermark', gSignature: 'Signature', gRegex: 'Regex Tester', gOcr: 'Image OCR', gHeic: 'HEIC to JPG',
       howTitle: 'How it works',
       how1: 'Paste a link/text into the field above — or hit <em>Paste</em>.',
       how2: 'Pick a tool: Short URL, YouTube Downloader, Thumbnail, QR Code, Text Tools, or Password Generator.',
@@ -2845,77 +2826,6 @@
     renderViralTool(String(input.value || '').trim().slice(0, 160));
   }
 
-  function renderPasswordTool() {
-    var card = document.createElement('div');
-    card.className = 'result-card';
-    var label = document.createElement('div');
-    label.className = 'result-label';
-    label.textContent = t('passResult');
-    var box = document.createElement('div');
-    box.className = 'tool-box';
-
-    var row = document.createElement('div'); row.className = 'pass-row';
-    var out = document.createElement('div'); out.className = 'pass-out'; out.id = 'passOut';
-    var genBtn = document.createElement('button'); genBtn.type='button'; genBtn.className='mini-btn'; genBtn.textContent='Generate';
-    var copyBtn = document.createElement('button'); copyBtn.type='button'; copyBtn.className='mini-btn'; copyBtn.textContent='Copy';
-    row.appendChild(out); row.appendChild(genBtn); row.appendChild(copyBtn);
-
-    var lenWrap = document.createElement('div'); lenWrap.className='pass-row';
-    var lenLabel = document.createElement('span'); lenLabel.style.color='#cfd3da'; lenLabel.style.fontSize='13px';
-    var range = document.createElement('input'); range.type='range'; range.min='8'; range.max='48'; range.value='16'; range.className='range';
-    function syncLen(){ lenLabel.textContent = 'Length: ' + range.value; }
-    range.addEventListener('input', function(){ syncLen(); generate(); });
-    syncLen();
-    lenWrap.appendChild(lenLabel); lenWrap.appendChild(range);
-
-    var opts = document.createElement('div'); opts.className='pass-opts';
-    function mkOpt(id, text, checked) {
-      var l = document.createElement('label');
-      var c = document.createElement('input'); c.type='checkbox'; c.checked = checked; c.id = id;
-      c.addEventListener('change', generate);
-      l.appendChild(c); l.appendChild(document.createTextNode(text)); opts.appendChild(l); return c;
-    }
-    var lower = mkOpt('pLower','Lowercase (a-z)', true);
-    var upper = mkOpt('pUpper','Uppercase (A-Z)', true);
-    var nums = mkOpt('pNums','Numbers (0-9)', true);
-    var syms = mkOpt('pSyms','Symbols (!@#...)', false);
-
-    function generate() {
-      var pools = [];
-      if (lower.checked) pools.push('abcdefghijklmnopqrstuvwxyz');
-      if (upper.checked) pools.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
-      if (nums.checked) pools.push('0123456789');
-      if (syms.checked) pools.push('!@#$%^&*()-_=+[]{};:,.?/'); 
-      if (!pools.length) { out.textContent = 'Select at least one option.'; return; }
-      var all = pools.join('');
-      var len = parseInt(range.value, 10) || 16;
-      var res = [];
-      // ensure at least one from each selected pool
-      pools.forEach(function(p){ res.push(p.charAt(randomInt(p.length))); });
-      for (var i = res.length; i < len; i++) res.push(all.charAt(randomInt(all.length)));
-      // shuffle
-      for (var j = res.length - 1; j > 0; j--) { var k = randomInt(j + 1); var t = res[j]; res[j] = res[k]; res[k] = t; }
-      out.textContent = res.slice(0, len).join('');
-    }
-    genBtn.addEventListener('click', generate);
-    copyBtn.addEventListener('click', function(){ copyText(out.textContent, this); });
-
-    box.appendChild(row);
-    box.appendChild(lenWrap);
-    box.appendChild(opts);
-    card.appendChild(label);
-    card.appendChild(box);
-    resultEl.appendChild(card);
-    generate();
-  }
-
-  function handlePassword() {
-    if (busy) return;
-    setStatus('');
-    clearResult();
-    renderPasswordTool();
-  }
-
   function handleShort() {
     if (busy) return;
     var target;
@@ -3004,7 +2914,6 @@
   thumbTile.addEventListener('click', handleThumbnail);
   qrTile.addEventListener('click', handleQr);
   textTile.addEventListener('click', handleTextTools);
-  passTile.addEventListener('click', handlePassword);
   viralTile.addEventListener('click', handleViral);
 
   input.addEventListener('keydown', function (event) {
