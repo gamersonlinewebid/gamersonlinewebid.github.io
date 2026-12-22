@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Risiko Trading — Position Size, R:R, dan Batas Rugi</title>
+<meta name="description" content="Hitung ukuran posisi, risiko rupiah, dan risk/reward sebelum entry saham, crypto, atau XAUUSD. Isi modal, persen risiko, entry, stop loss, dan target. Gratis di browser.">
+<meta name="keyword" content="kalkulator risiko trading position size">
+<meta name="keywords" content="kalkulator risiko trading position size, hitung lot risiko saham crypto xauusd">
+<link rel="canonical" href="https://gamersonline.web.id/kalkulator-risiko-trading.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalkulator Risiko Trading — Position Size dan R:R">
+<meta property="og:description" content="Hitung ukuran posisi dan risiko per transaksi sebelum entry.">
+<meta property="og:url" content="https://gamersonline.web.id/kalkulator-risiko-trading.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+button.button{border:0;cursor:pointer;font-family:inherit;font-size:15px;margin-top:14px}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:0 8px 8px 0}
+button.mini:hover{background:#b91c1c}
+.status{min-height:22px;font-size:14px;margin-top:10px}
+.status.err{color:#b91c1c;font-weight:700}
+.status.warn{color:#b45309;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+.res{background:#fff;border:1px solid #d8d2c7;border-radius:6px;padding:12px}
+.res span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#5f5b54;font-weight:700}
+.res b{display:block;font-size:22px;line-height:1.3;margin-top:2px;word-break:break-word}
+.res small{display:block;font-size:12px;color:#5f5b54;margin-top:2px}
+.res--risk{border-left:4px solid #b91c1c}
+.res--size{border-left:4px solid #1d4ed8}
+.res--rr{border-left:4px solid #047857}
+.verdict{margin-top:12px;font-size:14px;line-height:1.6;background:#f7f5ef;border:1px solid #d8d2c7;border-radius:4px;padding:12px}
+.verdict strong{color:#111}
+.disclaimer{font-size:12.5px;color:#5f5b54;margin-top:10px}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/calculator-tools.html">Kalkulator</a><a href="/generator-password.html">Generator Password</a><a href="/tech/#finance">Finance di Tech Desk</a></nav>
+  <div class="eyebrow">Finance · Risiko · Di browser</div>
+  <h1>Kalkulator Risiko Trading</h1>
+  <p>Hitung <strong>ukuran posisi</strong>, jumlah uang yang dipertaruhkan, dan <strong>risk/reward</strong> sebelum entry. Cocok untuk saham, crypto, forex, atau XAUUSD: isi modal, persen risiko, harga entry, stop loss, dan target opsional. Semua dihitung di browser.</p>
+
+  <div class="card">
+    <h2>Hitung Posisi dan Risiko</h2>
+    <div class="row3">
+      <div><label for="rkCapital">Modal akun</label><input type="number" id="rkCapital" min="0" step="any" value="10000000"></div>
+      <div><label for="rkUnit">Mata uang</label><select id="rkUnit"><option value="Rp" selected>Rupiah (Rp)</option><option value="US$">Dolar (US$)</option></select></div>
+      <div><label for="rkRisk">Risiko per transaksi (%)</label><input type="number" id="rkRisk" min="0.05" max="100" step="0.05" value="1"></div>
+    </div>
+    <div class="row3">
+      <div><label for="rkEntry">Harga entry</label><input type="number" id="rkEntry" min="0" step="any" value="100"></div>
+      <div><label for="rkStop">Stop loss</label><input type="number" id="rkStop" min="0" step="any" value="95"></div>
+      <div><label for="rkTarget">Target / take profit (opsional)</label><input type="number" id="rkTarget" min="0" step="any" value="112"></div>
+    </div>
+    <button type="button" class="button" id="rkGo">Hitung</button>
+    <p class="status" id="rkStatus" role="status" aria-live="polite"></p>
+    <div class="results" id="rkResults" hidden>
+      <div class="res res--risk"><span>Maksimal rugi</span><b id="rkRiskAmt">–</b><small>kalau stop loss kena</small></div>
+      <div class="res res--size"><span>Ukuran posisi</span><b id="rkSize">–</b><small id="rkSizeNote">unit / lembar</small></div>
+      <div class="res"><span>Nilai posisi</span><b id="rkValue">–</b><small>entry × ukuran</small></div>
+      <div class="res res--rr"><span>Risk : Reward</span><b id="rkRR">–</b><small id="rkRRNote">tanpa target</small></div>
+      <div class="res"><span>Potensi profit</span><b id="rkProfit">–</b><small>kalau target kena</small></div>
+      <div class="res"><span>Jarak stop</span><b id="rkDist">–</b><small>dari entry</small></div>
+    </div>
+    <div class="verdict" id="rkVerdict" hidden></div>
+    <button type="button" class="mini" id="rkCopy" disabled style="margin-top:12px">Salin ringkasan</button>
+    <p class="disclaimer">Bukan saran investasi. Kalkulator ini hanya alat hitung risiko; harga pasar bisa bergerak melewati stop loss (slippage) dan biaya komisi belum diperhitungkan. Data harga tidak diambil otomatis di halaman ini.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Isi modal akun dan mata uangnya.</li>
+      <li>Tentukan risiko per transaksi, umumnya 0,5–2% dari modal.</li>
+      <li>Isi harga entry dan stop loss dari analisis sendiri; target bersifat opsional.</li>
+      <li>Baca ukuran posisi dan R:R. Kurangi ukuran bila R:R di bawah 1:1,5.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Kenapa batasi risiko?</h3><p>Risiko 1% per transaksi berarti 10 kali salah berturut-turut masih menyisakan sekitar 90% modal. Risiko 10% per transaksi hanya butuh beberapa kesalahan untuk menghabiskan akun.</p></div>
+    <div class="card"><h3>Position size, bukan feeling</h3><p>Ukuran posisi dihitung dari uang yang siap hilang dibagi jarak stop. Stop lebih jauh berarti posisi lebih kecil, bukan risiko lebih besar.</p></div>
+    <div class="card"><h3>R:R bukan jaminan</h3><p>Rasio bagus tidak berarti menang; tetap butuh win rate dan disiplin. R:R 1:2 dengan win rate 50% lebih sehat daripada 1:0,5.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah hasilnya dalam lot?</strong> Tidak otomatis; hasilnya dalam unit/lembar instrumen. Untuk lot saham atau kontrak forex, sesuaikan dengan aturan broker masing-masing.</p>
+    <p><strong>Bagaimana untuk XAUUSD?</strong> Isi harga gold (misalnya 3608) dan stop (misalnya 3580); hasil unit adalah ounce. Untuk lot, bagi sesuai ukuran kontrak broker.</p>
+    <p><strong>Apakah komisi dan spread dihitung?</strong> Belum. Tambahkan ke jarak stop atau kurangi target secara manual untuk perkiraan konservatif.</p>
+    <p><strong>Apakah ini menganjurkan trading?</strong> Tidak. Ini kalkulator matematika risiko, bukan rekomendasi membeli atau menjual.</p>
+  </div>
+
+  <div class="ad-slot" role="region" aria-label="Advertisement" style="margin:26px 0;text-align:center">
+    <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8a857c;margin-bottom:6px">Advertisement</div>
+    <div style="max-width:300px;margin:0 auto;min-height:250px;overflow:hidden">
+      <script>
+        atOptions = {
+          'key' : 'f34b4f82b966077f1ee5f3f639a84509',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/f34b4f82b966077f1ee5f3f639a84509"></script>
+    </div>
+  </div>
+  <a class="sponsored-card" href="https://asiafilm.org/4/18ffad913e5eb311b00e152436e78c78" target="_blank" rel="sponsored noopener noreferrer" style="display:block;border:1px solid #d8d2c7;border-left:4px solid #b91c1c;background:#fff;border-radius:4px;padding:14px;margin:18px 0;text-decoration:none;color:#111">
+    <span style="display:block;color:#b91c1c;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:900;margin-bottom:4px">Sponsored</span>
+    <strong style="display:block;font-size:16px;margin-bottom:4px">Discover sponsored offers</strong>
+    <span style="color:#5f5b54;font-size:13px">Penawaran dari mitra. Klik untuk melihat detail.</span>
+  </a>
+</main>
+<script>
+(function () {
+  'use strict';
+  var out = null;
+  function $(id) { return document.getElementById(id); }
+  function fmt(n, unit) {
+    var v = Math.abs(n);
+    var s;
+    if (v >= 1e9) s = (n / 1e9).toFixed(2) + ' M';
+    else if (v >= 1e6) s = (n / 1e6).toFixed(2) + ' jt';
+    else if (v >= 1e3) s = n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    else s = n.toLocaleString('id-ID', { maximumFractionDigits: 4 });
+    return unit === 'Rp' ? 'Rp ' + s : s + ' ' + unit;
+  }
+  function calculate() {
+    var capital = parseFloat($('rkCapital').value);
+    var riskPct = parseFloat($('rkRisk').value);
+    var entry = parseFloat($('rkEntry').value);
+    var stop = parseFloat($('rkStop').value);
+    var target = parseFloat($('rkTarget').value);
+    var unit = $('rkUnit').value;
+    var status = $('rkStatus');
+    status.className = 'status';
+    if (!(capital > 0) || !(entry > 0) || !(stop > 0) || !(riskPct > 0)) {
+      status.textContent = 'Isi modal, risiko, entry, dan stop loss dengan angka lebih dari 0.'; status.className = 'status err'; return;
+    }
+    if (stop === entry) { status.textContent = 'Stop loss tidak boleh sama dengan harga entry.'; status.className = 'status err'; return; }
+    if (riskPct > 5) { status.textContent = 'Risiko ' + riskPct + '% per transaksi sangat tinggi untuk akun biasa; pertimbangkan 0,5–2%.'; status.className = 'status warn'; }
+    else status.textContent = '';
+    var riskAmt = capital * riskPct / 100;
+    var dist = Math.abs(entry - stop);
+    var size = riskAmt / dist;
+    var posValue = size * entry;
+    var hasTarget = target > 0 && target !== entry;
+    var rr = hasTarget ? Math.abs(target - entry) / dist : null;
+    var profit = hasTarget ? size * Math.abs(target - entry) : null;
+    $('rkRiskAmt').textContent = fmt(riskAmt, unit);
+    $('rkSize').textContent = size.toLocaleString('id-ID', { maximumFractionDigits: 4 });
+    $('rkSizeNote').textContent = 'unit/lembar · ' + unit + ' per unit';
+    $('rkValue').textContent = fmt(posValue, unit);
+    $('rkDist').textContent = fmt(dist, unit);
+    $('rkRR').textContent = hasTarget ? '1 : ' + rr.toFixed(2) : '–';
+    $('rkRRNote').textContent = hasTarget ? (target > entry ? 'target di atas entry' : 'target di bawah entry') : 'tanpa target';
+    $('rkProfit').textContent = hasTarget ? fmt(profit, unit) : '–';
+    var v = $('rkVerdict');
+    v.hidden = false;
+    v.textContent = '';
+    var parts = [];
+    parts.push('Dengan risiko ' + riskPct + '% dari ' + fmt(capital, unit) + ', kerugian maksimal per transaksi adalah ' + fmt(riskAmt, unit) + '.');
+    parts.push(' Ukuran posisi maksimal ' + size.toLocaleString('id-ID', { maximumFractionDigits: 4 }) + ' unit pada harga ' + entry + ' (' + fmt(posValue, unit) + ').');
+    if (hasTarget) {
+      var wrongSide = (stop < entry && target <= entry) || (stop > entry && target >= entry);
+      parts.push(' R:R 1:' + rr.toFixed(2) + (rr < 1.5 ? ' — di bawah 1:1,5, pertimbangkan target lebih realistis atau posisi lebih kecil.' : ' — rasio target terhadap risiko.'));
+      if (wrongSide) parts.push(' Peringatan: target berada di sisi yang salah dari entry (searah stop), jadi skenario ini tidak masuk akal untuk trade yang direncanakan.');
+    } else {
+      parts.push(' Isi target untuk melihat R:R dan potensi profit.');
+    }
+    if (posValue > capital) parts.push(' Catatan: nilai posisi melebihi modal; ini berarti butuh margin atau leverage, yang menambah risiko likuidasi.');
+    v.appendChild(document.createTextNode(parts.join('')));
+    $('rkResults').hidden = false;
+    $('rkCopy').disabled = false;
+    out = v.textContent;
+  }
+  $('rkGo').addEventListener('click', calculate);
+  ['rkCapital','rkRisk','rkEntry','rkStop','rkTarget','rkUnit'].forEach(function (id) {
+    $(id).addEventListener('input', function () { if (!$('rkResults').hidden) calculate(); });
+  });
+  $('rkCopy').addEventListener('click', function () {
+    if (!out) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(out).then(function () { $('rkStatus').textContent = 'Ringkasan disalin.'; }, function () { $('rkStatus').textContent = 'Clipboard diblokir; salin manual.'; });
+    } else { $('rkStatus').textContent = 'Clipboard tidak tersedia.'; }
+  });
+  calculate();
+})();
+</script>
+</body>
+</html>
