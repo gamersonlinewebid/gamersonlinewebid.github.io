@@ -242,6 +242,7 @@
   .tile-icon--qr    { background: linear-gradient(135deg, #e0b86a, #b07a3a); }
   .tile-icon--text  { background: linear-gradient(135deg, #7c8cf8, #5563d6); }
   .tile-icon--pass  { background: linear-gradient(135deg, #56c1a7, #2f8f7a); }
+  .tile-icon--fin  { background: linear-gradient(135deg, #fbbf24, #047857); }
   .tile-icon--viral { background: linear-gradient(135deg, #f093fb, #f5576c); }
   .tile-icon--mail  { background: linear-gradient(135deg, #8ec5ff, #3b82f6); }
   .tile-icon--pdf  { background: linear-gradient(135deg, #fca5a5, #dc2626); }
@@ -783,6 +784,23 @@
         <span class="tile-text">
           <strong data-i18n="tPass">Generator Password</strong>
           <small data-i18n="dPass">Buat password acak yang kuat</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="finTile" href="/kalkulator-risiko-trading.html">
+        <span class="tile-icon tile-icon--fin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/><circle cx="19" cy="6" r="1.4" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tFin">Kalkulator Risiko Trading</strong>
+          <small data-i18n="dFin">Position size, R:R, dan batas rugi</small>
         </span>
         <span class="tile-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1451,6 +1469,7 @@
       <a href="/invoice-maker.html" data-i18n="gInvoice">Invoice dan Kwitansi</a>
       <a href="/speed-test.html" data-i18n="gSpeed">Tes Kecepatan</a>
       <a href="/cek-password-bocor.html" data-i18n="gBreach">Cek Password Bocor</a>
+      <a href="/kalkulator-risiko-trading.html" data-i18n="gFin">Kalkulator Risiko Trading</a>
       <a href="/kompres-foto.html" data-i18n="gKompres">Kompres Foto ke KB</a>
       <a href="/tes-kecepatan-ketik.html" data-i18n="gTyping">Tes Kecepatan Ketik</a>
       <a href="/foto-profil.html" data-i18n="gProfile">Foto Profil</a>
@@ -1590,6 +1609,7 @@
       tQr: 'Pembuat QR Code', dQr: 'Ubah link atau teks jadi QR code',
       tText: 'Alat Teks', dText: 'Hitung kata, ubah huruf, encode/decode URL',
       tPass: 'Generator Password', dPass: 'Buat password acak yang kuat',
+      tFin: 'Kalkulator Risiko Trading', dFin: 'Position size, R:R, dan batas rugi',
       tViral: 'Viral Content Helper', dViral: 'Caption, hook, hashtag, judul',
       tTempMail: 'Temporary Mail', dTempMail: 'Inbox sekali pakai untuk verifikasi berisiko rendah',
       tPdf: 'Alat PDF', dPdf: 'PDF dan Office: gabung, ekstrak, konversi',
@@ -1632,10 +1652,10 @@
       gReel: 'Reel Maker',
       gPasFoto: 'ID Photo Maker', gTts: 'Text to Speech',
       gGempa: 'Earthquakes and Weather', gQrScan: 'QR Scanner', gScreenRec: 'Screen Recorder', gDarurat: 'Emergency and SOS',
-      gInvoice: 'Invoice and Receipt', gSpeed: 'Speed Test', gBreach: 'Password Breach Check',
+      gInvoice: 'Invoice and Receipt', gSpeed: 'Speed Test', gBreach: 'Password Breach Check', gFin: 'Risk Calculator',
       gPasFoto: 'Pas Foto Resmi', gTts: 'Text to Speech',
       gGempa: 'Gempa dan Cuaca', gQrScan: 'QR Scanner', gScreenRec: 'Perekam Layar', gDarurat: 'Darurat dan Senter',
-      gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor',
+      gInvoice: 'Invoice dan Kwitansi', gSpeed: 'Tes Kecepatan', gBreach: 'Cek Password Bocor', gFin: 'Kalkulator Risiko',
       gKompres: 'Kompres Foto ke KB', gTyping: 'Tes Kecepatan Ketik', gProfile: 'Foto Profil', gExif: 'Pembersih Metadata', gDiff: 'Pembanding Teks', gCsv: 'CSV ke JSON', gContrast: 'Cek Kontras', gWords: 'Penghitung Kata', gStudio: 'Studio Konten', gFavicon: 'Favicon', gWatermark: 'Watermark Foto', gSignature: 'Tanda Tangan', gRegex: 'Penguji Regex', gOcr: 'OCR Gambar', gHeic: 'HEIC ke JPG',
       howTitle: 'Cara kerja',
       how1: 'Tempel link/teks ke kolom di atas — atau klik <em>Tempel</em>.',
@@ -1700,6 +1720,7 @@
       tQr: 'QR Code Generator', dQr: 'Turn any link or text into a QR code',
       tText: 'Text Tools', dText: 'Word count, case convert, URL encode/decode',
       tPass: 'Password Generator', dPass: 'Create a strong random password',
+      tFin: 'Trading Risk Calculator', dFin: 'Position size, R:R, and loss limit',
       tViral: 'Viral Content Helper', dViral: 'Caption, hook, hashtag, title',
       tTempMail: 'Temporary Mail', dTempMail: 'Disposable inbox for low-risk verification',
       tPdf: 'PDF Tools', dPdf: 'PDF and Office: merge, extract, convert',
