@@ -5,7 +5,7 @@
   var UI = {
     id: {
       navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
-      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools', navGame: 'Game',
+      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navFinance: 'Finance', navTools: 'Tools', navGame: 'Game',
       quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software · Game',
       leadKicker: 'Kurasi · AI · Dec 8, 2026', leadTitle: 'Google Nano Banana 3 bisa mencocokkan gaya kustom',
       leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
@@ -16,7 +16,7 @@
     },
     en: {
       navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
-      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navTools: 'Tools', navGame: 'Game',
+      navLinux: 'Linux', navWebsite: 'Website', navSecurity: 'Security', navInfrastructure: 'Infrastructure', navFinance: 'Finance', navTools: 'Tools', navGame: 'Game',
       quickTools: 'Quick Tools', techHome: 'Tech Home', technologyDesk: 'Technology Desk', tagline: 'Technology · Networking · Software · Game',
       leadKicker: 'Curated · AI · Dec 8, 2026', leadTitle: 'Google’s Nano Banana 3 can match a custom style',
       leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
@@ -427,9 +427,9 @@
   var HREF_I18N = {
     '/tech/': 'navTop', '/tech/#original': 'navOriginal', '/tech/#curated': 'navCurated', '/tech/#networking': 'navNetworking',
     '/tech/#windows': 'navWindows', '/tech/#linux': 'navLinux', '/tech/#website': 'navWebsite', '/tech/#security': 'navSecurity',
-    '/tech/#infrastructure': 'navInfrastructure', 'https://gamersonline.web.id/': 'navTools',
+    '/tech/#infrastructure': 'navInfrastructure', '/tech/#finance': 'navFinance', 'https://gamersonline.web.id/': 'navTools',
     '#original': 'navOriginal', '#curated': 'navCurated', '#networking': 'navNetworking', '#windows': 'navWindows',
-    '#linux': 'navLinux', '#website': 'navWebsite', '#security': 'navSecurity', '#infrastructure': 'navInfrastructure'
+    '#linux': 'navLinux', '#website': 'navWebsite', '#security': 'navSecurity', '#infrastructure': 'navInfrastructure', '#finance': 'navFinance'
   };
   var ORIGINAL_HREFS = [
     '/tech/wifi-tidak-konek.html','/tech/dns-dhcp.html','/tech/screenshot-error-windows.html','/tech/cloudflare-website-403-404-500.html',
