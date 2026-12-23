@@ -28,7 +28,7 @@ button.button:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 <body><main>
-  <nav class="nav"><a href="/">← Quick Tools</a><a href="/tech/">Tech Desk</a><a href="/json-formatter.html">JSON</a><a href="/temp-mail.html">Temp Mail</a></nav>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/tech/">Tech Desk</a><a href="/json-formatter.html">JSON</a></nav>
   <div class="eyebrow">Teks · Di browser · Gratis</div>
   <h1>Ringkas Teks Online Gratis</h1>
   <p><strong>Summarizer ekstraktif</strong>: menilai kalimat berdasarkan kata yang paling sering muncul, lalu menampilkan kalimat terpenting sesuai urutan aslinya. Cocok untuk artikel panjang, berita, atau catatan rapat.</p>
@@ -55,7 +55,8 @@ button.button:disabled{opacity:.55;cursor:wait}
         </select>
       </div>
     </div>
-    <button type="button" class="button" id="sumRun">Ringkas</button> <button type="button" class="button" id="sumAi" style="background:#1d4ed8">Ringkas dengan AI</button>
+    <button type="button" class="button" id="sumRun">Ringkas</button>
+    <button type="button" class="button" id="sumAi" style="background:#1d4ed8">Ringkas dengan AI</button>
     <button type="button" class="button" id="sumCopy" style="background:#111">Salin Hasil</button>
     <p class="status" id="sumStatus" role="status" aria-live="polite"></p>
     <div class="result" id="sumResult" hidden></div>
@@ -138,9 +139,54 @@ document.getElementById('sumCopy').addEventListener('click', function () {
     navigator.clipboard.writeText(resultEl.innerText).then(function () { say('Ringkasan disalin.'); }).catch(function () { say('Copy gagal, pilih manual.'); });
   }
 });
+
+// Ringkasan berbasis LLM lewat Cloudflare Workers AI (fallback ke versi lokal jika gagal).
+var AI_API = 'https://quick-tools-api.imvtd7d59.workers.dev/api/summarize';
+document.getElementById('sumAi').addEventListener('click', function () {
+  var btn = this;
+  var text = inputEl.value || '';
+  var want = Number(document.getElementById('sumLength').value) || 5;
+  var mode = document.getElementById('sumMode').value;
+  if (text.trim().length < 200) {
+    say('Teks terlalu pendek. Tempel minimal 200 karakter.');
+    return;
+  }
+  btn.disabled = true;
+  say('Meminta ringkasan AI…');
+  fetch(AI_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: text, sentences: want })
+  })
+    .then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error((d && d.error) || ('HTTP ' + r.status));
+        return d;
+      });
+    })
+    .then(function (d) {
+      var out = String((d && d.text) || '').trim();
+      if (!out) throw new Error('hasil kosong');
+      resultEl.textContent = '';
+      if (mode === 'bullets') {
+        var ul = document.createElement('ul');
+        out.split(/(?<=[.!?])\s+/).forEach(function (s) {
+          if (s.trim()) { var li = document.createElement('li'); li.textContent = s.trim(); ul.appendChild(li); }
+        });
+        resultEl.appendChild(ul);
+      } else {
+        out.split(/\n+/).forEach(function (p) {
+          if (p.trim()) { var par = document.createElement('p'); par.textContent = p.trim(); resultEl.appendChild(par); }
+        });
+      }
+      resultEl.hidden = false;
+      say('Ringkasan AI selesai.');
+    })
+    .catch(function (err) {
+      say('AI gagal: ' + (err && err.message ? err.message : 'error') + ' - pakai tombol Ringkas biasa.');
+    })
+    .then(function () { btn.disabled = false; });
+});
 </script>
-<script>var AI_API = 'https://quick-tools-api.imvtd7d59.workers.dev/api/summarize'; document.getElementById('sumAi').addEventListener('click', function () { var btn = this; var text = inputEl.value || ''; var want = Number(document.getElementById('sumLength').value) || 5; var mode = document.getElementById('sumMode').value; if (text.trim().length < 200) { say('Teks terlalu pendek. Tempel minimal 200 karakter.'); return; } btn.disabled = true; say('Meminta ringkasan AI...'); fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, sentences: want }) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.error) || ('HTTP ' + r.status)); return d; }); }).then(function (d) { var out = String((d && d.text) || '').trim(); if (!out) throw new Error('hasil kosong'); resultEl.textContent = ''; if (mode === 'bullets') { var ul = document.createElement('ul'); out.split(/(?<=[.!?])\s+/).forEach(function (s) { if (s.trim()) { var li = document.createElement('li'); li.textContent = s.trim(); ul.appendChild(li); } }); resultEl.appendChild(ul); } else { out.split(String.fromCharCode(10)).forEach(function (p) { if (p.trim()) { var par = document.createElement('p'); par.textContent = p.trim(); resultEl.appendChild(par); } }); } resultEl.hidden = false; say('Ringkasan AI selesai.'); }).catch(function (err) { say('AI gagal: ' + (err && err.message ? err.message : 'error') + ' - pakai tombol Ringkas biasa.'); }).then(function () { btn.disabled = false; }); });</script></main>
-<section id="comments"></section>
-<script src="/tech/tech-comments.js?v=4"></script>
-</body>
+</main></body>
 </html>
