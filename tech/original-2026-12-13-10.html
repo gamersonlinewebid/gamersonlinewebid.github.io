@@ -1,11 +1,30 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Audit redirect chain dengan curl -IL: paketkan http, https, dan www menjadi satu URL akhir</title><meta name="description" content="Cara mengikuti rantai redirect dengan curl -IL, membaca status dan Location setiap hop, dan memastikan URL akhir cocok dengan canonical serta tidak membentuk loop."><meta name="keyword" content="audit redirect chain curl -il http https www canonical location loop status"><meta name="keywords" content="audit redirect chain curl -il http https www canonical location loop status"><meta name="robots" content="index,follow"><link rel="canonical" href="https://gamersonline.web.id/tech/original-2026-12-13-10.html"><meta property="og:title" content="Audit redirect chain dengan curl -IL: paketkan http, https, dan www menjadi satu URL akhir"><meta property="og:description" content="Cara mengikuti rantai redirect dengan curl -IL, membaca status dan Location setiap hop, dan memastikan URL akhir cocok dengan canonical serta tidak membentuk loop."><meta property="og:url" content="https://gamersonline.web.id/tech/original-2026-12-13-10.html"><meta property="og:image" content="https://gamersonline.web.id/tech/images/original-2026-12-13-10.png"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
-</head><body class="article-page"><div class="site"><header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav><div class="ticker" role="region" aria-label="Headline news marquee">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Audit redirect chain dengan curl -IL: paketkan http, https, dan www menjadi satu URL akhir</title><meta name="description" content="Cara mengikuti rantai redirect dengan curl -IL, membaca status dan Location setiap hop, dan memastikan URL akhir cocok dengan canonical serta tidak membentuk loop."><meta name="keyword" content="audit redirect chain curl -il http https www canonical location loop status"><meta name="keywords" content="audit redirect chain curl -il http https www canonical location loop status"><meta name="robots" content="index,follow"><link rel="canonical" href="https://gamersonline.web.id/tech/original-2026-12-13-10.html"><meta property="og:title" content="Audit redirect chain dengan curl -IL: paketkan http, https, dan www menjadi satu URL akhir"><meta property="og:description" content="Cara mengikuti rantai redirect dengan curl -IL, membaca status dan Location setiap hop, dan memastikan URL akhir cocok dengan canonical serta tidak membentuk loop."><meta property="og:url" content="https://gamersonline.web.id/tech/original-2026-12-13-10.html"><meta property="og:image" content="https://gamersonline.web.id/tech/images/original-2026-12-13-10.png"><link rel="stylesheet" href="/tech/tech-news.css?v=unify1"><link rel="stylesheet" href="/tech/tech-article.css?v=news1"></head><body class="article-page"><div class="site"><header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav><div class="ticker" role="region" aria-label="Headline news marquee">
   <div class="ticker-inner">
     <div class="ticker-label">Headline news</div>
     <div class="ticker-window">
       <div class="ticker-track" id="tickerTrack">
-        <div class="ticker-group"><a class="ticker-item" href="/tech/original-2026-12-18-01.html"><span>Windows</span><em>Cara membersihkan cache DNS Windows + flushdns + pengecekan resolver</em></a><a class="ticker-item" href="/tech/original-2026-12-18-02.html"><span>Software</span><em>Cara mengonfigurasi Git global user + email + signature + identitas</em></a><a class="ticker-item" href="/tech/original-2026-12-18-03.html"><span>Software</span><em>Cara setup Node.js LTS + npm global + nvm + versi manager</em></a><a class="ticker-item" href="/tech/original-2026-12-18-04.html"><span>Database</span><em>Cara backup dan restore PostgreSQL + pg_dump + pg_restore + verify</em></a><a class="ticker-item" href="/tech/original-2026-12-18-05.html"><span>Website</span><em>Cara mengoptimalkan gambar website + lossless + lossy + WebP + PNG</em></a><a class="ticker-item" href="/tech/original-2026-12-18-06.html"><span>Web</span><em>Cara setting Apache virtual host + document root + server alias + rewrite</em></a><a class="ticker-item" href="/tech/original-2026-12-18-07.html"><span>Linux</span><em>Cara troubleshoot memory Linux + free + top + htop + swap + analysis</em></a><a class="ticker-item" href="/tech/original-2026-12-18-08.html"><span>Database</span><em>Cara migrate database MySQL ke MariaDB + dump + restore + check</em></a><a class="ticker-item" href="/tech/original-2026-12-18-09.html"><span>Security</span><em>Cara secure PHP configuration + open_basedir + disable_functions + permissions</em></a></div>
-        <div class="ticker-group" aria-hidden="true"><a class="ticker-item" href="/tech/original-2026-12-18-01.html" tabindex="-1"><span>Windows</span><em>Cara membersihkan cache DNS Windows + flushdns + pengecekan resolver</em></a><a class="ticker-item" href="/tech/original-2026-12-18-02.html" tabindex="-1"><span>Software</span><em>Cara mengonfigurasi Git global user + email + signature + identitas</em></a><a class="ticker-item" href="/tech/original-2026-12-18-03.html" tabindex="-1"><span>Software</span><em>Cara setup Node.js LTS + npm global + nvm + versi manager</em></a><a class="ticker-item" href="/tech/original-2026-12-18-04.html" tabindex="-1"><span>Database</span><em>Cara backup dan restore PostgreSQL + pg_dump + pg_restore + verify</em></a><a class="ticker-item" href="/tech/original-2026-12-18-05.html" tabindex="-1"><span>Website</span><em>Cara mengoptimalkan gambar website + lossless + lossy + WebP + PNG</em></a><a class="ticker-item" href="/tech/original-2026-12-18-06.html" tabindex="-1"><span>Web</span><em>Cara setting Apache virtual host + document root + server alias + rewrite</em></a><a class="ticker-item" href="/tech/original-2026-12-18-07.html" tabindex="-1"><span>Linux</span><em>Cara troubleshoot memory Linux + free + top + htop + swap + analysis</em></a><a class="ticker-item" href="/tech/original-2026-12-18-08.html" tabindex="-1"><span>Database</span><em>Cara migrate database MySQL ke MariaDB + dump + restore + check</em></a><a class="ticker-item" href="/tech/original-2026-12-18-09.html" tabindex="-1"><span>Security</span><em>Cara secure PHP configuration + open_basedir + disable_functions + permissions</em></a></div>
+        <div class="ticker-group">
+          <a class="ticker-item" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-tech-update-2026-12-08.html"><span>AI</span><em>Google Nano Banana 3 custom style</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Infra</span><em>Cloudflare R2 pricing in 2027</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/curated-infrastructure-security-update-2026-12-08.html"><span>Security</span><em>HashiCorp CI investigation HCSEC-2026-64</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/cloudflare-website-403-404-500.html"><span>Website</span><em>Cloudflare 403 / 404 / 500 debugging</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/wifi-tidak-konek.html"><span>Network</span><em>Wi-Fi tidak konek + ping + DNS test</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/dns-dhcp.html"><span>DNS</span><em>DNS vs DHCP + safe reset</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/linux-permission-file-folder.html"><span>Linux</span><em>chmod + chown permission guide</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/backup-website-database.html"><span>Backup</span><em>Backup + verify restore before update</em></a>
+          <a class="ticker-item" tabindex="-1" href="/tech/password-manager.html"><span>Security</span><em>Password manager + recovery + 2FA</em></a>
+        </div>
       </div>
     </div>
     <div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div>
@@ -26,7 +45,6 @@
 <p>Beberapa server menolak HEAD; untuk situs seperti itu gunakan GET dengan -L dan batasi output. Bentuk opsi mengikuti manual curl resmi; lokasi rule redirect berada di server atau CDN Anda.</p>
 <h2>Sumber</h2><p><a href="https://man7.org/linux/man-pages/man1/curl.1.html" target="_blank" rel="noopener noreferrer">man curl (man7.org)</a> + <a href="https://developers.cloudflare.com/ssl/edge-certificates/" target="_blank" rel="noopener noreferrer">Cloudflare SSL/TLS edge certificates</a>, dicek 2026-12-13.</p>
 <p class="muted">Baca juga: <a href="/tech/original-2026-12-13-01.html">audit HTTP security headers</a> · <a href="/tech/original-2026-12-12-05.html">cek sertifikat TLS website</a> · <a href="/tech/original-2026-12-10-10.html">robots sitemap canonical SEO</a></p>
-<section id="comments"></section>
 <section id="share" class="share-section" aria-label="Bagikan komentar + artikel">
       <div class="share-copy"><h2>Bagikan kalau bermanfaat</h2><p class="muted">Share hanya kalau relevan + terverifikasi + memberi masukan + kritik + error; tidak ada auto-post + tidak ada spam. Pilih sendiri kapan + ke mana membagikan.</p></div>
       <div class="share-actions">
@@ -40,23 +58,41 @@
       </div><p id="shareStatus" class="comment-status" role="status" aria-live="polite"></p>
     </section>
 
-<section id="sponsored" class="ads-section" aria-label="Advertisement">
-      <div class="section-head"><h2>Sponsored</h2><p>Ads + sponsored offers · Adsterra</p></div>
-      <div class="ad-slot ad-slot--leaderboard" id="adsterra-post-728x90">
-        
-        
-      </div>
-      <div class="ads-grid">
-        <div class="ad-slot" id="adsterra-post-300x250">
-          
-          
-        </div>
-        
-      </div>
-      <p class="ads-note muted">Sponsored placements are separate from original + curated editorial content. Advertising does not change accuracy checks.</p>
-    </section>
 
+<section id="comments" class="comments-section comments-per-post" aria-label="Komentar">
+      <h2>Komentar</h2>
+      <p class="muted">No login required + anti-bot Cloudflare Turnstile + honeypot + rate limit. Komentar yang lolos verifikasi langsung tampil agar bisa dibaca dan ditanggapi visitor lain.</p>
+      <div class="comments-layout">
+        <div class="comment-rules">
+          <h3>Aturan aman</h3>
+          <ul>
+            <li>Komentar original + relevan; no spam + no piracy + no malware + no phishing + no harassment + no hate + no illegal + no copyrighted reproduction.</li>
+            <li><strong>Jangan paste password, API key, token, private key, cookie, payment, OTP, data pribadi, secret.</strong></li>
+            <li>Komentar dirender sebagai teks, bukan HTML. Link dibatasi. Komentar yang lolos verifikasi captcha langsung tampil; komentar yang gagal verifikasi tidak diterbitkan.</li>
+            <li>Anti-bot verification + honeypot + rate limit + CSRF + same-origin + input checks.</li>
+            <li>Kalau memilih login, hanya identitas minimal (name + provider + avatar kalau ada) dipakai. Jangan kirim akses tambahan. Login tidak wajib.</li>
+          </ul>
+        </div>
+        <div class="comment-panel">
+          <div id="commentAuth" class="comment-auth"></div>
+          <form id="commentForm" class="comment-form" novalidate>
+            <label>Nama <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous"></label>
+            <label>Komentar <textarea id="commentBody" name="body" maxlength="3000" rows="5" placeholder="Tulis komentar…" required></textarea></label>
+            <input id="commentHp" name="hp" type="text" class="comment-hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div id="commentCaptcha" class="cf-turnstile"></div>
+            <p id="commentStatus" class="comment-status" role="status" aria-live="polite"></p>
+            <div class="comment-actions">
+              <button id="commentSubmit" type="submit" class="button">Kirim komentar</button>
+              <button id="commentLogout" type="button" class="comment-secondary" hidden>Logout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <noscript>Komentar membutuhkan JavaScript + anti-bot verification.</noscript>
+      <h3>Komentar disetujui</h3>
+      <div id="commentList" class="comment-list"><p class="muted">Memuat komentar…</p></div>
+    </section>
 </main><footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer></div>
-<script src="/tech/tech-lang.js?v=3"></script><script src="/tech/tech-comments.js?v=3"></script>
+<script src="/tech/tech-lang.js?v=4"></script><script src="/tech/tech-comments.js?v=3"></script>
 <script src="/tech/tech-share.js?v=1"></script>
 </body></html>
