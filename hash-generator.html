@@ -54,6 +54,18 @@
   <p id="compareMsg" role="status" aria-live="polite" style="font-size:.9rem;min-height:1.2em;margin:.4rem 0 0;"></p>
 
   <p style="font-size:.8rem;color:#6c757d;margin-top:1rem;">Catatan: MD5 tidak disediakan Web Crypto di browser, jadi tidak ditampilkan di sini. Jangan pakai MD5 atau SHA-1 untuk password atau tanda tangan baru.</p>
+<section style="margin-top:1.5rem;border-top:1px solid #e9ecef;padding-top:1.1rem">
+  <h2 style="font-size:1.15rem;margin:0 0 .5rem">Hash itu apa, dan apa bedanya dengan enkripsi?</h2>
+  <p style="font-size:.92rem;color:#495057;line-height:1.65">Hash adalah sidik jari satu arah dari data: input apa pun menghasilkan nilai berukuran tetap, dan tidak ada cara praktis mengembalikannya. Enkripsi bisa didekripsi; hash tidak. Itu sebabnya hash dipakai untuk memeriksa integritas unduhan, menyimpan checksum backup, atau membandingkan dua file tanpa mengirim isinya.</p>
+  <h3 style="font-size:1rem;margin:.9rem 0 .35rem">Pilih algoritma yang tepat</h3>
+  <ul style="font-size:.92rem;color:#495057;line-height:1.65;padding-left:1.2rem">
+    <li><strong>SHA-256 atau SHA-512</strong> untuk integritas file dan keperluan umum.</li>
+    <li><strong>SHA-1</strong> hanya untuk kompatibilitas legacy - sudah tidak aman untuk tanda tangan.</li>
+    <li><strong>MD5</strong> tidak disediakan di sini karena tidak layak untuk keamanan; jangan dipakai untuk password.</li>
+  </ul>
+  <h3 style="font-size:1rem;margin:.9rem 0 .35rem">Batasan</h3>
+  <p style="font-size:.92rem;color:#495057;line-height:1.65">Hash tidak membuktikan asal file: siapa pun bisa membuat hash untuk file apa pun. Bandingkan hash hanya dengan sumber tepercaya dari situs resmi penerbitnya. Untuk password, gunakan algoritma khusus password seperti Argon2 atau bcrypt, bukan SHA biasa.</p>
+</section>
 </main>
 <script>
 (function () {
@@ -130,8 +142,5 @@
   if (!supported()) show(status, 'Web Crypto tidak tersedia. Buka halaman ini lewat HTTPS.', '#dc3545');
 })();
 </script>
-
-<section id="comments"></section>
-<script src="/tech/tech-comments.js?v=4"></script>
 </body>
 </html>
