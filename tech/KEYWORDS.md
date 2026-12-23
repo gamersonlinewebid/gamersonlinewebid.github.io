@@ -372,3 +372,35 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 3. `original-2026-12-21-05.html` - `viral-2026-12-21-03` - matching `viral-2026-12-21-03.png` - source + verification + limitation - no claim viral/ranking/revenue.
 4. `original-2026-12-21-09.html` - `viral-2026-12-21-04` - matching `viral-2026-12-21-04.png` - source + verification + limitation - no claim viral/ranking/revenue.
 5. `original-2026-12-21-10.html` - `viral-2026-12-21-05` - matching `viral-2026-12-21-05.png` - source + verification + limitation - no claim viral/ranking/revenue.
+
+## Batch 2026-12-23
+
+### Original - 10
+1. `original-2026-12-23-01.html` - **find -print0 + xargs -0: aman untuk nama file berisi spasi**
+2. `original-2026-12-23-02.html` - **ip route get: cek antarmuka dan IP sumber yang benar-benar dipakai**
+3. `original-2026-12-23-03.html` - **ControlMaster: satu koneksi SSH untuk banyak perintah cepat**
+4. `original-2026-12-23-04.html` - **Cache-Control immutable: cache setahun untuk aset ber-hash**
+5. `original-2026-12-23-05.html` - **tar --listed-incremental: backup bertingkat tanpa salin ulang**
+6. `original-2026-12-23-06.html` - **journalctl -o json + jq: audit log tanpa scroll manual**
+7. `original-2026-12-23-07.html` - **Sticky bit (+t): kenapa /tmp aman dan folder bersama butuh ini**
+8. `original-2026-12-23-08.html` - **git rerere: konflik yang sama tidak perlu diselesaikan dua kali**
+9. `original-2026-12-23-09.html` - **curl --pinnedpubkey: kunci sertifikat server untuk skrip otomatis**
+10. `original-2026-12-23-10.html` - **Optimize-Volume Windows: defrag HDD, retrim SSD, jangan tertukar**
+
+### Curated - 2
+1. `curated-2026-12-23-01.html` - **Pgpool-II 4.8.0: pooling PostgreSQL dengan parser PG19 dan reload SSL** - sumber resmi dicek 2026-12-23.
+2. `curated-2026-12-23-02.html` - **pg_statviz 1.3: analisis lock wait PostgreSQL 19 tanpa restart** - sumber resmi dicek 2026-12-23.
+
+### Viral Spotlight - 5
+1. `original-2026-12-23-01.html` - `viral-2026-12-23-01` - matching `viral-2026-12-23-01.png` - source + verification + limitation - no claim viral/ranking/revenue.
+2. `original-2026-12-23-03.html` - `viral-2026-12-23-02` - matching `viral-2026-12-23-02.png` - source + verification + limitation - no claim viral/ranking/revenue.
+3. `original-2026-12-23-05.html` - `viral-2026-12-23-03` - matching `viral-2026-12-23-03.png` - source + verification + limitation - no claim viral/ranking/revenue.
+4. `original-2026-12-23-07.html` - `viral-2026-12-23-04` - matching `viral-2026-12-23-04.png` - source + verification + limitation - no claim viral/ranking/revenue.
+5. `original-2026-12-23-08.html` - `viral-2026-12-23-05` - matching `viral-2026-12-23-05.png` - source + verification + limitation - no claim viral/ranking/revenue.
+
+### Game Spotlight - 5 (sumber resmi PlayStation Blog, bukan klaim viral)
+1. `game-2026-12-23-01` - **Resident Evil Requiem: pre-order dibuka** - 22 Des 2026 - https://blog.playstation.com/2026/12/22/inside-echoes-of-spencer-with-resident-evil-requiems-producer-pre-orders-live-today/
+2. `game-2026-12-23-02` - **10 klasik PS Plus 2026 yang layak diulang** - 22 Des 2026 - https://blog.playstation.com/2026/12/22/10-playstation-ps-plus-classics-added-in-2026-worth-revisiting/
+3. `game-2026-12-23-03` - **Tagah bergabung di Avatar Legends PS5** - 21 Des 2026 - https://blog.playstation.com/2026/12/21/tagah-joins-avatar-legends-the-fighting-game-on-ps5/
+4. `game-2026-12-23-04` - **S.T.A.L.K.E.R. 2 mods sudah bisa dipasang di PS5** - 21 Des 2026 - https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/
+5. `game-2026-12-23-05` - **Holiday Sale PlayStation Store dimulai** - 21 Des 2026 - https://blog.playstation.com/2026/12/21/playstation-stores-holiday-sale-promotion-starts-december-21/
