@@ -40,6 +40,18 @@
     </tbody>
   </table>
   <p style="font-size:.8rem;color:#6c757d;margin-top:1rem;">Zona waktu mengikuti pengaturan perangkat. Epoch 10 digit = detik, 13 digit = milidetik.</p>
+<section style="margin-top:1.5rem;border-top:1px solid #e9ecef;padding-top:1.1rem">
+  <h2 style="font-size:1.15rem;margin:0 0 .5rem">Epoch, zona waktu, dan angka 10 vs 13 digit</h2>
+  <p style="font-size:.92rem;color:#495057;line-height:1.65">Unix timestamp adalah jumlah detik sejak 1 Januari 1970 00:00 UTC, tanpa zona waktu. Angka 10 digit berarti detik; 13 digit berarti milidetik (dipakai JavaScript <code>Date.now()</code>). Nilai yang sama tampil berbeda di setiap zona waktu - itu sebabnya hasil di halaman ini menunjukkan UTC dan waktu lokal perangkatmu sekaligus.</p>
+  <h3 style="font-size:1rem;margin:.9rem 0 .35rem">Kegunaan praktis</h3>
+  <ul style="font-size:.92rem;color:#495057;line-height:1.65;padding-left:1.2rem">
+    <li>Mencocokkan waktu di log server dengan kejadian nyata.</li>
+    <li>Mengubah masa berlaku token atau sertifikat menjadi tanggal yang bisa dibaca.</li>
+    <li>Menghitung selisih waktu antara dua peristiwa.</li>
+  </ul>
+  <h3 style="font-size:1rem;margin:.9rem 0 .35rem">Batasan</h3>
+  <p style="font-size:.92rem;color:#495057;line-height:1.65">Teks tanggal tanpa zona waktu ditafsirkan menurut pengaturan perangkat, jadi bisa berbeda di server lain. Untuk data resmi, simpan selalu dalam UTC (ISO 8601 dengan akhiran <code>Z</code>) agar tidak ambigu.</p>
+</section>
 </main>
 <script>
 (function () {
@@ -93,8 +105,5 @@
   convert();
 })();
 </script>
-
-<section id="comments"></section>
-<script src="/tech/tech-comments.js?v=4"></script>
 </body>
 </html>
