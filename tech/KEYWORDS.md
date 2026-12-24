@@ -404,3 +404,36 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 3. `game-2026-12-23-03` - **Tagah bergabung di Avatar Legends PS5** - 21 Des 2026 - https://blog.playstation.com/2026/12/21/tagah-joins-avatar-legends-the-fighting-game-on-ps5/
 4. `game-2026-12-23-04` - **S.T.A.L.K.E.R. 2 mods sudah bisa dipasang di PS5** - 21 Des 2026 - https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/
 5. `game-2026-12-23-05` - **Holiday Sale PlayStation Store dimulai** - 21 Des 2026 - https://blog.playstation.com/2026/12/21/playstation-stores-holiday-sale-promotion-starts-december-21/
+
+
+## Batch 2026-12-24
+
+### Original - 10
+1. `original-2026-12-24-01.html` - **lsof +L1: cari file terhapus yang masih memegang ruang disk** - keyword: `lsof +L1 file terhapus`, `disk penuh file deleted linux`, `lsof deleted open file` - sumber resmi dicek 2026-12-24.
+2. `original-2026-12-24-02.html` - **ip neigh: baca tabel tetangga untuk memeriksa gateway dan host tujuan** - keyword: `ip neigh tabel tetangga`, `cek gateway arp ndp linux`, `ip neigh failed stale` - sumber resmi dicek 2026-12-24.
+3. `original-2026-12-24-03.html` - **systemd-analyze calendar: validasi OnCalendar sebelum memasang timer** - keyword: `systemd-analyze calendar`, `validasi oncalendar timer`, `systemd timer jadwal` - sumber resmi dicek 2026-12-24.
+4. `original-2026-12-24-04.html` - **systemctl list-timers: cek jadwal, timer mati, dan yang gagal** - keyword: `systemctl list-timers`, `cek timer systemd aktif`, `timer gagal systemd` - sumber resmi dicek 2026-12-24.
+5. `original-2026-12-24-05.html` - **findmnt --verify: validasi fstab sebelum reboot** - keyword: `findmnt --verify`, `validasi fstab sebelum reboot`, `fstab error mount` - sumber resmi dicek 2026-12-24.
+6. `original-2026-12-24-06.html` - **git bundle: backup satu repo jadi satu file lalu verifikasi** - keyword: `git bundle backup`, `git bundle verify`, `backup repo satu file` - sumber resmi dicek 2026-12-24.
+7. `original-2026-12-24-07.html` - **bash -n: cek sintaks skrip sebelum dijalankan atau masuk cron** - keyword: `bash -n cek sintaks`, `validasi skrip bash cron`, `syntax check bash` - sumber resmi dicek 2026-12-24.
+8. `original-2026-12-24-08.html` - **timeout: batasi waktu perintah agar skrip tidak menggantung** - keyword: `timeout perintah linux`, `batasi waktu skrip bash`, `exit code 124 timeout` - sumber resmi dicek 2026-12-24.
+9. `original-2026-12-24-09.html` - **tar --diff: bandingkan isi arsip dengan direktori tanpa ekstrak** - keyword: `tar --diff arsip`, `bandingkan tar dengan direktori`, `verifikasi arsip tar` - sumber resmi dicek 2026-12-24.
+10. `original-2026-12-24-10.html` - **gpg --detach-sign --armor: tanda tangan rilis terpisah dan verifikasinya** - keyword: `gpg detach-sign armor`, `tanda tangan rilis gpg`, `verifikasi file .asc` - sumber resmi dicek 2026-12-24.
+
+### Curated - 2
+1. `curated-2026-12-24-01.html` - **Cloudflare Autonomous WAF: telemetri pola dan rekomendasi rule di closed beta** - keyword: `cloudflare autonomous waf`, `waf pola serangan stateful`, `rekomendasi rule waf cloudflare` - sumber resmi dicek 2026-12-24.
+2. `curated-2026-12-24-02.html` - **pg_parallel_bulkload: pemuat massal paralel untuk PostgreSQL 18** - keyword: `pg_parallel_bulkload`, `postgresql 18 bulk loader paralel`, `pg_bulkload parallel postgres` - sumber resmi dicek 2026-12-24.
+
+### Viral Spotlight - 5
+1. `original-2026-12-24-01.html` - `viral-2026-12-24-01` - matching `viral-2026-12-24-01.png` - source + verification + limitation - no claim viral/ranking/revenue.
+2. `original-2026-12-24-02.html` - `viral-2026-12-24-02` - matching `viral-2026-12-24-02.png` - source + verification + limitation - no claim viral/ranking/revenue.
+3. `original-2026-12-24-03.html` - `viral-2026-12-24-03` - matching `viral-2026-12-24-03.png` - source + verification + limitation - no claim viral/ranking/revenue.
+4. `original-2026-12-24-05.html` - `viral-2026-12-24-04` - matching `viral-2026-12-24-04.png` - source + verification + limitation - no claim viral/ranking/revenue.
+5. `original-2026-12-24-09.html` - `viral-2026-12-24-05` - matching `viral-2026-12-24-05.png` - source + verification + limitation - no claim viral/ranking/revenue.
+
+### Game Spotlight - 5 (sumber resmi, bukan klaim viral)
+1. `game-2026-12-24-01` - **Cast n Chill: game memancing santai, sudah rilis di Xbox Series X|S** - 22 Des 2026 - https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/
+2. `game-2026-12-24-02` - **Simple Tools, Impossible Creations: kreasi pemain di dalam game Xbox** - 22 Des 2026 - https://news.xbox.com/en-us/2026/12/22/simple-tools-impossible-creations/
+3. `game-2026-12-24-03` - **2026 Xbox Console Experience Wrap Up: rangkuman podcast resmi** - 21 Des 2026 - https://news.xbox.com/en-us/2026/12/21/2026-xbox-console-experience-wrap-up-official-xbox-podcast/
+4. `game-2026-12-24-04` - **PS Blog Game of the Year 2026: daftar pemenang** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/ps-blog-game-of-the-year-2026-the-winners/
+5. `game-2026-12-24-05` - **Fate/Extra Record: demo rilis di PS5** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/
