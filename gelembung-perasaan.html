@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gelembung Perasaan — Game Santai &amp; Duel 2 Pemain di Browser</title>
+<meta name="description" content="Game kreasi sendiri: pecahkan gelembung sesuai suasana hati, main solo santai, tantangan 60 detik, atau duel 2 pemain satu layar di komputer dan handphone. Gratis tanpa akun dan tanpa download.">
+<meta name="keyword" content="game browser gratis gelembung perasaan game santai online game duel 2 pemain satu layar game tanpa download hiburan ringan">
+<meta name="keywords" content="game browser gratis gelembung perasaan game santai online game duel 2 pemain satu layar game tanpa download hiburan ringan">
+<link rel="canonical" href="https://gamersonline.web.id/gelembung-perasaan.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Gelembung Perasaan — Game Santai &amp; Duel 2 Pemain di Browser"><meta property="og:description" content="Game kreasi sendiri: pecahkan gelembung sesuai suasana hati, main solo santai, tantangan 60 detik, atau duel 2 pemain satu layar di komputer dan handphone. Gratis tanpa akun dan tanpa download."><meta property="og:url" content="https://gamersonline.web.id/gelembung-perasaan.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.mood-row,.mode-row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.pick{font:inherit;font-size:13.5px;font-weight:700;padding:9px 12px;min-height:42px;border:1px solid var(--news-line);border-radius:999px;background:#fff;color:var(--news-ink);cursor:pointer}
+.pick.active{background:var(--news-ink);color:#fff;border-color:var(--news-ink)}
+.pick:hover{border-color:var(--news-ink)}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.setup{grid-template-columns:1fr}}
+.arenas{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.arenas.duel{grid-template-columns:1fr 1fr}
+@media(max-width:720px){.arenas.duel{grid-template-columns:1fr}}
+.arena{border:1px solid var(--news-line);border-radius:6px;overflow:hidden;background:#fff}
+.arena-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:#f7f5ef;border-bottom:1px solid var(--news-line);font-size:13px;font-weight:800}
+.arena-head .stats{display:flex;gap:12px;flex-wrap:wrap}
+.arena canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none;cursor:pointer}
+.arena-bar{height:6px;background:#e9e3d8;overflow:hidden}
+.arena-bar span{display:block;height:100%;width:0;background:var(--news-green);transition:width .2s}
+.mood-note{background:#f7f5ef;border-left:3px solid var(--news-red);padding:10px 12px;border-radius:0 4px 4px 0;font-size:14px;margin:12px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.button.secondary{background:var(--news-ink)}
+.button.ghost{background:#fff;color:var(--news-ink);border:1px solid var(--news-line)}
+.result{margin-top:12px;padding:12px 14px;border:1px solid var(--news-line);border-radius:4px;background:#fff;font-weight:700}
+.status{min-height:22px;font-size:13.5px;font-weight:600;color:var(--news-green);margin-top:8px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.legend div{font-size:13px;padding:8px 10px;border:1px solid var(--news-line);border-radius:4px;background:#fff}
+@media print{.controls,.mood-row,.mode-row,.setup{display:none!important}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/pixel-art-editor.html">Editor Pixel Art</a><a href="/game-name-generator.html">Nama Game</a><a href="/tes-kecepatan-ketik.html">Tes Ketik</a></nav>
+  <div class="eyebrow">Game Kreasi Sendiri · Santai · Duel · Di browser</div>
+  <h1>Gelembung Perasaan</h1>
+  <p><strong>Gelembung Perasaan</strong> adalah game ringan buatan kami sendiri untuk mengisi waktu senggang: pecahkan gelembung, raih kombo, dan pilih suasana hati yang paling pas hari ini. Main sendiri santai, tantang diri 60 detik, atau ajak teman duel di satu layar yang sama, langsung di komputer maupun handphone tanpa akun dan tanpa unduhan.</p>
+
+  <div class="card">
+    <h2>Pilih Suasana Hati</h2>
+    <div class="mood-row" id="moodRow" role="group" aria-label="Pilih suasana hati"></div>
+    <div class="mood-note" id="moodNote" aria-live="polite"></div>
+
+    <div class="setup">
+      <div>
+        <h3 style="margin-top:0">Mode main</h3>
+        <div class="mode-row" id="modeRow" role="group" aria-label="Pilih mode main">
+          <button type="button" class="pick active" data-mode="zen" aria-pressed="true">Solo Santai</button>
+          <button type="button" class="pick" data-mode="challenge" aria-pressed="false">Tantangan 60 Detik</button>
+          <button type="button" class="pick" data-mode="duel" aria-pressed="false">Duel 2 Pemain</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Mulai</h3>
+        <div class="controls" style="margin-top:0">
+          <button type="button" class="button" id="startBtn">Mulai Main</button>
+          <button type="button" class="button ghost" id="pauseBtn" disabled>Jeda</button>
+          <button type="button" class="button ghost" id="soundBtn" aria-pressed="true">Suara: aktif</button>
+        </div>
+        <p class="small-note" id="bestNote">Skor terbaik belum ada.</p>
+      </div>
+    </div>
+
+    <div class="arenas" id="arenas">
+      <div class="arena" id="arenaWrap0">
+        <div class="arena-head"><span id="title0">Pemain 1</span><span class="stats" id="stats0"></span></div>
+        <canvas id="canvas0" width="800" height="500" aria-label="Arena gelembung pemain 1"></canvas>
+        <div class="arena-bar"><span id="bar0"></span></div>
+      </div>
+      <div class="arena" id="arenaWrap1" hidden>
+        <div class="arena-head"><span id="title1">Pemain 2</span><span class="stats" id="stats1"></span></div>
+        <canvas id="canvas1" width="800" height="500" aria-label="Arena gelembung pemain 2"></canvas>
+        <div class="arena-bar"><span id="bar1"></span></div>
+      </div>
+    </div>
+    <p class="status" id="gameStatus" role="status" aria-live="polite"></p>
+    <div class="result" id="resultBox" hidden></div>
+    <p class="small-note">Klik atau sentuh gelembung untuk memecahkannya. Di mode solo, panah keyboard menggerakkan kursor dan spasi atau Enter memecahkan gelembung. Di mode duel, kedua pemain menyentuh arena masing-masing secara bersamaan dengan urutan gelembung yang sama adilnya.</p>
+    <div class="legend">
+      <div>🫧 <strong>Gelembung biasa</strong>: +10 poin, kombo naik bila cepat beruntun.</div>
+      <div>⭐ <strong>Emas</strong>: +50 poin dan tambah 2 detik di mode tantangan.</div>
+      <div>🫧✖️ <strong>Besar</strong>: butuh 2 ketukan, +25 poin.</div>
+      <div>🔗 <strong>Rantai</strong>: memecahkan 3 gelembung terdekat sekaligus.</div>
+      <div>🌑 <strong>Awan gelap</strong>: hindari, mengurangi poin atau nyawa.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih suasana hati: Bosan, Sedih, Senang, Kesepian, Jomblo, Bingung, atau Marah.</li>
+      <li>Pilih Solo Santai, Tantangan 60 Detik, atau Duel 2 Pemain, lalu klik Mulai Main.</li>
+      <li>Pecahkan gelembung dengan klik atau sentuhan, kejar kombo, dan hindari awan gelap.</li>
+      <li>Bandingkan skor terbaik yang tersimpan di perangkatmu, atau ulangi untuk target lebih tinggi.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Cocok untuk semua suasana</h3><p>Warna, kecepatan, dan pesan menyesuaikan mood pilihanmu: pelan dan menenangkan saat sedih, penuh kombo saat senang, atau aman untuk melepas amarah.</p></div>
+    <div class="card"><h3>Main berdua satu layar</h3><p>Mode duel memberi kedua pemain arena berurutan identik, jadi hasilnya murni soal ketangkasan, bukan keberuntungan spawn.</p></div>
+    <div class="card"><h3>Ringan dan privat</h3><p>Tanpa akun, tanpa server, tanpa iklan pihak ketiga tambahan, dan skor terbaik hanya disimpan lokal di browser.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah game ini butuh internet terus-menerus?</strong> Halaman dimuat dari situs kami, setelah itu permainan berjalan sepenuhnya di browser tanpa mengirim data permainan ke server.</p>
+    <p><strong>Apakah bisa dimainkan di handphone?</strong> Bisa. Sentuh gelembung langsung, dan untuk duel, pemain 1 memegang arena atas sementara pemain 2 memegang arena bawah.</p>
+    <p><strong>Di mana skor terbaik disimpan?</strong> Di penyimpanan lokal browser perangkatmu saja. Menghapus data situs akan mengosongkan skor terbaik.</p>
+  </div>
+  <p class="footer"><a href="/">Quick Tools</a><a href="/pixel-art-editor.html">Editor Pixel Art</a><a href="/game-name-generator.html">Nama Game</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var MOODS = {
+    bosan: { label: '😶 Bosan', bg1: '#eef2ff', bg2: '#c7d2fe', ink: '#1e1b4b',
+      colors: [['#6366f1','🔹'],['#8b5cf6','💠'],['#06b6d4','🔷'],['#f59e0b','⭐']],
+      note: 'Bosan? Coba kejar 25 gelembung dan lihat seberapa tinggi kombonya. ⏱️',
+      target: 25, speed: 1, dark: 0.07, spawn: 0.42, wobble: 0 },
+    sedih: { label: '😢 Sedih', bg1: '#f0f9ff', bg2: '#bae6fd', ink: '#0c4a6e',
+      colors: [['#38bdf8','💧'],['#a78bfa','🌿'],['#5eead4','🍃'],['#fda4af','🌸']],
+      note: 'Pelan-pelan saja, tidak perlu buru-buru. Tidak ada awan gelap di mode ini; fokus pada gelembung lembut dan napas yang tenang. 🌱',
+      target: 18, speed: 0.62, dark: 0, spawn: 0.55, wobble: 0 },
+    senang: { label: '😄 Senang', bg1: '#fffbeb', bg2: '#fde68a', ink: '#78350f',
+      colors: [['#f97316','🔥'],['#ec4899','🎉'],['#22c55e','✨'],['#eab308','🌟']],
+      note: 'Lagi gembira? Pakai tempo lebih cepat dan raih kombo panjang untuk merayakannya! 🎉',
+      target: 40, speed: 1.35, dark: 0.06, spawn: 0.32, wobble: 0 },
+    kesepian: { label: '🫂 Kesepian', bg1: '#fdf2f8', bg2: '#fbcfe8', ink: '#831843',
+      colors: [['#f472b6','💗'],['#c084fc','🫧'],['#fbbf24','☀️'],['#34d399','🌼']],
+      note: 'Ada gelembung pendamping yang melayang mengikuti skormu. Main sebentar, temani diri sendiri dulu; kamu tidak sendirian di sini. 💛',
+      target: 22, speed: 0.8, dark: 0, spawn: 0.48, wobble: 0, companion: true },
+    jomblo: { label: '💖 Jomblo', bg1: '#fff1f2', bg2: '#fecdd3', ink: '#881337',
+      colors: [['#fb7185','💖'],['#f43f5e','❤️'],['#fbbf24','✨'],['#a78bfa','💌']],
+      note: 'Cinta dulu ke diri sendiri. Gelembung hati bernilai dua kali lipat di mode ini, jadi kumpulkan sendiri sebanyak mungkin! 💅',
+      target: 30, speed: 1, dark: 0.04, spawn: 0.4, wobble: 0, heartBonus: true },
+    bingung: { label: '❓ Bingung', bg1: '#f5f3ff', bg2: '#ddd6fe', ink: '#4c1d95',
+      colors: [['#8b5cf6','❓'],['#0ea5e9','💡'],['#14b8a6','🧭'],['#f59e0b','🔎']],
+      note: 'Pikiran berjalan ke segala arah? Gelembung di mode ini berbelok tak menentu; tangkap 5 gelembung terang untuk menemukan jawabanmu. 🧭',
+      target: 24, speed: 1.05, dark: 0.05, spawn: 0.4, wobble: 1 },
+    marah: { label: '😠 Marah', bg1: '#fff7ed', bg2: '#fed7aa', ink: '#7c2d12',
+      colors: [['#ef4444','💢'],['#f97316','🔥'],['#dc2626','⚡'],['#f59e0b','🌋']],
+      note: 'Lepaskan amarah dengan aman: pecahkan gelembung secepatnya, tanpa merusak apa pun. Setelah selesai, tarik napas pelan-pelan. 🌬️',
+      target: 35, speed: 1.3, dark: 0.05, spawn: 0.34, wobble: 0.3 }
+  };
+  var MODE_LABEL = { zen: 'Solo Santai', challenge: 'Tantangan 60 Detik', duel: 'Duel 2 Pemain' };
+  var state = { mood: 'bosan', mode: 'zen', running: false, paused: false, sound: true,
+    seed: 1, best: {}, arenas: [], raf: 0, lastTs: 0, audio: null, reduced: false };
+
+  try { state.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  try { state.best = JSON.parse(localStorage.getItem('moodpop_best_v1') || '{}') || {}; } catch (e) { state.best = {}; }
+
+  var moodRow = document.getElementById('moodRow');
+  var moodNote = document.getElementById('moodNote');
+  var modeRow = document.getElementById('modeRow');
+  var startBtn = document.getElementById('startBtn');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var soundBtn = document.getElementById('soundBtn');
+  var statusEl = document.getElementById('gameStatus');
+  var resultBox = document.getElementById('resultBox');
+  var arenasEl = document.getElementById('arenas');
+  var bestNote = document.getElementById('bestNote');
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function say(msg) { statusEl.textContent = msg; }
+  function bestKey() { return state.mood + '_' + state.mode; }
+  function showBest() {
+    var b = state.best[bestKey()];
+    bestNote.textContent = b ? 'Skor terbaik (' + MOODS[state.mood].label + ' · ' + MODE_LABEL[state.mode] + '): ' + b : 'Skor terbaik belum ada.';
+  }
+  function saveBest(score) {
+    var k = bestKey();
+    if (score > (state.best[k] || 0)) {
+      state.best[k] = score;
+      try { localStorage.setItem('moodpop_best_v1', JSON.stringify(state.best)); } catch (e) {}
+      showBest();
+      return true;
+    }
+    return false;
+  }
+  function tone(freq, dur, type, gainVal) {
+    if (!state.sound) return;
+    try {
+      if (!state.audio) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        state.audio = new AC();
+      }
+      if (state.audio.state === 'suspended') state.audio.resume();
+      var o = state.audio.createOscillator();
+      var g = state.audio.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, state.audio.currentTime);
+      o.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 0.65), state.audio.currentTime + dur);
+      g.gain.setValueAtTime(gainVal || 0.06, state.audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, state.audio.currentTime + dur);
+      o.connect(g); g.connect(state.audio.destination);
+      o.start(); o.stop(state.audio.currentTime + dur);
+    } catch (e) {}
+  }
+
+  Object.keys(MOODS).forEach(function (key) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick' + (key === state.mood ? ' active' : '');
+    b.textContent = MOODS[key].label;
+    b.setAttribute('aria-pressed', key === state.mood ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      state.mood = key;
+      var bs = moodRow.querySelectorAll('.pick');
+      for (var i = 0; i < bs.length; i++) { bs[i].classList.remove('active'); bs[i].setAttribute('aria-pressed', 'false'); }
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      moodNote.textContent = MOODS[key].note;
+      showBest();
+      stopGame();
+      say('Suasana hati diganti ke ' + MOODS[key].label + '. Klik Mulai Main untuk bermain.');
+    });
+    moodRow.appendChild(b);
+  });
+  moodNote.textContent = MOODS[state.mood].note;
+  showBest();
+
+  var modeButtons = modeRow.querySelectorAll('[data-mode]');
+  for (var mi = 0; mi < modeButtons.length; mi++) {
+    modeButtons[mi].addEventListener('click', function () {
+      state.mode = this.getAttribute('data-mode');
+      for (var j = 0; j < modeButtons.length; j++) {
+        var on = modeButtons[j] === this;
+        modeButtons[j].classList.toggle('active', on);
+        modeButtons[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      showBest();
+      stopGame();
+      say('Mode diganti ke ' + MODE_LABEL[state.mode] + '. Klik Mulai Main.');
+    });
+  }
+
+  soundBtn.addEventListener('click', function () {
+    state.sound = !state.sound;
+    this.textContent = 'Suara: ' + (state.sound ? 'aktif' : 'mati');
+    this.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+  });
+
+  function makeArena(idx, seed) {
+    var cv = document.getElementById('canvas' + idx);
+    return {
+      idx: idx, canvas: cv, ctx: cv.getContext('2d'),
+      rand: mulberry32(seed), bubbles: [], particles: [], floats: [],
+      score: 0, pops: 0, combo: 0, lastPop: 0, lives: 3, timeLeft: 0,
+      cursor: { x: cv.width / 2, y: cv.height / 2, show: false },
+      spawnAcc: 0, companion: { x: 60, y: cv.height - 60 }, finished: false
+    };
+  }
+  function targetCount() { return state.mode === 'duel' ? 11 : 14; }
+  function timeLimit() { return state.mode === 'duel' ? 45 : (state.mode === 'challenge' ? 60 : 0); }
+
+  function spawnBubble(a) {
+    var cfg = MOODS[state.mood];
+    var r = a.rand();
+    var type = 'mood', hp = 1, icon = '', fill = '';
+    var darkP = cfg.dark, goldP = 0.06, bigP = 0.09, chainP = 0.06;
+    if (r < darkP) type = 'dark';
+    else if (r < darkP + goldP) type = 'gold';
+    else if (r < darkP + goldP + bigP) { type = 'big'; hp = 2; }
+    else if (r < darkP + goldP + bigP + chainP) type = 'chain';
+    var pal = cfg.colors[Math.floor(a.rand() * cfg.colors.length)];
+    if (type === 'dark') { fill = '#1f2937'; icon = '🌑'; }
+    else if (type === 'gold') { fill = '#facc15'; icon = '⭐'; }
+    else if (type === 'big') { fill = pal[0]; icon = '🫧'; }
+    else if (type === 'chain') { fill = '#14b8a6'; icon = '🔗'; }
+    else { fill = pal[0]; icon = pal[1]; }
+    var radius = type === 'big' ? 34 : (type === 'gold' ? 24 : 26 + a.rand() * 6);
+    var pad = radius + 10;
+    a.bubbles.push({
+      x: pad + a.rand() * (a.canvas.width - pad * 2),
+      y: pad + a.rand() * (a.canvas.height - pad * 2),
+      r: radius, vx: (a.rand() - 0.5) * 34 * cfg.speed,
+      vy: (-10 - a.rand() * 18) * cfg.speed,
+      type: type, hp: hp, fill: fill, icon: icon,
+      phase: a.rand() * 6.28, bonus: !!(cfg.heartBonus && type === 'mood' && icon === '💖')
+    });
+  }
+
+  function addFloat(a, x, y, text, color) {
+    a.floats.push({ x: x, y: y, text: text, color: color || '#111', life: 0.9 });
+  }
+  function burst(a, x, y, color, count) {
+    var n = state.reduced ? Math.min(5, count) : count;
+    for (var i = 0; i < n; i++) {
+      var ang = a.rand() * 6.28, spd = 40 + a.rand() * 110;
+      a.particles.push({ x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        r: 2 + a.rand() * 4, color: color, life: 0.55 + a.rand() * 0.35 });
+    }
+  }
+
+  function popBubble(a, b) {
+    var cfg = MOODS[state.mood];
+    var now = performance.now();
+    if (b.type === 'dark') {
+      a.combo = 0;
+      if (state.mode === 'challenge') { a.lives -= 1; a.score = Math.max(0, a.score - 15); addFloat(a, b.x, b.y, 'Nyawa -1', '#b91c1c'); tone(140, 0.2, 'sawtooth', 0.05); }
+      else { a.score = Math.max(0, a.score - 20); addFloat(a, b.x, b.y, '-20', '#b91c1c'); tone(140, 0.16, 'sawtooth', 0.04); }
+      burst(a, b.x, b.y, '#374151', 8);
+      return true;
+    }
+    if (b.hp > 1) {
+      b.hp -= 1;
+      b.r = Math.max(20, b.r - 4);
+      a.score += 3;
+      addFloat(a, b.x, b.y, '+3', cfg.ink);
+      burst(a, b.x, b.y, b.fill, 5);
+      tone(420, 0.07, 'triangle', 0.04);
+      return false;
+    }
+    if (now - a.lastPop < 1600) a.combo += 1;
+    else a.combo = 1;
+    a.lastPop = now;
+    var mult = Math.min(5, 1 + Math.floor((a.combo - 1) / 3));
+    var base = b.type === 'gold' ? 50 : (b.type === 'big' ? 25 : (b.type === 'chain' ? 15 : 10));
+    if (b.bonus) base *= 2;
+    var gain = base * mult;
+    a.score += gain;
+    a.pops += 1;
+    if (b.type === 'gold' && timeLimit() > 0) a.timeLeft = Math.min(timeLimit() + 10, a.timeLeft + 2);
+    addFloat(a, b.x, b.y, '+' + gain + (mult > 1 ? ' ×' + mult : ''), cfg.ink);
+    burst(a, b.x, b.y, b.fill, b.type === 'gold' ? 16 : 10);
+    tone(520 + Math.min(a.combo, 12) * 35, 0.09, 'sine', 0.055);
+    if (b.type === 'chain') {
+      var others = a.bubbles.filter(function (o) { return o !== b && o.type !== 'dark'; })
+        .sort(function (o1, o2) {
+          var d1 = (o1.x - b.x) * (o1.x - b.x) + (o1.y - b.y) * (o1.y - b.y);
+          var d2 = (o2.x - b.x) * (o2.x - b.x) + (o2.y - b.y) * (o2.y - b.y);
+          return d1 - d2;
+        }).slice(0, 3);
+      others.forEach(function (o) {
+        a.score += 10;
+        a.pops += 1;
+        addFloat(a, o.x, o.y, '+10', cfg.ink);
+        burst(a, o.x, o.y, o.fill, 7);
+      });
+      var ids = {};
+      others.forEach(function (o) { ids[o.x + ':' + o.y] = true; });
+      a.bubbles = a.bubbles.filter(function (o) { return o !== b && !ids[o.x + ':' + o.y]; });
+      return true;
+    }
+    return true;
+  }
+
+  function hitTest(a, x, y) {
+    for (var i = a.bubbles.length - 1; i >= 0; i--) {
+      var b = a.bubbles[i];
+      var dx = x - b.x, dy = y - b.y;
+      if (dx * dx + dy * dy <= (b.r + 4) * (b.r + 4)) return b;
+    }
+    return null;
+  }
+  function handleTap(a, x, y) {
+    if (!state.running || state.paused || a.finished) return;
+    var b = hitTest(a, x, y);
+    if (!b) return;
+    var removed = popBubble(a, b);
+    if (removed) a.bubbles = a.bubbles.filter(function (o) { return o !== b; });
+    if (state.mode === 'zen' && a.pops >= MOODS[state.mood].target) finishGame();
+  }
+  function canvasPoint(a, e) {
+    var r = a.canvas.getBoundingClientRect();
+    return [ (e.clientX - r.left) / r.width * a.canvas.width,
+             (e.clientY - r.top) / r.height * a.canvas.height ];
+  }
+
+  function drawArena(a) {
+    var cfg = MOODS[state.mood];
+    var c = a.ctx, w = a.canvas.width, h = a.canvas.height;
+    var g = c.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, cfg.bg1); g.addColorStop(1, cfg.bg2);
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = 'rgba(255,255,255,0.35)';
+    for (var d = 0; d < 6; d++) {
+      var dx = ((d * 137 + 40) % w), dy = ((d * 91 + 30) % h);
+      c.beginPath(); c.arc(dx, dy, 16 + (d % 3) * 8, 0, 6.3); c.fill();
+    }
+    if (cfg.companion) {
+      c.fillStyle = 'rgba(255,255,255,0.9)';
+      c.beginPath(); c.arc(a.companion.x, a.companion.y, 18, 0, 6.3); c.fill();
+      c.font = '20px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('🫂', a.companion.x, a.companion.y + 1);
+    }
+    a.bubbles.forEach(function (b) {
+      c.save();
+      c.shadowColor = 'rgba(0,0,0,0.14)'; c.shadowBlur = 10; c.shadowOffsetY = 3;
+      var rg = c.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.1, b.x, b.y, b.r);
+      rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.28, b.fill); rg.addColorStop(1, b.fill);
+      c.fillStyle = rg;
+      c.beginPath(); c.arc(b.x, b.y, b.r, 0, 6.3); c.fill();
+      c.restore();
+      c.strokeStyle = b.hp > 1 ? cfg.ink : 'rgba(255,255,255,0.7)';
+      c.lineWidth = b.hp > 1 ? 3 : 2;
+      c.beginPath(); c.arc(b.x, b.y, b.r, 0, 6.3); c.stroke();
+      c.fillStyle = '#fff';
+      c.font = Math.round(b.r * 0.95) + 'px Arial';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(b.icon, b.x, b.y + 1);
+      if (b.bonus) {
+        c.font = '12px Arial'; c.fillStyle = cfg.ink;
+        c.fillText('2×', b.x, b.y + b.r - 6);
+      }
+    });
+    a.particles.forEach(function (p) {
+      c.globalAlpha = Math.max(0, p.life);
+      c.fillStyle = p.color;
+      c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill();
+    });
+    c.globalAlpha = 1;
+    a.floats.forEach(function (f) {
+      c.globalAlpha = Math.max(0, f.life);
+      c.font = 'bold 22px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,0.9)';
+      c.strokeText(f.text, f.x, f.y); c.fillStyle = f.color; c.fillText(f.text, f.x, f.y);
+    });
+    c.globalAlpha = 1;
+    if (a.cursor.show && state.mode !== 'duel') {
+      c.strokeStyle = cfg.ink; c.lineWidth = 3;
+      c.beginPath(); c.arc(a.cursor.x, a.cursor.y, 20, 0, 6.3); c.stroke();
+      c.beginPath(); c.moveTo(a.cursor.x - 28, a.cursor.y); c.lineTo(a.cursor.x - 14, a.cursor.y);
+      c.moveTo(a.cursor.x + 14, a.cursor.y); c.lineTo(a.cursor.x + 28, a.cursor.y);
+      c.moveTo(a.cursor.x, a.cursor.y - 28); c.lineTo(a.cursor.x, a.cursor.y - 14);
+      c.moveTo(a.cursor.x, a.cursor.y + 14); c.lineTo(a.cursor.x, a.cursor.y + 28); c.stroke();
+    }
+    if (!state.running && !state.paused) {
+      c.fillStyle = 'rgba(255,255,255,0.72)'; c.fillRect(0, 0, w, h);
+      c.fillStyle = cfg.ink; c.font = 'bold 34px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('Pilih suasana & klik Mulai Main', w / 2, h / 2);
+      c.font = '18px Arial'; c.fillText(MOODS[state.mood].label + ' · ' + MODE_LABEL[state.mode], w / 2, h / 2 + 42);
+    } else if (state.paused) {
+      c.fillStyle = 'rgba(255,255,255,0.72)'; c.fillRect(0, 0, w, h);
+      c.fillStyle = cfg.ink; c.font = 'bold 36px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('Dijeda', w / 2, h / 2);
+    }
+  }
+
+  function updateHud() {
+    state.arenas.forEach(function (a, i) {
+      var title = document.getElementById('title' + i);
+      var stats = document.getElementById('stats' + i);
+      var bar = document.getElementById('bar' + i);
+      if (i === 0) title.textContent = state.mode === 'duel' ? 'Pemain 1 (atas / kiri)' : MOODS[state.mood].label + ' · ' + MODE_LABEL[state.mode];
+      var parts = ['Skor: ' + a.score];
+      if (state.mode !== 'duel') parts.push('Pecah: ' + a.pops + '/' + MOODS[state.mood].target);
+      if (a.combo > 1) parts.push('Kombo: ' + a.combo);
+      if (timeLimit() > 0) parts.push('Waktu: ' + Math.ceil(Math.max(0, a.timeLeft)) + ' dtk');
+      if (state.mode === 'challenge') parts.push('Nyawa: ' + a.lives);
+      stats.textContent = parts.join(' · ');
+      var pct = state.mode === 'zen' ? Math.min(100, a.pops / MOODS[state.mood].target * 100)
+        : (timeLimit() > 0 ? Math.min(100, a.timeLeft / timeLimit() * 100) : 0);
+      bar.style.width = pct + '%';
+    });
+  }
+
+  function updateArena(a, dt) {
+    var cfg = MOODS[state.mood], w = a.canvas.width, h = a.canvas.height;
+    if (state.running && !state.paused && !a.finished) {
+      if (timeLimit() > 0) {
+        a.timeLeft -= dt;
+        if (a.timeLeft <= 0) { a.timeLeft = 0; a.finished = true; }
+      }
+      if (state.mode === 'challenge' && a.lives <= 0) a.finished = true;
+      a.spawnAcc += dt;
+      if (a.spawnAcc >= cfg.spawn && a.bubbles.length < targetCount()) {
+        a.spawnAcc = 0;
+        spawnBubble(a);
+      }
+      a.bubbles.forEach(function (b) {
+        if (cfg.wobble) b.vx += (a.rand() - 0.5) * 90 * cfg.wobble * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        b.phase += dt * 2;
+        b.y += Math.sin(b.phase) * 6 * dt;
+        if (b.x < b.r + 6) { b.x = b.r + 6; b.vx = Math.abs(b.vx); }
+        if (b.x > w - b.r - 6) { b.x = w - b.r - 6; b.vx = -Math.abs(b.vx); }
+        if (b.y < b.r + 6) { b.y = b.r + 6; b.vy = Math.abs(b.vy); }
+        if (b.y > h - b.r - 6) { b.y = h - b.r - 6; b.vy = -Math.abs(b.vy); }
+      });
+      if (cfg.companion) {
+        a.companion.x += (Math.min(w - 30, 50 + a.pops * 12) - a.companion.x) * Math.min(1, dt * 2);
+        a.companion.y += (h - 45 + Math.sin(bubblePhase(a)) * 12 - a.companion.y) * Math.min(1, dt * 2);
+      }
+    }
+    a.particles.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.life -= dt; });
+    a.particles = a.particles.filter(function (p) { return p.life > 0; });
+    a.floats.forEach(function (f) { f.y -= 36 * dt; f.life -= dt; });
+    a.floats = a.floats.filter(function (f) { return f.life > 0; });
+  }
+  function bubblePhase(a) { return performance.now() / 400; }
+
+  function loop(ts) {
+    if (!state.running) return;
+    var dt = Math.min(0.05, (ts - state.lastTs) / 1000 || 0);
+    state.lastTs = ts;
+    state.arenas.forEach(function (a) { updateArena(a, dt); drawArena(a); });
+    updateHud();
+    if (state.arenas.every(function (a) { return a.finished; })) { finishGame(); return; }
+    state.raf = requestAnimationFrame(loop);
+  }
+
+  function startGame() {
+    stopGame();
+    state.seed = (Date.now() % 2147483647) || 1;
+    var n = state.mode === 'duel' ? 2 : 1;
+    document.getElementById('arenaWrap1').hidden = n < 2;
+    arenasEl.classList.toggle('duel', n === 2);
+    state.arenas = [];
+    for (var i = 0; i < n; i++) {
+      var a = makeArena(i, state.seed);
+      a.timeLeft = timeLimit();
+      for (var k = 0; k < targetCount(); k++) spawnBubble(a);
+      state.arenas.push(a);
+      (function (arena) {
+        arena.canvas.onpointerdown = function (e) {
+          e.preventDefault();
+          var p = canvasPoint(arena, e);
+          arena.cursor.x = p[0]; arena.cursor.y = p[1];
+          handleTap(arena, p[0], p[1]);
+        };
+      })(a);
+    }
+    resultBox.hidden = true;
+    resultBox.textContent = '';
+    state.running = true;
+    state.paused = false;
+    pauseBtn.disabled = false;
+    pauseBtn.textContent = 'Jeda';
+    say('Permainan dimulai! ' + MODE_LABEL[state.mode] + ' · ' + MOODS[state.mood].label + '.');
+    state.lastTs = performance.now();
+    state.raf = requestAnimationFrame(loop);
+  }
+  function stopGame() {
+    state.running = false; state.paused = false;
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+    pauseBtn.disabled = true;
+    pauseBtn.textContent = 'Jeda';
+    state.arenas.forEach(drawArena);
+  }
+  function finishGame() {
+    stopGame();
+    var a0 = state.arenas[0];
+    var msg = '';
+    if (state.mode === 'duel') {
+      var a1 = state.arenas[1];
+      if (a0.score > a1.score) msg = 'Pemain 1 menang! 🎉 Skor ' + a0.score + ' vs ' + a1.score;
+      else if (a1.score > a0.score) msg = 'Pemain 2 menang! 🎉 Skor ' + a1.score + ' vs ' + a0.score;
+      else msg = 'Seri! Keduanya dapat ' + a0.score + ' poin. 🤝';
+      saveBest(Math.max(a0.score, a1.score));
+    } else {
+      var reached = state.mode === 'zen' && a0.pops >= MOODS[state.mood].target;
+      var isBest = saveBest(a0.score);
+      msg = (reached ? 'Target tercapai! 🎉' : 'Waktu atau nyawa habis. ')
+        + ' Skor kamu: ' + a0.score + ' (' + a0.pops + ' gelembung)'
+        + (isBest ? ' — skor terbaik baru! ⭐' : '');
+      if (state.mood === 'sedih') msg += ' Pelan-pelan saja, kamu sudah berusaha hari ini. 🌱';
+      if (state.mood === 'jomblo') msg += ' Cinta dulu ke diri sendiri, ya. 💖';
+      if (state.mood === 'marah') msg += ' Tarik napas pelan-pelan sekarang. 🌬️';
+    }
+    resultBox.hidden = false;
+    resultBox.textContent = msg;
+    say(msg);
+    tone(660, 0.18, 'sine', 0.06);
+    setTimeout(function () { tone(880, 0.22, 'sine', 0.05); }, 140);
+  }
+
+  startBtn.addEventListener('click', startGame);
+  pauseBtn.addEventListener('click', function () {
+    if (!state.running) return;
+    state.paused = !state.paused;
+    this.textContent = state.paused ? 'Lanjut' : 'Jeda';
+    say(state.paused ? 'Permainan dijeda.' : 'Permainan dilanjutkan.');
+    if (!state.paused) { state.lastTs = performance.now(); state.raf = requestAnimationFrame(loop); }
+    else if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
+    state.arenas.forEach(drawArena);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!state.running || state.paused || state.mode === 'duel' || !state.arenas.length) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    var a = state.arenas[0];
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].indexOf(e.key) !== -1) e.preventDefault();
+    if (e.key === 'ArrowLeft') a.cursor.x = Math.max(10, a.cursor.x - 26);
+    else if (e.key === 'ArrowRight') a.cursor.x = Math.min(a.canvas.width - 10, a.cursor.x + 26);
+    else if (e.key === 'ArrowUp') a.cursor.y = Math.max(10, a.cursor.y - 26);
+    else if (e.key === 'ArrowDown') a.cursor.y = Math.min(a.canvas.height - 10, a.cursor.y + 26);
+    else if (e.key === ' ' || e.key === 'Enter') {
+      a.cursor.show = true;
+      handleTap(a, a.cursor.x, a.cursor.y);
+    }
+    a.cursor.show = true;
+  });
+
+  state.arenas = [makeArena(0, 1)];
+  drawArena(state.arenas[0]);
+  updateHud();
+})();
+</script>
+</body></html>
