@@ -143,6 +143,27 @@
     box-shadow: 0 0 8px rgba(125, 219, 167, .65);
   }
 
+  /* ── Section switch ──────────────────────────────────────── */
+  .section-switch { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .section-link {
+    flex: 1 1 220px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+  }
+  .section-link:hover { border-color: var(--accent); color: var(--accent); }
+
   /* ── URL field ───────────────────────────────────────────── */
   .url-wrap {
     display: flex;
@@ -648,6 +669,11 @@
       </div>
       <span class="badge"><span class="dot" aria-hidden="true"></span><span id="badgeText" data-i18n="ready">Siap</span></span>
     </header>
+
+    <div class="section-switch" role="navigation" aria-label="Jalur situs">
+      <a class="section-link" href="/game.html" data-i18n="navGame">🎮 /game · Permainan untuk hilangkan kebosanan</a>
+      <a class="section-link" href="/tech/" data-i18n="navTech">📰 /tech · Berita &amp; Panduan Teknologi</a>
+    </div>
 
     <div class="url-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1428,6 +1454,7 @@
       <a href="/image-tools.html" data-i18n="gImg">Konverter Gambar</a>
       <a href="/media-tools.html" data-i18n="gMedia">Audio dan Video</a>
       <a href="/game-name-generator.html" data-i18n="gGame">Nama Game Keren</a>
+      <a href="/game.html" data-i18n="gGameHub">Game Online</a>
       <a href="/calculator-tools.html" data-i18n="gCalc">Kalkulator</a>
       <a href="/meme-generator.html" data-i18n="gMeme">Meme Generator</a>
       <a href="/pixel-art-editor.html" data-i18n="gPixelArt">Editor Pixel Art</a>
@@ -1543,6 +1570,7 @@
     id: {
       title: 'Quick Tools',
       subtitle: 'Perpendek link. Preview video. Buat QR code. Gratis.',
+      navGame: '🎮 /game · Permainan untuk hilangkan kebosanan', navTech: '📰 /tech · Berita & Panduan Teknologi',
       ready: 'Siap',
       working: 'Memproses…',
       paste: 'Tempel',
@@ -1590,7 +1618,7 @@
       tRegex: 'Penguji Regex', dRegex: 'Match, grup, dan replace langsung',
       tOcr: 'OCR Gambar ke Teks', dOcr: 'Ambil teks dari foto dan screenshot',
       tHeic: 'HEIC ke JPG', dHeic: 'Ubah foto iPhone jadi JPG atau PNG',
-      gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren',
+      gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren', gGameHub: 'Game Online',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gPixelArt: 'Editor Pixel Art', gMoodPop: 'Gelembung Perasaan', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
       gReel: 'Reel Maker',
@@ -1644,6 +1672,7 @@
     en: {
       title: 'Quick Tools',
       subtitle: 'Shorten links. Preview videos. Make QR codes. Free.',
+      navGame: '🎮 /game · Play games to beat boredom', navTech: '📰 /tech · News & Tech Guides',
       ready: 'Ready',
       working: 'Working…',
       paste: 'Paste',
@@ -1691,7 +1720,7 @@
       tRegex: 'Regex Tester', dRegex: 'Matches, groups, and replace live',
       tOcr: 'Image to Text (OCR)', dOcr: 'Pull text out of photos and screenshots',
       tHeic: 'HEIC to JPG', dHeic: 'Convert iPhone photos to JPG or PNG',
-      gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator',
+      gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator', gGameHub: 'Online Games',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gPixelArt: 'Pixel Art Editor', gMoodPop: 'Mood Bubbles', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
       gReel: 'Reel Maker',
