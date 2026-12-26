@@ -92,7 +92,7 @@
 <script>
 (function(){
 'use strict';
-var WS_ENDPOINT='wss://gamersonline-game-room.workers.dev/ws';
+var WS_ENDPOINT='wss://gamersonline.web.id/ws';
 var mode='local2p';
 var board=Array(9).fill('');
 var turn='X';
@@ -161,16 +161,16 @@ if(m==='play'&&!clean){setOnlineMsg('Nama pemain wajib (1-20 karakter).');return
 var url=WS_ENDPOINT+'?room='+encodeURIComponent(room)+'&mode='+m+'&name='+encodeURIComponent(clean||'Penonton');
 var ws=new WebSocket(url);
 online.ws=ws;online.connected=false;online.room=room;online.mode=m;online.players=[];online.mySymbol='';online.spectators=0;online.chat=[];online.sys=[];
-ws.onopen=function(){online.connected=true;setOnlineMsg('Terhubung ke room '+room+'.');onlineStatusEl.textContent='Online';};
+onlineStatusEl.textContent='Menghubungkan…';setOnlineMsg('Sedang menghubungkan ke room '+room+'.');
+ws.onopen=function(){online.connected=true;setOnlineMsg('Terhubung ke room '+room+'. Bagikan kode room ini ke teman.');onlineStatusEl.textContent='Online';};
 ws.onmessage=function(e){try{var ev=JSON.parse(e.data);handleOnlineEvent(ev);}catch(err){}};
-ws.onclose=function(){online.connected=false;online.ws=null;setOnlineMsg('Koneksi ditutup.');onlineStatusEl.textContent='Offline';};
-ws.onerror=function(){setOnlineMsg('Gagal terhubung ke worker. Mode online belum tersedia.');};
+ws.onclose=function(e){online.connected=false;online.ws=null;setOnlineMsg(e.reason||'Koneksi worker ditutup.');onlineStatusEl.textContent='Offline';};
+ws.onerror=function(){setOnlineMsg('Gagal tersambung ke worker. Periksa apakah worker sudah aktif.');onlineStatusEl.textContent='Gagal';};
 }
 function handleOnlineEvent(ev){
 if(ev.type==='room'){
 online.players=ev.players||[];online.spectators=ev.spectators||0;
-online.mySymbol='';
-if(ev.you){online.players.forEach(function(p){if(p.name===ev.you)online.mySymbol=p.symbol;});}
+if(Object.prototype.hasOwnProperty.call(ev,'youSymbol'))online.mySymbol=ev.youSymbol||'';
 renderOnlinePlayers();
 }else if(ev.type==='state'){
 board=ev.board||[];turn=ev.turn||'X';over=!!ev.over;winner=ev.winner||'';
@@ -196,14 +196,17 @@ msgs.forEach(function(m){var d=document.createElement('div');d.textContent=(m.fr
 onlineChatEl.appendChild(list);
 }
 function onOnlineCellClick(i){
-if(!online.connected||over||!online.mySymbol||online.mySymbol!==turn)return;
-if(online.mySymbol!==turn){setStatus('Bukan giliranmu.');return;}
+if(!online.connected)return;
+if(!online.mySymbol){setStatus('Mode tonton: kamu tidak bisa mengubah papan.');return;}
+if(over){setStatus('Permainan selesai. Buat room baru untuk bermain lagi.');return;}
+if(online.mySymbol!==turn){setStatus('Belum giliranmu.');return;}
+if(board[i])return;
 online.ws.send(JSON.stringify({type:'move',index:i}));
 }
 chatSend.addEventListener('click',function(){var t=chatInput.value.trim();if(!t)return;if(online.ws&&online.ws.readyState===WebSocket.OPEN){online.ws.send(JSON.stringify({type:'chat',text:t}));}chatInput.value='';renderOnlineChat();});
 chatInput.addEventListener('keydown',function(e){if(e.key==='Enter'){chatSend.click();}});
-function pickRoom(){return 'r'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);}
-document.getElementById('onlineCreate').addEventListener('click',function(){connectOnline(pickRoom(),'play',onlineNameEl.value);});
+function pickRoom(){var bytes=new Uint8Array(9);crypto.getRandomValues(bytes);return Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');}
+document.getElementById('onlineCreate').addEventListener('click',function(){var room=pickRoom();onlineRoomEl.value=room;connectOnline(room,'play',onlineNameEl.value);});
 document.getElementById('onlineJoin').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'play',onlineNameEl.value);});
 document.getElementById('onlineWatch').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'watch',onlineNameEl.value||'Penonton');});
 render();
