@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor Pixel Art &amp; Sprite Online Gratis — Gambar, Animasi &amp; Ekspor di Browser</title>
+<meta name="description" content="Buat pixel art dan sprite animasi langsung di browser: kanvas 16–64 px, palet warna, layer, frame, onion skin, undo, impor foto jadi pixel, ekspor PNG dan JSON. Gratis tanpa akun dan tanpa upload.">
+<meta name="keyword" content="editor pixel art online gratis sprite editor browser pembuat sprite animasi pixel art tanpa upload ekspor sprite sheet PNG JSON">
+<meta name="keywords" content="editor pixel art online gratis sprite editor browser pembuat sprite animasi pixel art tanpa upload ekspor sprite sheet PNG JSON">
+<link rel="canonical" href="https://gamersonline.web.id/pixel-art-editor.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Editor Pixel Art &amp; Sprite Online Gratis — Gambar, Animasi &amp; Ekspor di Browser"><meta property="og:description" content="Buat pixel art dan sprite animasi langsung di browser: kanvas 16–64 px, palet warna, layer, frame, onion skin, undo, impor foto jadi pixel, ekspor PNG dan JSON. Gratis tanpa akun dan tanpa upload."><meta property="og:url" content="https://gamersonline.web.id/pixel-art-editor.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.editor-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.editor-layout{grid-template-columns:1fr}}
+.canvas-wrap{background:#ded9ce;border:1px solid var(--news-line);border-radius:4px;padding:10px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:auto}
+#pixelCanvas{display:block;width:min(100%,480px);height:auto;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:crosshair;background:#fff}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tool-row button,.mini-btn{font:inherit;font-size:13px;font-weight:700;padding:7px 10px;border:1px solid var(--news-line);border-radius:4px;background:#fff;color:var(--news-ink);cursor:pointer}
+.tool-row button.active{background:var(--news-ink);color:#fff;border-color:var(--news-ink)}
+.mini-btn:hover{background:#f0ece3}
+.palette{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:8px 0}
+.swatch{aspect-ratio:1/1;border:2px solid transparent;border-radius:3px;cursor:pointer;padding:0;min-width:0}
+.swatch.active{border-color:var(--news-ink);outline:2px solid #fff;box-shadow:0 0 0 1px var(--news-ink)}
+.swatch.empty{background:repeating-conic-gradient(#fff 0% 25%,#ddd 0% 50%) 50%/10px 10px}
+.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inline label{font-size:13px;font-weight:700;margin:0}
+.chip{font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:#e9e3d8;color:#3b3731}
+input[type=color]{width:44px;height:34px;padding:2px;border:1px solid var(--news-line);border-radius:4px;background:#fff}
+select,input[type=number],input[type=text],input[type=file]{max-width:100%;padding:7px;border:1px solid var(--news-line);border-radius:4px;background:#fff;font:inherit;font-size:14px}
+.field{margin:10px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin:0 0 4px}
+.status{min-height:22px;font-size:13.5px;font-weight:600;color:var(--news-green);margin-top:10px}
+.small-note{font-size:12.5px;color:var(--news-muted);margin-top:8px}
+@media print{.tool-row,.mini-btn,.button,#pixelCanvas{display:none!important}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game-name-generator.html">Nama Game</a><a href="/favicon-generator.html">Favicon</a><a href="/meme-generator.html">Meme</a><a href="/image-tools.html">Gambar</a></nav>
+  <div class="eyebrow">Kreator · Pixel Art · Di browser</div>
+  <h1>Editor Pixel Art &amp; Sprite Online Gratis</h1>
+  <p><strong>Editor pixel art dan sprite</strong> untuk menggambar ikon game, avatar, dan animasi frame demi frame langsung di browser. Semua gambar diproses lokal, tanpa akun, tanpa server, dan tanpa upload.</p>
+
+  <div class="card">
+    <h2>Kanvas Pixel Art</h2>
+    <div class="inline">
+      <label for="pxSize">Ukuran kanvas</label>
+      <select id="pxSize"><option value="16">16 × 16</option><option value="32" selected>32 × 32</option><option value="48">48 × 48</option><option value="64">64 × 64</option></select>
+      <label for="pxPalette">Palet</label>
+      <select id="pxPalette"><option value="sweetie">Sweetie 16</option><option value="pico8">PICO-8</option><option value="endesga">Endesga 32</option><option value="mono">1-bit</option></select>
+      <span class="chip" id="pxInfo">32 × 32 · Frame 1/1</span>
+    </div>
+
+    <div class="tool-row" role="group" aria-label="Alat gambar">
+      <button type="button" class="active" data-tool="pen" id="toolPen">Pensil (B)</button>
+      <button type="button" data-tool="eraser" id="toolEraser">Penghapus (E)</button>
+      <button type="button" data-tool="fill" id="toolFill">Isi (G)</button>
+      <button type="button" data-tool="line" id="toolLine">Garis (L)</button>
+      <button type="button" data-tool="rect" id="toolRect">Kotak (R)</button>
+      <button type="button" data-tool="picker" id="toolPicker">Pipet (I)</button>
+      <button type="button" id="pxUndo">Undo</button>
+      <button type="button" id="pxRedo">Redo</button>
+      <button type="button" id="pxClear">Bersihkan Layer</button>
+    </div>
+
+    <div class="inline">
+      <input type="color" id="pxColor" value="#1a1c2c" aria-label="Warna aktif">
+      <button type="button" class="mini-btn" id="pxAddSwatch">Simpan warna ke palet</button>
+      <button type="button" class="mini-btn" id="pxMirror" aria-pressed="false">Cermin: mati</button>
+      <button type="button" class="mini-btn" id="pxGrid" aria-pressed="true">Grid: aktif</button>
+    </div>
+    <div class="palette" id="pxSwatches" role="group" aria-label="Pilihan warna palet"></div>
+
+    <div class="editor-layout">
+      <div>
+        <div class="canvas-wrap"><canvas id="pixelCanvas" width="512" height="512" aria-label="Kanvas gambar pixel art"></canvas></div>
+        <p class="small-note">Klik atau geser pada kanvas untuk menggambar. Klik kanan pada kanvas untuk menghapus. Pintasan: B pensil, E penghapus, G isi, L garis, R kotak, I pipet, Ctrl+Z undo, Ctrl+Y redo.</p>
+      </div>
+      <div>
+        <div class="field">
+          <label>Layer</label>
+          <div class="tool-row" role="group" aria-label="Pilih layer">
+            <button type="button" class="active" id="layer0" data-layer="0">Layer 1</button>
+            <button type="button" id="layer1" data-layer="1">Layer 2</button>
+            <button type="button" class="mini-btn" id="layerVis">Sembunyikan Layer 2</button>
+          </div>
+          <p class="small-note">Layer 1 dan Layer 2 digabung saat ekspor. Sembunyikan satu layer untuk melihat susunannya.</p>
+        </div>
+        <div class="field">
+          <label>Frame animasi</label>
+          <div class="inline">
+            <button type="button" class="mini-btn" id="framePrev">←</button>
+            <span class="chip" id="frameLabel">1 / 1</span>
+            <button type="button" class="mini-btn" id="frameNext">→</button>
+            <button type="button" class="mini-btn" id="frameAdd">+ Duplikat Frame</button>
+            <button type="button" class="mini-btn" id="frameDel">Hapus Frame</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pxFps">Kecepatan pratinjau: <span id="fpsVal">6</span> fps</label>
+          <input type="range" id="pxFps" class="range" min="1" max="12" value="6" style="width:100%">
+          <div class="inline" style="margin-top:8px">
+            <button type="button" class="mini-btn" id="pxPlay">Putar Animasi</button>
+            <button type="button" class="mini-btn" id="pxOnion" aria-pressed="false">Onion skin: mati</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pxScale">Skala ekspor PNG</label>
+          <select id="pxScale"><option value="1">1× (ukuran asli)</option><option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option></select>
+          <div class="tool-row">
+            <button type="button" class="button" id="pxExportPng" style="margin-top:8px">Unduh Frame PNG</button>
+            <button type="button" class="button" id="pxExportSheet" style="margin-top:8px">Unduh Sprite Sheet PNG</button>
+            <button type="button" class="button" id="pxExportJson" style="margin-top:8px">Unduh Data JSON</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pxImport">Ubah foto jadi pixel (opsional)</label>
+          <input type="file" id="pxImport" accept="image/*">
+          <p class="small-note">Foto dikecilkan ke ukuran kanvas dan dicocokkan ke warna palet terdekat di browser. File tidak dikirim ke mana pun.</p>
+        </div>
+        <p class="status" id="pxStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Pilih ukuran kanvas 16, 32, 48, atau 64 piksel dan pilih palet warna.</li>
+      <li>Gambar dengan pensil, penghapus, isi, garis, atau kotak; aktifkan cermin bila perlu simetri.</li>
+      <li>Tambah frame untuk animasi, atur fps, lalu aktifkan onion skin untuk melihat frame sebelumnya.</li>
+      <li>Unduh frame PNG, sprite sheet PNG, atau data JSON untuk dipakai di proyek game.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>100% di browser</h3><p>Menggambar, animasi, dan ekspor berjalan di perangkatmu memakai Canvas API. Tidak ada upload atau penyimpanan di server.</p></div>
+    <div class="card"><h3>Untuk game dan ikon</h3><p>Cocok membuat sprite karakter, ikon aplikasi, avatar, dan tileset sederhana tanpa memasang perangkat lunak.</p></div>
+    <div class="card"><h3>Ekspor fleksibel</h3><p>Frame PNG tetap transparan, sprite sheet menyusun semua frame berdampingan, dan JSON berisi susunan warna per frame.</p></div>
+  </div>
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah karya saya dikirim ke server?</strong> Tidak. Semua data kanvas hanya ada di memori tab browser dan hilang saat halaman ditutup, jadi simpan hasilnya lewat tombol unduh.</p>
+    <p><strong>Bisakah membuat GIF animasi?</strong> Belum. Versi saat ini mengekspor sprite sheet PNG dan data JSON yang bisa dipakai di mesin game atau diedit lanjutan di aplikasi lain.</p>
+    <p><strong>Kenapa warna foto berubah saat diimpor?</strong> Impor foto menyederhanakan warna ke palet yang dipilih agar gaya pixel art tetap konsisten. Pilih palet lebih besar seperti Endesga 32 untuk variasi lebih banyak.</p>
+  </div>
+  <p class="footer"><a href="/">Quick Tools</a><a href="/game-name-generator.html">Nama Game</a><a href="/favicon-generator.html">Favicon Generator</a><a href="/meme-generator.html">Meme Generator</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var PALETTES = {
+    sweetie: ['#1a1c2c','#5d275d','#b13e53','#ef7d57','#ffcd75','#a7f070','#38b764','#257179','#29366f','#3b5dc9','#41a6f6','#73eff7','#f4f4f4','#94b0c2','#566c86','#333c57'],
+    pico8: ['#000000','#1d2b53','#7e2553','#008751','#ab5236','#5f574f','#c2c3c7','#fff1e8','#ff004d','#ffa300','#ffec27','#00e436','#29adff','#83769c','#ff77a8','#ffccaa'],
+    endesga: ['#be4a2f','#d77643','#ead4aa','#e4a672','#b86f50','#733e39','#3e2731','#a22633','#e43b44','#f77622','#feae34','#fee761','#63c74d','#3e8948','#265c42','#193c3e','#124e89','#0099db','#2ce8f5','#ffffff','#c0cbdc','#8b9bb4','#5a6988','#3a4466','#262b44','#1b1d2b','#181425','#ff0044','#68386c','#b55088','#f6757a','#e8b796'],
+    mono: ['#111111','#ffffff']
+  };
+  var SCALE = 16;
+  var canvas = document.getElementById('pixelCanvas');
+  var ctx = canvas.getContext('2d');
+  var statusEl = document.getElementById('pxStatus');
+  var sizeEl = document.getElementById('pxSize');
+  var paletteEl = document.getElementById('pxPalette');
+  var swatchesEl = document.getElementById('pxSwatches');
+  var colorEl = document.getElementById('pxColor');
+  var infoEl = document.getElementById('pxInfo');
+  var frameLabel = document.getElementById('frameLabel');
+  var fpsEl = document.getElementById('pxFps');
+  var fpsVal = document.getElementById('fpsVal');
+
+  var state = {
+    size: 32, frames: [], frameIdx: 0, layerIdx: 0, layerVisible: [true, true],
+    tool: 'pen', color: '#1a1c2c', palette: 'sweetie', customPalette: null,
+    mirror: false, grid: true, onion: false, fps: 6, playTimer: null,
+    undo: [], redo: [], drawing: false, last: null, start: null, baseLayer: null,
+    rightButton: false
+  };
+
+  function newCellArray() { return new Array(state.size * state.size).fill(null); }
+  function makeFrame() { return [newCellArray(), newCellArray()]; }
+  function cloneFrames(fr) { return fr.map(function (f) { return f.map(function (l) { return l.slice(); }); }); }
+  function pushUndo() {
+    state.undo.push(JSON.stringify({ frames: state.frames, frameIdx: state.frameIdx }));
+    if (state.undo.length > 40) state.undo.shift();
+    state.redo.length = 0;
+  }
+  function say(msg) { statusEl.textContent = msg; }
+  function activeFrame() { return state.frames[state.frameIdx]; }
+  function activeLayer() { return activeFrame()[state.layerIdx]; }
+
+  function resetCanvas(newSize) {
+    stopPlay();
+    state.size = newSize;
+    state.frames = [makeFrame()];
+    state.frameIdx = 0;
+    state.undo.length = 0;
+    state.redo.length = 0;
+    canvas.width = newSize * SCALE;
+    canvas.height = newSize * SCALE;
+    render();
+  }
+
+  function currentPalette() {
+    if (state.customPalette) return state.customPalette;
+    return PALETTES[state.palette].slice();
+  }
+
+  function renderSwatches() {
+    while (swatchesEl.firstChild) swatchesEl.removeChild(swatchesEl.firstChild);
+    var pal = currentPalette();
+    pal.forEach(function (hex) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'swatch' + (hex.toLowerCase() === state.color.toLowerCase() ? ' active' : '');
+      b.style.backgroundColor = hex;
+      b.title = hex;
+      b.setAttribute('aria-label', 'Pilih warna ' + hex);
+      b.addEventListener('click', function () {
+        state.color = hex;
+        colorEl.value = hex;
+        setTool('pen');
+        renderSwatches();
+        say('Warna aktif: ' + hex);
+      });
+      swatchesEl.appendChild(b);
+    });
+    var er = document.createElement('button');
+    er.type = 'button';
+    er.className = 'swatch empty' + (state.tool === 'eraser' ? ' active' : '');
+    er.title = 'Transparan / hapus';
+    er.setAttribute('aria-label', 'Pilih transparan');
+    er.addEventListener('click', function () { setTool('eraser'); say('Alat penghapus aktif.'); });
+    swatchesEl.appendChild(er);
+  }
+
+  function setTool(name) {
+    state.tool = name;
+    var buttons = document.querySelectorAll('[data-tool]');
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].getAttribute('data-tool') === name) buttons[i].classList.add('active');
+      else buttons[i].classList.remove('active');
+    }
+    renderSwatches();
+  }
+  var toolButtons = document.querySelectorAll('[data-tool]');
+  for (var t = 0; t < toolButtons.length; t++) {
+    toolButtons[t].addEventListener('click', function () { setTool(this.getAttribute('data-tool')); });
+  }
+
+  function drawChecker(c, x, y, w, h, step) {
+    for (var yy = 0; yy < h; yy += step) {
+      for (var xx = 0; xx < w; xx += step) {
+        c.fillStyle = ((xx / step + yy / step) % 2 === 0) ? '#f4f1ea' : '#dcd6c9';
+        c.fillRect(x + xx, y + yy, step, step);
+      }
+    }
+  }
+
+  function paintCell(layer, x, y, value) {
+    if (x < 0 || y < 0 || x >= state.size || y >= state.size) return;
+    var idx = y * state.size + x;
+    if (layer[idx] === value) return;
+    layer[idx] = value;
+    if (state.mirror) {
+      var mx = state.size - 1 - x;
+      layer[y * state.size + mx] = value;
+    }
+  }
+
+  function rasterLine(layer, x0, y0, x1, y1, value) {
+    var dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+    var sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    var err = dx - dy;
+    while (true) {
+      paintCell(layer, x0, y0, value);
+      if (x0 === x1 && y0 === y1) break;
+      var e2 = 2 * err;
+      if (e2 > -dy) { err -= dy; x0 += sx; }
+      if (e2 < dx) { err += dx; y0 += sy; }
+    }
+  }
+
+  function rasterRect(layer, x0, y0, x1, y1, value) {
+    var ax = Math.min(x0, x1), bx = Math.max(x0, x1);
+    var ay = Math.min(y0, y1), by = Math.max(y0, y1);
+    for (var x = ax; x <= bx; x++) { paintCell(layer, x, ay, value); paintCell(layer, x, by, value); }
+    for (var y = ay; y <= by; y++) { paintCell(layer, ax, y, value); paintCell(layer, bx, y, value); }
+  }
+
+  function floodFill(layer, x, y, value) {
+    var idx = y * state.size + x;
+    var target = layer[idx];
+    if (target === value) return;
+    var stack = [[x, y]], seen = new Uint8Array(state.size * state.size);
+    while (stack.length) {
+      var p = stack.pop(), px = p[0], py = p[1];
+      if (px < 0 || py < 0 || px >= state.size || py >= state.size) continue;
+      var k = py * state.size + px;
+      if (seen[k] || layer[k] !== target) continue;
+      seen[k] = 1;
+      layer[k] = value;
+      stack.push([px + 1, py], [px - 1, py], [px, py + 1], [px, py - 1]);
+    }
+  }
+
+  function pickColor(x, y) {
+    var frame = activeFrame();
+    for (var l = frame.length - 1; l >= 0; l--) {
+      if (!state.layerVisible[l]) continue;
+      var hex = frame[l][y * state.size + x];
+      if (hex) {
+        state.color = hex;
+        colorEl.value = hex;
+        renderSwatches();
+        say('Warna diambil: ' + hex);
+        return;
+      }
+    }
+    say('Piksel itu transparan.');
+  }
+
+  function render() {
+    var s = state.size, C = SCALE;
+    drawChecker(ctx, 0, 0, canvas.width, canvas.height, C);
+    var onionIdx = state.frameIdx > 0 ? state.frameIdx - 1 : state.frames.length - 1;
+    if (state.onion && state.frames.length > 1 && onionIdx !== state.frameIdx) {
+      var prev = state.frames[onionIdx];
+      ctx.save();
+      ctx.globalAlpha = 0.28;
+      for (var l = 0; l < prev.length; l++) {
+        if (!state.layerVisible[l]) continue;
+        for (var i = 0; i < prev[l].length; i++) {
+          var hex = prev[l][i];
+          if (hex) {
+            ctx.fillStyle = hex;
+            ctx.fillRect((i % s) * C, Math.floor(i / s) * C, C, C);
+          }
+        }
+      }
+      ctx.restore();
+    }
+    var frame = activeFrame();
+    for (var li = 0; li < frame.length; li++) {
+      if (!state.layerVisible[li]) continue;
+      var layer = frame[li];
+      for (var j = 0; j < layer.length; j++) {
+        var col = layer[j];
+        if (col) {
+          ctx.fillStyle = col;
+          ctx.fillRect((j % s) * C, Math.floor(j / s) * C, C, C);
+        }
+      }
+    }
+    if (state.grid && C >= 8) {
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+      ctx.lineWidth = 1;
+      for (var g = 0; g <= s; g++) {
+        ctx.beginPath(); ctx.moveTo(g * C + 0.5, 0); ctx.lineTo(g * C + 0.5, s * C); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, g * C + 0.5); ctx.lineTo(s * C, g * C + 0.5); ctx.stroke();
+      }
+    }
+    infoEl.textContent = s + ' × ' + s + ' · Frame ' + (state.frameIdx + 1) + '/' + state.frames.length;
+    frameLabel.textContent = (state.frameIdx + 1) + ' / ' + state.frames.length;
+  }
+
+  function pointFromEvent(e) {
+    var r = canvas.getBoundingClientRect();
+    var x = Math.floor((e.clientX - r.left) / r.width * state.size);
+    var y = Math.floor((e.clientY - r.top) / r.height * state.size);
+    return [Math.max(0, Math.min(state.size - 1, x)), Math.max(0, Math.min(state.size - 1, y))];
+  }
+
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  canvas.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    var p = pointFromEvent(e);
+    state.rightButton = (e.button === 2);
+    state.drawing = true;
+    state.start = p;
+    state.last = p;
+    if (state.tool === 'picker' && !state.rightButton) { pickColor(p[0], p[1]); state.drawing = false; return; }
+    pushUndo();
+    var val = (state.tool === 'eraser' || state.rightButton) ? null : state.color;
+    if (state.tool === 'fill') {
+      floodFill(activeLayer(), p[0], p[1], val);
+      if (state.mirror) floodFill(activeLayer(), state.size - 1 - p[0], p[1], val);
+      state.drawing = false;
+    } else if (state.tool === 'line' || state.tool === 'rect') {
+      state.baseLayer = activeLayer().slice();
+    } else {
+      if (state.tool === 'eraser' || state.rightButton) setTool('eraser');
+      paintCell(activeLayer(), p[0], p[1], val);
+    }
+    render();
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!state.drawing) return;
+    var p = pointFromEvent(e);
+    var val = (state.tool === 'eraser' || state.rightButton) ? null : state.color;
+    if (state.tool === 'line' || state.tool === 'rect') {
+      activeLayer().set(state.baseLayer);
+      if (state.tool === 'line') rasterLine(activeLayer(), state.start[0], state.start[1], p[0], p[1], val);
+      else rasterRect(activeLayer(), state.start[0], state.start[1], p[0], p[1], val);
+    } else if (state.tool !== 'fill' && state.tool !== 'picker') {
+      rasterLine(activeLayer(), state.last[0], state.last[1], p[0], p[1], val);
+    }
+    state.last = p;
+    render();
+  });
+  function endStroke() { state.drawing = false; state.baseLayer = null; }
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+
+  function undo() {
+    if (!state.undo.length) { say('Tidak ada riwayat undo.'); return; }
+    stopPlay();
+    state.redo.push(JSON.stringify({ frames: state.frames, frameIdx: state.frameIdx }));
+    var d = JSON.parse(state.undo.pop());
+    state.frames = d.frames; state.frameIdx = d.frameIdx;
+    render(); say('Undo diterapkan.');
+  }
+  function redo() {
+    if (!state.redo.length) { say('Tidak ada riwayat redo.'); return; }
+    stopPlay();
+    state.undo.push(JSON.stringify({ frames: state.frames, frameIdx: state.frameIdx }));
+    var d = JSON.parse(state.redo.pop());
+    state.frames = d.frames; state.frameIdx = d.frameIdx;
+    render(); say('Redo diterapkan.');
+  }
+  document.getElementById('pxUndo').addEventListener('click', undo);
+  document.getElementById('pxRedo').addEventListener('click', redo);
+  document.getElementById('pxClear').addEventListener('click', function () {
+    pushUndo(); activeLayer().fill(null); render(); say('Layer aktif dibersihkan.');
+  });
+
+  colorEl.addEventListener('input', function () { state.color = colorEl.value; renderSwatches(); });
+  document.getElementById('pxAddSwatch').addEventListener('click', function () {
+    var pal = currentPalette().slice();
+    var hex = colorEl.value.toLowerCase();
+    if (pal.indexOf(hex) === -1) {
+      if (pal.length >= 32) pal[pal.length - 1] = hex;
+      else pal.push(hex);
+      state.customPalette = pal;
+      renderSwatches();
+      say('Warna ' + hex + ' ditambahkan ke palet.');
+    } else say('Warna itu sudah ada di palet.');
+  });
+  document.getElementById('pxMirror').addEventListener('click', function () {
+    state.mirror = !state.mirror;
+    this.textContent = 'Cermin: ' + (state.mirror ? 'aktif' : 'mati');
+    this.setAttribute('aria-pressed', state.mirror ? 'true' : 'false');
+    say('Mode cermin ' + (state.mirror ? 'aktif' : 'mati') + '.');
+  });
+  document.getElementById('pxGrid').addEventListener('click', function () {
+    state.grid = !state.grid;
+    this.textContent = 'Grid: ' + (state.grid ? 'aktif' : 'mati');
+    this.setAttribute('aria-pressed', state.grid ? 'true' : 'false');
+    render();
+  });
+  sizeEl.addEventListener('change', function () {
+    pushUndo();
+    resetCanvas(parseInt(sizeEl.value, 10));
+    say('Ukuran kanvas diubah menjadi ' + state.size + ' × ' + state.size + '. Kanvas baru dimulai.');
+  });
+  paletteEl.addEventListener('change', function () {
+    state.palette = paletteEl.value;
+    state.customPalette = null;
+    state.color = currentPalette()[0];
+    colorEl.value = state.color;
+    renderSwatches();
+    say('Palet diganti ke ' + paletteEl.options[paletteEl.selectedIndex].text + '.');
+  });
+
+  var layerButtons = document.querySelectorAll('[data-layer]');
+  function setLayer(idx) {
+    state.layerIdx = idx;
+    for (var i = 0; i < layerButtons.length; i++) {
+      if (parseInt(layerButtons[i].getAttribute('data-layer'), 10) === idx) layerButtons[i].classList.add('active');
+      else layerButtons[i].classList.remove('active');
+    }
+    say('Layer ' + (idx + 1) + ' aktif.');
+  }
+  for (var lb = 0; lb < layerButtons.length; lb++) {
+    layerButtons[lb].addEventListener('click', function () { setLayer(parseInt(this.getAttribute('data-layer'), 10)); });
+  }
+  document.getElementById('layerVis').addEventListener('click', function () {
+    state.layerVisible[1] = !state.layerVisible[1];
+    this.textContent = state.layerVisible[1] ? 'Sembunyikan Layer 2' : 'Tampilkan Layer 2';
+    render();
+  });
+
+  function stopPlay() {
+    if (state.playTimer) { clearInterval(state.playTimer); state.playTimer = null; }
+    document.getElementById('pxPlay').textContent = 'Putar Animasi';
+  }
+  document.getElementById('framePrev').addEventListener('click', function () {
+    stopPlay();
+    state.frameIdx = (state.frameIdx - 1 + state.frames.length) % state.frames.length;
+    render();
+  });
+  document.getElementById('frameNext').addEventListener('click', function () {
+    stopPlay();
+    state.frameIdx = (state.frameIdx + 1) % state.frames.length;
+    render();
+  });
+  document.getElementById('frameAdd').addEventListener('click', function () {
+    if (state.frames.length >= 8) { say('Maksimal 8 frame per animasi.'); return; }
+    stopPlay();
+    pushUndo();
+    var copy = activeFrame().map(function (l) { return l.slice(); });
+    state.frames.splice(state.frameIdx + 1, 0, copy);
+    state.frameIdx += 1;
+    render(); say('Frame ' + (state.frameIdx + 1) + ' ditambahkan.');
+  });
+  document.getElementById('frameDel').addEventListener('click', function () {
+    if (state.frames.length <= 1) { say('Minimal harus ada 1 frame.'); return; }
+    stopPlay();
+    pushUndo();
+    state.frames.splice(state.frameIdx, 1);
+    if (state.frameIdx >= state.frames.length) state.frameIdx = state.frames.length - 1;
+    render(); say('Frame dihapus.');
+  });
+  fpsEl.addEventListener('input', function () {
+    state.fps = parseInt(fpsEl.value, 10);
+    fpsVal.textContent = String(state.fps);
+    if (state.playTimer) { stopPlay(); startPlay(); }
+  });
+  function startPlay() {
+    document.getElementById('pxPlay').textContent = 'Hentikan Animasi';
+    state.playTimer = setInterval(function () {
+      state.frameIdx = (state.frameIdx + 1) % state.frames.length;
+      render();
+    }, Math.round(1000 / state.fps));
+  }
+  document.getElementById('pxPlay').addEventListener('click', function () {
+    if (state.playTimer) { stopPlay(); say('Pratinjau dihentikan.'); }
+    else { startPlay(); say('Pratinjau animasi diputar.'); }
+  });
+  document.getElementById('pxOnion').addEventListener('click', function () {
+    state.onion = !state.onion;
+    this.textContent = 'Onion skin: ' + (state.onion ? 'aktif' : 'mati');
+    this.setAttribute('aria-pressed', state.onion ? 'true' : 'false');
+    render();
+  });
+
+  function composedFrame(frameIdx) {
+    var out = newCellArray();
+    var frame = state.frames[frameIdx];
+    for (var l = 0; l < frame.length; l++) {
+      if (!state.layerVisible[l]) continue;
+      for (var i = 0; i < frame[l].length; i++) if (frame[l][i]) out[i] = frame[l][i];
+    }
+    return out;
+  }
+  function drawToCanvas(c, cells, scale, offsetX) {
+    var s = state.size;
+    for (var i = 0; i < cells.length; i++) {
+      var hex = cells[i];
+      if (!hex) continue;
+      c.fillStyle = hex;
+      c.fillRect(offsetX + (i % s) * scale, Math.floor(i / s) * scale, scale, scale);
+    }
+  }
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function exportScale() { return parseInt(document.getElementById('pxScale').value, 10) || 8; }
+  document.getElementById('pxExportPng').addEventListener('click', function () {
+    var scale = exportScale();
+    var out = document.createElement('canvas');
+    out.width = state.size * scale; out.height = state.size * scale;
+    drawToCanvas(out.getContext('2d'), composedFrame(state.frameIdx), scale, 0);
+    out.toBlob(function (blob) {
+      if (!blob) { say('Gagal membuat PNG.'); return; }
+      downloadBlob(blob, 'pixel-art-frame-' + (state.frameIdx + 1) + '.png');
+      say('Frame PNG berhasil diunduh.');
+    }, 'image/png');
+  });
+  document.getElementById('pxExportSheet').addEventListener('click', function () {
+    var scale = exportScale();
+    var out = document.createElement('canvas');
+    out.width = state.size * scale * state.frames.length;
+    out.height = state.size * scale;
+    var c = out.getContext('2d');
+    for (var f = 0; f < state.frames.length; f++) drawToCanvas(c, composedFrame(f), scale, f * state.size * scale);
+    out.toBlob(function (blob) {
+      if (!blob) { say('Gagal membuat sprite sheet.'); return; }
+      downloadBlob(blob, 'pixel-art-sheet.png');
+      say('Sprite sheet PNG (' + state.frames.length + ' frame) berhasil diunduh.');
+    }, 'image/png');
+  });
+  document.getElementById('pxExportJson').addEventListener('click', function () {
+    var frames = [];
+    for (var f = 0; f < state.frames.length; f++) {
+      var cells = composedFrame(f), rows = [];
+      for (var y = 0; y < state.size; y++) rows.push(cells.slice(y * state.size, (y + 1) * state.size));
+      frames.push(rows);
+    }
+    var payload = JSON.stringify({ size: state.size, fps: state.fps, frames: frames });
+    downloadBlob(new Blob([payload], { type: 'application/json' }), 'pixel-art-sprite.json');
+    say('Data sprite JSON berhasil diunduh.');
+  });
+
+  function hexToRgb(hex) {
+    return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  }
+  document.getElementById('pxImport').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      pushUndo();
+      var off = document.createElement('canvas');
+      off.width = state.size; off.height = state.size;
+      var oc = off.getContext('2d');
+      oc.drawImage(img, 0, 0, state.size, state.size);
+      var data = oc.getImageData(0, 0, state.size, state.size).data;
+      var pal = currentPalette().map(hexToRgb);
+      var layer = activeLayer();
+      for (var i = 0; i < state.size * state.size; i++) {
+        var r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2], a = data[i * 4 + 3];
+        if (a < 128) { layer[i] = null; continue; }
+        var best = 0, bestDist = 1e9;
+        for (var p = 0; p < pal.length; p++) {
+          var dr = r - pal[p][0], dg = g - pal[p][1], db = b - pal[p][2];
+          var d = dr * dr + dg * dg + db * db;
+          if (d < bestDist) { bestDist = d; best = p; }
+        }
+        layer[i] = currentPalette()[best];
+      }
+      render();
+      URL.revokeObjectURL(url);
+      say('Foto diubah menjadi pixel pada Layer ' + (state.layerIdx + 1) + '.');
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); say('File tidak bisa dibaca sebagai gambar.'); };
+    img.src = url;
+    this.value = '';
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+    var k = e.key.toLowerCase();
+    if (k === 'b') setTool('pen');
+    else if (k === 'e') setTool('eraser');
+    else if (k === 'g') setTool('fill');
+    else if (k === 'l') setTool('line');
+    else if (k === 'r') setTool('rect');
+    else if (k === 'i') setTool('picker');
+  });
+
+  resetCanvas(32);
+  renderSwatches();
+  say('Siap menggambar. Pilih alat dan warna, lalu klik atau geser pada kanvas.');
+})();
+</script>
+</body></html>
