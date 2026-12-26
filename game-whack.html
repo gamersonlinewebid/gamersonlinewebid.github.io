@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pukul Target — Game Klik Cepat | gamersonline.web.id</title>
+<meta name="description" content="Game pukul target gratis di browser. Klik target yang muncul secepat mungkin dalam 30 detik. Cocok untuk melepas bosan di HP atau laptop.">
+<meta name="keyword" content="game pukul target klik cepat online gratis browser whack a mole">
+<meta name="keywords" content="game pukul target klik cepat online gratis browser whack a mole">
+<link rel="canonical" href="https://gamersonline.web.id/game-whack.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Pukul Target — Game Klik Cepat"><meta property="og:description" content="Klik target secepat mungkin dalam 30 detik."><meta property="og:url" content="https://gamersonline.web.id/game-whack.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:12px auto}
+.hole{aspect-ratio:1/1;border:1px solid var(--news-line);border-radius:14px;background:#f7f5ef;font-size:clamp(28px,7vw,44px);cursor:pointer;min-height:80px}
+.hole.active{background:#fef08a;border-color:#eab308}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+.status{min-height:24px;font-size:16px;font-weight:700;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-refleks.html">Tes Refleks</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Aksi · Lepas Penat</div>
+  <h1>Pukul Target</h1>
+  <p>Target akan muncul acak. Klik secepat mungkin sebelum pindah! Kamu punya 30 detik untuk skor tertinggi.</p>
+  <div class="card">
+    <div class="stats"><div>Skor<strong id="score">0</strong></div><div>Sisa waktu<strong id="time">30</strong></div><div>Terbaik<strong id="best">0</strong></div></div>
+    <div class="row"><button type="button" class="button" id="startBtn">Mulai</button></div>
+    <div class="board" id="board" aria-label="Papan target"></div>
+    <p class="status" id="status" aria-live="polite">Klik Mulai untuk bermain.</p>
+  </div>
+  <div class="card"><h2>Cara main</h2><p>Klik kotak kuning yang muncul. Setiap hitungan tepat menambah skor. Jangan klik kotak kosong terlalu sering, fokus saja pada target.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var board=document.getElementById('board'), score=0, left=30, best=0, active=-1, timer=null, spawn=null, running=false;
+  try{ best=parseInt(localStorage.getItem('whack_best_v1')||'0',10)||0; }catch(e){}
+  document.getElementById('best').textContent=String(best);
+  var holes=[];
+  for(var i=0;i<9;i++){ (function(i){ var b=document.createElement('button'); b.type='button'; b.className='hole'; b.textContent='•'; b.setAttribute('aria-label','Lubang '+(i+1)); b.addEventListener('click',function(){ hit(i); }); board.appendChild(b); holes.push(b); })(i); }
+  function paint(){ holes.forEach(function(h,i){ h.classList.toggle('active',i===active); h.textContent=i===active?'🎯':'•'; }); document.getElementById('score').textContent=String(score); document.getElementById('time').textContent=String(left); document.getElementById('best').textContent=String(best); }
+  function setStatus(m){ document.getElementById('status').textContent=m; }
+  function moveTarget(){ var next; do{ next=Math.floor(Math.random()*9); }while(next===active); active=next; paint(); }
+  function hit(i){ if(!running) return; if(i===active){ score++; setStatus('Kena! +1'); moveTarget(); } else { score=Math.max(0,score-1); setStatus('Meleset! -1'); } paint(); }
+  function end(){ running=false; clearInterval(timer); clearInterval(spawn); active=-1; paint(); if(score>best){ best=score; try{ localStorage.setItem('whack_best_v1',String(best)); }catch(e){} } paint(); setStatus('Waktu habis! Skor kamu '+score+'.'); }
+  function start(){ running=true; score=0; left=30; setStatus('Cepat! Klik target kuning.'); moveTarget(); clearInterval(timer); clearInterval(spawn); timer=setInterval(function(){ left--; if(left<=0){ left=0; end(); } paint(); },1000); spawn=setInterval(function(){ if(running) moveTarget(); },850); paint(); }
+  document.getElementById('startBtn').addEventListener('click',start);
+  paint();
+})();
+</script>
+</body></html>

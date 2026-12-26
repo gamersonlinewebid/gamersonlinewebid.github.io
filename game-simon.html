@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Ingat Warna — Game Memori Pola | gamersonline.web.id</title>
+<meta name="description" content="Main game Simon ingat urutan warna gratis di browser. Ikuti pola yang makin panjang dan uji daya ingatmu. Tanpa download.">
+<meta name="keyword" content="simon game ingat warna pola memori online gratis browser">
+<meta name="keywords" content="simon game ingat warna pola memori online gratis browser">
+<link rel="canonical" href="https://gamersonline.web.id/game-simon.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Simon Ingat Warna — Game Memori Pola"><meta property="og:description" content="Ikuti urutan warna yang makin panjang."><meta property="og:url" content="https://gamersonline.web.id/game-simon.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:12px auto}
+.padBtn{aspect-ratio:1/1;border:0;border-radius:16px;cursor:pointer;min-height:110px;opacity:.78}
+.padBtn.lit{opacity:1;filter:brightness(1.3);transform:scale(0.98)}
+.g{background:#22c55e}.r{background:#ef4444}.y{background:#eab308}.b{background:#3b82f6}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+.status{min-height:24px;font-size:16px;font-weight:700;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-memory.html">Memory</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Memori · Pola</div>
+  <h1>Simon Ingat Warna</h1>
+  <p>Perhatikan urutan warna yang menyala, lalu ulangi dengan urutan yang sama. Setiap ronde bertambah satu langkah.</p>
+  <div class="card">
+    <div class="stats"><div>Level<strong id="level">0</strong></div><div>Terbaik<strong id="best">0</strong></div></div>
+    <div class="row"><button type="button" class="button" id="startBtn">Mulai</button></div>
+    <div class="board" aria-label="Papan Simon">
+      <button type="button" class="padBtn g" data-i="0" aria-label="Hijau"></button>
+      <button type="button" class="padBtn r" data-i="1" aria-label="Merah"></button>
+      <button type="button" class="padBtn y" data-i="2" aria-label="Kuning"></button>
+      <button type="button" class="padBtn b" data-i="3" aria-label="Biru"></button>
+    </div>
+    <p class="status" id="status" aria-live="polite">Klik Mulai, lalu ikuti polanya.</p>
+  </div>
+  <div class="card"><h2>Cara main</h2><p>Tunggu urutan selesai ditampilkan, lalu klik warna dengan urutan yang sama. Kalau salah, permainan berakhir.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var seq=[], pos=0, input=false, best=0;
+  try{ best=parseInt(localStorage.getItem('simon_best_v1')||'0',10)||0; }catch(e){}
+  document.getElementById('best').textContent=String(best);
+  var pads=[].slice.call(document.querySelectorAll('.padBtn'));
+  function setStatus(m){ document.getElementById('status').textContent=m; }
+  function light(i,ms){ pads[i].classList.add('lit'); setTimeout(function(){ pads[i].classList.remove('lit'); }, ms||350); }
+  function playSeq(){
+    input=false; pos=0; setStatus('Perhatikan polanya...');
+    var i=0; var t=setInterval(function(){ light(seq[i]); i++; if(i>=seq.length){ clearInterval(t); setTimeout(function(){ input=true; setStatus('Giliranmu! Ulangi pola.'); },450); } }, 600);
+  }
+  function nextRound(){ seq.push(Math.floor(Math.random()*4)); document.getElementById('level').textContent=String(seq.length); playSeq(); }
+  function start(){ seq=[]; pos=0; input=false; document.getElementById('level').textContent='0'; nextRound(); }
+  function press(i){
+    if(!input) return;
+    light(i,220);
+    if(i===seq[pos]){ pos++; if(pos>=seq.length){ input=false; if(seq.length>best){ best=seq.length; try{ localStorage.setItem('simon_best_v1',String(best)); }catch(e){} document.getElementById('best').textContent=String(best); } setStatus('Benar! Lanjut ronde berikutnya.'); setTimeout(nextRound,700); } }
+    else { input=false; setStatus('Salah! Kamu sampai level '+seq.length+'. Klik Mulai untuk coba lagi.'); }
+  }
+  pads.forEach(function(p){ p.addEventListener('click',function(){ press(parseInt(p.getAttribute('data-i'),10)); }); });
+  document.getElementById('startBtn').addEventListener('click',start);
+})();
+</script>
+</body></html>
