@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tic Tac Toe XO — Main Berdua atau Lawan Komputer | gamersonline.web.id</title>
-<meta name="description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar atau lawan komputer, pilih nama pemain, papan responsif untuk HP dan laptop. Tanpa akun dan tanpa download.">
-<meta name="keyword" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download">
-<meta name="keywords" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download">
+<meta name="description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar, lawan komputer, atau multiplayer online dengan nama pemain, chat, dan mode nonton. Tanpa akun dan tanpa download.">
+<meta name="keyword" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download multiplayer room chat">
+<meta name="keywords" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download multiplayer room chat">
 <link rel="canonical" href="https://gamersonline.web.id/game-tic-tac-toe.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Tic Tac Toe XO — Main Berdua atau Lawan Komputer"><meta property="og:description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar atau lawan komputer."><meta property="og:url" content="https://gamersonline.web.id/game-tic-tac-toe.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Tic Tac Toe XO — Main Berdua atau Lawan Komputer"><meta property="og:description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar, lawan komputer, atau multiplayer online dengan chat."><meta property="og:url" content="https://gamersonline.web.id/game-tic-tac-toe.html">
 <meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
@@ -25,13 +25,22 @@
 .score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .score div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px;text-align:center;font-size:13px}
 .score strong{display:block;font-size:22px;margin-top:4px}
+.onlineBox{border:1px solid var(--news-line);border-radius:8px;padding:12px;margin-top:12px;background:#fff}
+.onlineRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.onlineRow input{flex:1;min-width:140px}
+.onlineMsg{font-size:13px;color:#3b3731;margin-top:8px;min-height:18px}
+.onlineStatus{font-size:13px;font-weight:700;margin-top:8px}
+.onlineList{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px}
+.onlineChat{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px;max-height:180px;overflow:auto}
+.onlineChat div{padding:3px 0}
+.onlineChat .sys{font-style:italic;color:#3b3731}
 </style>
 </head>
 <body><main>
-  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/gelembung-perasaan.html">Gelembung Perasaan</a><a href="/tech/">Tech</a></nav>
-  <div class="eyebrow">Game · 2 Pemain / Komputer · Di browser</div>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · XO · Dua pemain / Komputer / Online</div>
   <h1>Tic Tac Toe XO</h1>
-  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer. Isi nama pemain supaya lebih seru, lalu lihat siapa yang paling sering menang.</p>
+  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer. Muat <strong>Mode Online</strong> untuk bermain, mengirim chat, dan menonton pemain lain tanpa akun.</p>
   <div class="card"><div class="wrap">
     <div>
       <div class="row" role="group" aria-label="Mode main">
@@ -58,82 +67,147 @@
       </div>
     </div>
   </div></div>
-  <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Nama pemain dan skor tersimpan lokal di browsermu.</p></div>
+  <div class="card">
+    <h2>Mode Online</h2>
+    <p>Game multiplayer tanpa akun: isi nama pemain, buat room, gabung room teman, atau tonton room yang sedang berjalan. Nama harus huruf, angka, spasi, underscore, dan tanda hubung, maksimal 20 karakter.</p>
+    <div class="onlineBox">
+      <div class="onlineRow"><label for="onlineName">Nama kamu</label><input id="onlineName" maxlength="20" value=""></div>
+      <div class="onlineRow"><label for="onlineRoom">Kode room (opsional untuk membuat)</label><input id="onlineRoom" maxlength="24" value=""></div>
+      <div class="onlineRow">
+        <button type="button" class="button" id="onlineCreate">Buat Room</button>
+        <button type="button" class="button" id="onlineJoin" style="background:#374151">Gabung Room</button>
+        <button type="button" class="button" id="onlineWatch" style="background:#374151">Tonton</button>
+      </div>
+      <div class="onlineMsg" id="onlineMsg">Mode online belum terhubung.</div>
+      <div class="onlineStatus" id="onlineStatus">Offline</div>
+      <div class="onlineList" id="onlinePlayers"></div>
+      <div class="onlineChat" id="onlineChat" aria-live="polite"></div>
+      <div class="onlineRow"><input id="chatInput" maxlength="120" placeholder="Tulis pesan chat..."></div>
+      <div class="onlineRow"><button type="button" class="button" id="chatSend">Kirim</button></div>
+    </div>
+  </div>
+  <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Mode online: server menentukan giliran, lalu pemain yang sesuai mengirim langkah. Nama dan skor disimpan lokal di browsermu.</p></div>
   <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
 </main>
 <script>
 (function(){
-  'use strict';
-  var board=Array(9).fill(''); var turn='X'; var over=false; var mode='2p';
-  var score={X:0,D:0,O:0};
-  try{ score=JSON.parse(localStorage.getItem('xo_score_v1')||'{"X":0,"D":0,"O":0}')||score; }catch(e){}
-  var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  var cells=[].slice.call(document.querySelectorAll('.cell'));
-  var statusEl=document.getElementById('status');
-  var p1=document.getElementById('p1'), p2=document.getElementById('p2');
-  try{ var n=JSON.parse(localStorage.getItem('xo_names_v1')||'null'); if(n&&n.p1) p1.value=n.p1; if(n&&n.p2) p2.value=n.p2; }catch(e){}
-  function saveNames(){ try{ localStorage.setItem('xo_names_v1',JSON.stringify({p1:p1.value,p2:p2.value})); }catch(e){} }
-  p1.addEventListener('input',saveNames); p2.addEventListener('input',saveNames);
-  function name(sym){ return sym==='X' ? (p1.value||'Pemain 1') : (p2.value||'Pemain 2'); }
-  function render(){
-    cells.forEach(function(c,i){ c.textContent=board[i]; c.className='cell'+(board[i]?' '+board[i].toLowerCase():''); c.disabled=!!board[i]||over; });
-    document.getElementById('sx').textContent=String(score.X);
-    document.getElementById('sd').textContent=String(score.D);
-    document.getElementById('so').textContent=String(score.O);
-  }
-  function winner(b){
-    for(var i=0;i<lines.length;i++){ var l=lines[i]; if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]]) return b[l[0]]; }
-    return b.indexOf('')===-1 ? 'D' : '';
-  }
-  function setStatus(msg){ statusEl.textContent=msg; }
-  function finish(w){
-    over=true; score[w]=(score[w]||0)+1;
-    try{ localStorage.setItem('xo_score_v1',JSON.stringify(score)); }catch(e){}
-    if(w==='D') setStatus('Seri! Coba lagi.'); else setStatus(name(w)+' ('+w+') menang! 🎉');
-    render();
-  }
-  function cpuMove(){
-    if(over||turn!=='O'||mode!=='cpu') return;
-    var move=bestMove(board,'O');
-    if(move<0) return;
-    board[move]='O';
-    var w=winner(board); if(w) return finish(w);
-    turn='X'; setStatus('Giliran '+name('X')+' (X).'); render();
-  }
-  function bestMove(b,me){
-    var opp=me==='O'?'X':'O';
-    for(var i=0;i<9;i++){ if(!b[i]){ b[i]=me; if(winner(b)===me){ b[i]=''; return i; } b[i]=''; } }
-    for(var j=0;j<9;j++){ if(!b[j]){ b[j]=opp; if(winner(b)===opp){ b[j]=''; return j; } b[j]=''; } }
-    if(!b[4]) return 4;
-    var picks=[0,2,6,8,1,3,5,7].filter(function(k){ return !b[k]; });
-    return picks.length?picks[0]:-1;
-  }
-  function play(i){
-    if(over||board[i]) return;
-    if(mode==='cpu' && turn==='O') return;
-    board[i]=turn;
-    var w=winner(board); if(w) return finish(w);
-    turn=turn==='X'?'O':'X';
-    setStatus('Giliran '+name(turn)+' ('+turn+').');
-    render();
-    if(mode==='cpu' && turn==='O') setTimeout(cpuMove,260);
-  }
-  cells.forEach(function(c){ c.addEventListener('click', function(){ play(parseInt(c.getAttribute('data-i'),10)); }); });
-  function reset(){ board=Array(9).fill(''); turn='X'; over=false; setStatus('Giliran '+name('X')+' (X).'); render(); }
-  document.getElementById('resetBtn').addEventListener('click',reset);
-  function setMode(m){
-    mode=m;
-    document.getElementById('mode2').classList.toggle('active',m==='2p');
-    document.getElementById('mode2').setAttribute('aria-pressed',m==='2p'?'true':'false');
-    document.getElementById('modeCpu').classList.toggle('active',m==='cpu');
-    document.getElementById('modeCpu').setAttribute('aria-pressed',m==='cpu'?'true':'false');
-    p2.value = m==='cpu' ? 'Komputer' : (p2.value==='Komputer'?'Pemain 2':p2.value);
-    p2.disabled = m==='cpu';
-    saveNames(); reset();
-  }
-  document.getElementById('mode2').addEventListener('click',function(){ setMode('2p'); });
-  document.getElementById('modeCpu').addEventListener('click',function(){ setMode('cpu'); });
-  setStatus('Giliran '+name('X')+' (X).'); render();
+'use strict';
+var WS_ENDPOINT='wss://gamersonline-game-room.workers.dev/ws';
+var mode='local2p';
+var board=Array(9).fill('');
+var turn='X';
+var over=false;
+var winner='';
+var score={X:0,D:0,O:0};
+var online={ws:null,connected:false,room:'',mode:'play',players:[],mySymbol:'',spectators:0,chat:[],sys:[]};
+var p1=document.getElementById('p1'),p2=document.getElementById('p2');
+try{var n=JSON.parse(localStorage.getItem('xo_names_v1')||'null');if(n&&n.p1)p1.value=n.p1;if(n&&n.p2)p2.value=n.p2;}catch(e){}
+function saveNames(){try{localStorage.setItem('xo_names_v1',JSON.stringify({p1:p1.value,p2:p2.value}));}catch(e){}}
+p1.addEventListener('input',saveNames);p2.addEventListener('input',saveNames);
+var cells=[].slice.call(document.querySelectorAll('.cell'));
+var statusEl=document.getElementById('status');
+var sxEl=document.getElementById('sx'),sdEl=document.getElementById('sd'),soEl=document.getElementById('so');
+var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function name(sym){return sym==='X'?(p1.value||'Pemain 1'):(p2.value||'Pemain 2');}
+function setStatus(m){statusEl.textContent=m;}
+function render(){
+cells.forEach(function(c,i){c.textContent=board[i]||'';c.className='cell'+(board[i]?' '+board[i].toLowerCase():'');c.disabled=!!board[i]||over;});
+sxEl.textContent=String(score.X);sdEl.textContent=String(score.D);soEl.textContent=String(score.O);
+}
+function winnerOf(b){for(var i=0;i<lines.length;i++){var l=lines[i];if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return b[l[0]];}if(b.indexOf('')===-1)return 'D';return '';}
+function finish(w){over=true;score[w]=(score[w]||0)+1;try{localStorage.setItem('xo_score_v1',JSON.stringify(score));}catch(e){}if(w==='D')setStatus('Seri! Coba lagi.');else setStatus(name(w)+' menang!');render();}
+function bestMove(b,me){var opp=me==='O'?'X':'O';for(var i=0;i<9;i++){if(!b[i]){b[i]=me;if(winnerOf(b)===me){b[i]='';return i;}b[i]='';}}for(var j=0;j<9;j++){if(!b[j]){b[j]=opp;if(winnerOf(b)===opp){b[j]='';return j;}b[j]='';}}if(!b[4])return 4;var picks=[0,2,6,8,1,3,5,7].filter(function(k){return !b[k];});return picks.length?picks[0]:-1;}
+function cpuMove(){
+if(over||turn!=='O'||mode!=='cpu')return;
+var m=bestMove(board,'O');if(m<0)return;
+board[m]='O';var w=winnerOf(board);if(w)return finish(w);turn='X';setStatus('Giliran '+name('X')+' (X).');render();
+}
+function play(i){
+if(over||board[i])return;
+if(mode==='cpu'&&turn==='O')return;
+board[i]=turn;var w=winnerOf(board);if(w)return finish(w);
+turn=turn==='X'?'O':'X';setStatus('Giliran '+name(turn)+' ('+turn+').');render();
+if(mode==='cpu'&&turn==='O')setTimeout(cpuMove,260);
+}
+function reset(){board=Array(9).fill('');turn='X';over=false;winner='';setStatus('Giliran '+name('X')+' (X).');render();}
+function setMode(m){
+mode=m;
+document.getElementById('mode2').classList.toggle('active',m==='local2p');
+document.getElementById('mode2').setAttribute('aria-pressed',m==='local2p'?'true':'false');
+document.getElementById('modeCpu').classList.toggle('active',m==='cpu');
+document.getElementById('modeCpu').setAttribute('aria-pressed',m==='cpu'?'true':'false');
+p2.value=m==='cpu'?'Komputer':(p2.value||'Pemain 2');
+p2.disabled=m==='cpu';saveNames();reset();
+}
+cells.forEach(function(c){c.addEventListener('click',function(){if(online.connected){onOnlineCellClick(parseInt(c.getAttribute('data-i'),10));return;}play(parseInt(c.getAttribute('data-i'),10));});});
+document.getElementById('resetBtn').addEventListener('click',reset);
+document.getElementById('mode2').addEventListener('click',function(){setMode('local2p');});
+document.getElementById('modeCpu').addEventListener('click',function(){setMode('cpu');});
+// online mode
+var onlineMsgEl=document.getElementById('onlineMsg');
+var onlineStatusEl=document.getElementById('onlineStatus');
+var onlinePlayersEl=document.getElementById('onlinePlayers');
+var onlineChatEl=document.getElementById('onlineChat');
+var chatInput=document.getElementById('chatInput');
+var chatSend=document.getElementById('chatSend');
+var onlineNameEl=document.getElementById('onlineName');
+var onlineRoomEl=document.getElementById('onlineRoom');
+function cleanOnlineName(n){return String(n||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);}
+function setOnlineMsg(m){onlineMsgEl.textContent=m;}
+function connectOnline(room,m,name){
+if(!room){setOnlineMsg('Masukkan kode room.');return;}
+var clean=cleanOnlineName(name);
+if(m==='play'&&!clean){setOnlineMsg('Nama pemain wajib (1-20 karakter).');return;}
+var url=WS_ENDPOINT+'?room='+encodeURIComponent(room)+'&mode='+m+'&name='+encodeURIComponent(clean||'Penonton');
+var ws=new WebSocket(url);
+online.ws=ws;online.connected=false;online.room=room;online.mode=m;online.players=[];online.mySymbol='';online.spectators=0;online.chat=[];online.sys=[];
+ws.onopen=function(){online.connected=true;setOnlineMsg('Terhubung ke room '+room+'.');onlineStatusEl.textContent='Online';};
+ws.onmessage=function(e){try{var ev=JSON.parse(e.data);handleOnlineEvent(ev);}catch(err){}};
+ws.onclose=function(){online.connected=false;online.ws=null;setOnlineMsg('Koneksi ditutup.');onlineStatusEl.textContent='Offline';};
+ws.onerror=function(){setOnlineMsg('Gagal terhubung ke worker. Mode online belum tersedia.');};
+}
+function handleOnlineEvent(ev){
+if(ev.type==='room'){
+online.players=ev.players||[];online.spectators=ev.spectators||0;
+online.mySymbol='';
+if(ev.you){online.players.forEach(function(p){if(p.name===ev.you)online.mySymbol=p.symbol;});}
+renderOnlinePlayers();
+}else if(ev.type==='state'){
+board=ev.board||[];turn=ev.turn||'X';over=!!ev.over;winner=ev.winner||'';
+render();
+}else if(ev.type==='chat'){
+online.chat.push({from:ev.from,text:ev.text,ts:ev.ts});renderOnlineChat();
+}else if(ev.type==='system'){
+online.sys.push(ev.message||'');renderOnlineChat();
+}
+}
+function renderOnlinePlayers(){
+onlinePlayersEl.textContent='';
+var wrap=document.createElement('div');
+online.players.forEach(function(p){var d=document.createElement('div');d.textContent=(p.symbol==='X'?'X':'O')+' — '+p.name;wrap.appendChild(d);});
+var d2=document.createElement('div');d2.textContent='Penonton: '+online.spectators;wrap.appendChild(d2);
+onlinePlayersEl.appendChild(wrap);
+}
+function renderOnlineChat(){
+onlineChatEl.textContent='';
+var list=document.createElement('div');
+var msgs=online.chat.map(function(c){return {from:c.from,text:c.text};}).concat(online.sys.map(function(s){return {from:'Sistem',text:s};}));
+msgs.forEach(function(m){var d=document.createElement('div');d.textContent=(m.from?(' '+m.from+': '):'')+(m.text||'');list.appendChild(d);});
+onlineChatEl.appendChild(list);
+}
+function onOnlineCellClick(i){
+if(!online.connected||over||!online.mySymbol||online.mySymbol!==turn)return;
+if(online.mySymbol!==turn){setStatus('Bukan giliranmu.');return;}
+online.ws.send(JSON.stringify({type:'move',index:i}));
+}
+chatSend.addEventListener('click',function(){var t=chatInput.value.trim();if(!t)return;if(online.ws&&online.ws.readyState===WebSocket.OPEN){online.ws.send(JSON.stringify({type:'chat',text:t}));}chatInput.value='';renderOnlineChat();});
+chatInput.addEventListener('keydown',function(e){if(e.key==='Enter'){chatSend.click();}});
+function pickRoom(){return 'r'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);}
+document.getElementById('onlineCreate').addEventListener('click',function(){connectOnline(pickRoom(),'play',onlineNameEl.value);});
+document.getElementById('onlineJoin').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'play',onlineNameEl.value);});
+document.getElementById('onlineWatch').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'watch',onlineNameEl.value||'Penonton');});
+render();
+setStatus('Giliran '+name('X')+' (X).');
 })();
 </script>
 </body></html>
