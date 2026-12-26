@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tebak Angka — Game Logika Cepat | gamersonline.web.id</title>
+<meta name="description" content="Main tebak angka gratis di browser. Komputer memilih angka rahasia dan kamu menebak dengan petunjuk lebih besar atau lebih kecil. Tanpa download.">
+<meta name="keyword" content="tebak angka online game logika gratis browser tanpa download">
+<meta name="keywords" content="tebak angka online game logika gratis browser tanpa download">
+<link rel="canonical" href="https://gamersonline.web.id/game-tebak-angka.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Tebak Angka — Game Logika Cepat"><meta property="og:description" content="Tebak angka rahasia dengan petunjuk lebih besar atau lebih kecil."><meta property="og:url" content="https://gamersonline.web.id/game-tebak-angka.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.row input{padding:10px;border:1px solid var(--news-line);border-radius:4px;font:inherit;width:140px}
+.status{min-height:24px;font-size:16px;font-weight:700;margin-top:10px}
+.history{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.history span{padding:6px 10px;border-radius:999px;background:#f7f5ef;border:1px solid var(--news-line);font-size:13px;font-weight:700}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-suit.html">Suit</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Logika · Santai</div>
+  <h1>Tebak Angka</h1>
+  <p>Saya memilih angka rahasia antara 1 sampai 100. Coba tebak dengan sesedikit mungkin percobaan.</p>
+  <div class="card">
+    <div class="stats"><div>Percobaan<strong id="tries">0</strong></div><div>Rekor terbaik<strong id="best">-</strong></div></div>
+    <div class="row">
+      <label for="guess">Tebakanmu</label>
+      <input id="guess" type="number" min="1" max="100" placeholder="1-100">
+      <button type="button" class="button" id="goBtn">Tebak</button>
+      <button type="button" class="button" id="newBtn" style="background:#374151">Angka Baru</button>
+    </div>
+    <p class="status" id="status" aria-live="polite">Masukkan angka lalu klik Tebak.</p>
+    <div class="history" id="history" aria-label="Riwayat tebakan"></div>
+  </div>
+  <div class="card"><h2>Cara main</h2><p>Masukkan angka 1 sampai 100. Kamu akan diberi petunjuk “terlalu besar” atau “terlalu kecil” sampai tepat.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var secret, tries, best, done;
+  try{ best=parseInt(localStorage.getItem('guess_best_v1')||'0',10)||0; }catch(e){ best=0; }
+  function fresh(){ secret=Math.floor(Math.random()*100)+1; tries=0; done=false; document.getElementById('tries').textContent='0'; document.getElementById('history').textContent=''; document.getElementById('guess').value=''; setStatus('Angka baru sudah dipilih. Ayo tebak!'); }
+  function setStatus(m){ document.getElementById('status').textContent=m; }
+  function renderBest(){ document.getElementById('best').textContent=best?best+' percobaan':'-'; }
+  function addHist(v,kind){ var s=document.createElement('span'); s.textContent=v+(kind==='up'?' ↑':kind==='down'?' ↓':' ✓'); document.getElementById('history').appendChild(s); }
+  function guess(){
+    if(done) return;
+    var v=parseInt(document.getElementById('guess').value,10);
+    if(!v||v<1||v>100){ setStatus('Masukkan angka dari 1 sampai 100.'); return; }
+    tries++; document.getElementById('tries').textContent=String(tries);
+    if(v===secret){ done=true; addHist(v,'ok'); setStatus('Benar! 🎉 Angkanya '+secret+'. Kamu butuh '+tries+' percobaan.'); if(!best||tries<best){ best=tries; try{ localStorage.setItem('guess_best_v1',String(best)); }catch(e){} renderBest(); } }
+    else if(v<secret){ addHist(v,'up'); setStatus('Terlalu kecil. Coba angka lebih besar.'); }
+    else { addHist(v,'down'); setStatus('Terlalu besar. Coba angka lebih kecil.'); }
+    document.getElementById('guess').select();
+  }
+  document.getElementById('goBtn').addEventListener('click',guess);
+  document.getElementById('newBtn').addEventListener('click',fresh);
+  document.getElementById('guess').addEventListener('keydown',function(e){ if(e.key==='Enter') guess(); });
+  renderBest(); fresh();
+})();
+</script>
+</body></html>

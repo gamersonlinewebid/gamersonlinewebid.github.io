@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Memory Cocokkan Kartu — Latih Ingatan | gamersonline.web.id</title>
+<meta name="description" content="Main game memory cocokkan kartu gratis di browser. Latih ingatan, temukan pasangan kartu, dan selesaikan secepatnya di HP atau laptop. Tanpa akun dan tanpa download.">
+<meta name="keyword" content="game memory cocokkan kartu online gratis latihan ingatan browser tanpa download">
+<meta name="keywords" content="game memory cocokkan kartu online gratis latihan ingatan browser tanpa download">
+<link rel="canonical" href="https://gamersonline.web.id/game-memory.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Game Memory Cocokkan Kartu — Latih Ingatan"><meta property="og:description" content="Cocokkan pasangan kartu dan latih ingatan langsung di browser."><meta property="og:url" content="https://gamersonline.web.id/game-memory.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.cardBtn{aspect-ratio:1/1;border:1px solid var(--news-line);border-radius:10px;background:#1e293b;color:#fff;font-size:clamp(24px,6vw,38px);cursor:pointer;min-height:64px}
+.cardBtn.open,.cardBtn.done{background:#fff;color:#111}
+.cardBtn.done{background:#ecfdf5;border-color:#86efac}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{min-height:24px;font-size:15px;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-2048.html">2048</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Ingatan · Santai</div>
+  <h1>Memory: Cocokkan Kartu</h1>
+  <p>Balik kartu, ingat posisinya, dan temukan semua pasangannya. Cocok untuk mengisi waktu senggang sambil melatih fokus.</p>
+  <div class="card"><div class="wrap">
+    <div><div class="board" id="board" aria-label="Papan kartu memory"></div></div>
+    <div>
+      <div class="stats"><div>Langkah<strong id="moves">0</strong></div><div>Pasangan<strong id="pairs">0/8</strong></div><div>Waktu<strong id="time">0 dtk</strong></div></div>
+      <div class="row"><button type="button" class="button" id="newBtn">Acak Ulang</button></div>
+      <p class="status" id="status" aria-live="polite">Temukan semua pasangan.</p>
+    </div>
+  </div></div>
+  <div class="card"><h2>Cara main</h2><p>Klik dua kartu untuk membukanya. Jika sama, pasangan itu tetap terbuka. Jika berbeda, keduanya akan tertutup lagi.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var icons=['🍎','🍌','🍇','🍓','🍉','🍒','🥝','🍍'];
+  var cards=[], open=[], moves=0, found=0, lock=false, sec=0, timer=null, started=false;
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function start(){
+    cards=shuffle(icons.concat(icons)).map(function(v,i){ return {id:i,v:v,open:false,done:false}; });
+    open=[]; moves=0; found=0; lock=false; sec=0; started=false; clearInterval(timer); timer=null;
+    render(); setStatus('Temukan semua pasangan.'); tick();
+  }
+  function tick(){ document.getElementById('moves').textContent=String(moves); document.getElementById('pairs').textContent=found+'/8'; document.getElementById('time').textContent=sec+' dtk'; }
+  function setStatus(m){ document.getElementById('status').textContent=m; }
+  function render(){
+    var b=document.getElementById('board'); b.textContent='';
+    cards.forEach(function(card){
+      var btn=document.createElement('button'); btn.type='button'; btn.className='cardBtn'+(card.open?' open':'')+(card.done?' done':'');
+      btn.textContent=(card.open||card.done)?card.v:'?';
+      btn.setAttribute('aria-label', (card.open||card.done)?'Kartu '+card.v:'Kartu tertutup');
+      btn.addEventListener('click', function(){ flip(card.id); });
+      b.appendChild(btn);
+    });
+  }
+  function flip(id){
+    if(lock) return;
+    var card=cards[id]; if(card.open||card.done) return;
+    if(!started){ started=true; timer=setInterval(function(){ sec++; tick(); },1000); }
+    card.open=true; open.push(card); render();
+    if(open.length===2){
+      moves++; tick(); lock=true;
+      var a=open[0], b=open[1];
+      if(a.v===b.v){ a.done=true; b.done=true; a.open=false; b.open=false; open=[]; found++; lock=false; render(); tick(); setStatus(found===8?'Selesai! 🎉 '+moves+' langkah dalam '+sec+' detik.':'Cocok! Lanjutkan.'); if(found===8) clearInterval(timer); }
+      else { setStatus('Belum cocok, coba ingat posisinya.'); setTimeout(function(){ a.open=false; b.open=false; open=[]; lock=false; render(); },700); }
+    }
+  }
+  document.getElementById('newBtn').addEventListener('click',start);
+  start();
+})();
+</script>
+</body></html>

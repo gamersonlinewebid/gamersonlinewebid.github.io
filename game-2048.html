@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game 2048 Online Gratis — Gabungkan Angka | gamersonline.web.id</title>
+<meta name="description" content="Main game 2048 gratis di browser. Geser ubin, gabungkan angka yang sama, dan capai 2048 di HP atau laptop. Tanpa akun dan tanpa download.">
+<meta name="keyword" content="game 2048 online gratis puzzle angka browser tanpa download main di hp">
+<meta name="keywords" content="game 2048 online gratis puzzle angka browser tanpa download main di hp">
+<link rel="canonical" href="https://gamersonline.web.id/game-2048.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Game 2048 Online Gratis — Gabungkan Angka"><meta property="og:description" content="Main 2048 gratis di browser, HP atau laptop, tanpa download."><meta property="og:url" content="https://gamersonline.web.id/game-2048.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;background:#bbada0;padding:8px;border-radius:10px;touch-action:none}
+.tile{aspect-ratio:1/1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(20px,5vw,34px);background:#cdc1b4;color:#776e65}
+.t2{background:#eee4da}.t4{background:#ede0c8}.t8{background:#f2b179;color:#f9f6f2}.t16{background:#f59563;color:#f9f6f2}
+.t32{background:#f67c5f;color:#f9f6f2}.t64{background:#f65e3b;color:#f9f6f2}.t128{background:#edcf72;color:#f9f6f2;font-size:clamp(18px,4vw,30px)}
+.t256{background:#edcc61;color:#f9f6f2;font-size:clamp(18px,4vw,30px)}.t512{background:#edc850;color:#f9f6f2;font-size:clamp(18px,4vw,30px)}
+.t1024{background:#edc53f;color:#f9f6f2;font-size:clamp(14px,3.5vw,24px)}.t2048{background:#edc22e;color:#f9f6f2;font-size:clamp(14px,3.5vw,24px)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{min-height:24px;font-size:15px;font-weight:700;margin-top:10px}
+.pad{display:grid;grid-template-columns:64px 64px 64px;gap:6px;justify-content:center;margin-top:10px;max-width:220px}
+.pad button{min-height:56px;border:1px solid var(--news-line);border-radius:8px;background:#fff;font-size:22px;cursor:pointer}
+.pad .empty{visibility:hidden}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-snake.html">Snake</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Puzzle · HP &amp; Laptop</div>
+  <h1>Game 2048</h1>
+  <p>Geser ubin untuk menggabungkan angka yang sama. Dari 2 jadi 4, 4 jadi 8, sampai kamu mencapai <strong>2048</strong>. Main santai tapi bikin nagih.</p>
+  <div class="card"><div class="wrap">
+    <div>
+      <div class="board" id="board" aria-label="Papan 2048"></div>
+      <div class="pad" aria-label="Kontrol sentuh">
+        <span class="empty"></span><button type="button" id="up" aria-label="Atas">▲</button><span class="empty"></span>
+        <button type="button" id="left" aria-label="Kiri">◀</button><button type="button" id="down" aria-label="Bawah">▼</button><button type="button" id="right" aria-label="Kanan">▶</button>
+      </div>
+    </div>
+    <div>
+      <div class="stats"><div>Skor<strong id="score">0</strong></div><div>Terbaik<strong id="best">0</strong></div></div>
+      <div class="row"><button type="button" class="button" id="newBtn">Game Baru</button></div>
+      <p class="status" id="status" aria-live="polite">Geser untuk mulai.</p>
+      <p class="small-note">Di HP kamu bisa geser jari di papan. Di komputer pakai tombol panah.</p>
+    </div>
+  </div></div>
+  <div class="card"><h2>Cara main</h2><p>Setiap geseran memindahkan semua ubin. Dua ubin dengan angka sama akan bergabung jadi satu ubin bernilai ganda. Setelah setiap langkah muncul ubin baru.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var grid, score, best, won=false, over=false;
+  try{ best=parseInt(localStorage.getItem('g2048_best_v1')||'0',10)||0; }catch(e){ best=0; }
+  document.getElementById('best').textContent=String(best);
+  function empty(){ grid=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]; score=0; won=false; over=false; }
+  function randEmpty(){ var e=[]; for(var y=0;y<4;y++) for(var x=0;x<4;x++) if(!grid[y][x]) e.push({x:x,y:y}); return e.length?e[Math.floor(Math.random()*e.length)]:null; }
+  function add(){ var p=randEmpty(); if(p) grid[p.y][p.x]=Math.random()<0.9?2:4; }
+  function clone(g){ return g.map(function(r){ return r.slice(); }); }
+  function rotate(g){ var n=emptyGrid(); for(var y=0;y<4;y++) for(var x=0;x<4;x++) n[x][3-y]=g[y][x]; return n; }
+  function emptyGrid(){ return [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]; }
+  function slideRow(row){
+    var a=row.filter(function(v){ return v; });
+    for(var i=0;i<a.length-1;i++){ if(a[i]===a[i+1]){ a[i]*=2; score+=a[i]; if(a[i]===2048) won=true; a.splice(i+1,1); } }
+    while(a.length<4) a.push(0);
+    return a;
+  }
+  function move(dir){
+    if(over) return false;
+    var before=JSON.stringify(grid);
+    var g=clone(grid); var times={left:0,up:1,right:2,down:3}[dir];
+    for(var i=0;i<times;i++) g=rotate(g);
+    for(var y=0;y<4;y++) g[y]=slideRow(g[y]);
+    for(var j=0;j<(4-times)%4;j++) g=rotate(g);
+    grid=g;
+    if(JSON.stringify(grid)===before) return false;
+    add(); render();
+    if(score>best){ best=score; document.getElementById('best').textContent=String(best); try{ localStorage.setItem('g2048_best_v1',String(best)); }catch(e){} }
+    if(won) setStatus('Kamu mencapai 2048! 🎉 Lanjutkan kalau mau.');
+    else if(!canMove()){ over=true; setStatus('Game over! Skor '+score+'.'); }
+    else setStatus('Skor '+score+'. Teruskan!');
+    return true;
+  }
+  function canMove(){
+    for(var y=0;y<4;y++) for(var x=0;x<4;x++){ if(!grid[y][x]) return true; if(x<3&&grid[y][x]===grid[y][x+1]) return true; if(y<3&&grid[y][x]===grid[y+1][x]) return true; }
+    return false;
+  }
+  function setStatus(m){ document.getElementById('status').textContent=m; }
+  function render(){
+    var b=document.getElementById('board'); b.textContent='';
+    for(var y=0;y<4;y++) for(var x=0;x<4;x++){
+      var v=grid[y][x]; var d=document.createElement('div'); d.className='tile'+(v?' t'+v:''); d.textContent=v?String(v):''; b.appendChild(d);
+    }
+    document.getElementById('score').textContent=String(score);
+  }
+  function start(){ empty(); add(); add(); render(); setStatus('Geser untuk mulai.'); }
+  document.addEventListener('keydown',function(e){
+    var map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+    if(map[e.key]){ e.preventDefault(); move(map[e.key]); }
+  });
+  document.getElementById('up').addEventListener('click',function(){ move('up'); });
+  document.getElementById('down').addEventListener('click',function(){ move('down'); });
+  document.getElementById('left').addEventListener('click',function(){ move('left'); });
+  document.getElementById('right').addEventListener('click',function(){ move('right'); });
+  var sx=0,sy=0;
+  var boardEl=document.getElementById('board');
+  boardEl.addEventListener('touchstart',function(e){ if(e.touches[0]){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; } },{passive:true});
+  boardEl.addEventListener('touchend',function(e){ var t=e.changedTouches[0]; if(!t) return; var dx=t.clientX-sx, dy=t.clientY-sy; if(Math.max(Math.abs(dx),Math.abs(dy))<25) return; if(Math.abs(dx)>Math.abs(dy)) move(dx>0?'right':'left'); else move(dy>0?'down':'up'); },{passive:true});
+  document.getElementById('newBtn').addEventListener('click',start);
+  start();
+})();
+</script>
+</body></html>

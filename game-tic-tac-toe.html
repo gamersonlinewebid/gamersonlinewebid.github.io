@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic Tac Toe XO — Main Berdua atau Lawan Komputer | gamersonline.web.id</title>
+<meta name="description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar atau lawan komputer, pilih nama pemain, papan responsif untuk HP dan laptop. Tanpa akun dan tanpa download.">
+<meta name="keyword" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download">
+<meta name="keywords" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download">
+<link rel="canonical" href="https://gamersonline.web.id/game-tic-tac-toe.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Tic Tac Toe XO — Main Berdua atau Lawan Komputer"><meta property="og:description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar atau lawan komputer."><meta property="og:url" content="https://gamersonline.web.id/game-tic-tac-toe.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:10px auto}
+.cell{aspect-ratio:1/1;border:1px solid var(--news-line);border-radius:8px;background:#fff;font:inherit;font-size:clamp(34px,8vw,54px);font-weight:900;cursor:pointer;color:var(--news-ink);min-height:72px}
+.cell:hover{background:#f7f5ef}.cell:disabled{cursor:default}
+.cell.x{color:#b91c1c}.cell.o{color:#1d4ed8}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.row label{font-size:13px;font-weight:700}
+.row input,.row select{padding:9px;border:1px solid var(--news-line);border-radius:4px;font:inherit;font-size:14px;max-width:100%}
+.pick{font:inherit;font-size:13px;font-weight:700;padding:9px 12px;min-height:42px;border:1px solid var(--news-line);border-radius:999px;background:#fff;cursor:pointer}
+.pick.active{background:var(--news-ink);color:#fff;border-color:var(--news-ink)}
+.status{min-height:24px;font-size:15px;font-weight:700;margin-top:10px}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.score div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px;text-align:center;font-size:13px}
+.score strong{display:block;font-size:22px;margin-top:4px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/gelembung-perasaan.html">Gelembung Perasaan</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · 2 Pemain / Komputer · Di browser</div>
+  <h1>Tic Tac Toe XO</h1>
+  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer. Isi nama pemain supaya lebih seru, lalu lihat siapa yang paling sering menang.</p>
+  <div class="card"><div class="wrap">
+    <div>
+      <div class="row" role="group" aria-label="Mode main">
+        <button type="button" class="pick active" id="mode2" data-mode="2p" aria-pressed="true">2 Pemain</button>
+        <button type="button" class="pick" id="modeCpu" data-mode="cpu" aria-pressed="false">Lawan Komputer</button>
+      </div>
+      <div class="row"><label for="p1">Nama X</label><input id="p1" maxlength="18" value="Pemain 1"></div>
+      <div class="row"><label for="p2">Nama O</label><input id="p2" maxlength="18" value="Pemain 2"></div>
+      <button type="button" class="button" id="resetBtn">Mulai Ulang</button>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="score"><div>X menang<strong id="sx">0</strong></div><div>Seri<strong id="sd">0</strong></div><div>O menang<strong id="so">0</strong></div></div>
+    </div>
+    <div>
+      <div class="board" id="board" aria-label="Papan Tic Tac Toe">
+        <button type="button" class="cell" data-i="0" aria-label="Kotak 1"></button>
+        <button type="button" class="cell" data-i="1" aria-label="Kotak 2"></button>
+        <button type="button" class="cell" data-i="2" aria-label="Kotak 3"></button>
+        <button type="button" class="cell" data-i="3" aria-label="Kotak 4"></button>
+        <button type="button" class="cell" data-i="4" aria-label="Kotak 5"></button>
+        <button type="button" class="cell" data-i="5" aria-label="Kotak 6"></button>
+        <button type="button" class="cell" data-i="6" aria-label="Kotak 7"></button>
+        <button type="button" class="cell" data-i="7" aria-label="Kotak 8"></button>
+        <button type="button" class="cell" data-i="8" aria-label="Kotak 9"></button>
+      </div>
+    </div>
+  </div></div>
+  <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Nama pemain dan skor tersimpan lokal di browsermu.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var board=Array(9).fill(''); var turn='X'; var over=false; var mode='2p';
+  var score={X:0,D:0,O:0};
+  try{ score=JSON.parse(localStorage.getItem('xo_score_v1')||'{"X":0,"D":0,"O":0}')||score; }catch(e){}
+  var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var cells=[].slice.call(document.querySelectorAll('.cell'));
+  var statusEl=document.getElementById('status');
+  var p1=document.getElementById('p1'), p2=document.getElementById('p2');
+  try{ var n=JSON.parse(localStorage.getItem('xo_names_v1')||'null'); if(n&&n.p1) p1.value=n.p1; if(n&&n.p2) p2.value=n.p2; }catch(e){}
+  function saveNames(){ try{ localStorage.setItem('xo_names_v1',JSON.stringify({p1:p1.value,p2:p2.value})); }catch(e){} }
+  p1.addEventListener('input',saveNames); p2.addEventListener('input',saveNames);
+  function name(sym){ return sym==='X' ? (p1.value||'Pemain 1') : (p2.value||'Pemain 2'); }
+  function render(){
+    cells.forEach(function(c,i){ c.textContent=board[i]; c.className='cell'+(board[i]?' '+board[i].toLowerCase():''); c.disabled=!!board[i]||over; });
+    document.getElementById('sx').textContent=String(score.X);
+    document.getElementById('sd').textContent=String(score.D);
+    document.getElementById('so').textContent=String(score.O);
+  }
+  function winner(b){
+    for(var i=0;i<lines.length;i++){ var l=lines[i]; if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]]) return b[l[0]]; }
+    return b.indexOf('')===-1 ? 'D' : '';
+  }
+  function setStatus(msg){ statusEl.textContent=msg; }
+  function finish(w){
+    over=true; score[w]=(score[w]||0)+1;
+    try{ localStorage.setItem('xo_score_v1',JSON.stringify(score)); }catch(e){}
+    if(w==='D') setStatus('Seri! Coba lagi.'); else setStatus(name(w)+' ('+w+') menang! 🎉');
+    render();
+  }
+  function cpuMove(){
+    if(over||turn!=='O'||mode!=='cpu') return;
+    var move=bestMove(board,'O');
+    if(move<0) return;
+    board[move]='O';
+    var w=winner(board); if(w) return finish(w);
+    turn='X'; setStatus('Giliran '+name('X')+' (X).'); render();
+  }
+  function bestMove(b,me){
+    var opp=me==='O'?'X':'O';
+    for(var i=0;i<9;i++){ if(!b[i]){ b[i]=me; if(winner(b)===me){ b[i]=''; return i; } b[i]=''; } }
+    for(var j=0;j<9;j++){ if(!b[j]){ b[j]=opp; if(winner(b)===opp){ b[j]=''; return j; } b[j]=''; } }
+    if(!b[4]) return 4;
+    var picks=[0,2,6,8,1,3,5,7].filter(function(k){ return !b[k]; });
+    return picks.length?picks[0]:-1;
+  }
+  function play(i){
+    if(over||board[i]) return;
+    if(mode==='cpu' && turn==='O') return;
+    board[i]=turn;
+    var w=winner(board); if(w) return finish(w);
+    turn=turn==='X'?'O':'X';
+    setStatus('Giliran '+name(turn)+' ('+turn+').');
+    render();
+    if(mode==='cpu' && turn==='O') setTimeout(cpuMove,260);
+  }
+  cells.forEach(function(c){ c.addEventListener('click', function(){ play(parseInt(c.getAttribute('data-i'),10)); }); });
+  function reset(){ board=Array(9).fill(''); turn='X'; over=false; setStatus('Giliran '+name('X')+' (X).'); render(); }
+  document.getElementById('resetBtn').addEventListener('click',reset);
+  function setMode(m){
+    mode=m;
+    document.getElementById('mode2').classList.toggle('active',m==='2p');
+    document.getElementById('mode2').setAttribute('aria-pressed',m==='2p'?'true':'false');
+    document.getElementById('modeCpu').classList.toggle('active',m==='cpu');
+    document.getElementById('modeCpu').setAttribute('aria-pressed',m==='cpu'?'true':'false');
+    p2.value = m==='cpu' ? 'Komputer' : (p2.value==='Komputer'?'Pemain 2':p2.value);
+    p2.disabled = m==='cpu';
+    saveNames(); reset();
+  }
+  document.getElementById('mode2').addEventListener('click',function(){ setMode('2p'); });
+  document.getElementById('modeCpu').addEventListener('click',function(){ setMode('cpu'); });
+  setStatus('Giliran '+name('X')+' (X).'); render();
+})();
+</script>
+</body></html>

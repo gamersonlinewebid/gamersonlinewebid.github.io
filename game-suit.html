@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suit Batu Gunting Kertas — Main Lawan Komputer | gamersonline.web.id</title>
+<meta name="description" content="Main suit batu gunting kertas gratis di browser melawan komputer. Cepat, ringan, dan seru untuk mengisi waktu senggang di HP atau laptop.">
+<meta name="keyword" content="batu gunting kertas online suit game gratis browser lawan komputer">
+<meta name="keywords" content="batu gunting kertas online suit game gratis browser lawan komputer">
+<link rel="canonical" href="https://gamersonline.web.id/game-suit.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Suit Batu Gunting Kertas — Main Lawan Komputer"><meta property="og:description" content="Main suit batu gunting kertas melawan komputer di browser."><meta property="og:url" content="https://gamersonline.web.id/game-suit.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:14px 0}
+@media(max-width:640px){.arena{grid-template-columns:1fr;}}
+.big{font-size:64px;line-height:1}.vs{font-weight:900;color:var(--news-muted)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.pick{font:inherit;font-size:18px;font-weight:800;padding:14px 18px;min-width:120px;border:1px solid var(--news-line);border-radius:10px;background:#fff;cursor:pointer}
+.pick:hover{background:#f7f5ef}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+.status{min-height:24px;font-size:18px;font-weight:800;margin-top:10px;text-align:center}
+.nameRow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.nameRow input{padding:9px;border:1px solid var(--news-line);border-radius:4px;font:inherit}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-refleks.html">Tes Refleks</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Cepat · Santai</div>
+  <h1>Suit Batu Gunting Kertas</h1>
+  <p>Pilih batu, gunting, atau kertas dan lihat siapa yang menang melawan komputer. Cepat, sederhana, dan pas buat mengisi jeda.</p>
+  <div class="card">
+    <div class="nameRow"><label for="name">Nama kamu</label><input id="name" maxlength="18" value="Kamu"></div>
+    <div class="arena">
+      <div><div class="muted" id="youLabel">Kamu</div><div class="big" id="you">❔</div></div>
+      <div class="vs">VS</div>
+      <div><div class="muted">Komputer</div><div class="big" id="cpu">❔</div></div>
+    </div>
+    <p class="status" id="status" aria-live="polite">Pilih langkahmu!</p>
+    <div class="picks" role="group" aria-label="Pilih langkah">
+      <button type="button" class="pick" data-v="batu">✊ Batu</button>
+      <button type="button" class="pick" data-v="gunting">✌️ Gunting</button>
+      <button type="button" class="pick" data-v="kertas">✋ Kertas</button>
+    </div>
+    <div class="stats"><div>Menang<strong id="w">0</strong></div><div>Seri<strong id="d">0</strong></div><div>Kalah<strong id="l">0</strong></div></div>
+    <div style="text-align:center"><button type="button" class="button" id="reset" style="background:#374151">Reset Skor</button></div>
+  </div>
+  <div class="card"><h2>Cara main</h2><p>Batu menang lawan gunting, gunting menang lawan kertas, kertas menang lawan batu. Skor disimpan lokal di browsermu.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var map={batu:'✊',gunting:'✌️',kertas:'✋'};
+  var keys=['batu','gunting','kertas'];
+  var score={w:0,d:0,l:0};
+  try{ score=JSON.parse(localStorage.getItem('suit_score_v1')||'{"w":0,"d":0,"l":0}')||score; }catch(e){}
+  var nameEl=document.getElementById('name');
+  try{ var n=localStorage.getItem('suit_name_v1'); if(n) nameEl.value=n; }catch(e){}
+  function save(){ try{ localStorage.setItem('suit_score_v1',JSON.stringify(score)); localStorage.setItem('suit_name_v1',nameEl.value); }catch(e){} }
+  nameEl.addEventListener('input',function(){ document.getElementById('youLabel').textContent=nameEl.value||'Kamu'; save(); });
+  document.getElementById('youLabel').textContent=nameEl.value||'Kamu';
+  function render(){ document.getElementById('w').textContent=score.w; document.getElementById('d').textContent=score.d; document.getElementById('l').textContent=score.l; }
+  function play(v){
+    var cpu=keys[Math.floor(Math.random()*3)];
+    document.getElementById('you').textContent=map[v]; document.getElementById('cpu').textContent=map[cpu];
+    var youName=nameEl.value||'Kamu';
+    if(v===cpu){ score.d++; document.getElementById('status').textContent='Seri! Sama-sama pilih '+v+'.'; }
+    else if((v==='batu'&&cpu==='gunting')||(v==='gunting'&&cpu==='kertas')||(v==='kertas'&&cpu==='batu')){ score.w++; document.getElementById('status').textContent=youName+' menang! 🎉 '+v+' mengalahkan '+cpu+'.'; }
+    else { score.l++; document.getElementById('status').textContent='Komputer menang. '+cpu+' mengalahkan '+v+'.'; }
+    save(); render();
+  }
+  [].slice.call(document.querySelectorAll('[data-v]')).forEach(function(btn){ btn.addEventListener('click',function(){ play(btn.getAttribute('data-v')); }); });
+  document.getElementById('reset').addEventListener('click',function(){ score={w:0,d:0,l:0}; save(); render(); document.getElementById('status').textContent='Skor direset. Ayo main lagi!'; });
+  render();
+})();
+</script>
+</body></html>

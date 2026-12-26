@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Refleks Klik — Seberapa Cepat Reaksimu? | gamersonline.web.id</title>
+<meta name="description" content="Uji refleks dan waktu reaksimu di browser. Tunggu warna hijau lalu klik secepat mungkin. Gratis, ringan, bisa di HP dan laptop.">
+<meta name="keyword" content="tes refleks online waktu reaksi klik cepat game browser gratis">
+<meta name="keywords" content="tes refleks online waktu reaksi klik cepat game browser gratis">
+<link rel="canonical" href="https://gamersonline.web.id/game-refleks.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Tes Refleks Klik — Seberapa Cepat Reaksimu?"><meta property="og:description" content="Uji waktu reaksi kamu langsung di browser."><meta property="og:url" content="https://gamersonline.web.id/game-refleks.html">
+<meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+.pad{min-height:280px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:clamp(22px,4vw,34px);font-weight:900;color:#fff;cursor:pointer;user-select:none;background:#b91c1c}
+.pad.wait{background:#b45309}.pad.go{background:#15803d}.pad.done{background:#1d4ed8}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stats div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px 14px;font-size:13px}.stats strong{display:block;font-size:22px}
+.status{min-height:24px;font-size:15px;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/game-memory.html">Memory</a><a href="/tech/">Tech</a></nav>
+  <div class="eyebrow">Game · Refleks · Cepat</div>
+  <h1>Tes Refleks Klik</h1>
+  <p>Uji waktu reaksimu. Saat kotak berubah hijau, klik atau sentuh secepat mungkin. Jangan klik terlalu cepat!</p>
+  <div class="card">
+    <div id="pad" class="pad" role="button" tabindex="0" aria-label="Area tes refleks">Klik untuk mulai</div>
+    <div class="stats"><div>Terakhir<strong id="last">-</strong></div><div>Terbaik<strong id="best">-</strong></div><div>Rata-rata<strong id="avg">-</strong></div></div>
+    <p class="status" id="status" aria-live="polite">Klik kotak merah untuk memulai ronde.</p>
+  </div>
+  <div class="card"><h2>Cara main</h2><p>Klik sekali untuk mulai menunggu. Saat warna jadi hijau, klik lagi secepatnya. Skor terbaik disimpan lokal di browsermu.</p></div>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var pad=document.getElementById('pad'), statusEl=document.getElementById('status');
+  var state='idle', timer=null, start=0, results=[];
+  var best=Infinity; try{ best=parseFloat(localStorage.getItem('reflex_best_v1')||'Infinity')||Infinity; }catch(e){}
+  function show(){
+    document.getElementById('last').textContent=results.length?results[results.length-1]+' ms':'-';
+    document.getElementById('best').textContent=isFinite(best)?Math.round(best)+' ms':'-';
+    var avg=results.length?Math.round(results.reduce(function(a,b){return a+b;},0)/results.length):null;
+    document.getElementById('avg').textContent=avg?avg+' ms':'-';
+  }
+  function setState(s,text,cls){ state=s; pad.textContent=text; pad.className='pad '+(cls||''); }
+  function beginWait(){
+    setState('wait','Tunggu hijau...','wait'); statusEl.textContent='Tahan dulu...';
+    clearTimeout(timer); timer=setTimeout(function(){ setState('go','KLIK SEKARANG!','go'); start=performance.now(); statusEl.textContent='Klik!'; }, 1200 + Math.random()*2600);
+  }
+  function act(){
+    if(state==='idle'||state==='done'||state==='tooSoon'){ beginWait(); }
+    else if(state==='wait'){ clearTimeout(timer); setState('tooSoon','Terlalu cepat! Klik untuk coba lagi',''); statusEl.textContent='Kamu klik sebelum hijau.'; }
+    else if(state==='go'){ var ms=Math.round(performance.now()-start); results.push(ms); if(results.length>10) results.shift(); if(ms<best){ best=ms; try{ localStorage.setItem('reflex_best_v1',String(best)); }catch(e){} } show(); var msg=ms<200?'Cepat banget! ⚡':ms<300?'Bagus! 🔥':ms<450?'Lumayan. 👍':'Bisa lebih cepat, coba lagi.'; setState('done',ms+' ms — '+msg,'done'); statusEl.textContent='Klik lagi untuk ronde berikutnya.'; }
+  }
+  pad.addEventListener('click',act);
+  pad.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+  show();
+})();
+</script>
+</body></html>
