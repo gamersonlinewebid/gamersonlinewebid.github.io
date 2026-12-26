@@ -437,3 +437,38 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 3. `game-2026-12-24-03` - **2026 Xbox Console Experience Wrap Up: rangkuman podcast resmi** - 21 Des 2026 - https://news.xbox.com/en-us/2026/12/21/2026-xbox-console-experience-wrap-up-official-xbox-podcast/
 4. `game-2026-12-24-04` - **PS Blog Game of the Year 2026: daftar pemenang** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/ps-blog-game-of-the-year-2026-the-winners/
 5. `game-2026-12-24-05` - **Fate/Extra Record: demo rilis di PS5** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/
+
+## Batch 2026-12-25
+
+### Original - 10
+1. `original-2026-12-25-01.html` - **ip -br addr: baca antarmuka dan alamat IP dalam satu layar** - keyword: `ip br addr antarmuka linux`, `cek alamat ip linux`, `ip addr ringkas satu baris` - sumber resmi dicek 2026-12-25.
+2. `original-2026-12-25-02.html` - **systemctl show: baca properti unit saat status saja tidak cukup** - keyword: `systemctl show properti unit`, `cek MemoryCurrent FragmentPath systemd`, `properti layanan systemd` - sumber resmi dicek 2026-12-25.
+3. `original-2026-12-25-03.html` - **git grep: cari teks di semua revisi tanpa menyentuh file kerja** - keyword: `git grep cari teks repo`, `git grep revisi branch`, `cari string di histori git` - sumber resmi dicek 2026-12-25.
+4. `original-2026-12-25-04.html` - **nc -vz: tes port terbuka atau tertutup dalam hitungan detik** - keyword: `nc tes port linux`, `cek port terbuka nc`, `netcat connection refused open` - sumber resmi dicek 2026-12-25.
+5. `original-2026-12-25-05.html` - **curl -w: pisahkan waktu DNS, TLS, dan TTFB saat website terasa lambat** - keyword: `curl -w timing website`, `cek waktu dns tls ttfb curl`, `ukur kecepatan website curl` - sumber resmi dicek 2026-12-25.
+6. `original-2026-12-25-06.html` - **vmstat: baca CPU, memori, dan I/O dari satu tabel ringkas** - keyword: `vmstat linux baca cpu memori`, `cek io wait vmstat`, `vmstat 1 interval linux` - sumber resmi dicek 2026-12-25.
+7. `original-2026-12-25-07.html` - **hostnamectl: cek hostname statis, transient, dan identitas mesin** - keyword: `hostnamectl status linux`, `cek hostname statis transient`, `info mesin hostnamectl` - sumber resmi dicek 2026-12-25.
+8. `original-2026-12-25-08.html` - **pstree -p: temukan proses induk sebelum mematikan proses anak** - keyword: `pstree proses linux`, `cek pohon proses induk`, `pstree pid parent process` - sumber resmi dicek 2026-12-25.
+9. `original-2026-12-25-09.html` - **systeminfo: kumpulkan info dasar Windows untuk laporan support** - keyword: `systeminfo windows laporan support`, `cek versi build windows systeminfo`, `kumpulkan info sistem windows` - sumber resmi dicek 2026-12-25.
+10. `original-2026-12-25-10.html` - **Get-ScheduledTask: daftar tugas terjadwal dan cek yang berhenti jalan** - keyword: `get-scheduledtask powershell windows`, `cek tugas terjadwal windows tidak jalan`, `jadwal task scheduler powershell` - sumber resmi dicek 2026-12-25.
+
+### Curated - 5
+1. `curated-2026-12-25-01.html` - **gRPC di Cloudflare Workers: API streaming langsung di edge** - keyword: `cloudflare workers grpc`, `grpc http2 streaming workers`, `memanggil layanan grpc dari workers` - sumber resmi dicek 2026-12-25.
+2. `curated-2026-12-25-02.html` - **Export database SQLite Durable Object untuk debugging lokal** - keyword: `export sqlite durable objects`, `debug database durable object cloudflare`, `sqlite durable object debugging` - sumber resmi dicek 2026-12-25.
+3. `curated-2026-12-25-03.html` - **Cloudflare Observability lebih cepat: query lebih jarang timeout** - keyword: `cloudflare observability lebih cepat`, `query observability timeout cloudflare`, `ingest telemetri workers` - sumber resmi dicek 2026-12-25.
+4. `curated-2026-12-25-04.html` - **Secret scanning GitHub tambah detektor CrowdStrike dan GoDaddy** - keyword: `github secret scanning crowdstrike godaddy`, `detektor kredensial github secret scanning`, `rotasi token bocor github` - sumber resmi dicek 2026-12-25.
+5. `curated-2026-12-25-05.html` - **pg_yaap 0.0.5: mesin OLAP vektor independen untuk PostgreSQL 18** - keyword: `pg_yaap postgresql 18`, `ekstensi olap postgresql vektor`, `pg_yaap 0.0.5` - sumber resmi dicek 2026-12-25.
+
+### Viral Spotlight - 5
+1. `original-2026-12-25-01.html` - `viral-2026-12-25-01` - matching `viral-2026-12-25-01.png` - source + verification + limitation - no claim viral/ranking/revenue.
+2. `original-2026-12-25-03.html` - `viral-2026-12-25-02` - matching `viral-2026-12-25-02.png` - source + verification + limitation - no claim viral/ranking/revenue.
+3. `original-2026-12-25-05.html` - `viral-2026-12-25-03` - matching `viral-2026-12-25-03.png` - source + verification + limitation - no claim viral/ranking/revenue.
+4. `original-2026-12-25-08.html` - `viral-2026-12-25-04` - matching `viral-2026-12-25-04.png` - source + verification + limitation - no claim viral/ranking/revenue.
+5. `original-2026-12-25-04.html` - `viral-2026-12-25-05` - matching `viral-2026-12-25-05.png` - source + verification + limitation - no claim viral/ranking/revenue.
+
+### Game Spotlight - 5 (sumber resmi, bukan klaim viral)
+1. `game-2026-12-25-01` - **Skydance perluas dunia Halo dan Warcraft** - 18 Des 2026 - https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/
+2. `game-2026-12-25-02` - **Empat generasi Xbox, satu langganan Game Pass untuk liburan** - 21 Des 2026 - https://news.xbox.com/en-us/2026/12/21/four-generations-xbox-game-pass-holiday/
+3. `game-2026-12-25-03` - **Di balik pembuatan Xbox Nano Controller yang mungil** - 18 Des 2026 - https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/
+4. `game-2026-12-25-04` - **PlayStation Podcast ep. 555: GOTY dan suasana liburan** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/official-playstation-podcast-episode-555-goty-and-holiday-cheer/
+5. `game-2026-12-25-05` - **Share of the Week: Jason dan Lucia dari GTA VI** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/share-of-the-week-grand-theft-auto-vi-jason-and-lucia/
