@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 
 const MAX_NAME = 20;
 const MAX_CHAT = 120;
-const MAX_SPECTATORS = 30;
+const MAX_SPECTATORS = 100;
 const CHAT_COOLDOWN_MS = 2000;
 const NO_LINKS = /(?:https?:\/\/|www\.|\b(?:bit\.ly|tinyurl\.com|discord\.gg|wa\.me|t\.me)\b)/i;
 const BLOCKED_WORDS = [
@@ -35,7 +35,7 @@ export default {
       return new Response("WebSocket upgrade required", { status: 426 });
     }
     const origin = request.headers.get("Origin");
-    const allowedOrigins = new Set(["https://gamersonline.web.id", "https://www.gamersonline.web.id", "https://gamersonline-site.pages.dev"]);
+    const allowedOrigins = new Set(["https://gamersonline.web.id", "https://www.gamersonline.web.id", "https://gamersonline-site.pages.dev", "https://game-room.imvtd7d59.workers.dev"]);
     if (!origin || !allowedOrigins.has(origin)) return new Response("Origin not allowed", { status: 403 });
     const room = (url.searchParams.get("room") || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24);
     const mode = url.searchParams.get("mode") === "watch" ? "watch" : "play";
@@ -43,7 +43,7 @@ export default {
     if (!room) return json({ error: "Kode room tidak valid." }, 400);
     if (!name) return json({ error: "Nama pemain harus 1-20 karakter." }, 400);
     const id = env.GAME_ROOM.idFromName(room);
-    return env.GAME_ROOM.get(id).fetch(request, { headers: { "x-room-name": name, "x-room-mode": mode } });
+    return env.GAME_ROOM.get(id).fetch(request);
   }
 };
 
@@ -57,8 +57,9 @@ export class GameRoomDO extends DurableObject {
   }
 
   async fetch(request) {
-    const name = cleanName(request.headers.get("x-room-name"));
-    const mode = request.headers.get("x-room-mode") === "watch" ? "watch" : "play";
+    const params = new URL(request.url).searchParams;
+    const name = cleanName(params.get("name"));
+    const mode = params.get("mode") === "watch" ? "watch" : "play";
     if (!name) return new Response("Invalid name", { status: 400 });
     const sockets = this.ctx.getWebSockets("room");
     const attached = sockets.map((ws) => ({ ws, meta: ws.deserializeAttachment() || {} }));
@@ -76,6 +77,8 @@ export class GameRoomDO extends DurableObject {
     server.serializeAttachment(meta);
 
     const state = await this.readGame();
+    const history = await this.ctx.storage.get("chat") || [];
+    history.forEach((entry) => this.send(server, { type: "chat", ...entry }));
     const currentPlayers = players.map((x) => ({ name: x.meta.name, symbol: x.meta.symbol })).concat(mode === "play" ? [{ name, symbol }] : []);
     const roomEvent = { type: "room", players: currentPlayers, spectators: spectators.length + (mode === "watch" ? 1 : 0) };
     this.send(server, { ...roomEvent, you: mode === "play" ? name : null, youSymbol: symbol });
@@ -103,7 +106,11 @@ export class GameRoomDO extends DurableObject {
     if (BLOCKED_WORDS.some((word) => normalized.split(/[^\p{L}\p{N}]+/u).includes(word))) return;
     meta.lastChatAt = now;
     ws.serializeAttachment(meta);
-    this.broadcast({ type: "chat", from: meta.name, text, ts: now });
+    const entry = { from: meta.name, text, ts: now };
+    this.broadcast({ type: "chat", ...entry });
+    const history = await this.ctx.storage.get("chat") || [];
+    history.push(entry);
+    await this.ctx.storage.put("chat", history.slice(-40));
   }
 
   async handleMove(ws, meta, index) {
