@@ -10,8 +10,8 @@
       leadKicker: 'Kurasi · AI · Dec 8, 2026', leadTitle: 'Google Nano Banana 3 bisa mencocokkan gaya kustom',
       leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
       leadBody: 'Ini kurasi laporan, bukan test independent. Artikel original memuat checklist konsistensi + hallucination + copyright + attribution + commercial use + source rights + private data.',
-      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>151 artikel original</strong> + verification + rollback',
-      curatedTitle: 'Update kurasi', curatedSubtitle: '62 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
+      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>164 artikel original</strong> + verification + rollback',
+      curatedTitle: 'Update kurasi', curatedSubtitle: '67 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
     },
     en: {
@@ -21,8 +21,8 @@
       leadKicker: 'Curated · AI · Dec 8, 2026', leadTitle: 'Google’s Nano Banana 3 can match a custom style',
       leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
       leadBody: 'This is a curated reading of reports, not an independent test. The original article lists practical checks for consistency, hallucination, copyright, attribution, commercial use, source rights, and private data.',
-      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>151 original articles</strong> + verification + rollback',
-      curatedTitle: 'Curated update', curatedSubtitle: '62 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
+      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>164 original articles</strong> + verification + rollback',
+      curatedTitle: 'Curated update', curatedSubtitle: '67 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Read', sourceChecked: 'Source checked', openQuickTools: 'Open Quick Tools'
     }
   };
@@ -264,7 +264,23 @@
       "/tech/original-2026-12-17-09.html": "curl --hsts sekarang berlaku untuk ipfs:// dan ipns:// gateway",
       "/tech/original-2026-12-17-10.html": "OpenSSH 10.6: ssh-keygen hexdump untuk mendokumentasikan kunci tanpa membocorkan private key",
       "/tech/curated-2026-12-17-01.html": "OpenSSH 10.6p2: kenapa rilis kecil tetap penting",
-      "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: pelajaran dari lima CVE di worker process",    },
+      "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: pelajaran dari lima CVE di worker process",
+'/tech/original-2026-12-27-01.html': 'git check-ignore -v: temukan aturan yang menyembunyikan file',
+      '/tech/original-2026-12-27-02.html': 'git fsck --unreachable: cari commit yatim sebelum objek dibersihkan',
+      '/tech/original-2026-12-27-03.html': 'systemd-delta: temukan override unit yang mengubah layanan',
+      '/tech/original-2026-12-27-04.html': 'logrotate --debug: uji konfigurasi rotasi tanpa mengubah log',
+      '/tech/original-2026-12-27-05.html': 'winget export: buat inventaris aplikasi Windows sebelum migrasi',
+      '/tech/original-2026-12-27-06.html': 'python -m pip check: temukan dependensi Python yang rusak',
+      '/tech/original-2026-12-27-07.html': 'Get-AuthenticodeSignature: periksa tanda tangan file Windows',
+      '/tech/original-2026-12-27-08.html': 'DevTools Network: lacak redirect dan cache tanpa menebak',
+      '/tech/original-2026-12-27-09.html': 'Cloudflare Error 1010: bedakan blokir browser dari masalah server',
+      '/tech/original-2026-12-27-10.html': 'nginx -T: baca konfigurasi aktif sebelum reload',
+      '/tech/curated-2026-12-27-01.html': 'GitHub secret scanning menambah detektor Anthropic dan Baseten',
+      '/tech/curated-2026-12-27-02.html': 'Copilot JetBrains: trigger cron masuk preview automations',
+      '/tech/curated-2026-12-27-03.html': 'Cloudflare Origin Range Requests: batas cache 200 GB untuk Enterprise',
+      '/tech/curated-2026-12-27-04.html': 'Cloudflare Rules dapat melaporkan TLS post-quantum ke origin',
+      '/tech/curated-2026-12-27-05.html': 'Kernel.org perbarui rilis kernel 7.3.11 dan 6.18.71',
+    },
     en: {
       '/tech/original-2026-12-19-01.html': 'How to mount a USB flash drive on Linux + fstab + safe unmount',
       '/tech/original-2026-12-19-02.html': 'Forgot MySQL or MariaDB root password? Safe reset + access verification',
@@ -501,7 +517,22 @@
       "/tech/original-2026-12-17-09.html": "curl --hsts now applies to ipfs:// and ipns:// gateway requests",
       "/tech/original-2026-12-17-10.html": "OpenSSH 10.6: ssh-keygen hexdump to document keys without leaking private keys",
       "/tech/curated-2026-12-17-01.html": "OpenSSH 10.6p2: why a small release still matters",
-      "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: lessons from five worker-process CVEs",    }
+      "/tech/curated-2026-12-17-02.html": "nginx 1.31.11: lessons from five worker-process CVEs",
+      '/tech/original-2026-12-27-01.html': 'git check-ignore -v: find the rule hiding a file',
+      '/tech/original-2026-12-27-02.html': 'git fsck --unreachable: find orphan commits before cleanup',
+      '/tech/original-2026-12-27-03.html': 'systemd-delta: find unit overrides changing a service',
+      '/tech/original-2026-12-27-04.html': 'logrotate --debug: test rotation config without touching logs',
+      '/tech/original-2026-12-27-05.html': 'winget export: build a Windows app inventory before migration',
+      '/tech/original-2026-12-27-06.html': 'python -m pip check: find broken Python dependencies',
+      '/tech/original-2026-12-27-07.html': 'Get-AuthenticodeSignature: check a Windows file signature',
+      '/tech/original-2026-12-27-08.html': 'DevTools Network: trace redirects and cache without guessing',
+      '/tech/original-2026-12-27-09.html': 'Cloudflare Error 1010: tell a browser block from a server error',
+      '/tech/original-2026-12-27-10.html': 'nginx -T: inspect active configuration before reload',
+      '/tech/curated-2026-12-27-01.html': 'GitHub secret scanning adds Anthropic and Baseten detectors',
+      '/tech/curated-2026-12-27-02.html': 'Copilot JetBrains: cron trigger enters Automations preview',
+      '/tech/curated-2026-12-27-03.html': 'Cloudflare Origin Range Requests: 200 GB cache limit on Enterprise',
+      '/tech/curated-2026-12-27-04.html': 'Cloudflare Rules can report post-quantum TLS to the origin',
+      '/tech/curated-2026-12-27-05.html': 'Kernel.org updates kernel 7.3.11 and 6.18.71 releases',    }
   };
 
   var HREF_I18N = {
