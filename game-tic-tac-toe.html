@@ -31,9 +31,15 @@
 .onlineMsg{font-size:13px;color:#3b3731;margin-top:8px;min-height:18px}
 .onlineStatus{font-size:13px;font-weight:700;margin-top:8px}
 .onlineList{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px}
-.onlineChat{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px;max-height:180px;overflow:auto}
-.onlineChat div{padding:3px 0}
-.onlineChat .sys{font-style:italic;color:#3b3731}
+.onlineChat{background:#161b26;border:1px solid #2b3446;border-radius:14px;overflow:hidden;margin-top:8px}
+.onlineChat .msg{max-width:min(78%,620px);padding:9px 13px;border-radius:14px;background:#1d2433;border:1px solid #2b3446;overflow-wrap:break-word}
+.onlineChat .msg .who{font-size:11px;font-weight:800;color:#60a5fa;margin-bottom:3px;display:flex;gap:8px;align-items:center}
+.onlineChat .msg .who time{margin-left:auto;color:#98a4b8;font-weight:600}
+.onlineChat .msg .text{font-size:14px;white-space:pre-wrap}
+.onlineChat .sys{align-self:center;max-width:90%;font-size:12px;color:#98a4b8;text-align:center;padding:4px 8px}
+#chatInput{flex:1 1 240px;min-width:0;border:1px solid #2b3446;background:#0f1420;color:#eef2f8;border-radius:10px;padding:12px 14px;font:inherit;font-size:14px;outline:none}
+#chatSend{appearance:none;border:0;background:#ff5a5f;color:#fff;border-radius:10px;padding:11px 15px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#chatSend:hover{filter:brightness(1.08)}
 </style>
 </head>
 <body><main>
@@ -82,8 +88,8 @@
       <div class="onlineStatus" id="onlineStatus">Offline</div>
       <div class="onlineList" id="onlinePlayers"></div>
       <div class="onlineChat" id="onlineChat" aria-live="polite"></div>
-      <div class="onlineRow"><input id="chatInput" maxlength="120" placeholder="Tulis pesan chat..."></div>
-      <div class="onlineRow"><button type="button" class="button" id="chatSend">Kirim</button></div>
+      <div class="onlineRow"><input id="chatInput" maxlength="120" placeholder="Tulis pesan… ✍️"></div>
+      <div class="onlineRow"><button type="button" class="button" id="chatSend">Kirim 💬</button></div>
     </div>
   </div>
   <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Mode online: server menentukan giliran, lalu pemain yang sesuai mengirim langkah. Nama dan skor disimpan lokal di browsermu.</p></div>
@@ -190,10 +196,16 @@ onlinePlayersEl.appendChild(wrap);
 }
 function renderOnlineChat(){
 onlineChatEl.textContent='';
-var list=document.createElement('div');
 var msgs=online.chat.map(function(c){return {from:c.from,text:c.text};}).concat(online.sys.map(function(s){return {from:'Sistem',text:s};}));
-msgs.forEach(function(m){var d=document.createElement('div');d.textContent=(m.from?(' '+m.from+': '):'')+(m.text||'');list.appendChild(d);});
-onlineChatEl.appendChild(list);
+msgs.forEach(function(m){
+ var wrap=document.createElement('div');wrap.className='msg';
+ var who=document.createElement('div');who.className='who';
+ var av=document.createElement('span');av.textContent='💬';who.appendChild(av);
+ var nm=document.createElement('span');nm.textContent=m.from||'Sistem';who.appendChild(nm);
+ var tm=document.createElement('time');tm.textContent=m.ts?new Date(m.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';who.appendChild(tm);
+ var body=document.createElement('div');body.className='text';body.textContent=m.text||'';wrap.appendChild(who);wrap.appendChild(body);
+ onlineChatEl.appendChild(wrap);
+});
 }
 function onOnlineCellClick(i){
 if(!online.connected)return;
