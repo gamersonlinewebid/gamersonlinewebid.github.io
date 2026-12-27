@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tic Tac Toe XO — Main Berdua atau Lawan Komputer | gamersonline.web.id</title>
-<meta name="description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar, lawan komputer, atau multiplayer online dengan nama pemain, chat, dan mode nonton. Tanpa akun dan tanpa download.">
+<meta name="description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar atau lawan komputer. Tanpa akun dan tanpa download.">
 <meta name="keyword" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download multiplayer room chat">
 <meta name="keywords" content="tic tac toe online gratis xo game 2 pemain satu layar lawan komputer game browser tanpa download multiplayer room chat">
 <link rel="canonical" href="https://gamersonline.web.id/game-tic-tac-toe.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Tic Tac Toe XO — Main Berdua atau Lawan Komputer"><meta property="og:description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar, lawan komputer, atau multiplayer online dengan chat."><meta property="og:url" content="https://gamersonline.web.id/game-tic-tac-toe.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Tic Tac Toe XO — Main Berdua atau Lawan Komputer"><meta property="og:description" content="Main Tic Tac Toe XO gratis di browser: mode 2 pemain satu layar atau lawan komputer."><meta property="og:url" content="https://gamersonline.web.id/game-tic-tac-toe.html">
 <meta name="theme-color" content="#0a0b0e"><link rel="stylesheet" href="/tool-page.css?v=news1">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
@@ -25,19 +25,13 @@
 .score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .score div{background:#f7f5ef;border:1px solid var(--news-line);border-radius:6px;padding:10px;text-align:center;font-size:13px}
 .score strong{display:block;font-size:22px;margin-top:4px}
-.onlineBox{border:1px solid var(--news-line);border-radius:8px;padding:12px;margin-top:12px;background:#fff}
-.onlineRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.onlineRow input{flex:1;min-width:140px}
-.onlineMsg{font-size:13px;color:#3b3731;margin-top:8px;min-height:18px}
-.onlineStatus{font-size:13px;font-weight:700;margin-top:8px}
-.onlineList{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px}
 </style>
 </head>
 <body><main>
   <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/tech/">Tech</a></nav>
-  <div class="eyebrow">Game · XO · Dua pemain / Komputer / Online</div>
+  <div class="eyebrow">Game · XO · Dua pemain / Komputer</div>
   <h1>Tic Tac Toe XO</h1>
-  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer. Muat <strong>Mode Online</strong> untuk bermain, mengirim chat, dan menonton pemain lain tanpa akun.</p>
+  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer.</p>
   <div class="card"><div class="wrap">
     <div>
       <div class="row" role="group" aria-label="Mode main">
@@ -64,37 +58,18 @@
       </div>
     </div>
   </div></div>
-  <div class="card">
-    <h2>Mode Online</h2>
-    <p>Game multiplayer tanpa akun: isi nama pemain, buat room, gabung room teman, atau tonton room yang sedang berjalan. Nama harus huruf, angka, spasi, underscore, dan tanda hubung, maksimal 20 karakter. Ingin ngobrol santai tanpa main? Buka <a href="/chat-online.html">Chat Online</a>.</p>
-    <div class="onlineBox">
-      <div class="onlineRow"><label for="onlineName">Nama kamu</label><input id="onlineName" maxlength="20" value=""></div>
-      <div class="onlineRow"><label for="onlineRoom">Kode room (opsional untuk membuat)</label><input id="onlineRoom" maxlength="24" value=""></div>
-      <div class="onlineRow">
-        <button type="button" class="button" id="onlineCreate">Buat Room</button>
-        <button type="button" class="button" id="onlineJoin" style="background:#374151">Gabung Room</button>
-        <button type="button" class="button" id="onlineWatch" style="background:#374151">Tonton</button>
-      </div>
-      <div class="onlineMsg" id="onlineMsg">Mode online belum terhubung.</div>
-      <div class="onlineStatus" id="onlineStatus">Offline</div>
-      <div class="onlineList" id="onlinePlayers"></div>
-      <iframe id="chatEmbed" src="/chat-online.html" title="Chat Online" style="width:100%;height:560px;border:1px solid #2b3446;border-radius:14px;background:#0d1117"></iframe>
-    </div>
-  </div>
-  <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Mode online: server menentukan giliran, lalu pemain yang sesuai mengirim langkah. Nama dan skor disimpan lokal di browsermu.</p></div>
+  <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Nama dan skor disimpan lokal di browsermu.</p></div>
   <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/chat-online.html">Chat Online</a><a href="/privacy.html">Privasi</a></p>
 </main>
 <script>
 (function(){
 'use strict';
-var WS_ENDPOINT='wss://gamersonline.web.id/ws';
 var mode='local2p';
 var board=Array(9).fill('');
 var turn='X';
 var over=false;
 var winner='';
 var score={X:0,D:0,O:0};
-var online={ws:null,connected:false,room:'',mode:'play',players:[],mySymbol:'',spectators:0};
 var p1=document.getElementById('p1'),p2=document.getElementById('p2');
 try{var n=JSON.parse(localStorage.getItem('xo_names_v1')||'null');if(n&&n.p1)p1.value=n.p1;if(n&&n.p2)p2.value=n.p2;}catch(e){}
 function saveNames(){try{localStorage.setItem('xo_names_v1',JSON.stringify({p1:p1.value,p2:p2.value}));}catch(e){}}
@@ -134,60 +109,10 @@ document.getElementById('modeCpu').setAttribute('aria-pressed',m==='cpu'?'true':
 p2.value=m==='cpu'?'Komputer':(p2.value||'Pemain 2');
 p2.disabled=m==='cpu';saveNames();reset();
 }
-cells.forEach(function(c){c.addEventListener('click',function(){if(online.connected){onOnlineCellClick(parseInt(c.getAttribute('data-i'),10));return;}play(parseInt(c.getAttribute('data-i'),10));});});
+cells.forEach(function(c){c.addEventListener('click',function(){play(parseInt(c.getAttribute('data-i'),10));});});
 document.getElementById('resetBtn').addEventListener('click',reset);
 document.getElementById('mode2').addEventListener('click',function(){setMode('local2p');});
 document.getElementById('modeCpu').addEventListener('click',function(){setMode('cpu');});
-// online mode
-var onlineMsgEl=document.getElementById('onlineMsg');
-var onlineStatusEl=document.getElementById('onlineStatus');
-var onlinePlayersEl=document.getElementById('onlinePlayers');
-var onlineNameEl=document.getElementById('onlineName');
-var onlineRoomEl=document.getElementById('onlineRoom');
-function cleanOnlineName(n){return String(n||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);}
-function setOnlineMsg(m){onlineMsgEl.textContent=m;}
-function connectOnline(room,m,name){
-if(!room){setOnlineMsg('Masukkan kode room.');return;}
-var clean=cleanOnlineName(name);
-if(m==='play'&&!clean){setOnlineMsg('Nama pemain wajib (1-20 karakter).');return;}
-var url=WS_ENDPOINT+'?room='+encodeURIComponent(room)+'&mode='+m+'&name='+encodeURIComponent(clean||'Penonton');
-var ws=new WebSocket(url);
-online.ws=ws;online.connected=false;online.room=room;online.mode=m;online.players=[];online.mySymbol='';online.spectators=0;
-onlineStatusEl.textContent='Menghubungkan…';setOnlineMsg('Sedang menghubungkan ke room '+room+'.');
-ws.onopen=function(){online.connected=true;setOnlineMsg('Terhubung ke room '+room+'. Bagikan kode room ini ke teman.');onlineStatusEl.textContent='Online';};
-ws.onmessage=function(e){try{var ev=JSON.parse(e.data);handleOnlineEvent(ev);}catch(err){}};
-ws.onclose=function(e){online.connected=false;online.ws=null;setOnlineMsg(e.reason||'Koneksi worker ditutup.');onlineStatusEl.textContent='Offline';};
-ws.onerror=function(){setOnlineMsg('Gagal tersambung ke worker. Periksa apakah worker sudah aktif.');onlineStatusEl.textContent='Gagal';};
-}
-function handleOnlineEvent(ev){
-if(ev.type==='room'){
-online.players=ev.players||[];online.spectators=ev.spectators||0;
-if(Object.prototype.hasOwnProperty.call(ev,'youSymbol'))online.mySymbol=ev.youSymbol||'';
-renderOnlinePlayers();
-}else if(ev.type==='state'){
-board=ev.board||[];turn=ev.turn||'X';over=!!ev.over;winner=ev.winner||'';
-render();
-}
-}
-function renderOnlinePlayers(){
-onlinePlayersEl.textContent='';
-var wrap=document.createElement('div');
-online.players.forEach(function(p){var d=document.createElement('div');d.textContent=(p.symbol==='X'?'X':'O')+' — '+p.name;wrap.appendChild(d);});
-var d2=document.createElement('div');d2.textContent='Penonton: '+online.spectators;wrap.appendChild(d2);
-onlinePlayersEl.appendChild(wrap);
-}
-function onOnlineCellClick(i){
-if(!online.connected)return;
-if(!online.mySymbol){setStatus('Mode tonton: kamu tidak bisa mengubah papan.');return;}
-if(over){setStatus('Permainan selesai. Buat room baru untuk bermain lagi.');return;}
-if(online.mySymbol!==turn){setStatus('Belum giliranmu.');return;}
-if(board[i])return;
-online.ws.send(JSON.stringify({type:'move',index:i}));
-}
-function pickRoom(){var bytes=new Uint8Array(9);crypto.getRandomValues(bytes);return Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');}
-document.getElementById('onlineCreate').addEventListener('click',function(){var room=pickRoom();onlineRoomEl.value=room;connectOnline(room,'play',onlineNameEl.value);});
-document.getElementById('onlineJoin').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'play',onlineNameEl.value);});
-document.getElementById('onlineWatch').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'watch',onlineNameEl.value||'Penonton');});
 render();
 setStatus('Giliran '+name('X')+' (X).');
 })();
