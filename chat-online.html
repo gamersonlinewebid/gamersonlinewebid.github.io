@@ -66,52 +66,52 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 <body>
 <div class="site">
 <header class="site-header"><div class="wrap header-inner">
-  <div class="brand">Gamer<span>online</span> · Chat</div>
-  <nav class="nav" aria-label="Navigasi"><a href="/">Quick Tools</a><a href="/game.html">Game</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></nav>
+  <div class="brand">Gamer<span>online</span> · 💬 Chat</div>
+  <nav class="nav" aria-label="Navigasi"><a href="/">Quick Tools 🧰</a><a href="/game.html">Game 🎮</a><a href="/tech/">Tech 📰</a><a href="/privacy.html">Privasi 🔒</a></nav>
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <h1>Ngobrol online tanpa akun</h1>
-    <p>Pilih ruang, isi nama panggilan, lalu kirim pesan. Tidak perlu daftar; pesan dibatasi, tautan diblokir, dan kata kasar difilter otomatis.</p>
+    <h1>Ngobrol online tanpa akun 💬</h1>
+    <p>Pilih ruang, isi nama panggilan, lalu kirim pesan. 🎮 Tanpa daftar; pesan dibatasi, tautan diblokir, dan kata kasar difilter otomatis. ⚠️</p>
   </section>
   <div class="layout">
     <aside class="sidebar" aria-label="Daftar ruang">
-      <h2>Ruang publik</h2>
+      <h2>Ruang publik 🗂️</h2>
       <div class="rooms" id="roomList"></div>
-      <h2>Ruang sendiri</h2>
+      <h2>Ruang sendiri 🧰</h2>
       <div class="field"><label for="customRoom">Kode room (huruf/angka, maks 24)</label><input id="customRoom" type="text" maxlength="24" autocomplete="off" placeholder="misal: komunitas-ku"></div>
       <button type="button" class="button secondary" id="customJoin">Buka ruang ini</button>
-      <p class="help">Bagikan kode room ke teman agar bisa masuk ke ruang yang sama.</p>
+      <p class="help">Bagikan kode room ke teman agar bisa masuk ke ruang yang sama 🤝</p>
     </aside>
     <section class="chat-panel" aria-label="Percakapan">
       <div class="chat-head">
         <h2 id="roomTitle">Ruang Umum</h2>
-        <div class="meta"><span id="onlineCount" class="pill">0 orang</span><span id="connStatus" class="pill offline">Offline</span></div>
+        <div class="meta"><span id="onlineCount" class="pill">0 orang 👥</span><span id="connStatus" class="pill offline">Offline 🔌</span></div>
       </div>
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
       <form id="chatForm" class="composer">
-        <input id="nameInput" type="text" maxlength="20" autocomplete="nickname" placeholder="Nama kamu" aria-label="Nama kamu" required>
-        <input id="msgInput" type="text" maxlength="120" autocomplete="off" placeholder="Tulis pesan…" aria-label="Tulis pesan" required>
-        <button id="sendBtn" type="submit" class="button">Kirim</button>
+        <input id="nameInput" type="text" maxlength="20" autocomplete="nickname" placeholder="Nama kamu 🧑" aria-label="Nama kamu" required>
+        <input id="msgInput" type="text" maxlength="120" autocomplete="off" placeholder="Tulis pesan… ✍️" aria-label="Tulis pesan" required>
+        <button id="sendBtn" type="submit" class="button">Kirim 💬</button>
       </form>
       <p id="status" class="status" role="status" aria-live="polite">Memilih ruang…</p>
     </section>
   </div>
   <section class="rules">
-    <strong>Aturan aman:</strong> jangan kirim password, OTP, API key, nomor rekening, atau data pribadi. Tautan diblokir, pesan dibatasi 1 per 2 detik, dan kata kasar/discriminatory tidak ditampilkan. Chat ini bukan layanan darurat dan riwayat disimpan terbatas untuk keperluan ruang.
+    <strong>Aturan aman ⚠️:</strong> 🚫 jangan kirim password, OTP, API key, nomor rekening, atau data pribadi. 🔗 Tautan diblokir, pesan dibatasi 1 per 2 detik, dan kata kasar/discriminatory tidak ditampilkan. ⏱️ Chat ini bukan layanan darurat dan riwayat disimpan terbatas untuk keperluan ruang. 🛡️
   </section>
 </main>
-<footer class="footer"><div class="wrap"><strong>Gamersonline</strong><div><a href="/">Quick Tools</a><a href="/game.html">Game</a><a href="/tech/">Tech</a><a href="/sitemap.xml">Sitemap</a></div></div></footer>
+<footer class="footer"><div class="wrap"><strong>Gamersonline</strong><div><a href="/">Quick Tools 🧰</a><a href="/game.html">Game 🎮</a><a href="/tech/">Tech 📰</a><a href="/sitemap.xml">Sitemap 🗂️</a></div></div></footer>
 </div>
 <script>
 (function(){
 'use strict';
 var WS_ENDPOINT='wss://gamersonline.web.id/ws';
 var ROOMS=[
- {code:'chat-umum',label:'Umum',hint:'Ngobrol santai'},
- {code:'chat-game',label:'Game',hint:'Cari teman main'},
- {code:'chat-teknologi',label:'Teknologi',hint:'Tools & gadget'},
- {code:'chat-santai',label:'Santai',hint:'Curhat & humor'}
+ {code:'chat-umum',label:'Umum',emoji:'👋',hint:'Ngobrol santai'},
+ {code:'chat-game',label:'Game',emoji:'🎮',hint:'Cari teman main'},
+ {code:'chat-teknologi',label:'Teknologi',emoji:'💡',hint:'Tools & gadget'},
+ {code:'chat-santai',label:'Santai',emoji:'😌',hint:'Curhat & humor'}
 ];
 var roomList=document.getElementById('roomList');
 var roomTitle=document.getElementById('roomTitle');
@@ -133,6 +133,7 @@ function addSys(text){var d=document.createElement('div');d.className='sys';d.te
 function addMsg(from,text,ts,mine){
  var wrap=document.createElement('div');wrap.className='msg'+(mine?' mine':'');
  var who=document.createElement('div');who.className='who';
+ var av=document.createElement('span');av.textContent='💬';who.appendChild(av);
  var nm=document.createElement('span');nm.textContent=from||'Anonim';who.appendChild(nm);
  var t=document.createElement('time');t.textContent=ts?new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';who.appendChild(t);
  var body=document.createElement('div');body.className='text';body.textContent=text||'';
@@ -144,7 +145,7 @@ function renderRoomButtons(){
  roomList.textContent='';
  ROOMS.forEach(function(r){
   var b=document.createElement('button');b.type='button';b.className='room-btn';b.setAttribute('aria-pressed',r.code===currentRoom?'true':'false');
-  var a=document.createElement('span');a.textContent='# '+r.label;
+  var a=document.createElement('span');a.textContent='# '+r.emoji+' '+r.label;
   var s=document.createElement('small');s.textContent=r.hint;
   b.appendChild(a);b.appendChild(s);
   b.addEventListener('click',function(){join(r.code,r.label);});
@@ -160,11 +161,11 @@ function join(room,label){
  if(ws){try{ws.close();}catch(e){}ws=null;}
  currentRoom=code;spectators=0;clearMessages();
  roomTitle.textContent=label?('# '+label):('# '+code);
- onlineCount.textContent='0 orang';setConn(false,'Menghubungkan…');setStatus('Menghubungkan ke #'+code+'…');
+ onlineCount.textContent='0 orang';setConn(false,'Menghubungkan… ⏳');setStatus('Menghubungkan ke #'+code+'…');
  renderRoomButtons();
  var url=WS_ENDPOINT+'?room='+encodeURIComponent(code)+'&name='+encodeURIComponent(name)+'&mode=watch';
  var socket=new WebSocket(url);ws=socket;
- socket.onopen=function(){setConn(true,'Online');setStatus('Terhubung di #'+code+' sebagai '+name+'.');addSys('Kamu masuk sebagai '+name+'.');};
+ socket.onopen=function(){setConn(true,'Online ✅');setStatus('Terhubung di #'+code+' sebagai '+name+'.');addSys('Kamu masuk sebagai '+name+'.');};
  socket.onmessage=function(e){
   var ev;try{ev=JSON.parse(e.data);}catch(err){return;}
   if(ev.type==='chat'){addMsg(ev.from,ev.text,ev.ts,ev.from===myName);}
@@ -177,7 +178,7 @@ function join(room,label){
  };
  socket.onclose=function(e){
   if(ws!==socket)return;
-  ws=null;setConn(false,'Offline');
+  ws=null;setConn(false,'Offline 🔌');
   var reason=e.reason||(e.code===1008?'Akses ditolak oleh server.':(e.code===429?'Ruang penuh.':'Koneksi ditutup.'));
   setStatus(reason+' Klik tombol ruang untuk hubungkan ulang.');addSys(reason);
  };

@@ -31,16 +31,13 @@
 .onlineMsg{font-size:13px;color:#3b3731;margin-top:8px;min-height:18px}
 .onlineStatus{font-size:13px;font-weight:700;margin-top:8px}
 .onlineList{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px}
-.onlineChat{font-size:13px;margin-top:8px;border-top:1px solid var(--news-line);padding-top:8px;max-height:180px;overflow:auto}
-.onlineChat div{padding:3px 0}
-.onlineChat .sys{font-style:italic;color:#3b3731}
 </style>
 </head>
 <body><main>
   <nav class="nav"><a href="/">← Quick Tools</a><a href="/game.html">Game</a><a href="/tech/">Tech</a></nav>
   <div class="eyebrow">Game · XO · Dua pemain / Komputer / Online</div>
   <h1>Tic Tac Toe XO</h1>
-  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer. Muat <strong>Mode Online</strong> untuk bermain, mengirim chat, dan menonton pemain lain tanpa akun.</p>
+  <p>Main <strong>Tic Tac Toe</strong> klasik di browser: ajak teman main berdua di satu layar, atau lawan komputer. Muat <strong>Mode Online</strong> untuk bermain dan menonton pemain lain tanpa akun.</p>
   <div class="card"><div class="wrap">
     <div>
       <div class="row" role="group" aria-label="Mode main">
@@ -81,13 +78,11 @@
       <div class="onlineMsg" id="onlineMsg">Mode online belum terhubung.</div>
       <div class="onlineStatus" id="onlineStatus">Offline</div>
       <div class="onlineList" id="onlinePlayers"></div>
-      <div class="onlineChat" id="onlineChat" aria-live="polite"></div>
-      <div class="onlineRow"><input id="chatInput" maxlength="120" placeholder="Tulis pesan chat..."></div>
-      <div class="onlineRow"><button type="button" class="button" id="chatSend">Kirim</button></div>
+      <div class="onlineRow"><a class="button" href="/chat-online.html">💬 Buka Chat Online</a></div>
     </div>
   </div>
   <div class="card"><h2>Cara main</h2><p>Pilih mode 2 pemain atau lawan komputer, lalu klik kotak bergantian. Yang duluan membuat tiga simbol sejajar menang. Mode online: server menentukan giliran, lalu pemain yang sesuai mengirim langkah. Nama dan skor disimpan lokal di browsermu.</p></div>
-  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/privacy.html">Privasi</a></p>
+  <p class="footer"><a href="/game.html">Game</a><a href="/">Quick Tools</a><a href="/tech/">Tech</a><a href="/chat-online.html">Chat Online</a><a href="/privacy.html">Privasi</a></p>
 </main>
 <script>
 (function(){
@@ -147,9 +142,6 @@ document.getElementById('modeCpu').addEventListener('click',function(){setMode('
 var onlineMsgEl=document.getElementById('onlineMsg');
 var onlineStatusEl=document.getElementById('onlineStatus');
 var onlinePlayersEl=document.getElementById('onlinePlayers');
-var onlineChatEl=document.getElementById('onlineChat');
-var chatInput=document.getElementById('chatInput');
-var chatSend=document.getElementById('chatSend');
 var onlineNameEl=document.getElementById('onlineName');
 var onlineRoomEl=document.getElementById('onlineRoom');
 function cleanOnlineName(n){return String(n||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);}
@@ -175,10 +167,6 @@ renderOnlinePlayers();
 }else if(ev.type==='state'){
 board=ev.board||[];turn=ev.turn||'X';over=!!ev.over;winner=ev.winner||'';
 render();
-}else if(ev.type==='chat'){
-online.chat.push({from:ev.from,text:ev.text,ts:ev.ts});renderOnlineChat();
-}else if(ev.type==='system'){
-online.sys.push(ev.message||'');renderOnlineChat();
 }
 }
 function renderOnlinePlayers(){
@@ -188,13 +176,6 @@ online.players.forEach(function(p){var d=document.createElement('div');d.textCon
 var d2=document.createElement('div');d2.textContent='Penonton: '+online.spectators;wrap.appendChild(d2);
 onlinePlayersEl.appendChild(wrap);
 }
-function renderOnlineChat(){
-onlineChatEl.textContent='';
-var list=document.createElement('div');
-var msgs=online.chat.map(function(c){return {from:c.from,text:c.text};}).concat(online.sys.map(function(s){return {from:'Sistem',text:s};}));
-msgs.forEach(function(m){var d=document.createElement('div');d.textContent=(m.from?(' '+m.from+': '):'')+(m.text||'');list.appendChild(d);});
-onlineChatEl.appendChild(list);
-}
 function onOnlineCellClick(i){
 if(!online.connected)return;
 if(!online.mySymbol){setStatus('Mode tonton: kamu tidak bisa mengubah papan.');return;}
@@ -203,8 +184,6 @@ if(online.mySymbol!==turn){setStatus('Belum giliranmu.');return;}
 if(board[i])return;
 online.ws.send(JSON.stringify({type:'move',index:i}));
 }
-chatSend.addEventListener('click',function(){var t=chatInput.value.trim();if(!t)return;if(online.ws&&online.ws.readyState===WebSocket.OPEN){online.ws.send(JSON.stringify({type:'chat',text:t}));}chatInput.value='';renderOnlineChat();});
-chatInput.addEventListener('keydown',function(e){if(e.key==='Enter'){chatSend.click();}});
 function pickRoom(){var bytes=new Uint8Array(9);crypto.getRandomValues(bytes);return Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');}
 document.getElementById('onlineCreate').addEventListener('click',function(){var room=pickRoom();onlineRoomEl.value=room;connectOnline(room,'play',onlineNameEl.value);});
 document.getElementById('onlineJoin').addEventListener('click',function(){connectOnline(onlineRoomEl.value,'play',onlineNameEl.value);});
