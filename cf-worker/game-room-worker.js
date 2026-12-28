@@ -42,7 +42,8 @@ export default {
     const name = cleanName(url.searchParams.get("name"));
     if (!room) return json({ error: "Kode room tidak valid." }, 400);
     if (!name) return json({ error: "Nama pemain harus 1-20 karakter." }, 400);
-    const id = env.GAME_ROOM.idFromName(room);
+    // v2 prefix: ruang penyimpanan chat baru yang bersih (riwayat lama tidak terbawa).
+    const id = env.GAME_ROOM.idFromName("v2:" + room);
     return env.GAME_ROOM.get(id).fetch(request);
   }
 };
