@@ -113,6 +113,7 @@ var ROOMS=[
  {code:'chat-teknologi',label:'Teknologi',emoji:'💡',hint:'Tools & gadget'},
  {code:'chat-santai',label:'Santai',emoji:'😌',hint:'Curhat & humor'}
 ];
+var MAX_RETRY=4;
 var roomList=document.getElementById('roomList');
 var roomTitle=document.getElementById('roomTitle');
 var onlineCount=document.getElementById('onlineCount');
@@ -124,11 +125,14 @@ var customRoom=document.getElementById('customRoom');
 var customJoin=document.getElementById('customJoin');
 var chatForm=document.getElementById('chatForm');
 var statusEl=document.getElementById('status');
-var ws=null,currentRoom='',myName='',spectators=0;
+var ws=null,currentRoom='',currentLabel='',myName='',spectators=0;
+var retryTimer=null,retryCount=0,pendingText='';
 function cleanName(n){return String(n||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);}
 function cleanRoom(r){return String(r||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);}
 function setStatus(text){statusEl.textContent=text;}
 function setConn(state,label){connStatus.textContent=label;connStatus.className='pill '+(state?'online':'offline');}
+function isOpen(){return !!(ws&&ws.readyState===WebSocket.OPEN);}
+function labelFor(code){for(var i=0;i<ROOMS.length;i++){if(ROOMS[i].code===code)return ROOMS[i].label;}return '';}
 function addSys(text){var d=document.createElement('div');d.className='sys';d.textContent=text;messagesEl.appendChild(d);scroll();}
 function addMsg(from,text,ts,mine){
  var wrap=document.createElement('div');wrap.className='msg'+(mine?' mine':'');
@@ -152,21 +156,22 @@ function renderRoomButtons(){
   roomList.appendChild(b);
  });
 }
-function join(room,label){
- var code=cleanRoom(room);
- if(!code){setStatus('Kode room tidak valid.');return;}
- var name=cleanName(nameInput.value);
- if(!name){setStatus('Isi nama panggilan dulu (1-20 karakter).');nameInput.focus();return;}
- nameInput.value=name;myName=name;
- if(ws){try{ws.close();}catch(e){}ws=null;}
- currentRoom=code;spectators=0;clearMessages();
- roomTitle.textContent=label?('# '+label):('# '+code);
- onlineCount.textContent='0 orang';setConn(false,'Menghubungkan… ⏳');setStatus('Menghubungkan ke #'+code+'…');
- renderRoomButtons();
- var url=WS_ENDPOINT+'?room='+encodeURIComponent(code)+'&name='+encodeURIComponent(name)+'&mode=watch';
- var socket=new WebSocket(url);ws=socket;
- socket.onopen=function(){setConn(true,'Online ✅');setStatus('Terhubung di #'+code+' sebagai '+name+'.');addSys('Kamu masuk sebagai '+name+'.');};
+function openSocket(isRetry){
+ if(!currentRoom||!myName)return;
+ var url=WS_ENDPOINT+'?room='+encodeURIComponent(currentRoom)+'&name='+encodeURIComponent(myName)+'&mode=watch';
+ var socket;
+ try{socket=new WebSocket(url);}catch(err){scheduleRetry();return;}
+ ws=socket;
+ socket.onopen=function(){
+  if(ws!==socket)return;
+  retryCount=0;
+  setConn(true,'Online ✅');
+  setStatus('Terhubung di #'+currentRoom+' sebagai '+myName+'.');
+  if(isRetry)addSys('Koneksi tersambung kembali 🔄');
+  if(pendingText){var t=pendingText;pendingText='';try{socket.send(JSON.stringify({type:'chat',text:t}));}catch(err){}}
+ };
  socket.onmessage=function(e){
+  if(ws!==socket)return;
   var ev;try{ev=JSON.parse(e.data);}catch(err){return;}
   if(ev.type==='chat'){addMsg(ev.from,ev.text,ev.ts,ev.from===myName);}
   else if(ev.type==='system'){addSys(ev.message);}
@@ -180,24 +185,62 @@ function join(room,label){
   if(ws!==socket)return;
   ws=null;setConn(false,'Offline 🔌');
   var reason=e.reason||(e.code===1008?'Akses ditolak oleh server.':(e.code===429?'Ruang penuh.':'Koneksi ditutup.'));
-  setStatus(reason+' Klik tombol ruang untuk hubungkan ulang.');addSys(reason);
+  if(currentRoom&&retryCount<MAX_RETRY){scheduleRetry();}
+  else{setStatus(reason+' Klik tombol ruang untuk hubungkan ulang.');addSys(reason);}
  };
- socket.onerror=function(){setStatus('Gagal tersambung ke server chat. Coba lagi beberapa detik.');};
+ socket.onerror=function(){if(ws===socket)setStatus('Gagal tersambung ke server chat. Mencoba lagi…');};
+}
+function scheduleRetry(){
+ if(!currentRoom||!myName)return;
+ retryCount+=1;
+ if(retryCount>MAX_RETRY){setConn(false,'Offline 🔌');setStatus('Koneksi gagal. Klik tombol ruang untuk hubungkan ulang.');return;}
+ var delay=1000*retryCount;
+ setConn(false,'Menyambung ulang… ⏳');
+ setStatus('Koneksi terputus. Menyambung ulang ('+retryCount+'/'+MAX_RETRY+')…');
+ clearTimeout(retryTimer);
+ retryTimer=setTimeout(function(){openSocket(true);},delay);
+}
+function join(room,label){
+ var code=cleanRoom(room);
+ if(!code){setStatus('Kode room tidak valid.');return;}
+ var name=cleanName(nameInput.value);
+ if(!name){setStatus('Isi nama panggilan dulu (1-20 karakter).');nameInput.focus();return;}
+ nameInput.value=name;myName=name;
+ try{localStorage.setItem('qt_chat_name',name);}catch(e){}
+ clearTimeout(retryTimer);retryCount=0;pendingText='';
+ if(ws){var old=ws;ws=null;try{old.close();}catch(e){}}
+ currentRoom=code;currentLabel=label||labelFor(code);spectators=0;clearMessages();
+ roomTitle.textContent=currentLabel?('# '+currentLabel):('# '+code);
+ onlineCount.textContent='0 orang';setConn(false,'Menghubungkan… ⏳');setStatus('Menghubungkan ke #'+code+'…');
+ renderRoomButtons();
+ openSocket(false);
 }
 ROOMS.forEach(function(r){try{localStorage.setItem('qt_room_'+r.code,r.hint);}catch(e){}});
 try{var saved=localStorage.getItem('qt_chat_name');if(saved)nameInput.value=cleanName(saved);}catch(e){}
 renderRoomButtons();
 customJoin.addEventListener('click',function(){var code=cleanRoom(customRoom.value);if(!code){setStatus('Masukkan kode room dulu.');return;}join(code,'');});
 customRoom.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();customJoin.click();}});
+nameInput.addEventListener('keydown',function(e){
+ if(e.key!=='Enter')return;
+ e.preventDefault();
+ var code=currentRoom||'chat-umum';
+ join(code,labelFor(code));
+});
 chatForm.addEventListener('submit',function(e){
  e.preventDefault();
  var text=String(msgInput.value||'').trim();
  if(!text)return;
  var name=cleanName(nameInput.value);
  if(!name){setStatus('Isi nama panggilan dulu.');nameInput.focus();return;}
- if(!ws||ws.readyState!==WebSocket.OPEN){setStatus('Belum terhubung. Pilih ruang dulu.');return;}
+ nameInput.value=name;
  try{localStorage.setItem('qt_chat_name',name);}catch(err){}
- ws.send(JSON.stringify({type:'chat',text:text}));
+ if(isOpen()&&name===myName){
+  ws.send(JSON.stringify({type:'chat',text:text}));
+  msgInput.value='';msgInput.focus();return;
+ }
+ var code=currentRoom||'chat-umum';
+ join(code,currentLabel||labelFor(code));
+ pendingText=text;
  msgInput.value='';msgInput.focus();
 });
 join('chat-umum','Umum');
