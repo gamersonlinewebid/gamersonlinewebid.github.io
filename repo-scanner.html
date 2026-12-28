@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisa Repositori GitHub, GitLab &amp; Codeberg — Cek Script Berbahaya</title>
+<meta name="description" content="Pindai isi repositori publik GitHub, GitLab, dan Codeberg untuk melihat indikasi koneksi keluar, download atau upload, script, hook, obfuscation, file aneh, dan kredensial bocor. Bisa juga unggah folder lokal; kode repo tidak dijalankan.">
+<meta name="keyword" content="analisa repositori github, cek repo gitlab berbahaya, repo scanner online, deteksi script berbahaya github, cek hook npm, scan kode berbahaya">
+<meta name="keywords" content="analisa repositori github, cek repo gitlab berbahaya, repo scanner online, deteksi script berbahaya github, cek hook npm, scan kode berbahaya">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamersonline.web.id/repo-scanner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Analisa Repositori GitHub, GitLab &amp; Codeberg — Cek Script Berbahaya">
+<meta property="og:description" content="Pindai repositori untuk indikasi koneksi keluar, download/upload, hook, script aneh, obfuscation, dan rahasia bocor langsung di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/repo-scanner.html">
+<meta property="og:image" content="https://gamersonline.web.id/og-image.png">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+[hidden]{display:none!important}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=url],input[type=text],select{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=url],input[type=text]{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.row-in{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.row-in input{flex:1 1 320px;min-width:0}
+.row-in .button{margin-top:0;border:0;cursor:pointer;font-family:inherit;font-size:15px;white-space:nowrap;flex:0 0 auto}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.file-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+button.mini{background:#111;color:#fff;border:0;border-radius:4px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin:0}
+button.mini:hover{background:#b91c1c}
+button.mini.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.mini.ghost:hover{border-color:#b91c1c;color:#b91c1c;background:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+.samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:#5f5b54}
+.chip{border:1px solid #d8d2c7;background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#111}
+.chip:hover{border-color:#b91c1c;color:#b91c1c}
+.status{min-height:22px;font-size:14px;margin:10px 0 0}
+.status.err{color:#b91c1c;font-weight:700}
+.status.ok{color:#047857;font-weight:700}
+.progress-wrap{margin-top:8px}
+progress{width:100%;height:10px;accent-color:#b91c1c}
+.result-head{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.risk{display:inline-flex;align-items:center;gap:8px;font-weight:800;padding:6px 12px;border-radius:999px;font-size:13px;border:1px solid transparent}
+.risk-low{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.risk-warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.risk-suspicious{background:#fff7ed;color:#9a3412;border-color:#fdba74}
+.risk-high{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.stat{border:1px solid #d8d2c7;border-radius:4px;padding:10px 12px;background:#faf8f3}
+.stat b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#5f5b54;font-weight:700}
+.conclusion{background:#faf8f3;border-left:4px solid #b91c1c;padding:12px 14px;border-radius:4px;margin-top:12px}
+.conclusion p{margin:0 0 8px}
+.conclusion ul{margin:6px 0 0;padding-left:20px}
+.conclusion li{font-size:13.5px;margin-bottom:4px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cat-chip{background:#f1ede4;border:1px solid #d8d2c7;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.table-wrap{overflow-x:auto;max-width:100%;margin-top:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+table.data th,table.data td{border-bottom:1px solid #eee9df;padding:7px 9px;text-align:left;vertical-align:top}
+table.data th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5f5b54;background:#faf8f3}
+table.data tr:last-child td{border-bottom:0}
+.loc{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.snip{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-width:360px;background:#faf8f3;border-radius:3px;padding:2px 4px;display:inline-block}
+.badge{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.b-critical{background:#7f1d1d;color:#fff}
+.b-high{background:#fecaca;color:#991b1b}
+.b-medium{background:#fde68a;color:#78350f}
+.b-low{background:#dbeafe;color:#1e3a8a}
+.b-info{background:#e5e7eb;color:#374151}
+.cat-label{font-size:12px;font-weight:700;white-space:nowrap}
+.finding-title{font-weight:700}
+.finding-desc{color:#5f5b54;font-size:12px;margin-top:2px;line-height:1.45}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:6px}
+.filters > div{flex:1 1 180px;min-width:0}
+.filters label{margin-top:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{color:#5f5b54;font-size:13px;padding:10px}
+.warn-note{font-size:12.5px;color:#78350f;background:#fffbeb;border:1px solid #fde68a;border-radius:4px;padding:8px 10px;margin-top:10px}
+.file-summary{font-size:13px;margin-top:8px;line-height:1.8;word-break:break-word}
+.file-summary b{font-weight:800}
+.flag-chips{display:flex;flex-wrap:wrap;gap:4px}
+.flag-chip{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.flag-chip.calm{background:#f1ede4;color:#5f5b54;border-color:#d8d2c7}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.row-in .button{width:100%}}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.card{border:0;padding:0;margin-top:12px}table.data{min-width:0;font-size:11px}.table-wrap{overflow:visible;border:0}main{width:100%}}
+</style>
+</head>
+<body><main>
+  <nav class="nav"><a href="/">← Quick Tools</a><a href="/cek-password-bocor.html">Cek Password Bocor</a><a href="/penguji-regex.html">Penguji Regex</a><a href="/ip-dns-checker.html">Cek IP dan DNS</a></nav>
+  <div class="eyebrow">Keamanan · Analisis Statis · Di browser</div>
+  <h1>Analisa Repositori</h1>
+  <p>Tempel URL repositori publik <strong>GitHub</strong>, <strong>GitLab</strong>, atau <strong>Codeberg</strong> — atau unggah folder/file dari perangkat — untuk melihat indikasi aktivitas berisiko: koneksi keluar, download/upload, pemanggilan script, hook, obfuscation, file aneh, dan kredensial bocor. Tool ini hanya membaca dan mencocokkan pola; kode repositori <strong>tidak dijalankan</strong>.</p>
+
+  <div class="card">
+    <h2>Scan Repositori</h2>
+    <label for="repoUrl">URL repo atau URL file mentah (raw)</label>
+    <div class="row-in">
+      <input type="url" id="repoUrl" placeholder="https://github.com/pemilik/repo" spellcheck="false" autocomplete="off" inputmode="url">
+      <button type="button" class="button" id="scanBtn">Scan</button>
+    </div>
+    <div class="row2" style="margin-top:12px">
+      <div>
+        <label for="repoRef">Branch, tag, atau commit (opsional)</label>
+        <input type="text" id="repoRef" placeholder="kosongkan untuk branch default" spellcheck="false" autocomplete="off">
+      </div>
+      <div>
+        <label>Atau unggah dari perangkat <span style="font-weight:400;color:#5f5b54">(tidak dikirim ke server)</span></label>
+        <div class="file-btns">
+          <button type="button" class="mini ghost" id="pickFolderBtn">Pilih Folder</button>
+          <button type="button" class="mini ghost" id="pickFilesBtn">Pilih File</button>
+          <input type="file" id="folderInput" webkitdirectory multiple hidden>
+          <input type="file" id="filesInput" multiple hidden>
+        </div>
+      </div>
+    </div>
+    <div class="row2" style="margin-top:10px">
+      <div>
+        <label for="maxFiles">Maksimal file dipindai</label>
+        <select id="maxFiles"><option value="100">100 file</option><option value="200" selected>200 file</option><option value="400">400 file</option></select>
+      </div>
+      <div>
+        <label>Contoh cepat</label>
+        <div class="samples" style="margin-top:6px">
+          <button type="button" class="chip" data-url="https://github.com/octocat/Hello-World">octocat/Hello-World</button>
+          <button type="button" class="chip" data-url="https://github.com/expressjs/express">expressjs/express</button>
+          <button type="button" class="chip" data-url="https://gitlab.com/gitlab-org/gitlab-runner">gitlab-runner</button>
+          <button type="button" class="chip" data-url="https://codeberg.org/forgejo/forgejo">forgejo/forgejo</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <progress id="scanProgress" max="100" value="0"></progress>
+    </div>
+    <p class="status" id="statusMsg" role="status" aria-live="polite">Siap. Tempel URL repo lalu klik Scan.</p>
+  </div>
+
+  <div id="resultArea" hidden>
+    <div class="card">
+      <h2 style="margin-top:0">Hasil Scan</h2>
+      <div class="result-head">
+        <div>
+          <div id="riskBadge" class="risk risk-low">Rendah</div>
+          <p class="muted" id="scoreLine" style="margin:6px 0 0"></p>
+        </div>
+        <div class="toolbar no-print" style="margin-top:0">
+          <button type="button" class="mini" id="copyJsonBtn">Salin JSON</button>
+          <button type="button" class="mini" id="downloadJsonBtn">Unduh JSON</button>
+          <button type="button" class="mini ghost" id="printBtn">Cetak</button>
+        </div>
+      </div>
+      <p class="muted" id="repoMeta" style="margin-top:10px"></p>
+      <div class="stats" id="statsGrid"></div>
+      <div class="cat-chips" id="catChips"></div>
+      <div id="limitNotes"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Kesimpulan</h2>
+      <div class="conclusion" id="conclusionBox"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Temuan</h2>
+      <div class="filters no-print">
+        <div><label for="filterCategory">Kategori</label><select id="filterCategory"><option value="">Semua kategori</option></select></div>
+        <div><label for="filterSeverity">Tingkat</label><select id="filterSeverity"><option value="">Semua tingkat</option><option value="critical">Kritis</option><option value="high">Tinggi</option><option value="medium">Sedang</option><option value="low">Rendah</option><option value="info">Info</option></select></div>
+      </div>
+      <p class="muted" id="findingCount" style="margin:8px 0 0"></p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Tingkat</th><th>Kategori</th><th>Lokasi</th><th>Bukti</th><th>Keterangan</th></tr></thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="findingsEmpty" hidden>Tidak ada temuan pada filter ini.</p>
+    </div>
+
+    <div class="card" id="endpointSection" hidden>
+      <h2 style="margin-top:0">URL dan Koneksi Keluar</h2>
+      <p class="muted">Daftar alamat yang dirujuk kode atau konfigurasi. Ini referensi statis, bukan bukti koneksi benar-benar terjadi. Kredensial di URL dan query sensitif disembunyikan.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Alamat</th><th>Protokol</th><th>Status</th><th>Referensi</th><th>Contoh file</th></tr></thead>
+          <tbody id="endpointBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Profil File</h2>
+      <div class="file-summary" id="fileSummary"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara pakai</h2>
+    <ol>
+      <li>Tempel URL repo publik, misalnya <code>https://github.com/pemilik/repo</code>, atau URL file mentah (<code>raw.githubusercontent.com/...</code>). Bisa juga menempel URL halaman file <code>/blob/</code> GitHub, <code>/-/blob/</code> GitLab, atau <code>/src/branch/</code> Codeberg.</li>
+      <li>Isi branch/tag/commit bila perlu, atau klik <em>Pilih Folder</em> / <em>Pilih File</em> untuk memindai file di perangkat tanpa mengunggahnya ke server.</li>
+      <li>Klik <em>Scan</em>. Tool mengambil daftar file dan isi file teks lewat API publik, lalu mencocokkan pola berisiko tanpa menjalankan kode apa pun.</li>
+      <li>Baca <em>Kesimpulan</em>, buka tabel <em>Temuan</em>, dan periksa daftar URL. Salin atau unduh JSON bila perlu untuk catatan tinjauan.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Koneksi keluar</h3><p>Mendeteksi URL, alamat IP, port non-standar, WebSocket, socket mentah, webhook, paste site, tunnel, dan pola <code>/dev/tcp</code> atau netcat.</p></div>
+    <div class="card"><h3>Eksekusi &amp; unduh-unggah</h3><p>Menandai <code>eval</code>, <code>child_process</code>, <code>os.system</code>, <code>shell=True</code>, PowerShell terenkode, <code>curl | sh</code>, download ke disk, upload, dan akses file kredensial.</p></div>
+    <div class="card"><h3>Hook &amp; CI</h3><p>Memeriksa script lifecycle <code>package.json</code>, hook git/Husky, workflow GitHub Actions dengan <code>pull_request_target</code>, action tanpa pin commit SHA, <code>permissions: write-all</code>, dan include remote GitLab CI.</p></div>
+    <div class="card"><h3>Obfuscation, rahasia, file aneh</h3><p>Mencari base64+eval, <code>String.fromCharCode</code>, escape hex, karakter bidi, token AWS/GitHub/Slack/Stripe/Telegram, private key, <code>.env</code>, symlink, submodule, dan ekstensi ganda seperti <code>.pdf.exe</code>.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ</h2>
+    <p><strong>Apakah repo saya diunggah ke server kalian?</strong> Tidak. Untuk URL repo, browser mengambil data langsung dari API publik GitHub/GitLab/Codeberg dan server raw masing-masing. Untuk folder lokal, file dibaca di browser dan tidak dikirim ke mana pun.</p>
+    <p><strong>Apakah kode repo dijalankan?</strong> Tidak. Tool hanya membaca file teks dan mencocokkan pola; tidak ada eksekusi, instalasi, atau koneksi ke URL yang ditemukan.</p>
+    <p><strong>Kenapa repo GitHub gagal dengan pesan rate limit?</strong> API GitHub tanpa login dibatasi sekitar 60 permintaan per jam per IP. Tunggu beberapa saat, gunakan repo yang lebih kecil, atau pindai folder yang sudah diunduh lewat tombol Pilih Folder.</p>
+    <p><strong>Apakah hasil "Rendah" berarti pasti aman?</strong> Tidak. Analisis statis bisa salah positif dan bisa melewatkan kode yang dienkripsi, diambil saat runtime, atau berada di luar batas file yang dipindai. Selalu tinjau sendiri sebelum menjalankan kode.</p>
+    <p><strong>Host apa saja yang didukung?</strong> GitHub, GitLab.com, Codeberg, URL file mentah dari situs yang mengizinkan CORS, dan unggahan folder/file lokal. Host lain belum didukung untuk pemindaian repo penuh.</p>
+    <p class="note muted">Hasil tool ini bersifat indikasi, bukan audit keamanan menyeluruh. Jangan jadikan satu-satunya dasar untuk menuduh repo berbahaya atau menyatakan repo aman.</p>
+  </div>
+
+  <a class="back" href="/">← Kembali ke Quick Tools</a>
+</main>
+<footer>© 2026 gamersonline.web.id · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var repoUrlEl = $('repoUrl'), repoRefEl = $('repoRef'), maxFilesEl = $('maxFiles'), scanBtn = $('scanBtn');
+  var statusEl = $('statusMsg'), progressWrap = $('progressWrap'), progressEl = $('scanProgress');
+  var resultArea = $('resultArea'), filterCategoryEl = $('filterCategory'), filterSeverityEl = $('filterSeverity');
+  var folderInput = $('folderInput'), filesInput = $('filesInput');
+
+  var MAX_BYTES = 512 * 1024;
+  var MAX_FINDINGS = 500;
+  var MAX_ENDPOINTS_OUT = 300;
+  var FETCH_CONCURRENCY = 5;
+  var scanSeq = 0;
+  var lastResult = null;
+  var busy = false;
+
+  var CATS = ['jaringan', 'eksekusi', 'unduh-unggah', 'hook', 'obfuscation', 'rahasia', 'file'];
+  var CAT_LABEL = {jaringan: 'Jaringan', eksekusi: 'Eksekusi', 'unduh-unggah': 'Unduh/Unggah', hook: 'Hook & CI', obfuscation: 'Obfuscation', rahasia: 'Rahasia', file: 'File'};
+  var SEVS = ['critical', 'high', 'medium', 'low', 'info'];
+  var SEV_LABEL = {critical: 'Kritis', high: 'Tinggi', medium: 'Sedang', low: 'Rendah', info: 'Info'};
+  var WEIGHTS = {critical: 30, high: 15, medium: 6, low: 2, info: 0.4};
+
+  var RULES = [
+    // Jaringan
+    {id: 'net-dev-tcp', cat: 'jaringan', sev: 'high', title: 'Koneksi TCP mentah lewat /dev/tcp', desc: 'Pola /dev/tcp atau /dev/udp sering dipakai untuk reverse shell atau koneksi jaringan tanpa tool khusus.', re: /\/dev\/(?:tcp|udp)\/[^\s'"]+/gi, max: 3},
+    {id: 'net-nc-exec', cat: 'jaringan', sev: 'high', title: 'Netcat dengan eksekusi perintah (-e)', desc: 'Netcat dengan opsi -e menghubungkan program lokal ke koneksi jaringan; pola umum reverse/bind shell.', re: /\b(?:nc|ncat|netcat)\b[^\n]{0,80}\s-[a-z]*e\s/gi, max: 3},
+    {id: 'net-socat-exec', cat: 'jaringan', sev: 'high', title: 'socat menjalankan perintah lokal', desc: 'socat dengan exec: menghubungkan perintah lokal ke jaringan dan bisa dipakai untuk shell jarak jauh.', re: /\bsocat\b[^\n]{0,140}\bexec:/gi, max: 2},
+    {id: 'net-websocket', cat: 'jaringan', sev: 'low', title: 'Membuka koneksi WebSocket', desc: 'Kode membuat koneksi WebSocket; periksa ke alamat mana dan data apa yang dikirim.', re: /\bnew\s+WebSocket\s*\(/g, max: 2},
+    {id: 'net-socket-connect', cat: 'jaringan', sev: 'info', title: 'Membuka koneksi socket/TCP', desc: 'Kode membuka koneksi jaringan langsung di luar HTTP biasa.', re: /\b(?:socket\.socket\s*\(|socket\.connect\s*\(|net\.connect\s*\(|net\.createConnection\s*\(|TcpStream::connect\s*\(|TcpClient\b)/g, max: 2},
+    {id: 'net-http-client', cat: 'jaringan', sev: 'info', title: 'Pemanggilan HTTP keluar', desc: 'Kode memanggil HTTP client (download data, API, atau upload). Periksa URL tujuannya di tabel URL.', re: /\b(?:requests\.(?:get|post|put|patch|delete)\s*\(|httpx\.(?:get|post|Client)|axios\.(?:get|post|put)|fetch\s*\(|XMLHttpRequest\b|urllib\.request\.urlopen\s*\(|Invoke-WebRequest\b|Invoke-RestMethod\b|\bcurl\s+[-a-z]|\bwget\s+[-a-z])/g, max: 2},
+    {id: 'net-bind-all', cat: 'jaringan', sev: 'info', title: 'Membuka port / mendengarkan koneksi', desc: 'Kode membuka port server (listen/bind). Pastikan memang bagian aplikasi dan tidak terbuka ke publik tanpa perlu.', re: /\b(?:app\.listen\s*\([^)]*\bport\b|listen\s*\(\s*['"]?0\.0\.0\.0|bind\s*\(\s*['"]0\.0\.0\.0|socket\.bind\s*\(|TcpListener::bind\b)/g, max: 2},
+
+    // Eksekusi
+    {id: 'exec-eval', cat: 'eksekusi', sev: 'high', title: 'Pemanggilan eval()', desc: 'eval menjalankan string sebagai kode. Jika input berasal dari pengguna atau jaringan, ini berisiko eksekusi kode arbitrer.', re: /\beval\s*\(/g, max: 3},
+    {id: 'exec-new-function', cat: 'eksekusi', sev: 'high', title: 'Konstruktor Function dinamis', desc: 'new Function/Function(...) menyusun fungsi dari string saat runtime, mirip eval.', re: /\bnew\s+Function\s*\(|\bFunction\s*\(\s*['"]/g, max: 2},
+    {id: 'exec-child-process', cat: 'eksekusi', sev: 'high', title: 'Modul child_process / eksekusi biner', desc: 'Kode Node.js memuat child_process atau memanggil execSync/spawnSync/execFile untuk menjalankan program lain.', re: /\brequire\s*\(\s*['"](?:node:)?child_process['"]\s*\)|\bfrom\s+['"](?:node:)?child_process['"]|\b(?:execSync|execFileSync|spawnSync|execFile)\s*\(/g, max: 3},
+    {id: 'exec-python-system', cat: 'eksekusi', sev: 'medium', title: 'Eksekusi perintah sistem (Python/OS)', desc: 'os.system, subprocess, atau pty.spawn menjalankan perintah shell/sistem dari kode.', re: /\b(?:os\.system|os\.popen|subprocess\.(?:run|call|Popen|check_output|check_call)|pty\.spawn)\s*\(/g, max: 3},
+    {id: 'exec-shell-true', cat: 'eksekusi', sev: 'high', title: 'subprocess dengan shell=True', desc: 'shell=True membuat perintah diinterpretasikan oleh shell; berbahaya bila ada input eksternal.', re: /\bshell\s*=\s*True\b/g, max: 2},
+    {id: 'exec-powershell-enc', cat: 'eksekusi', sev: 'high', title: 'PowerShell perintah terenkode', desc: 'PowerShell dengan -EncodedCommand/-enc sering dipakai untuk menyembunyikan payload.', re: /\b(?:powershell|pwsh)(?:\.exe)?\b[^\n]{0,180}\s-(?:enc|encodedcommand|e)\b/gi, max: 2},
+    {id: 'exec-pipe-shell', cat: 'eksekusi', sev: 'high', title: 'Download lalu dijalankan lewat pipe', desc: 'Pola curl/wget ... | sh/bash/python menjalankan kode dari internet tanpa verifikasi.', re: /\b(?:curl|wget)\b[^\n|]{0,180}\|\s*(?:sudo\s+)?(?:sh|bash|zsh|dash|ksh|python[23]?|node|perl|ruby)\b/gi, max: 2},
+    {id: 'exec-iex-download', cat: 'eksekusi', sev: 'high', title: 'PowerShell mengunduh lalu mengeksekusi', desc: 'Pola iex/Invoke-Expression yang digabung dengan DownloadString/WebClient/irm mengunduh dan menjalankan skrip.', re: /\b(?:iex|Invoke-Expression)\b[^\n]{0,180}(?:DownloadString|Invoke-WebRequest|iwr\b|irm\b|Net\.WebClient)/gi, max: 2},
+    {id: 'exec-lolbin', cat: 'eksekusi', sev: 'high', title: 'Pola LOLBin / Windows Script Host', desc: 'WScript.Shell, regsvr32 /i:http, mshta http, atau certutil -urlcache/-decode sering dipakai untuk menjalankan file dari internet.', re: /\b(?:WScript\.Shell|ShellExecute\s*\(|\bregsvr32(?:\.exe)?\s+\/s?\s*\/i:https?|\bmshta(?:\.exe)?\s+https?|\bcertutil(?:\.exe)?\s+[^\n]{0,80}-(?:urlcache|decode))/gi, max: 2},
+    {id: 'exec-remote-eval', cat: 'eksekusi', sev: 'critical', title: 'Kode jaringan/base64 langsung dieksekusi', desc: 'eval/exec menerima hasil fetch, base64 decode, atau dekompresi. Ini indikator kuat payload dinamis.', re: /\b(?:eval|exec)\s*\(\s*(?:requests\.|urllib\.|urlopen|fetch\s*\(|atob\s*\(|Buffer\.from\s*\([^)]*base64|base64\.b64decode|zlib\.decompress)/g, max: 2},
+    {id: 'exec-chmod-x', cat: 'eksekusi', sev: 'low', title: 'Memberi izin eksekusi (chmod +x)', desc: 'File diberi izin eksekusi; periksa apa yang akan dijalankan.', re: /\bchmod\s+(?:\+x|[0-7]*7[0-7]{2})\b/g, max: 1},
+    {id: 'exec-python-c', cat: 'eksekusi', sev: 'medium', title: 'Python satu baris dengan jaringan/exec', desc: 'python -c yang memuat urllib/requests/socket/base64/exec sering dipakai untuk loader atau unduhan cepat.', re: /\bpython[23]?\s+-c\s+['"][^'"\n]{0,200}(?:urllib|requests|socket|base64|exec\()/gi, max: 2},
+
+    // Unduh / unggah
+    {id: 'io-download-file', cat: 'unduh-unggah', sev: 'medium', title: 'Mengunduh file ke disk', desc: 'Perintah atau fungsi mengunduh file dari internet dan menyimpannya ke disk lokal.', re: /\b(?:wget|curl)\b[^\n]{0,140}\s-(?:o|O)\s|\bInvoke-WebRequest\b[^\n]{0,140}\s-OutFile\b|\burlretrieve\s*\(/gi, max: 3},
+    {id: 'io-upload', cat: 'unduh-unggah', sev: 'medium', title: 'Upload / pengiriman data keluar', desc: 'Ada scp/rsync/upload curl, POST file, atau FormData yang mengirim data keluar.', re: /\b(?:scp|rsync|sftp)\b[^\n]{0,80}@|\bcurl\b[^\n]{0,180}(?:\s-T\s|\s-F\s|--data-binary\b|--upload-file\b)|\brequests\.(?:post|put)\s*\([^\n]{0,160}\bfiles\s*=|\bFormData\s*\(/gi, max: 3},
+    {id: 'io-netcat-listen', cat: 'unduh-unggah', sev: 'high', title: 'Netcat mode mendengarkan (listener)', desc: 'Netcat dengan opsi -l atau -e membuka listener/bind shell yang bisa menerima kendali jarak jauh.', re: /\b(?:nc|ncat|netcat)\b[^\n]{0,80}\s-[a-z]*(?:l|lv|lp|e)\b/gi, max: 2},
+    {id: 'io-sensitive-path', cat: 'unduh-unggah', sev: 'medium', title: 'Merujuk file kredensial/sensitif', desc: 'Kode menyebut path seperti ~/.ssh, .aws/credentials, .npmrc, .netrc, /etc/shadow, atau wallet.dat.', re: /(?:~\/\.ssh\/(?:id_rsa|id_ed25519|id_dsa|authorized_keys|config)|\.aws\/credentials|\.npmrc\b|\.pypirc\b|\.netrc\b|\.docker\/config\.json|\/etc\/shadow\b|\/etc\/passwd\b|Login Data\b|wallet\.dat\b|id_rsa\b|keychain\b)/gi, max: 3},
+    {id: 'io-env-exfil', cat: 'unduh-unggah', sev: 'high', title: 'Environment dikirim lewat jaringan', desc: 'Nilai process.env/os.environ (bisa berisi rahasia) dialirkan ke fetch/axios/request/socket.', re: /\bprocess\.env\b[^\n]{0,180}\b(?:fetch|axios|https?\.request|net\.|WebSocket|sendBeacon)\b|\b(?:fetch|axios|requests\.post|sendBeacon)\b[^\n]{0,180}\b(?:process\.env|os\.environ)\b/g, max: 2},
+    {id: 'io-curl-secret', cat: 'unduh-unggah', sev: 'critical', title: 'curl/wget mengirim data sensitif', desc: 'Perintah curl/wget mengirim data dari file sensitif, token, atau command substitution ke jaringan.', re: /\b(?:curl|wget)\b[^\n]{0,200}(?:\s-d\s|\s--data\b|\s-T\s|\s-F\s)[^\n]{0,140}(?:\$\(|`|<\(|\.env\b|id_rsa\b|\/etc\/passwd|token\b|secret\b)/gi, max: 2},
+    {id: 'io-read-env', cat: 'unduh-unggah', sev: 'medium', title: 'Membaca file .env / konfigurasi rahasia', desc: 'Kode membaca file .env atau konfigurasi yang biasanya berisi rahasia.', re: /\b(?:readFileSync|readFile|fs\.readFile)\s*\([^)]*\.env\b|\bopen\s*\(\s*['"][^'"]*\.env\b|\bfile_get_contents\s*\([^)]*\.env\b|\bGet-Content\b[^\n]{0,80}\.env\b/gi, max: 2},
+
+    // Hook & CI
+    {id: 'hook-pkg-lifecycle', cat: 'hook', sev: 'medium', title: 'Script lifecycle npm', desc: 'Script preinstall/postinstall/install/prepare di package.json berjalan otomatis saat instalasi atau publish.', pathRe: '(^|/)package\\.json$', re: /"(?:preinstall|postinstall|install|prepare|prepack|prepublish|prepublishOnly)"\s*:\s*"[^"]+"/g, max: 3},
+    {id: 'hook-pkg-suspicious', cat: 'hook', sev: 'high', title: 'Script lifecycle npm mencurigakan', desc: 'Script instalasi otomatis berisi download, eksekusi, shell, atau encoding.', pathRe: '(^|/)package\\.json$', re: /"(?:preinstall|postinstall|install|prepare)"\s*:\s*"[^"]*(?:curl|wget|https?:\/\/|base64|eval\s*\(|node\s+-e|python[23]?\b|bash\b|\bsh\b|powershell|nc\s)/gi, max: 2},
+    {id: 'hook-ci-pr-target', cat: 'hook', sev: 'high', title: 'Workflow memakai pull_request_target', desc: 'pull_request_target berjalan dengan izin repo; berisiko jika checkout dan menjalankan kode dari PR fork.', pathRe: '(^|/)\\.github/workflows/[^/]+\\.ya?ml$', re: /\bpull_request_target\b/g, max: 2},
+    {id: 'hook-ci-unpinned', cat: 'hook', sev: 'medium', title: 'GitHub Action tanpa pin commit SHA', desc: 'Action dipanggil dengan tag/branch, bukan commit SHA; tag bisa dipindahkan oleh pemilik action.', pathRe: '(^|/)\\.github/workflows/[^/]+\\.ya?ml$', re: /\buses:\s*[\w.-]+\/[\w./-]+@(?!\w{40}\b)[\w.-]+/g, max: 4},
+    {id: 'hook-ci-write-all', cat: 'hook', sev: 'high', title: 'Izin workflow write-all', desc: 'permissions: write-all memberi token workflow akses tulis penuh ke repo.', pathRe: '(^|/)\\.github/workflows/[^/]+\\.ya?ml$', re: /\bpermissions:\s*write-all\b/g, max: 2},
+    {id: 'hook-gitlab-remote', cat: 'hook', sev: 'high', title: 'GitLab CI memuat konfigurasi remote', desc: 'include remote mengambil definisi pipeline dari URL eksternal.', pathRe: '(^|/)\\.gitlab-ci\\.ya?ml$', re: /\bremote:\s*['"]?https?:\/\//gi, max: 2},
+
+    // Obfuscation
+    {id: 'obf-base64-exec', cat: 'obfuscation', sev: 'critical', title: 'Base64 didekode lalu dieksekusi', desc: 'eval/exec dipakai pada hasil decode base64 (atob, Buffer.from, b64decode, FromBase64String).', re: /(?:eval|exec)\s*\(\s*(?:atob|Buffer\.from\s*\([^)]*base64|base64\.b64decode|base64_decode|FromBase64String)\b/g, max: 2},
+    {id: 'obf-fromcharcode', cat: 'obfuscation', sev: 'high', title: 'String.fromCharCode berantai', desc: 'Rangkaian panjang String.fromCharCode dipakai untuk menyusun teks secara tersembunyi.', re: /String\.fromCharCode\s*\(\s*(?:\d{1,3}\s*,\s*){8,}/g, max: 2},
+    {id: 'obf-hex-escape', cat: 'obfuscation', sev: 'medium', title: 'Deretan escape hex', desc: 'Banyak escape hex berurutan (\\xNN...) sering muncul pada kode ter-obfuscate.', re: /(?:\\x[0-9a-fA-F]{2}){12,}/g, max: 2},
+    {id: 'obf-js-obf', cat: 'obfuscation', sev: 'medium', title: 'Variabel gaya javascript-obfuscator', desc: 'Penamaan variabel _0x... dengan hex adalah ciri umum obfuscator JavaScript.', re: /\b_0x[a-f0-9]{4,}\b/g, max: 2},
+    {id: 'obf-base64-long', cat: 'obfuscation', sev: 'low', title: 'Blok base64 sangat panjang', desc: 'Ada blok karakter base64 300+ karakter; bisa berupa data, aset, atau payload terenkode.', re: /[A-Za-z0-9+/]{300,}={0,2}/g, max: 1},
+    {id: 'obf-bidi', cat: 'obfuscation', sev: 'high', title: 'Karakter tak terlihat / bidi', desc: 'Karakter bidi atau zero-width dapat menyembunyikan kode dari pembaca manusia.', re: /[\u202A-\u202E\u2066-\u2069\u200B-\u200F\uFEFF]/g, max: 2},
+    {id: 'obf-chr-chain', cat: 'obfuscation', sev: 'high', title: 'Rangkaian chr() tersembunyi', desc: 'chr() berantai menyusun string karakter demi karakter untuk menyembunyikan isi.', re: /(?:\bchr\s*\(\s*\d{1,3}\s*\)\s*(?:\.|&|\+)\s*){4,}/gi, max: 2},
+
+    // Rahasia (nilai selalu disembunyikan)
+    {id: 'sec-aws', cat: 'rahasia', sev: 'high', title: 'Kunci akses bergaya AWS', desc: 'Pola mirip AWS Access Key ID. Jika asli, cabut dan rotasi kuncinya.', re: /\b(?:AKIA|ASIA|AGPA|AIDA|AROA)[0-9A-Z]{16}\b/g, ignoreRe: /EXAMPLE$/i, redact: true, max: 3},
+    {id: 'sec-github', cat: 'rahasia', sev: 'critical', title: 'Token GitHub', desc: 'Token akses GitHub (ghp_/gho_/github_pat_). Cabut token dan periksa log akses repo.', re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}\b/g, redact: true, max: 3},
+    {id: 'sec-slack', cat: 'rahasia', sev: 'high', title: 'Token Slack', desc: 'Token API Slack (xox...). Rotasi token bila asli.', re: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g, redact: true, max: 3},
+    {id: 'sec-stripe', cat: 'rahasia', sev: 'critical', title: 'Secret key Stripe live', desc: 'Kunci rahasia Stripe live (sk_live_/rk_live_). Segera rotasi bila valid.', re: /\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b/g, redact: true, max: 2},
+    {id: 'sec-google', cat: 'rahasia', sev: 'medium', title: 'API key Google', desc: 'Pola AIza... (API key Google). Batasi referer/IP atau rotasi bila sensitif.', re: /\bAIza[0-9A-Za-z_-]{35}\b/g, redact: true, max: 3},
+    {id: 'sec-telegram', cat: 'rahasia', sev: 'high', title: 'Token bot Telegram', desc: 'Pola token bot Telegram (angka:hash). Bot bisa dipakai untuk mengirim/menerima pesan.', re: /\b\d{8,10}:[A-Za-z0-9_-]{35}\b/g, redact: true, max: 2},
+    {id: 'sec-sendgrid', cat: 'rahasia', sev: 'high', title: 'API key SendGrid', desc: 'Kunci API SendGrid (SG....). Rotasi bila asli.', re: /\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\b/g, redact: true, max: 2},
+    {id: 'sec-openai', cat: 'rahasia', sev: 'high', title: 'Kunci API bergaya sk-...', desc: 'Kunci API dengan awalan sk-/sk-proj- dsb. Jangan biarkan di repo publik.', re: /\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{24,}\b/g, redact: true, max: 3},
+    {id: 'sec-private-key', cat: 'rahasia', sev: 'critical', title: 'Private key tertanam', desc: 'Blok private key (PEM). Jika masih dipakai, cabut dan ganti pasangan kuncinya.', re: /-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----/g, redact: true, max: 2},
+    {id: 'sec-bearer', cat: 'rahasia', sev: 'high', title: 'Bearer token hardcoded', desc: 'Header Authorization berisi Bearer token statis.', re: /\bAuthorization\b['"]?\s*[:=]\s*['"]?Bearer\s+[A-Za-z0-9._~+\/-]{20,}=*/gi, redact: true, max: 2},
+    {id: 'sec-generic', cat: 'rahasia', sev: 'medium', title: 'Kandidat kredensial hardcoded', desc: 'Assignment password/secret/api_key dengan nilai string. Periksa apakah nilai asli atau placeholder.', re: /(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret)\s*[:=]\s*['"]([^'"\s]{12,})['"]/gi, ignoreRe: /(?:example|changeme|change[_-]?me|your[_-]|placeholder|dummy|sample|xxxx|\$\{|\{\{|<|process\.env|os\.environ|env\[|todo|insert[_-]?here)/i, redact: true, max: 2},
+    {id: 'sec-npmrc', cat: 'rahasia', sev: 'high', title: 'Token registry di .npmrc', desc: 'File .npmrc berisi _authToken/_auth/password. Token npm bisa dipakai mempublikasikan paket.', pathRe: '(^|/)\\.npmrc$', re: /(?:_authToken|_auth|password)\s*=\s*\S+/g, redact: true, max: 2}
+  ];
+
+  var PATH_RULES = [
+    {id: 'file-dotenv', sev: 'high', cat: 'file', pathRe: '(^|/)\\.env(?:\\.[^/]+)?$', ignorePathRe: '\\.env\\.(?:example|sample|template|dist)$', title: 'File .env tersimpan di repo', desc: 'File .env biasanya berisi kredensial. Pastikan tidak ada rahasia asli yang ter-commit.'},
+    {id: 'file-ssh-key', sev: 'high', cat: 'file', pathRe: '(^|/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519)$', title: 'Private key SSH di repo', desc: 'Nama file ini biasanya private key SSH. Jika asli, anggap sudah bocor dan ganti kuncinya.'},
+    {id: 'hook-git-file', sev: 'low', cat: 'hook', pathRe: '(^|/)(?:\\.git/hooks|\\.githooks|githooks|hooks)/(?:pre-commit|pre-push|pre-rebase|pre-applypatch|applypatch-msg|commit-msg|prepare-commit-msg|post-commit|post-merge|post-checkout|post-rewrite|pre-receive|post-receive|update)(?:\\.sample)?$', title: 'Script hook git di repo', desc: 'Hook git dapat berjalan otomatis saat commit, push, atau checkout. Periksa isi dan asalnya.'},
+    {id: 'hook-husky-file', sev: 'info', cat: 'hook', pathRe: '(^|/)\\.husky/', title: 'Hook Husky', desc: 'Folder .husky berisi hook git yang dijalankan lewat npm.'}
+  ];
+
+  var SUSPICIOUS_HOSTS = ['webhook.site', 'requestbin.net', 'requestbin.com', 'pipedream.net', 'interact.sh', 'interactsh.com', 'oast.fun', 'oast.me', 'burpcollaborator.net', 'ngrok.io', 'ngrok-free.app', 'ngrok.app', 'trycloudflare.com', 'pastebin.com', 'paste.ee', 'rentry.co', 'transfer.sh', 'temp.sh', 'file.io', '0x0.st', 'gofile.io', 'litterbox.catbox.moe'];
+  var NOTIFY_HOSTS = ['hooks.slack.com', 'api.telegram.org'];
+  var ENDPOINT_FLAG_LABEL = {exfil: 'Webhook/paste/tunnel', notify: 'Webhook notifikasi/chat', ip: 'IP langsung/lokal', port: 'Port non-standar', creds: 'Kredensial di URL', query: 'Parameter sensitif', plain: 'Tanpa TLS (http/ws)'};
+  var ENDPOINT_RULES = {
+    exfil: {id: 'endpoint-exfil', sev: 'high', title: 'URL ke layanan webhook/paste/tunnel', desc: 'Domain ini umum dipakai untuk menerima data dari luar atau berbagi file sementara.'},
+    notify: {id: 'endpoint-notify', sev: 'medium', title: 'Webhook notifikasi/chat', desc: 'URL mengarah ke webhook chat/notifikasi; bisa mengirim pesan atau berkas keluar. Pastikan memang disengaja.'},
+    ip: {id: 'endpoint-ip', sev: 'medium', title: 'Koneksi langsung ke alamat IP', desc: 'URL memakai alamat IP atau host lokal, bukan nama domain.'},
+    port: {id: 'endpoint-port', sev: 'medium', title: 'Port jaringan non-standar', desc: 'URL menyebut port eksplisit di luar port standar (80/443, atau 21 untuk FTP).'},
+    creds: {id: 'endpoint-creds', sev: 'high', title: 'Kredensial di dalam URL', desc: 'URL memuat username/password; nilainya disembunyikan di laporan.'},
+    query: {id: 'endpoint-query', sev: 'medium', title: 'Parameter sensitif di URL', desc: 'Query URL memuat nama parameter sensitif seperti token, key, atau secret.'}
+  };
+
+  function setStatus(msg, cls) {
+    statusEl.textContent = msg;
+    statusEl.className = 'status' + (cls ? ' ' + cls : '');
+  }
+  function enc(s) { return encodeURIComponent(String(s)); }
+  function encPath(p) { return String(p).split('/').map(encodeURIComponent).join('/'); }
+  function extOf(name) {
+    var i = name.lastIndexOf('.');
+    return i > 0 ? name.slice(i + 1).toLowerCase() : '';
+  }
+
+  function fetchWithTimeout(url, headers, ms) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 25000);
+    return fetch(url, {method: 'GET', headers: headers || {}, signal: ctrl.signal}).then(function (res) {
+      clearTimeout(timer);
+      return res;
+    }, function (err) {
+      clearTimeout(timer);
+      if (err && err.name === 'AbortError') throw new Error('Waktu permintaan habis (timeout).');
+      throw err;
+    });
+  }
+
+  function httpErrorText(status, msg) {
+    if (status === 404) return 'Tidak ditemukan (404). Pastikan repo publik dan ejaan URL benar.';
+    if (status === 401 || status === 403) {
+      if (/rate limit/i.test(msg || '')) return 'Batas akses API tercapai (rate limit). Coba lagi beberapa saat lagi atau gunakan opsi Pilih Folder.';
+      return 'Akses ditolak (' + status + '). Repo mungkin privat atau API menolak permintaan.';
+    }
+    if (status === 429) return 'Terlalu banyak permintaan (429). Coba lagi sebentar lagi.';
+    return 'Permintaan gagal (HTTP ' + status + ')' + (msg ? ': ' + msg : '') + '.';
+  }
+
+  async function fetchJson(url, headers) {
+    var res = await fetchWithTimeout(url, headers || {}, 25000);
+    if (!res.ok) {
+      var t = '';
+      try { t = await res.text(); } catch (e) {}
+      var msg = '';
+      try { var j = JSON.parse(t); msg = j.message || j.error || j.error_description || ''; } catch (e2) {}
+      var err = new Error(httpErrorText(res.status, msg));
+      err.status = res.status;
+      throw err;
+    }
+    try { return await res.json(); } catch (e3) { throw new Error('Respons API bukan JSON yang valid.'); }
+  }
+
+  async function fetchTextLimited(url, headers, maxBytes) {
+    var res = await fetchWithTimeout(url, headers || {}, 30000);
+    if (!res.ok) {
+      if (res.status === 404) throw new Error('File tidak ditemukan (404).');
+      if (res.status === 429) throw new Error('Terlalu banyak permintaan (429).');
+      if (res.status === 401 || res.status === 403) throw new Error('Akses file ditolak (' + res.status + ').');
+      throw new Error('HTTP ' + res.status);
+    }
+    var len = parseInt(res.headers.get('content-length') || '0', 10);
+    if (len && len > maxBytes) return null;
+    var text = await res.text();
+    if (text.length > maxBytes) return null;
+    return text;
+  }
+
+  function parseGitHub(host, segs) {
+    if (host === 'raw.githubusercontent.com') {
+      if (segs.length < 4) throw new Error('URL raw GitHub tidak lengkap. Format: raw.githubusercontent.com/pemilik/repo/branch/path/file');
+      return {host: 'github', kind: 'single', owner: segs[0], repo: segs[1].replace(/\.git$/i, ''), ref: segs[2], path: segs.slice(3).join('/')};
+    }
+    if (segs.length < 2) throw new Error('URL GitHub tidak lengkap. Format: https://github.com/pemilik/repo');
+    var owner = segs[0];
+    var repo = segs[1].replace(/\.git$/i, '');
+    var rest = segs.slice(2);
+    if (rest[0] === 'blob' && rest.length >= 3) {
+      return {host: 'github', kind: 'single', owner: owner, repo: repo, ref: rest[1], path: rest.slice(2).join('/')};
+    }
+    var refFromUrl = '';
+    if (rest[0] === 'tree' && rest.length >= 2) refFromUrl = rest[1];
+    return {host: 'github', kind: 'repo', owner: owner, repo: repo, refFromUrl: refFromUrl};
+  }
+
+  function parseGitLab(segs) {
+    var dash = segs.indexOf('-');
+    var projSegs = dash >= 0 ? segs.slice(0, dash) : segs.slice();
+    if (projSegs.length < 2) throw new Error('URL GitLab tidak lengkap. Format: https://gitlab.com/grup/proyek');
+    var projectPath = projSegs.join('/').replace(/\.git$/i, '');
+    if (dash >= 0) {
+      var rest = segs.slice(dash + 1);
+      if ((rest[0] === 'blob' || rest[0] === 'raw') && rest.length >= 3) {
+        return {host: 'gitlab', kind: 'single', projectPath: projectPath, ref: rest[1], path: rest.slice(2).join('/')};
+      }
+      if (rest[0] === 'tree' && rest.length >= 2) {
+        return {host: 'gitlab', kind: 'repo', projectPath: projectPath, refFromUrl: rest[1]};
+      }
+    }
+    return {host: 'gitlab', kind: 'repo', projectPath: projectPath, refFromUrl: ''};
+  }
+
+  function parseCodeberg(segs) {
+    if (segs.length < 2) throw new Error('URL Codeberg tidak lengkap. Format: https://codeberg.org/pemilik/repo');
+    var owner = segs[0];
+    var repo = segs[1].replace(/\.git$/i, '');
+    var rest = segs.slice(2);
+    if ((rest[0] === 'src' || rest[0] === 'raw') && (rest[1] === 'branch' || rest[1] === 'tag') && rest.length >= 3) {
+      var ref = rest[2];
+      var path = rest.slice(3).join('/');
+      if (rest[0] === 'raw' && path) return {host: 'codeberg', kind: 'single', owner: owner, repo: repo, ref: ref, path: path};
+      return {host: 'codeberg', kind: 'repo', owner: owner, repo: repo, refFromUrl: ref};
+    }
+    if (rest[0] === 'raw' && rest.length >= 3) {
+      return {host: 'codeberg', kind: 'single', owner: owner, repo: repo, ref: rest[1], path: rest.slice(2).join('/')};
+    }
+    return {host: 'codeberg', kind: 'repo', owner: owner, repo: repo, refFromUrl: ''};
+  }
+
+  function parseRepoInput(raw) {
+    var s = String(raw || '').trim();
+    if (!s) throw new Error('Masukkan URL repositori atau URL file mentah terlebih dahulu.');
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s;
+    var u;
+    try { u = new URL(s); } catch (e) { throw new Error('URL tidak valid. Contoh: https://github.com/pemilik/repo'); }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('Hanya URL http/https yang didukung.');
+    var host = u.hostname.toLowerCase().replace(/^www\./, '');
+    var segs = u.pathname.split('/').filter(Boolean).map(function (x) {
+      try { return decodeURIComponent(x); } catch (e) { return x; }
+    });
+    if (host === 'github.com' || host === 'raw.githubusercontent.com') return parseGitHub(host, segs);
+    if (host === 'gitlab.com') return parseGitLab(segs);
+    if (host === 'codeberg.org') return parseCodeberg(segs);
+    var last = segs[segs.length - 1] || '';
+    var fileLike = /\.(?:txt|md|json|ya?ml|toml|ini|cfg|conf|js|mjs|cjs|ts|jsx|tsx|py|rb|php|sh|bash|ps1|bat|cmd|go|rs|java|c|h|cpp|cs|css|xml|csv|tsv|env|pem|key|sql|gradle|vbs|psm1)$/i.test(last) ||
+      /\/raw\//i.test(u.pathname) || /^raw\./i.test(host) || /^gist\./i.test(host);
+    if (/\.(?:html?|php|aspx?|jsp)$/i.test(last) && !/\/raw\//i.test(u.pathname)) fileLike = false;
+    if (!fileLike) {
+      throw new Error('Host "' + host + '" belum didukung untuk scan repo penuh. Yang didukung: github.com, gitlab.com, codeberg.org, atau URL file mentah (raw) yang mengizinkan CORS.');
+    }
+    return {host: 'generic', kind: 'single', url: u.href, filename: last || 'remote-file'};
+  }
+
+  async function openSource(p, refInput) {
+    var ref = String(refInput || '').trim();
+    if (p.host === 'github') {
+      if (p.kind === 'single') {
+        var gsingleUrl = 'https://raw.githubusercontent.com/' + enc(p.owner) + '/' + enc(p.repo) + '/' + encPath(p.ref) + '/' + encPath(p.path);
+        return {
+          source: {type: 'github', label: 'GitHub · ' + p.owner + '/' + p.repo, url: 'https://github.com/' + p.owner + '/' + p.repo + '/blob/' + p.ref + '/' + p.path, ref: p.ref, description: 'File tunggal dari GitHub'},
+          entries: [{path: p.path, size: null, mode: '', type: 'blob'}],
+          fetchText: function () { return fetchTextLimited(gsingleUrl, {}, MAX_BYTES); }
+        };
+      }
+      var ghHeaders = {Accept: 'application/vnd.github+json'};
+      var ghMeta = await fetchJson('https://api.github.com/repos/' + enc(p.owner) + '/' + enc(p.repo), ghHeaders);
+      var ghRef = ref || p.refFromUrl || ghMeta.default_branch || 'main';
+      var ghTree;
+      try {
+        ghTree = await fetchJson('https://api.github.com/repos/' + enc(p.owner) + '/' + enc(p.repo) + '/git/trees/' + enc(ghRef) + '?recursive=1', ghHeaders);
+      } catch (eTree) {
+        throw new Error('Gagal mengambil daftar file untuk branch "' + ghRef + '". Periksa nama branch/tag/commit di kolom opsional. (' + eTree.message + ')');
+      }
+      var ghEntries = (ghTree.tree || []).map(function (t) {
+        return {path: t.path, size: (typeof t.size === 'number' ? t.size : null), mode: t.mode || '', type: t.type || 'blob'};
+      });
+      return {
+        source: {type: 'github', label: 'GitHub · ' + (ghMeta.full_name || (p.owner + '/' + p.repo)), url: ghMeta.html_url || ('https://github.com/' + p.owner + '/' + p.repo), ref: ghRef, description: ghMeta.description || '', treeTruncated: !!ghTree.truncated},
+        entries: ghEntries,
+        fetchText: function (path) {
+          return fetchTextLimited('https://raw.githubusercontent.com/' + enc(p.owner) + '/' + enc(p.repo) + '/' + encPath(ghRef) + '/' + encPath(path), {}, MAX_BYTES);
+        }
+      };
+    }
+    if (p.host === 'gitlab') {
+      var glBase = 'https://gitlab.com/api/v4/projects/' + enc(p.projectPath);
+      if (p.kind === 'single') {
+        return {
+          source: {type: 'gitlab', label: 'GitLab · ' + p.projectPath, url: 'https://gitlab.com/' + p.projectPath + '/-/blob/' + p.ref + '/' + p.path, ref: p.ref, description: 'File tunggal dari GitLab'},
+          entries: [{path: p.path, size: null, mode: '', type: 'blob'}],
+          fetchText: function (path) { return fetchTextLimited(glBase + '/repository/files/' + enc(path) + '/raw?ref=' + enc(p.ref), {}, MAX_BYTES); }
+        };
+      }
+      var glMeta = await fetchJson(glBase);
+      var glRef = ref || p.refFromUrl || glMeta.default_branch || 'main';
+      var glEntries = [], glPage = 1, glTrunc = false;
+      while (glPage <= 12) {
+        var glBatch;
+        try {
+          glBatch = await fetchJson(glBase + '/repository/tree?ref=' + enc(glRef) + '&recursive=true&per_page=100&page=' + glPage);
+        } catch (eGl) {
+          if (glPage === 1) throw new Error('Gagal mengambil daftar file GitLab untuk branch "' + glRef + '". Periksa branch di kolom opsional. (' + eGl.message + ')');
+          glTrunc = true; break;
+        }
+        if (!Array.isArray(glBatch) || glBatch.length === 0) break;
+        glEntries = glEntries.concat(glBatch.map(function (t) {
+          return {path: t.path, size: null, mode: t.mode || '', type: t.type || 'blob'};
+        }));
+        if (glBatch.length < 100) break;
+        glPage++;
+        if (glPage > 12) glTrunc = true;
+      }
+      return {
+        source: {type: 'gitlab', label: 'GitLab · ' + (glMeta.path_with_namespace || p.projectPath), url: glMeta.web_url || ('https://gitlab.com/' + p.projectPath), ref: glRef, description: glMeta.description || '', treeTruncated: glTrunc},
+        entries: glEntries,
+        fetchText: function (path) { return fetchTextLimited(glBase + '/repository/files/' + enc(path) + '/raw?ref=' + enc(glRef), {}, MAX_BYTES); }
+      };
+    }
+    if (p.host === 'codeberg') {
+      var cbBase = 'https://codeberg.org/api/v1/repos/' + enc(p.owner) + '/' + enc(p.repo);
+      if (p.kind === 'single') {
+        return {
+          source: {type: 'codeberg', label: 'Codeberg · ' + p.owner + '/' + p.repo, url: 'https://codeberg.org/' + p.owner + '/' + p.repo + '/src/branch/' + p.ref + '/' + p.path, ref: p.ref, description: 'File tunggal dari Codeberg'},
+          entries: [{path: p.path, size: null, mode: '', type: 'blob'}],
+          fetchText: function (path) { return fetchTextLimited(cbBase + '/raw/' + encPath(path) + '?ref=' + enc(p.ref), {}, MAX_BYTES); }
+        };
+      }
+      var cbMeta = await fetchJson(cbBase);
+      var cbRef = ref || p.refFromUrl || cbMeta.default_branch || 'main';
+      var cbEntries = [], cbPage = 1, cbTrunc = false;
+      while (cbPage <= 12) {
+        var cbTree;
+        try {
+          cbTree = await fetchJson(cbBase + '/git/trees/' + enc(cbRef) + '?recursive=true&per_page=1000&page=' + cbPage);
+        } catch (eCb) {
+          if (cbPage === 1) throw new Error('Gagal mengambil daftar file Codeberg untuk branch "' + cbRef + '". Periksa branch di kolom opsional. (' + eCb.message + ')');
+          cbTrunc = true; break;
+        }
+        var cbBatch = cbTree.tree || [];
+        if (cbBatch.length === 0) break;
+        cbEntries = cbEntries.concat(cbBatch.map(function (t) {
+          return {path: t.path, size: (typeof t.size === 'number' ? t.size : null), mode: t.mode || '', type: t.type || 'blob'};
+        }));
+        var cbTotal = typeof cbTree.total_count === 'number' ? cbTree.total_count : 0;
+        if (!cbTree.truncated || (cbTotal && cbEntries.length >= cbTotal)) break;
+        cbPage++;
+        if (cbPage > 12) cbTrunc = true;
+      }
+      return {
+        source: {type: 'codeberg', label: 'Codeberg · ' + (cbMeta.full_name || (p.owner + '/' + p.repo)), url: cbMeta.html_url || ('https://codeberg.org/' + p.owner + '/' + p.repo), ref: cbRef, description: cbMeta.description || '', treeTruncated: cbTrunc},
+        entries: cbEntries,
+        fetchText: function (path) { return fetchTextLimited(cbBase + '/raw/' + encPath(path) + '?ref=' + enc(cbRef), {}, MAX_BYTES); }
+      };
+    }
+    // URL file mentah dari host lain
+    return {
+      source: {type: 'raw', label: 'File mentah · ' + new URL(p.url).hostname, url: p.url, ref: '', description: 'URL file mentah (memerlukan izin CORS dari host)'},
+      entries: [{path: p.filename, size: null, mode: '', type: 'blob'}],
+      fetchText: function () {
+        return fetchTextLimited(p.url, {}, MAX_BYTES).catch(function (e) {
+          if (/^Failed to fetch|NetworkError|Load failed/i.test(e && e.message ? e.message : '')) {
+            throw new Error('Gagal mengambil file. Kemungkinan host memblokir akses lintas-domain (CORS) atau URL bukan file teks.');
+          }
+          throw e;
+        });
+      }
+    };
+  }
+
+  function sourceFromLocal(fileList) {
+    var arr = Array.prototype.slice.call(fileList || []);
+    if (!arr.length) throw new Error('Tidak ada file yang dipilih.');
+    var rels = arr.map(function (f) { return f.webkitRelativePath || f.name; });
+    var stripTop = false;
+    if (arr[0] && arr[0].webkitRelativePath) {
+      var top = rels[0].split('/')[0];
+      stripTop = rels.every(function (r) { return r.split('/')[0] === top; });
+    }
+    var map = new Map();
+    var entries = arr.map(function (f, i) {
+      var path = rels[i];
+      if (stripTop) { var idx = path.indexOf('/'); if (idx >= 0) path = path.slice(idx + 1); }
+      map.set(path, f);
+      return {path: path, size: f.size, mode: '', type: 'blob'};
+    });
+    return {
+      source: {type: 'local', label: 'Unggahan lokal (browser)', url: '', ref: '', description: 'File dibaca di perangkat; tidak dikirim ke server.'},
+      entries: entries,
+      fetchText: function (path) {
+        var f = map.get(path);
+        if (!f) return Promise.reject(new Error('File tidak ditemukan di daftar lokal.'));
+        if (f.size > MAX_BYTES) return Promise.resolve(null);
+        return f.text().then(function (t) { return t.length > MAX_BYTES ? null : t; });
+      }
+    };
+  }
+
+  var BINARY_EXT = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'ico', 'tif', 'tiff', 'psd', 'ai', 'eps', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'odt', 'ods', 'odp', 'rtf', 'mp3', 'wav', 'ogg', 'flac', 'm4a', 'aac', 'mp4', 'm4v', 'mov', 'avi', 'mkv', 'webm', 'wmv', 'flv', 'zip', 'rar', '7z', 'gz', 'tgz', 'bz2', 'xz', 'tar', 'jar', 'war', 'ear', 'apk', 'ipa', 'dmg', 'iso', 'img', 'msi', 'exe', 'dll', 'so', 'dylib', 'bin', 'dat', 'class', 'pyc', 'pyo', 'wasm', 'o', 'a', 'obj', 'pdb', 'ttf', 'otf', 'woff', 'woff2', 'eot', 'sqlite', 'db', 'sqlite3', 'lockb', 'pak', 'swf', 'p12', 'pfx', 'crt', 'cer']);
+  var CODE_EXT = new Set(['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'vue', 'svelte', 'astro', 'py', 'pyw', 'rb', 'php', 'go', 'rs', 'java', 'kt', 'kts', 'scala', 'clj', 'cljs', 'c', 'h', 'cc', 'cpp', 'cxx', 'hpp', 'hh', 'cs', 'swift', 'm', 'mm', 'lua', 'pl', 'pm', 'r', 'dart', 'ex', 'exs', 'erl', 'hs', 'sh', 'bash', 'zsh', 'fish', 'ps1', 'psm1', 'psd1', 'bat', 'cmd', 'vbs', 'vbe', 'hta', 'wsf', 'wsh', 'html', 'htm', 'xhtml', 'css', 'scss', 'sass', 'less', 'sql', 'pem', 'key', 'ipynb']);
+  var DATA_EXT = new Set(['json', 'json5', 'yml', 'yaml', 'toml', 'xml', 'ini', 'cfg', 'conf', 'properties', 'gradle', 'groovy', 'tf', 'hcl']);
+  var LOCK_FILES = new Set(['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb', 'composer.lock', 'gemfile.lock', 'cargo.lock', 'poetry.lock', 'pipfile.lock', 'go.sum', 'flake.lock', 'podfile.lock', 'mix.lock', 'pubspec.lock']);
+  var KNOWN_TEXT = new Set(['dockerfile', 'makefile', 'jenkinsfile', 'gemfile', 'rakefile', 'procfile', 'vagrantfile', 'brewfile', 'justfile', 'readme', 'readme.md', 'license', 'license.md', 'notice', 'authors', 'codeowners']);
+  var SKIP_DIR_RE = /(^|\/)(?:node_modules|\.git|\.hg|\.svn|\.venv|venv|__pycache__|bower_components|vendor|third_party|dist|build|coverage|\.next|\.nuxt|target|out)\//;
+
+  function isHighPriority(lower) {
+    if (/^\.github\/workflows\//.test(lower) || /^\.husky\//.test(lower)) return true;
+    if (/(^|\/)\.env(?:\.[^/]+)?$/.test(lower) && !/\.env\.(?:example|sample|template|dist)$/.test(lower)) return true;
+    if (/(^|\/)(?:\.githooks|githooks)\//.test(lower)) return true;
+    if (/(^|\/)(?:package\.json|\.npmrc|\.yarnrc(?:\.yml)?|requirements[^/]*\.txt|pyproject\.toml|setup\.py|setup\.cfg|composer\.json|gemfile|dockerfile|makefile|jenkinsfile|\.gitlab-ci\.yml|azure-pipelines\.yml|bitbucket-pipelines\.yml|\.pre-commit-config\.ya?ml|\.bashrc|\.zshrc|\.profile|id_rsa|id_ed25519|id_dsa|id_ecdsa)$/.test(lower)) return true;
+    if (/\.(?:sh|bash|zsh|ps1|bat|cmd|vbs|vbe|hta|wsf|wsh|pem|key)$/.test(lower)) return true;
+    return false;
+  }
+
+  function filePriority(path) {
+    var lower = path.toLowerCase();
+    if (isHighPriority(lower)) return 0;
+    var base = lower.split('/').pop();
+    var ext = extOf(base);
+    if (CODE_EXT.has(ext) || DATA_EXT.has(ext)) return 1;
+    if (ext === 'md' || ext === 'txt' || ext === 'rst' || ext === 'adoc') return 2;
+    if (KNOWN_TEXT.has(base)) return 2;
+    if (!ext && base && !/^(?:license|licence|copying|notice|authors|contributors|changelog)$/.test(base)) return 2;
+    return 3;
+  }
+
+  function pickFiles(entries, maxFiles) {
+    var skipped = {dir: 0, binary: 0, lock: 0, big: 0, empty: 0, submodule: 0, overLimit: 0};
+    var candidates = [];
+    entries.forEach(function (en) {
+      if (!en || !en.path) return;
+      if (en.type === 'commit') { skipped.submodule++; return; }
+      if (en.type && en.type !== 'blob') { skipped.dir++; return; }
+      var path = String(en.path);
+      var lower = path.toLowerCase();
+      var base = lower.split('/').pop();
+      if (SKIP_DIR_RE.test(lower)) { skipped.dir++; return; }
+      var ext = extOf(base);
+      if (LOCK_FILES.has(base) || /\.min\.(?:js|css)$/.test(base) || /\.map$/.test(base)) { skipped.lock++; return; }
+      if (BINARY_EXT.has(ext)) { skipped.binary++; return; }
+      if (typeof en.size === 'number') {
+        if (en.size > MAX_BYTES) { skipped.big++; return; }
+        if (en.size === 0) { skipped.empty++; return; }
+      }
+      candidates.push({en: en, prio: filePriority(path), len: path.length, path: path});
+    });
+    candidates.sort(function (a, b) {
+      if (a.prio !== b.prio) return a.prio - b.prio;
+      if (a.len !== b.len) return a.len - b.len;
+      return a.path < b.path ? -1 : (a.path > b.path ? 1 : 0);
+    });
+    var picked = candidates.slice(0, maxFiles).map(function (c) { return c.en; });
+    skipped.overLimit = Math.max(0, candidates.length - picked.length);
+    return {picked: picked, skipped: skipped, limitHit: candidates.length > maxFiles, candidatesTotal: candidates.length};
+  }
+
+  function scanTreeEntries(entries) {
+    var out = [];
+    var extCounts = {};
+    var totals = {blobs: 0, symlinks: 0, submodules: 0, dotenv: 0, keys: 0};
+    var symlinkExamples = [];
+    var binGroups = {}, scriptGroups = {};
+    var doubleExt = [], dotenvList = [], keyList = [];
+    entries.forEach(function (en) {
+      if (!en || !en.path) return;
+      if (en.type === 'commit') { totals.submodules++; return; }
+      if (en.type && en.type !== 'blob') return;
+      totals.blobs++;
+      var path = String(en.path);
+      var lower = path.toLowerCase();
+      var base = lower.split('/').pop();
+      var ext = extOf(base);
+      var extKey = ext || '(tanpa ekstensi)';
+      extCounts[extKey] = (extCounts[extKey] || 0) + 1;
+      if (en.mode === '120000') {
+        totals.symlinks++;
+        if (symlinkExamples.length < 4) symlinkExamples.push(path);
+        return;
+      }
+      if (/\.(?:pdf|doc|docx|xls|xlsx|ppt|pptx|jpg|jpeg|png|gif|txt|csv|mp3|mp4|zip|rar)(?:\.(?:exe|scr|bat|cmd|com|pif|vbs|js|jar|lnk|ps1|hta|msi))$/i.test(path)) {
+        if (doubleExt.length < 12) doubleExt.push(path);
+      }
+      if (/(^|\/)\.env(?:\.[^/]+)?$/.test(lower) && !/\.env\.(?:example|sample|template|dist)$/.test(lower)) {
+        totals.dotenv++;
+        if (dotenvList.length < 6) dotenvList.push(path);
+      }
+      if (/(^|\/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519)$/.test(lower)) {
+        totals.keys++;
+        if (keyList.length < 6) keyList.push(path);
+      }
+      if (/^(?:exe|dll|scr|msi|com|pif|cpl)$/.test(ext)) {
+        (binGroups[ext] = binGroups[ext] || []).push(path);
+      } else if (/^(?:so|dylib|jar|war|class|apk|dex|elf|bin)$/.test(ext)) {
+        (binGroups[ext] = binGroups[ext] || []).push(path);
+      }
+      if (/^(?:bat|cmd|ps1|vbs|vbe|hta|wsf|wsh|reg|lnk|scf)$/.test(ext)) {
+        (scriptGroups[ext] = scriptGroups[ext] || []).push(path);
+      }
+    });
+
+    doubleExt.forEach(function (p) {
+      out.push({sev: 'critical', cat: 'file', ruleId: 'file-double-extension', title: 'Ekstensi ganda mencurigakan', desc: 'Nama file memakai ekstensi ganda (mis. .pdf.exe) untuk menyamarkan executable.', path: p, line: null, snippet: ''});
+    });
+    dotenvList.forEach(function (p) {
+      out.push({sev: 'high', cat: 'file', ruleId: 'file-dotenv', title: 'File .env tersimpan di repo', desc: 'File .env biasanya berisi kredensial; pastikan tidak ada rahasia asli yang ter-commit.', path: p, line: null, snippet: ''});
+    });
+    keyList.forEach(function (p) {
+      out.push({sev: 'high', cat: 'file', ruleId: 'file-ssh-key', title: 'Private key SSH di repo', desc: 'Nama file ini biasanya private key SSH. Jika asli, anggap sudah bocor dan ganti kuncinya.', path: p, line: null, snippet: ''});
+    });
+    if (totals.symlinks) {
+      out.push({sev: 'medium', cat: 'file', ruleId: 'file-symlink', title: 'Symlink dalam repositori (' + totals.symlinks + ')', desc: 'Symlink bisa menunjuk ke file di luar repo atau sistem. Contoh: ' + symlinkExamples.join(', '), path: symlinkExamples[0] || '', line: null, snippet: ''});
+    }
+    if (totals.submodules) {
+      out.push({sev: 'low', cat: 'file', ruleId: 'file-submodule', title: 'Submodule git (' + totals.submodules + ')', desc: 'Repo merujuk repo lain lewat submodule; isi submodule tidak dipindai di sini.', path: '', line: null, snippet: ''});
+    }
+    Object.keys(binGroups).forEach(function (ext) {
+      var arr = binGroups[ext];
+      var sev = /^(?:exe|dll|scr|msi|com|pif|cpl)$/.test(ext) ? 'medium' : 'low';
+      var title = (sev === 'medium' ? 'File executable Windows (.' + ext + ', ' + arr.length + ' file)' : 'File biner (.' + ext + ', ' + arr.length + ' file)');
+      var desc = (sev === 'medium' ? 'File executable tidak dipindai isinya; pastikan sumber dan fungsinya.' : 'File biner tidak dipindai isinya.') + ' Contoh: ' + arr.slice(0, 3).join(', ') + (arr.length > 3 ? ', +' + (arr.length - 3) + ' lainnya' : '');
+      out.push({sev: sev, cat: 'file', ruleId: 'file-binary-' + ext, title: title, desc: desc, path: arr[0], line: null, snippet: ''});
+    });
+    Object.keys(scriptGroups).forEach(function (ext) {
+      var arr = scriptGroups[ext];
+      var sev = /^(?:bat|cmd|ps1)$/.test(ext) ? 'low' : 'medium';
+      var title = 'Script Windows dapat dieksekusi (.' + ext + ', ' + arr.length + ' file)';
+      var desc = 'Script Windows bisa dijalankan dengan klik ganda atau oleh proses lain. Periksa isinya. Contoh: ' + arr.slice(0, 3).join(', ') + (arr.length > 3 ? ', +' + (arr.length - 3) + ' lainnya' : '');
+      out.push({sev: sev, cat: 'file', ruleId: 'file-script-' + ext, title: title, desc: desc, path: arr[0], line: null, snippet: ''});
+    });
+    if (out.length > 80) out = out.slice(0, 80);
+    return {findings: out, extCounts: extCounts, totals: totals};
+  }
+
+  RULES.forEach(function (r) { r.pathReObj = r.pathRe ? new RegExp(r.pathRe, 'i') : null; });
+  PATH_RULES.forEach(function (r) { r.re = new RegExp(r.pathRe, 'i'); r.ignoreRe = r.ignorePathRe ? new RegExp(r.ignorePathRe, 'i') : null; });
+
+  var URL_RE = /(?:https?|wss?|ftp):\/\/[^\s"'`<>)\\]+/gi;
+  var SENSITIVE_QUERY_RE = /[?&](?:token|access_token|auth|key|api_key|apikey|secret|password|passwd|sig|signature|session|sessionid|jwt)=/i;
+
+  function lineStartsOf(text) {
+    var starts = [0], idx = -1;
+    while ((idx = text.indexOf('\n', idx + 1)) !== -1) starts.push(idx + 1);
+    return starts;
+  }
+  function lineIndexAt(starts, index) {
+    var lo = 0, hi = starts.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (starts[mid] <= index) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+  }
+  function lineTextAt(text, starts, lineIdx) {
+    var s = starts[lineIdx] || 0;
+    var e = (lineIdx + 1 < starts.length ? starts[lineIdx + 1] - 1 : text.length);
+    return text.slice(s, e).replace(/\r$/, '');
+  }
+  function redactSensitive(s) {
+    return String(s)
+      .replace(/([?&](?:token|access_token|auth|key|api_key|apikey|secret|password|passwd|sig|signature|session|sessionid|jwt)=)[^&\s"'<>]+/gi, '$1[disembunyikan]')
+      .replace(/\/\/[^/\s:@]+:[^/\s@]+@/g, '//[disembunyikan]@');
+  }
+  function snippetFrom(text, starts, lineIdx, index, matchLen) {
+    var line = lineTextAt(text, starts, lineIdx);
+    var lineStart = starts[lineIdx] || 0;
+    var rel = Math.max(0, index - lineStart);
+    if (line.length <= 220) return redactSensitive(line.replace(/\s+/g, ' ').trim());
+    var from = Math.max(0, rel - 70);
+    var to = Math.min(line.length, rel + (matchLen || 0) + 100);
+    var frag = (from > 0 ? '…' : '') + line.slice(from, to).replace(/\s+/g, ' ').trim() + (to < line.length ? '…' : '');
+    return redactSensitive(frag);
+  }
+  function isIpHost(host) {
+    return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.indexOf(':') !== -1 || host === 'localhost';
+  }
+  function hostMatches(host, list) {
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      if (host === h || host.slice(-(h.length + 1)) === '.' + h) return true;
+    }
+    return false;
+  }
+  function isStandardPort(scheme, port) {
+    return (port === '80' && (scheme === 'http' || scheme === 'ws')) ||
+      (port === '443' && (scheme === 'https' || scheme === 'wss')) ||
+      (port === '21' && scheme === 'ftp');
+  }
+  function setEpFlag(ep, flag, path, line) {
+    if (ep.flags[flag]) return;
+    ep.flags[flag] = true;
+    ep.loc[flag] = {path: path, line: line};
+  }
+
+  function extractEndpoints(path, text, starts, ctx) {
+    URL_RE.lastIndex = 0;
+    var m, guard = 0;
+    while ((m = URL_RE.exec(text)) !== null && guard++ < 5000) {
+      var raw = m[0].replace(/[)\].,;:!?'"]+$/g, '');
+      if (!raw || raw.length > 2000) continue;
+      var u;
+      try { u = new URL(raw); } catch (e) { continue; }
+      var scheme = u.protocol.replace(':', '').toLowerCase();
+      if (scheme !== 'http' && scheme !== 'https' && scheme !== 'ws' && scheme !== 'wss' && scheme !== 'ftp') continue;
+      var host = u.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+      if (!host) continue;
+      var port = u.port || '';
+      var key = scheme + '://' + (host.indexOf(':') >= 0 ? '[' + host + ']' : host) + (port ? ':' + port : '');
+      var lineNo = lineIndexAt(starts, m.index) + 1;
+      var ep = ctx.endpoints.get(key);
+      if (!ep) {
+        ep = {key: key, scheme: scheme, host: host, port: port, address: key, count: 0, fileCount: 0, files: [], flags: {}, loc: {}, _seen: {}, firstPath: path, firstLine: lineNo};
+        ctx.endpoints.set(key, ep);
+      }
+      ep.count++;
+      if (!ep._seen[path]) {
+        ep._seen[path] = 1;
+        ep.fileCount++;
+        if (ep.files.length < 4) ep.files.push(path);
+      }
+      if (isIpHost(host)) setEpFlag(ep, 'ip', path, lineNo);
+      if (port && !isStandardPort(scheme, port)) setEpFlag(ep, 'port', path, lineNo);
+      if (hostMatches(host, SUSPICIOUS_HOSTS)) setEpFlag(ep, 'exfil', path, lineNo);
+      var isDiscordHook = /^(?:discord\.com|discordapp\.com|ptb\.discord\.com|canary\.discord\.com)$/.test(host) && /^\/api\/webhooks\//i.test(u.pathname);
+      if (hostMatches(host, NOTIFY_HOSTS) || isDiscordHook) setEpFlag(ep, 'notify', path, lineNo);
+      if (u.username || u.password) setEpFlag(ep, 'creds', path, lineNo);
+      if (SENSITIVE_QUERY_RE.test(u.search)) setEpFlag(ep, 'query', path, lineNo);
+      if (scheme === 'http' || scheme === 'ws' || scheme === 'ftp') setEpFlag(ep, 'plain', path, lineNo);
+    }
+  }
+
+  function addFinding(ctx, f) {
+    if (ctx.findings.length >= MAX_FINDINGS) { ctx.overflow++; return; }
+    ctx.findings.push(f);
+  }
+
+  function analyzeTextFile(path, text, ctx) {
+    var starts = lineStartsOf(text);
+    ctx.lines += starts.length;
+    PATH_RULES.forEach(function (pr) {
+      if (!pr.re.test(path)) return;
+      if (pr.ignoreRe && pr.ignoreRe.test(path)) return;
+      var pk = 'path|' + pr.id + '|' + path;
+      if (ctx.dedupe.has(pk)) return;
+      ctx.dedupe.add(pk);
+      addFinding(ctx, {sev: pr.sev, cat: pr.cat, ruleId: pr.id, title: pr.title, desc: pr.desc, path: path, line: null, snippet: ''});
+    });
+    for (var i = 0; i < RULES.length; i++) {
+      var rule = RULES[i];
+      if (rule.pathReObj && !rule.pathReObj.test(path)) continue;
+      var flags = rule.re.flags.indexOf('g') >= 0 ? rule.re.flags : rule.re.flags + 'g';
+      var rx = new RegExp(rule.re.source, flags);
+      var hits = 0, m, guard = 0;
+      while ((m = rx.exec(text)) !== null) {
+        if (guard++ > 3000) break;
+        if (m[0] === '') { rx.lastIndex++; continue; }
+        if (rule.ignoreRe && rule.ignoreRe.test(m[0])) continue;
+        var key = rule.id + '|' + path + '|' + m[0].slice(0, 100).toLowerCase();
+        if (ctx.dedupe.has(key)) continue;
+        ctx.dedupe.add(key);
+        var li = lineIndexAt(starts, m.index);
+        var snip = rule.redact ? '[nilai disembunyikan]' : snippetFrom(text, starts, li, m.index, m[0].length);
+        addFinding(ctx, {sev: rule.sev, cat: rule.cat, ruleId: rule.id, title: rule.title, desc: rule.desc, path: path, line: li + 1, snippet: snip});
+        hits++;
+        if (hits >= (rule.max || 3)) break;
+      }
+    }
+    extractEndpoints(path, text, starts, ctx);
+  }
+
+  function finalizeEndpoints(ctx) {
+    var arr = Array.from(ctx.endpoints.values());
+    arr.forEach(function (ep) {
+      ep.flagList = Object.keys(ep.flags);
+      ep.flagList.forEach(function (flag) {
+        var def = ENDPOINT_RULES[flag];
+        if (!def) return;
+        var dedupeKey = 'ep|' + def.id + '|' + ep.key;
+        if (ctx.dedupe.has(dedupeKey)) return;
+        ctx.dedupe.add(dedupeKey);
+        var loc = ep.loc[flag] || {path: ep.firstPath, line: ep.firstLine};
+        addFinding(ctx, {sev: def.sev, cat: 'jaringan', ruleId: def.id, title: def.title, desc: def.desc + ' Dirujuk ' + ep.count + ' kali di ' + ep.fileCount + ' file.', path: loc.path, line: loc.line, snippet: ep.address});
+      });
+    });
+    return arr;
+  }
+
+  function computeScore(findings) {
+    var sum = 0;
+    findings.forEach(function (f) { sum += (WEIGHTS[f.sev] || 0); });
+    var score = Math.round(100 * (1 - Math.exp(-sum / 45)));
+    if (sum > 0 && score < 1) score = 1;
+    return score;
+  }
+  function riskLevel(score) {
+    if (score >= 60) return {key: 'high', label: 'Risiko Tinggi'};
+    if (score >= 30) return {key: 'suspicious', label: 'Mencurigakan'};
+    if (score >= 10) return {key: 'warn', label: 'Waspada'};
+    return {key: 'low', label: 'Rendah'};
+  }
+
+  async function mapLimit(items, limit, worker) {
+    var i = 0;
+    var n = Math.min(limit, items.length);
+    var workers = [];
+    for (var w = 0; w < n; w++) {
+      workers.push((async function () {
+        while (true) {
+          var idx = i++;
+          if (idx >= items.length) return;
+          await worker(items[idx], idx);
+        }
+      })());
+    }
+    await Promise.all(workers);
+  }
+
+  var SEV_ORDER = {critical: 5, high: 4, medium: 3, low: 2, info: 1};
+
+  function fmtBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function setBusy(v) {
+    busy = v;
+    scanBtn.disabled = v;
+    scanBtn.textContent = v ? 'Memindai…' : 'Scan';
+    ['pickFolderBtn', 'pickFilesBtn'].forEach(function (id) {
+      var b = $(id);
+      if (b) b.disabled = v;
+    });
+    ['copyJsonBtn', 'downloadJsonBtn', 'printBtn'].forEach(function (id) {
+      var b = $(id);
+      if (b) b.disabled = v || !lastResult;
+    });
+  }
+
+  function updateProgress(done, total, token) {
+    if (token !== scanSeq) return;
+    progressEl.value = total ? Math.round((done / total) * 100) : 100;
+    if (done === total || done % 3 === 0) setStatus('Memeriksa file ' + done + '/' + total + '…', '');
+  }
+
+  function buildConclusion(r) {
+    var s = r.stats, c = r.counts;
+    var paragraphs = [], bullets = [];
+    var total = s.totalFindings;
+    if (s.filesScanned === 0) {
+      paragraphs.push('Tidak ada file teks yang berhasil dianalisis dari sumber ini, jadi belum ada kesimpulan isi kode yang bisa dibuat.');
+    } else {
+      paragraphs.push('Dari ' + s.filesScanned + ' file yang dianalisis, ditemukan ' + total + ' temuan (' + c.bySev.critical + ' kritis, ' + c.bySev.high + ' tinggi, ' + c.bySev.medium + ' sedang, ' + c.bySev.low + ' rendah, ' + c.bySev.info + ' info). Skor indikasi: ' + r.score + '/100 — ' + r.level.label + '.');
+    }
+    if (s.criticalHigh > 0) {
+      var catWeights = {};
+      r.findings.forEach(function (f) {
+        if (f.sev === 'critical' || f.sev === 'high') catWeights[f.cat] = (catWeights[f.cat] || 0) + 1;
+      });
+      var topCats = Object.keys(catWeights).sort(function (a, b) { return catWeights[b] - catWeights[a]; }).slice(0, 3).map(function (k) { return CAT_LABEL[k] || k; });
+      paragraphs.push('Ada ' + s.criticalHigh + ' temuan prioritas tinggi/kritis, terutama di kategori ' + topCats.join(', ') + '. Sebaiknya tinjau temuan tersebut sebelum memakai, menginstal, atau menjalankan kode repo.');
+      r.findings.filter(function (f) { return f.sev === 'critical' || f.sev === 'high'; }).slice(0, 4).forEach(function (f) {
+        bullets.push(SEV_LABEL[f.sev] + ' — ' + f.title + ' (' + f.path + (f.line ? ':' + f.line : '') + ')');
+      });
+    } else if (total > 0) {
+      paragraphs.push('Tidak ada temuan tingkat kritis atau tinggi. Temuan yang ada bertingkat rendah/sedang; tetap periksa konteksnya karena pola umum bisa berasal dari kode yang sah.');
+    } else if (s.filesScanned > 0) {
+      paragraphs.push('Tidak ditemukan indikator berisiko dari pola yang diperiksa. Ini bukan jaminan repo aman: kode bisa dienkripsi, diambil saat runtime, atau berada di luar cakupan pemindaian.');
+    }
+    if (s.flaggedEndpoints > 0) {
+      var flagged = r.endpoints.filter(function (ep) {
+        return ep.flags.some(function (f) { return !!ENDPOINT_RULES[f]; });
+      }).slice(0, 3).map(function (ep) { return ep.address; });
+      bullets.push(s.flaggedEndpoints + ' endpoint ditandai. Contoh: ' + flagged.join(', ') + '.');
+    }
+    if (c.byCat.rahasia > 0) bullets.push('Ada ' + c.byCat.rahasia + ' temuan rahasia/kredensial. Anggap nilainya sudah bocor: cabut atau rotasi kunci tersebut, lalu hapus dari riwayat git.');
+    if (c.byCat.eksekusi > 0) bullets.push('Periksa pemanggilan eval/child_process/PowerShell/curl|sh: pastikan sumber perintahnya tepercaya dan tidak berasal dari input pengguna atau jaringan.');
+    if (c.byCat.hook > 0) bullets.push('Tinjau script lifecycle package.json, hook git/Husky, dan workflow CI sebelum menjalankan instalasi atau memberi izin tulis.');
+    if (c.byCat.obfuscation > 0) bullets.push('Ada kode ter-obfuscate. Decode atau baca di lingkungan terisolasi sebelum menjalankannya.');
+    if (c.byCat['unduh-unggah'] > 0) bullets.push('Periksa aktivitas download/upload dan akses file kredensial; pastikan tujuannya memang dikenal.');
+    if (c.byCat.jaringan > 0) bullets.push('Periksa daftar URL/port dan blokir atau minta penjelasan untuk host yang tidak dikenal.');
+    if (s.filesScanned > 0) bullets.push('Ini analisis statis berbasis pola, bukan jaminan aman atau bukti pelanggaran. Jangan menjalankan kode repo sebelum meninjau sendiri.');
+    if (s.filesScanned > 0 && (s.skippedTotal > 0 || s.treeTruncated)) bullets.push('Sebagian file tidak dipindai (lihat catatan batas di bagian Hasil Scan); kesimpulan mungkin belum mencakup seluruh repo.');
+    return {paragraphs: paragraphs, bullets: bullets};
+  }
+
+  async function runScan(sourcePromise) {
+    if (busy) return;
+    var token = ++scanSeq;
+    setBusy(true);
+    resultArea.hidden = true;
+    lastResult = null;
+    progressWrap.hidden = false;
+    progressEl.value = 0;
+    setStatus('Menyiapkan pemindaian…', '');
+    try {
+      var src = await sourcePromise;
+      if (token !== scanSeq) return;
+      if (!src.entries || !src.entries.length) throw new Error('Tidak ada file yang bisa dipindai di sumber ini (repo kosong atau daftar file tidak terbaca).');
+      var maxFiles = parseInt(maxFilesEl.value, 10) || 200;
+      var treeRes = scanTreeEntries(src.entries);
+      var pick = pickFiles(src.entries, maxFiles);
+      var picked = pick.picked;
+      if (!picked.length && !treeRes.findings.length) {
+        throw new Error('Tidak ada file teks yang memenuhi syarat untuk dipindai (semua file biner, terlalu besar, atau berada di folder yang dilewati).');
+      }
+      setStatus('Mengambil dan menganalisis ' + picked.length + ' file…', '');
+      var ctx = {findings: [], dedupe: new Set(), endpoints: new Map(), lines: 0, overflow: 0};
+      var done = 0, filesScanned = 0, bytes = 0, fetchErrors = 0, errorSamples = [], binarySkipped = 0, bigSkipped = 0, emptySkipped = 0;
+      await mapLimit(picked, FETCH_CONCURRENCY, async function (en) {
+        if (token !== scanSeq) throw new Error('__cancelled__');
+        var text = null;
+        try {
+          text = await src.fetchText(en.path);
+        } catch (e) {
+          if (token !== scanSeq) throw new Error('__cancelled__');
+          fetchErrors++;
+          if (errorSamples.length < 3) errorSamples.push(en.path + ' (' + (e && e.message ? e.message : 'gagal') + ')');
+          done++; updateProgress(done, picked.length, token); return;
+        }
+        if (token !== scanSeq) throw new Error('__cancelled__');
+        if (text === null || typeof text === 'undefined') { bigSkipped++; done++; updateProgress(done, picked.length, token); return; }
+        if (!text.length) { emptySkipped++; done++; updateProgress(done, picked.length, token); return; }
+        if (text.slice(0, 4096).indexOf('\u0000') !== -1) { binarySkipped++; done++; updateProgress(done, picked.length, token); return; }
+        filesScanned++;
+        bytes += text.length;
+        analyzeTextFile(en.path, text, ctx);
+        done++; updateProgress(done, picked.length, token);
+      });
+      if (token !== scanSeq) return;
+      if (filesScanned === 0 && fetchErrors > 0 && picked.length > 0) {
+        throw new Error('Gagal mengambil isi file: ' + errorSamples.join('; ') + '.');
+      }
+      var endpointArr = finalizeEndpoints(ctx);
+      var combined = ctx.findings.slice();
+      var seen = new Set(combined.map(function (f) { return f.ruleId + '|' + f.path; }));
+      treeRes.findings.forEach(function (f) {
+        var k = f.ruleId + '|' + f.path;
+        if (seen.has(k)) return;
+        seen.add(k);
+        combined.push(f);
+      });
+      combined.sort(function (a, b) {
+        var d = (SEV_ORDER[b.sev] || 0) - (SEV_ORDER[a.sev] || 0);
+        if (d) return d;
+        if (a.path !== b.path) return a.path < b.path ? -1 : 1;
+        return (a.line || 0) - (b.line || 0);
+      });
+      var overflow = ctx.overflow;
+      if (combined.length > MAX_FINDINGS) { overflow += combined.length - MAX_FINDINGS; combined = combined.slice(0, MAX_FINDINGS); }
+
+      var bySev = {critical: 0, high: 0, medium: 0, low: 0, info: 0};
+      var byCat = {};
+      CATS.forEach(function (c) { byCat[c] = 0; });
+      combined.forEach(function (f) {
+        bySev[f.sev] = (bySev[f.sev] || 0) + 1;
+        byCat[f.cat] = (byCat[f.cat] || 0) + 1;
+      });
+
+      function findingFlagCount(ep) {
+        return ep.flagList.filter(function (fl) { return !!ENDPOINT_RULES[fl]; }).length;
+      }
+      var flaggedCount = endpointArr.filter(function (ep) { return findingFlagCount(ep) > 0; }).length;
+      endpointArr.sort(function (a, b) {
+        var fa = findingFlagCount(a), fb = findingFlagCount(b);
+        if (fa !== fb) return fb - fa;
+        if (a.count !== b.count) return b.count - a.count;
+        return a.address < b.address ? -1 : (a.address > b.address ? 1 : 0);
+      });
+      var endpointTotal = endpointArr.length;
+      var endpointsOut = endpointArr.slice(0, MAX_ENDPOINTS_OUT).map(function (ep) {
+        return {
+          address: ep.address, scheme: ep.scheme, host: ep.host, port: ep.port,
+          count: ep.count, fileCount: ep.fileCount,
+          files: ep.files.slice(), flags: ep.flagList.slice(),
+          flagLabels: ep.flagList.map(function (fl) { return ENDPOINT_FLAG_LABEL[fl] || fl; })
+        };
+      });
+
+      var skippedTotal = 0;
+      ['dir', 'binary', 'lock', 'big', 'empty', 'submodule', 'overLimit'].forEach(function (k) { skippedTotal += (pick.skipped[k] || 0); });
+      skippedTotal += binarySkipped + bigSkipped + emptySkipped + fetchErrors;
+
+      var limits = [];
+      limits.push('Batas pemindaian: maksimal ' + maxFiles + ' file, ' + Math.round(MAX_BYTES / 1024) + ' KB per file, ' + MAX_FINDINGS + ' temuan, dan ' + MAX_ENDPOINTS_OUT + ' endpoint ditampilkan.');
+      var skipParts = [];
+      if (pick.skipped.dir) skipParts.push(pick.skipped.dir + ' folder/entri non-file');
+      if (pick.skipped.binary) skipParts.push(pick.skipped.binary + ' file biner');
+      if (pick.skipped.lock) skipParts.push(pick.skipped.lock + ' lockfile/minified');
+      if (pick.skipped.big) skipParts.push(pick.skipped.big + ' file > ' + Math.round(MAX_BYTES / 1024) + ' KB');
+      if (pick.skipped.empty) skipParts.push(pick.skipped.empty + ' file kosong');
+      if (pick.skipped.submodule) skipParts.push(pick.skipped.submodule + ' submodule');
+      if (skipParts.length) limits.push('Tidak dipindai dari daftar repo: ' + skipParts.join(', ') + '. Folder dependency/build seperti node_modules, vendor, dist, dan build tidak dipindai.');
+      if (pick.limitHit) limits.push('Masih ada ' + pick.skipped.overLimit + ' kandidat file lain yang tidak dipindai karena batas jumlah file. Naikkan "Maksimal file" bila perlu.');
+      if (src.source.treeTruncated) limits.push('Daftar file dari API terpotong (repo sangat besar); sebagian file mungkin tidak terlihat.');
+      if (fetchErrors) limits.push(fetchErrors + ' file gagal diambil (' + errorSamples.join('; ') + ').');
+      if (bigSkipped) limits.push(bigSkipped + ' file dilewati karena melebihi batas ukuran saat diambil.');
+      if (binarySkipped) limits.push(binarySkipped + ' file terdeteksi biner dan dilewati.');
+      if (emptySkipped) limits.push(emptySkipped + ' file kosong dilewati.');
+      if (endpointTotal > MAX_ENDPOINTS_OUT) limits.push('Daftar URL menampilkan ' + MAX_ENDPOINTS_OUT + ' endpoint teratas dari total ' + endpointTotal + ' endpoint.');
+      if (overflow) limits.push(overflow + ' temuan melebihi batas ' + MAX_FINDINGS + ' dan tidak ditampilkan.');
+
+      var extTop = Object.keys(treeRes.extCounts).map(function (ext) { return {ext: ext, count: treeRes.extCounts[ext]}; }).sort(function (a, b) { return b.count - a.count || (a.ext < b.ext ? -1 : 1); }).slice(0, 10);
+      var source = {
+        type: src.source.type, label: src.source.label, url: src.source.url || '',
+        ref: src.source.ref || '', description: src.source.description ? String(src.source.description).slice(0, 200) : ''
+      };
+      var stats = {
+        filesScanned: filesScanned, filesPicked: picked.length, bytes: bytes, lines: ctx.lines,
+        totalFindings: combined.length, criticalHigh: bySev.critical + bySev.high,
+        endpoints: endpointTotal, flaggedEndpoints: flaggedCount,
+        skipped: pick.skipped, skippedTotal: skippedTotal, treeTruncated: !!src.source.treeTruncated
+      };
+      var score = computeScore(combined);
+      var level = riskLevel(score);
+      var result = {
+        tool: 'Analisa Repositori',
+        generatedAt: new Date().toISOString(),
+        source: source,
+        stats: stats,
+        score: score,
+        level: level,
+        counts: {bySev: bySev, byCat: byCat},
+        findings: combined,
+        endpoints: endpointsOut,
+        endpointTotal: endpointTotal,
+        fileProfile: {
+          extTop: extTop, totals: treeRes.totals, candidates: pick.candidatesTotal,
+          skipped: pick.skipped, binarySkipped: binarySkipped, bigSkipped: bigSkipped,
+          emptySkipped: emptySkipped, fetchErrors: fetchErrors
+        },
+        limits: limits,
+        overflow: overflow
+      };
+      result.conclusion = buildConclusion(result);
+      lastResult = result;
+      renderResult(result);
+      setStatus('Selesai: ' + filesScanned + ' file dianalisis, ' + combined.length + ' temuan, skor ' + score + '/100 (' + level.label + ').', 'ok');
+      progressWrap.hidden = true;
+    } catch (e) {
+      if (e && e.message === '__cancelled__') return;
+      if (token !== scanSeq) return;
+      progressWrap.hidden = true;
+      setStatus('Gagal: ' + (e && e.message ? e.message : 'terjadi kesalahan tak terduga.'), 'err');
+    } finally {
+      if (token === scanSeq) setBusy(false);
+    }
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (typeof text === 'string' && text) node.textContent = text;
+    return node;
+  }
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+  function appendStat(grid, num, label) {
+    var box = el('div', 'stat');
+    box.appendChild(el('b', '', String(num)));
+    box.appendChild(el('span', '', label));
+    grid.appendChild(box);
+  }
+
+  function renderFindings(r) {
+    var catVal = filterCategoryEl.value;
+    var sevVal = filterSeverityEl.value;
+    var list = r.findings.filter(function (f) {
+      return (!catVal || f.cat === catVal) && (!sevVal || f.sev === sevVal);
+    });
+    var body = $('findingsBody');
+    clearNode(body);
+    list.forEach(function (f) {
+      var tr = document.createElement('tr');
+      var tdSev = document.createElement('td');
+      tdSev.appendChild(el('span', 'badge b-' + f.sev, SEV_LABEL[f.sev] || f.sev));
+      tr.appendChild(tdSev);
+      var tdCat = document.createElement('td');
+      tdCat.appendChild(el('span', 'cat-label', CAT_LABEL[f.cat] || f.cat));
+      tr.appendChild(tdCat);
+      var tdLoc = document.createElement('td');
+      tdLoc.className = 'loc';
+      tdLoc.textContent = f.path ? (f.path + (f.line ? ':' + f.line : '')) : '—';
+      tr.appendChild(tdLoc);
+      var tdSnip = document.createElement('td');
+      if (f.snippet) tdSnip.appendChild(el('span', 'snip', f.snippet));
+      else tdSnip.textContent = '—';
+      tr.appendChild(tdSnip);
+      var tdDesc = document.createElement('td');
+      tdDesc.appendChild(el('div', 'finding-title', f.title));
+      tdDesc.appendChild(el('div', 'finding-desc', f.desc));
+      tr.appendChild(tdDesc);
+      body.appendChild(tr);
+    });
+    $('findingsEmpty').hidden = list.length > 0;
+    var countText = 'Menampilkan ' + list.length + ' dari ' + r.findings.length + ' temuan';
+    if (r.overflow > 0) countText += ' (' + r.overflow + ' temuan lain melebihi batas dan tidak disimpan)';
+    $('findingCount').textContent = countText + '.';
+  }
+
+  function renderEndpoints(r) {
+    var sec = $('endpointSection');
+    var body = $('endpointBody');
+    clearNode(body);
+    if (!r.endpoints.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    r.endpoints.forEach(function (ep) {
+      var tr = document.createElement('tr');
+      var tdAddr = document.createElement('td');
+      tdAddr.className = 'loc';
+      tdAddr.textContent = ep.address;
+      tr.appendChild(tdAddr);
+      tr.appendChild(el('td', '', ep.scheme.toUpperCase()));
+      var tdFlag = document.createElement('td');
+      var chips = el('div', 'flag-chips');
+      if (ep.flagLabels && ep.flagLabels.length) {
+        ep.flagLabels.forEach(function (lab) { chips.appendChild(el('span', 'flag-chip', lab)); });
+      } else {
+        chips.appendChild(el('span', 'flag-chip calm', 'Terlihat'));
+      }
+      tdFlag.appendChild(chips);
+      tr.appendChild(tdFlag);
+      tr.appendChild(el('td', '', ep.count + '× di ' + ep.fileCount + ' file'));
+      var tdFiles = document.createElement('td');
+      tdFiles.className = 'loc';
+      tdFiles.textContent = (ep.files && ep.files.length ? ep.files.join(', ') : '—') + (ep.fileCount > (ep.files ? ep.files.length : 0) ? ' …' : '');
+      tr.appendChild(tdFiles);
+      body.appendChild(tr);
+    });
+  }
+
+  function renderFileSummary(r) {
+    var box = $('fileSummary');
+    clearNode(box);
+    var fp = r.fileProfile;
+    function addLine(label, value) {
+      box.appendChild(el('b', '', label + ': '));
+      box.appendChild(document.createTextNode(value));
+      box.appendChild(document.createElement('br'));
+    }
+    addLine('Sumber', r.source.label + (r.source.ref ? ' (ref: ' + r.source.ref + ')' : ''));
+    if (r.source.description) addLine('Deskripsi', r.source.description);
+    addLine('File', r.stats.filesScanned + ' dianalisis dari ' + fp.candidates + ' kandidat teks; ' + fp.totals.blobs + ' file di daftar sumber');
+    addLine('Ukuran terbaca', fmtBytes(r.stats.bytes) + ' · ' + r.stats.lines + ' baris');
+    if (fp.extTop.length) addLine('Ekstensi terbanyak', fp.extTop.map(function (x) { return '.' + x.ext + ' ×' + x.count; }).join(', '));
+    if (fp.totals.symlinks) addLine('Symlink', String(fp.totals.symlinks));
+    if (fp.totals.submodules) addLine('Submodule', String(fp.totals.submodules));
+    addLine('Dilewati', (r.stats.skippedTotal || 0) + ' file/entri');
+  }
+
+  function renderResult(r) {
+    resultArea.hidden = false;
+    var badge = $('riskBadge');
+    badge.className = 'risk risk-' + r.level.key;
+    badge.textContent = 'Skor ' + r.score + '/100 · ' + r.level.label;
+    $('scoreLine').textContent = 'Indikasi risiko dari pola statis. Skor bukan penilaian mutlak; lihat Kesimpulan dan Temuan.';
+    var meta = $('repoMeta');
+    clearNode(meta);
+    meta.appendChild(document.createTextNode('Sumber: '));
+    if (/^https?:\/\//i.test(r.source.url)) {
+      var a = document.createElement('a');
+      a.href = r.source.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow';
+      a.textContent = r.source.label;
+      meta.appendChild(a);
+    } else {
+      meta.appendChild(el('strong', '', r.source.label));
+    }
+    if (r.source.ref) meta.appendChild(document.createTextNode(' · ref: ' + r.source.ref));
+    meta.appendChild(document.createTextNode(' · ' + new Date(r.generatedAt).toLocaleString('id-ID')));
+
+    var grid = $('statsGrid');
+    clearNode(grid);
+    appendStat(grid, r.stats.totalFindings, 'Total temuan');
+    appendStat(grid, r.counts.bySev.critical, 'Kritis');
+    appendStat(grid, r.counts.bySev.high, 'Tinggi');
+    appendStat(grid, r.stats.flaggedEndpoints, 'Endpoint ditandai');
+    appendStat(grid, r.stats.endpoints, 'Total URL/host');
+    appendStat(grid, r.stats.filesScanned, 'File dianalisis');
+    appendStat(grid, r.stats.lines, 'Baris dibaca');
+
+    var chips = $('catChips');
+    clearNode(chips);
+    CATS.forEach(function (c) {
+      if (!r.counts.byCat[c]) return;
+      chips.appendChild(el('span', 'cat-chip', (CAT_LABEL[c] || c) + ': ' + r.counts.byCat[c]));
+    });
+
+    var notes = $('limitNotes');
+    clearNode(notes);
+    (r.limits || []).forEach(function (txt) {
+      notes.appendChild(el('p', 'warn-note', txt));
+    });
+
+    var concl = $('conclusionBox');
+    clearNode(concl);
+    (r.conclusion.paragraphs || []).forEach(function (p) { concl.appendChild(el('p', '', p)); });
+    if (r.conclusion.bullets && r.conclusion.bullets.length) {
+      var ul = document.createElement('ul');
+      r.conclusion.bullets.forEach(function (b) { ul.appendChild(el('li', '', b)); });
+      concl.appendChild(ul);
+    }
+
+    filterCategoryEl.value = '';
+    filterSeverityEl.value = '';
+    renderFindings(r);
+    renderEndpoints(r);
+    renderFileSummary(r);
+    try { resultArea.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
+  }
+
+  function initCategoryFilter() {
+    CATS.forEach(function (c) {
+      var opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = CAT_LABEL[c] || c;
+      filterCategoryEl.appendChild(opt);
+    });
+  }
+
+  function startUrlScan() {
+    if (busy) return;
+    var parsed;
+    try {
+      parsed = parseRepoInput(repoUrlEl.value);
+    } catch (e) {
+      setStatus('Gagal: ' + e.message, 'err');
+      return;
+    }
+    repoRefEl.blur();
+    runScan(openSource(parsed, repoRefEl.value));
+  }
+
+  function startLocalScan(fileList) {
+    if (busy) return;
+    var src;
+    try {
+      src = sourceFromLocal(fileList);
+    } catch (e) {
+      setStatus('Gagal: ' + e.message, 'err');
+      return;
+    }
+    runScan(Promise.resolve(src));
+  }
+
+  scanBtn.addEventListener('click', startUrlScan);
+  [repoUrlEl, repoRefEl].forEach(function (inp) {
+    inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); startUrlScan(); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-url]'), function (chip) {
+    chip.addEventListener('click', function () {
+      if (busy) return;
+      repoUrlEl.value = chip.getAttribute('data-url') || '';
+      repoRefEl.value = '';
+      startUrlScan();
+    });
+  });
+  $('pickFolderBtn').addEventListener('click', function () { if (!busy) folderInput.click(); });
+  $('pickFilesBtn').addEventListener('click', function () { if (!busy) filesInput.click(); });
+  folderInput.addEventListener('change', function () {
+    var files = folderInput.files;
+    if (files && files.length) startLocalScan(files);
+    folderInput.value = '';
+  });
+  filesInput.addEventListener('change', function () {
+    var files = filesInput.files;
+    if (files && files.length) startLocalScan(files);
+    filesInput.value = '';
+  });
+  filterCategoryEl.addEventListener('change', function () { if (lastResult) renderFindings(lastResult); });
+  filterSeverityEl.addEventListener('change', function () { if (lastResult) renderFindings(lastResult); });
+
+  $('copyJsonBtn').addEventListener('click', function () {
+    if (!lastResult) return;
+    var txt = JSON.stringify(lastResult, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        setStatus('JSON hasil scan disalin ke clipboard.', 'ok');
+      }, function () {
+        setStatus('Gagal menyalin otomatis. Gunakan tombol Unduh JSON.', 'err');
+      });
+    } else {
+      setStatus('Clipboard tidak tersedia di browser ini. Gunakan tombol Unduh JSON.', 'err');
+    }
+  });
+
+  $('downloadJsonBtn').addEventListener('click', function () {
+    if (!lastResult) return;
+    try {
+      var txt = JSON.stringify(lastResult, null, 2);
+      var blob = new Blob([txt], {type: 'application/json'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
+      a.href = url;
+      a.download = 'repo-scan-' + stamp + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      setStatus('File JSON diunduh.', 'ok');
+    } catch (e) {
+      setStatus('Gagal membuat file JSON di browser ini.', 'err');
+    }
+  });
+
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  initCategoryFilter();
+  setBusy(false);
+})();
+
+</script>
+</body>
+</html>
