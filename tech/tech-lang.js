@@ -13,6 +13,18 @@
       leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>164 artikel original</strong> + verification + rollback',
       curatedTitle: 'Update kurasi', curatedSubtitle: '67 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
+
+
+
+
+
+
+
+
+
+
+
+
     },
     en: {
       navTop: 'Top', navOriginal: 'Original', navCurated: 'Curated', navNetworking: 'Networking', navWindows: 'Windows',
@@ -280,6 +292,30 @@
       '/tech/curated-2026-12-27-03.html': 'Cloudflare Origin Range Requests: batas cache 200 GB untuk Enterprise',
       '/tech/curated-2026-12-27-04.html': 'Cloudflare Rules dapat melaporkan TLS post-quantum ke origin',
       '/tech/curated-2026-12-27-05.html': 'Kernel.org perbarui rilis kernel 7.3.11 dan 6.18.71',
+
+
+
+
+
+
+
+
+
+
+
+
+      '/tech/curated-2026-12-28-01.html': 'Public monitoring menambah deteksi pola generik',
+      '/tech/curated-2026-12-28-02.html': 'Autonomous WAF: pola serangan AI dini',
+      '/tech/original-2026-12-28-01.html': 'timedatectl status: periksa waktu, RTC, dan sinkronisasi',
+      '/tech/original-2026-12-28-02.html': 'journalctl -p err: tampilkan prioritas pesan',
+      '/tech/original-2026-12-28-03.html': 'df -h: baca penggunaan disk',
+      '/tech/original-2026-12-28-04.html': 'winget list: daftar paket terpasang',
+      '/tech/original-2026-12-28-05.html': 'git clean -n: lihat file yang akan dihapus',
+      '/tech/original-2026-12-28-06.html': 'git diff --check: cari masalah diff',
+      '/tech/original-2026-12-28-07.html': 'curl -I: uji header HTTP tanpa body',
+      '/tech/original-2026-12-28-08.html': 'find -mtime: cari file lama',
+      '/tech/original-2026-12-28-09.html': 'stat -c: baca metadata file',
+      '/tech/original-2026-12-28-10.html': 'systemctl is-active: periksa status layanan',
     },
     en: {
       '/tech/original-2026-12-19-01.html': 'How to mount a USB flash drive on Linux + fstab + safe unmount',
@@ -532,7 +568,19 @@
       '/tech/curated-2026-12-27-02.html': 'Copilot JetBrains: cron trigger enters Automations preview',
       '/tech/curated-2026-12-27-03.html': 'Cloudflare Origin Range Requests: 200 GB cache limit on Enterprise',
       '/tech/curated-2026-12-27-04.html': 'Cloudflare Rules can report post-quantum TLS to the origin',
-      '/tech/curated-2026-12-27-05.html': 'Kernel.org updates kernel 7.3.11 and 6.18.71 releases',    }
+      '/tech/curated-2026-12-27-05.html': 'Kernel.org updates kernel 7.3.11 and 6.18.71 releases',
+      '/tech/curated-2026-12-28-01.html': 'Public monitoring menambah deteksi pola generik',
+      '/tech/curated-2026-12-28-02.html': 'Autonomous WAF: pola serangan AI dini',
+      '/tech/original-2026-12-28-01.html': 'timedatectl status: periksa waktu, RTC, dan sinkronisasi',
+      '/tech/original-2026-12-28-02.html': 'journalctl -p err: tampilkan prioritas pesan',
+      '/tech/original-2026-12-28-03.html': 'df -h: baca penggunaan disk',
+      '/tech/original-2026-12-28-04.html': 'winget list: daftar paket terpasang',
+      '/tech/original-2026-12-28-05.html': 'git clean -n: lihat file yang akan dihapus',
+      '/tech/original-2026-12-28-06.html': 'git diff --check: cari masalah diff',
+      '/tech/original-2026-12-28-07.html': 'curl -I: uji header HTTP tanpa body',
+      '/tech/original-2026-12-28-08.html': 'find -mtime: cari file lama',
+      '/tech/original-2026-12-28-09.html': 'stat -c: baca metadata file',
+      '/tech/original-2026-12-28-10.html': 'systemctl is-active: periksa status layanan',    }
   };
 
   var HREF_I18N = {
@@ -657,3 +705,4 @@
   if (idButton) idButton.addEventListener('click',function(){ applyTechLang('id'); });
   if (enButton) enButton.addEventListener('click',function(){ applyTechLang('en'); });
 })();
+

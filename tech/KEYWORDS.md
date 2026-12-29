@@ -472,3 +472,50 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 3. `game-2026-12-25-03` - **Di balik pembuatan Xbox Nano Controller yang mungil** - 18 Des 2026 - https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/
 4. `game-2026-12-25-04` - **PlayStation Podcast ep. 555: GOTY dan suasana liburan** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/official-playstation-podcast-episode-555-goty-and-holiday-cheer/
 5. `game-2026-12-25-05` - **Share of the Week: Jason dan Lucia dari GTA VI** - 18 Des 2026 - https://blog.playstation.com/2026/12/18/share-of-the-week-grand-theft-auto-vi-jason-and-lucia/
+
+
+## Batch 2026-12-27 — 10 original + 5 curated + 5 spotlight
+
+### Original — 10
+1. `original-2026-12-27-01.html` — **git check-ignore verbose, kenapa file tidak muncul di git status, cek gitignore file sumber nomor baris** · https://git-scm.com/docs/git-check-ignore
+2. `original-2026-12-27-02.html` — **git fsck unreachable commit, pulihkan commit git yatim, git fsck no reflogs safe recovery** · https://git-scm.com/docs/git-fsck
+3. `original-2026-12-27-03.html` — **systemd-delta override unit, cek systemd drop-in service, systemd configuration difference** · https://www.freedesktop.org/software/systemd/man/latest/systemd-delta.html
+4. `original-2026-12-27-04.html` — **logrotate debug dry run, uji konfigurasi logrotate aman, logrotate debug no changes** · https://github.com/logrotate/logrotate/blob/main/logrotate.8.in
+5. `original-2026-12-27-05.html` — **winget export aplikasi json, backup daftar program windows, winget import export migration** · https://learn.microsoft.com/windows/package-manager/winget/export
+6. `original-2026-12-27-06.html` — **python pip check dependencies, cek dependency conflict python venv, pip check exit code** · https://pip.pypa.io/en/stable/cli/pip_check/
+7. `original-2026-12-27-07.html` — **Get-AuthenticodeSignature Windows, cek tanda tangan digital exe, PowerShell Authenticode Status Valid** · https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-authenticodesignature?view=powershell-7.5
+8. `original-2026-12-27-08.html` — **Chrome DevTools Network preserve log, disable cache network panel, debug redirect request browser** · https://developer.chrome.com/docs/devtools/network/
+9. `original-2026-12-27-09.html` — **Cloudflare error 1010 arti, error code 1010 browser signature, Workers dev browser integrity check 1010** · https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/
+10. `original-2026-12-27-10.html` — **nginx -T dump config, lihat nginx effective configuration, nginx test config before reload** · https://nginx.org/en/docs/switches.html
+
+### Curated — 5
+1. `curated-2026-12-27-01.html` — **GitHub secret scanning Anthropic Baseten, push protection OAuth token, detector LogicMonitor Stone Pagamentos** · https://github.blog/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/
+2. `curated-2026-12-27-02.html` — **GitHub Copilot JetBrains cron automations, schedule tasks Copilot JetBrains preview, MCP elicitation Copilot JetBrains** · https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/
+3. `curated-2026-12-27-03.html` — **Cloudflare Origin Range Requests 200 GB, cache file besar Enterprise Cloudflare, HTTP range request origin cache** · https://developers.cloudflare.com/changelog/post/2026-12-22-origin-range-requests-200-gb/
+4. `curated-2026-12-27-04.html` — **cf.tls_origin_key_exchange_group, Cloudflare origin TLS post-quantum, X25519MLKEM768 origin telemetry** · https://developers.cloudflare.com/changelog/post/2026-12-22-tls-origin-key-exchange-group/
+5. `curated-2026-12-27-05.html` — **Linux kernel 7.3.11 release, kernel 6.18.71 longterm, cek versi kernel distro sebelum upgrade** · https://www.kernel.org/
+
+### Spotlight — GitHub Trending snapshot (27 Dec 2026)
+1. `viral-2026-12-27-01.png` — **Horizon: radar berita AI yang sedang naik di GitHub** · 1.578 stars today pada snapshot · https://github.com/Thysrael/Horizon · metrik berubah dan bukan endorsement keamanan.
+2. `viral-2026-12-27-02.png` — **Agent Sprite Forge: aset game 2D dari workflow agent** · 770 stars today pada snapshot · https://github.com/0x0funky/agent-sprite-forge · metrik berubah dan bukan endorsement keamanan.
+3. `viral-2026-12-27-03.png` — **MinerU: ekstraksi dokumen ke format terstruktur** · 962 stars today pada snapshot · https://github.com/opendatalab/MinerU · metrik berubah dan bukan endorsement keamanan.
+4. `viral-2026-12-27-04.png` — **Google OR-Tools: optimasi rute dan jadwal sebagai open source** · 645 stars today pada snapshot · https://github.com/google/or-tools · metrik berubah dan bukan endorsement keamanan.
+5. `viral-2026-12-27-05.png` — **Whisper: pengenalan suara open source yang kembali disorot** · 249 stars today pada snapshot · https://github.com/openai/whisper · metrik berubah dan bukan endorsement keamanan.
+
+### Image notes
+- 20 unique topic-specific PNG illustrations rendered locally with Pillow at 1200×675 after all image-generation jobs failed for insufficient credits. They are original concept art, not AI-generated and not screenshots.
+
+## Batch 28 — original + curated (Desember 2026)
+
+1. `original-2026-12-28-01.html` — **t**
+2. `original-2026-12-28-02.html` — **j**
+3. `original-2026-12-28-03.html` — **d**
+4. `original-2026-12-28-04.html` — **w**
+5. `original-2026-12-28-05.html` — **g**
+6. `original-2026-12-28-06.html` — **g**
+7. `original-2026-12-28-07.html` — **c**
+8. `original-2026-12-28-08.html` — **f**
+9. `original-2026-12-28-09.html` — **s**
+10. `original-2026-12-28-10.html` — **s**
+11. `curated-2026-12-28-01.html` — **P**
+12. `curated-2026-12-28-02.html` — **A**
