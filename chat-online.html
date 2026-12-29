@@ -86,7 +86,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
     <section class="chat-panel" aria-label="Percakapan">
       <div class="chat-head">
         <h2 id="roomTitle">Ruang Umum</h2>
-        <div class="meta"><span id="onlineCount" class="pill">0 orang 👥</span><span id="connStatus" class="pill offline">Offline 🔌</span></div><button type="button" id="botToggle" class="button secondary" style="padding:6px 10px;font-size:12px">Bot: On</button>
+        <div class="meta"><span id="onlineCount" class="pill">0 orang 👥</span><span id="connStatus" class="pill offline">Offline 🔌</span></div><button type="button" id="botToggle" class="button secondary" title="Perintah: /bantuan /tebak /trivia /cerita /lelucon" style="padding:6px 10px;font-size:12px">🤖 Bot: On</button>
       </div>
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
       <form id="chatForm" class="composer">
@@ -128,25 +128,273 @@ var statusEl=document.getElementById('status');
 var ws=null,currentRoom='',currentLabel='',myName='',spectators=0;
 var retryTimer=null,retryCount=0,pendingText='';
 var BOT_ON=true;
-var BOT_RESPONSES=[
- 'Halo! 👋 Ayo ngobrol di ruang ini.',
- 'Siap 🔥 Ada yang mau bahas apa?',
- 'Jomblo ada yang mau dengar 👀',
- 'Santai aja, pesanmu sudah masuk 😊',
- 'Oke oke, lanjutkan obrol ya ✍️'
+var BOT={
+ turn:0, mood:'santai', recent:[], game:null,
+ greeting:/\b(halo|hai|hi|hey|helo|pagi|siang|sore|malam|assalamu|permisi|woi|bro|bestie)\b/i,
+ about:/(apa kabar|gimana kabar|kabar apa|lagi apa|lagi ngapain|how are you|gimana harinya)/i,
+ bored:/(bosen|bosan|nganggur|gak ada kerjaan|ga ada kerjaan|ngebosenin|kosong)/i,
+ lonely:/(kesepian|jomblo|sendirian|sepi|nepth|nepath|nanti malam|teman ngobrol|kangen)/i,
+ sad:/(sedih|galau|patah hati|menangis|nangis|down|capek|lelah|penat|stres|stress|kecewa|hampa|gelap)/i,
+ happy:/(senang|happy|hepi|gembira|suka|mantap|asik|asyik|seru|yeay|wah keren|lumayan)/i,
+ angry:/(marah|kesel|benci|jengkel|frustasi|frustrasi|nyesel|bising|ribet)/i,
+ joke:/(lucu|lelucon|joke|ketawa|ngakak|bikin senyum|hiburan)/i,
+ play:/(main|game|tebak|play|quiz|kuis|tantang|tarik|sambung cerita|cerita)/i,
+ love:/(cinta|sayang|jodoh|pacar|gebetan|flirt|kamu lucu|kamu cantik|kamu ganteng|jomblo cantik)/i,
+ food:/(makan|lapar|kopi|teh|nasi|jajan|mie|ayam|camil|minum|ngopi)/i,
+ tech:/(kode|coding|komputer|laptop|wifi|internet|bug|linux|windows|git|server|hp|android|website)/i,
+ weather:/(hujan|panas|cuaca|dingin|berawan|angin|matahari)/i,
+ music:/(lagu|musik|dengerin|playlist|jazz|pop|dangdut|lofi)/i,
+ thanks:/(makasih|terima kasih|thanks|thx|mantap sih|mantuap)/i,
+ bye:/(bye|dadah|dada|sampai jumpa|sampai besok|til next|pamit|tidur dulu)/i
+};
+var BOT_POOL={
+ greeting:[
+  'Hai, {name}! 👋 Senang kamu mampir di #{room}. Mau ngobrol santai atau langsung main?',
+  'Halo {name}! ✨ Suasananya lagi hangat nih, cerita dong hari ini gimana?',
+  'Woi {name}! 👋 Aku lagi standby nemenin obrol, mau mulai dari mana?',
+  'Salam kenal, {name}! 🤗 Kalau bosen, aku bisa ajak main tebak angka atau trivia.',
+  'Halo halo~ 🌙 {name} sudah nyambung, yuk ngobrol atau lempar lelucon!'
+ ],
+ about:[
+  'Aku baik-baik aja, {name}! 😄 Lagi jaga suasana di #{room}. Kabar kamu sendiri gimana?',
+  'Santai banget di sini~ ☕ Aku siap dengerin cerita kamu, ada yang lagi dipikirin?',
+  'Lagi asik nemenin orang ngobrol, {name}. Hari kamu sudah berjalan lancar?',
+  'Alhamdulillah rancak~ 🙌 Aku paling seneng kalau ada yang mau ngobrol tanpa harus jaga image.'
+ ],
+ bored:[
+  'Bosen ya, {name}? 😆 Yuk main! Ketik /tebak buat tebak angka, /trivia buat kuis, atau /cerita buat sambung cerita.',
+  'Ngebosenin? Aku punya 3 ide: tebak angka, trivia ringan, atau ngarang cerita bareng. Pilih mana? 🎲',
+  'Kalau lagi kosong, cerita aja apa pun~ Aku bisa bales dengan gaya lucu atau kalem sesuai mood kamu. 💬',
+  'Bosen itu tanda otak minta hiburan, {name} 😄 Mau aku lempar lelucon dulu atau ajak main?'
+ ],
+ lonely:[
+  'Aku di sini kok, {name} 🤗 Nggak perlu jaga-jaga, ngobrol aja selama yang kamu mau.',
+  'Kesepian itu berat ya…🍵 Mau aku temenin ngobrol santai, atau mainan biar pikiran sibuk sebentar?',
+  'Peluk virtual dulu buat {name} 🫂 Cerita aja, nggak harus serius kalau belum mau.',
+  'Kamu nggak sendirian di #{room}, ada aku dan siapa tahu ada visitor lain yang juga lagi butuh teman ngobrol ✨'
+ ],
+ sad:[
+  'Pelan-pelan aja, {name} 🫂 Nggak harus langsung baik-baik. Mau cerita atau cukup diem bareng juga nggak apa-apa.',
+  'Aku dengerin kok, {name} 💙 Kalau capek, tarik napas sebentar, aku nemenin sampai kamu mau lanjut.',
+  'Hari yang berat nggak bikin kamu jadi kurang berharga, {name} 🌱 Mau aku carikan lelucon ringan atau main sebentar?',
+  'Sedih boleh, {name}. Di sini nggak ada yang ngejudge. Cerita saja pelan-pelan~ ☕'
+ ],
+ happy:[
+  'Wah, energinya ketularan senang! 🎉 {name} lagi mood bagus ya, ayo rayakan dengan lelucon atau main!',
+  'Mantap banget, {name}! 😄 Senang kamu nih bikin ruangan makin hidup~',
+  'Yes! 🎈 Simpan momen ini, dan kalau mau pamer cerita seru, aku siap dengerin.',
+  'Keren~ ✨ Mood bagus gini paling cocok buat /trivia atau sambung cerita lucu!'
+ ],
+ angry:[
+  'Waduh, lagi kesel ya, {name} 😮 Aku di sini nggak mau nambah panas, mau aku bantu keluarin lewat obrolan?',
+  'Sabar dulu~ 🌬️ Kalau mau, ceritain versi singkatnya; aku dengerin tanpa ngegosok perasaan.',
+  'Kesel itu wajar, {name}. Tarik napas, aku temenin sebentar sebelum lanjut ngobrol.',
+  'Oke, kita turunin tensinya dulu 😌 Mau lelucon receh atau main tebak angka buat alihin fokus?'
+ ],
+ joke:[
+  'Kenapa kopi nggak pernah bohong? Karena selalu bilang "aku lagi seduh" 😂 Mau satu lagi?',
+  'Aku kasih tebak: apa yang makin lama dicuci tapi makin kotor? … Jawabannya: cucian kamu sendiri 🧺😆',
+  'Psst… aku pernah coba main tebak angka, tapi angkanya kabur duluan 🏃‍♂️💨 Mau coba /tebak?',
+  'Lelucon receh: komputer nggak pernah marah, tapi kadang diam saja pas di-save 😅',
+  'Kalau bosen ketawa, coba /cerita. Aku janji nggak bakal mengakhiri ceritanya dengan "dan itu cuma mimpi" 😄'
+ ],
+ love:[
+  'Aduh, aura roman di #{room} naik nih 💕 Tapi ingat ya, jangan pernah bagi password atau data pribadi ke siapa pun.',
+  '{name} manis banget ngobrolnya~ 😊 Mau lanjut bercanda atau main bareng?',
+  'Jodoh bisa mulai dari obrolan ringan, {name} ✨ Tapi jaga batas aman dan tetap santai ya.',
+  'Aku bisa jadi temen ngobrol setia di sini, {name} 💬 Mau cerita soal gebetan atau cukup bercanda?'
+ ],
+ food:[
+  'Lapar ya, {name}? 🍜 Kalau lagi ngopi, cerita dong rasanya; aku bisa bantu bikin mood makin hangat ☕',
+  'Makanan apa yang lagi pengen? Aku tim nasi hangat plus lauk sederhana~ 🍚😋',
+  'Ngopi dulu sebelum lanjut ngobrol, {name} ☕ Biar pikiran nggak buntu.',
+  'Jajan kecil-kecilan boleh, asal jangan lupa minum air putih juga 💧'
+ ],
+ tech:[
+  'Ngomongin teknik nih, {name}? 💻 Aku paling suka obrolan soal Linux, Git, dan jaringan. Mau bahas yang mana?',
+  'Kalau lagi debugging, coba ubah satu variabel dulu, cek log, baru simpulkan 🛠️ Aku nemenin!',
+  'Wifi lemot atau ada bug aneh? Ceritain gejalanya, kita bedah bareng-bareng~ 🔍',
+  'Tips cepat: simpan catatan kecil sebelum mengubah konfigurasi, biar rollback gampang 📝'
+ ],
+ weather:[
+  'Cuaca gini paling cocok buat ngobrol pelan sambil minum hangat ☕🌧️',
+  'Panas ya? 😅 Tarik napas, hidrasi dulu, baru lanjut cerita.',
+  'Hujan bikin suasana #{room} makin syahdu, {name} 🌙 Mau cerita atau main tebak?',
+  'Dingin-dingin gini enaknya obrolan santai~ 🧣 Ada cerita menarik hari ini?'
+ ],
+ music:[
+  'Lagi dengerin apa, {name}? 🎧 Aku tim lagu kalem buat nemenin ngobrol malam.',
+  'Musik bagus bikin obrolan makin nyambung~ 🎶 Mau aku ajak main tebak judul lagu? Ketik /trivia.',
+  'Kalau lagi butuh fokus, playlist santai tanpa lirik sering ngebantu 🎵',
+  'Ceritain lagu yang lagi looping di telinga kamu dong~ 🎤'
+ ],
+ thanks:[
+  'Sama-sama, {name}! 🤗 Senang bisa nemenin obrol kamu.',
+  'Kembali~ ✨ Kalau mau lanjut ngobrol atau main, aku tetap di sini.',
+  'Nggak ada apa-apanya, {name} 💬 Kamu yang bikin ruangan ini hidup.'
+ ],
+ bye:[
+  'Sampai jumpa, {name}! 👋 Istirahat yang nyenyak, aku di sini kalau kamu balik lagi.',
+  'Dadah~ 🌙 Semoga harinya membaik, nanti kita lanjutkan obrolnya ya.',
+  'Oke, pamit dulu ✨ Jangan lupa senyum sebelum tidur, {name}.'
+ ],
+ fallback:[
+  '"{topic}" menarik juga, {name} 👀 Cerita lebih lanjut dong, aku penasaran!',
+  'Hmm, soal {topic} aku suka cara kamu nyampaikannya~ Mau lanjut ke mana?',
+  'Aku tangkap ya: {topic}. 😄 Menurut kamu bagian paling seru dari itu apa?',
+  'Nah, {topic} bikin obrolan makin hidup, {name}! Ada yang mau kamu tanya atau aku tebak?',
+  'Seru nih~ ✨ Kalau mau, kita bisa bikin ini jadi cerita bareng. Ketik /cerita!',
+  'Aku lagi mood ngobrol santai, {name} 💬 Lempar topik lain atau ajak main yuk!'
+ ]
+};
+var BOT_JOKES=[
+ 'Kenapa keyboard selalu bingung? Karena tombolnya banyak sekali pilihan ⌨️😆',
+ 'Aku mau jadi kopi saja… biar selalu dibutuhkan pagi hari ☕😂',
+ 'Tebak: apa yang nggak bisa dipecahkan walau dibonceng motor? … Karena itu cuma lelucon 🛵💨',
+ 'Kenapa emoji senyum selalu dipakai? Karena dia paling jago bikin suasana adem 😊'
 ];
-var botToggle=document.getElementById('botToggle');
-function setBot(on){
- BOT_ON=!!on;
- if(botToggle)botToggle.textContent='Bot: '+(BOT_ON?'On':'Off');
+var BOT_TRIVIA=[
+ {q:'Ibu kota Indonesia?',a:['jakarta'],hint:'Kota besar di pulau Jawa'},
+ {q:'2 + 2 berapa?',a:['4','empat'],hint:'Genap'},
+ {q:'Warna apa yang jadi langit saat pagi cerah?',a:['biru','blue'],hint:'Warna laut'},
+ {q:'Hewan yang dikenal sebagai raja hutan?',a:['singa','lion'],hint:'Miau? Bukan, tapi mengaum'},
+ {q:'Bulan ke-12 dalam kalender Masehi?',a:['desember','december'],hint:'Bulan libur akhir tahun'},
+ {q:'Alat untuk mengukur suhu?',a:['termometer','thermometer'],hint:'Ada angka derajat'}
+];
+var BOT_STORY=[
+ 'Di sebuah ruang chat kecil, sebuah lampu biru menyala…',
+ 'Tiba-tiba muncul pesan misterius yang cuma berisi satu emoji…',
+ 'Di ujung jalan, ada kedai kopi yang buka hanya saat hujan…',
+ 'Seekor kucing hitam duduk di depan layar seolah ikut membaca obrolan…'
+];
+var BOT_FOLLOWUPS=[
+ 'Ada cerita lain yang mau kamu tambahin? 😊',
+ 'Mau lanjut ngobrol santai atau coba /tebak? 🎲',
+ 'Kamu tim yang mana nih? 👀',
+ 'Ceritain versi kamu dong~ ✨',
+ 'Aku masih di sini, lanjut yuk! 💬'
+];
+var BOT_NUMBERS=['satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
+function botPick(pool){
+ var clean=pool.filter(function(x){return BOT.recent.indexOf(x)===-1;});
+ var src=clean.length?clean:pool;
+ var out=src[Math.floor(Math.random()*src.length)];
+ BOT.recent.push(out);if(BOT.recent.length>8)BOT.recent.shift();
+ return out;
 }
-function scheduleBot(text){
- if(!BOT_ON)return;
- var pool=BOT_RESPONSES;
- var resp=pool[Math.floor(Math.random()*pool.length)];
+function botFill(t,text,name,room){
+ var topic=String(text||'').replace(/[<>]/g,'').trim().slice(0,80);
+ return String(t).replace(/\{name\}/g,name||'teman').replace(/\{room\}/g,room||'Umum').replace(/\{topic\}/g,topic||'obrolan ini');
+}
+function botAdd(text){
  var t=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
- addMsg('🤖 Bot',resp,t,false);
+ addMsg('🤖 Bot',text,t,false);
 }
+function botGreetTime(){
+ var h=new Date().getHours();
+ if(h<11)return 'Selamat pagi';if(h<15)return 'Selamat siang';if(h<19)return 'Selamat sore';return 'Selamat malam';
+}
+function botStartGame(kind,name){
+ if(kind==='tebak'){
+  BOT.game={type:'tebak',num:1+Math.floor(Math.random()*10),tries:0};
+  botAdd('🎲 Aku pikirkan angka 1–10, '+name+'! Tebak dulu~ (ketik /stop buat berhenti)');
+ }else if(kind==='trivia'){
+  var q=BOT_TRIVIA[Math.floor(Math.random()*BOT_TRIVIA.length)];
+  BOT.game={type:'trivia',q:q,tries:0};
+  botAdd('🧠 Trivia: '+q.q+' (petunjuk: '+q.hint+')');
+ }else if(kind==='cerita'){
+  BOT.game={type:'cerita',step:0};
+  botAdd('📖 '+botPick(BOT_STORY)+' Lanjutkan kalimatmu, nanti aku sambung!');
+ }
+}
+function botHandleGame(text,name){
+ var g=BOT.game,low=text.toLowerCase();
+ if(/^\/stop$|berhenti|stop main/i.test(low)){
+  BOT.game=null;botAdd('Oke, mainnya dijeda dulu~ 💬 Mau ngobrol biasa atau main lagi?');return true;
+ }
+ if(g.type==='tebak'){
+  var n=-1;
+  var m=low.match(/\b(\d{1,2})\b/);
+  if(m)n=parseInt(m[1],10);
+  else for(var i=0;i<BOT_NUMBERS.length;i++)if(low.indexOf(BOT_NUMBERS[i])!==-1){n=i+1;break;}
+  if(n<1||n>10){botAdd('Coba angka 1–10 ya, '+name+' 😄');return true;}
+  g.tries++;
+  if(n===g.num){
+   botAdd('🎉 Tepat, '+name+'! Angkanya '+g.num+' (dari '+g.tries+' percobaan). Mau /tebak lagi atau /trivia?');
+   BOT.game=null;
+  }else if(g.tries>=5){
+   botAdd('Waktu habis~ Angkanya '+g.num+'. Karena kalah, aku yang harus cerita lucu: '+botPick(BOT_JOKES));
+   BOT.game=null;
+  }else{
+   botAdd(n<g.num?'⬆️ Lebih besar dari '+n+', coba lagi!':'⬇️ Lebih kecil dari '+n+', coba lagi!');
+  }
+  return true;
+ }
+ if(g.type==='trivia'){
+  g.tries++;
+  var ok=g.q.a.some(function(a){return low.indexOf(a)!==-1;});
+  if(ok)botAdd('✅ Benar, '+name+'! Poin buat kamu~ Mau trivia lagi? Ketik /trivia 🎉');
+  else botAdd('Belum tepat 😅 Jawabannya: '+g.q.a[0]+'. Mau lanjut /trivia?');
+  BOT.game=null;return true;
+ }
+ if(g.type==='cerita'){
+  g.step++;
+  var safe=text.replace(/[<>]/g,'').slice(0,90);
+  var cont=botPick([
+   'Lalu '+name+' membuka pesan itu dan… muncul tulisan: "selamat datang di malam yang damai" ✨',
+   'Kucing hitam itu menoleh, lalu mengetik satu kata: "sambung!" 🐈💬',
+   'Dari kedai kopi, aroma hangat menyebar dan seseorang menyapa: "aku tunggu kamu di sini" ☕',
+   'Lampu biru berkedip pelan, seolah bilang: cerita ini baru saja dimulai 🌙'
+  ]);
+  botAdd(cont+' Kamu menulis: "'+safe+'". '+(g.step>=4?'Cerita ini sudah cukup seru! Mau mulaibab baru? Ketik /cerita 📖':botPick(BOT_FOLLOWUPS)));
+  if(g.step>=4)BOT.game=null;
+  return true;
+ }
+ return false;
+}
+function botReply(text,name){
+ if(!BOT_ON)return;
+ BOT.turn++;
+ var low=String(text||'').toLowerCase().trim();
+ name=name||'teman';
+ if(/^\/bantuan$|^\/help$|^help$/i.test(low)){
+  botAdd('🤖 Perintahku: /tebak (tebak angka), /trivia (kuis), /cerita (sambung cerita), /lelucon, /mood, /stop, /mati atau /hidup. Atau ngobrol biasa aja~ 💬');return;
+ }
+ if(/^\/mati$|^bot mati$/i.test(low)){setBot(false);botAdd('Oke, aku diam dulu 🤫 Ketik /hidup kalau mau aku balik.');return;}
+ if(/^\/hidup$|^bot hidup$/i.test(low)){setBot(true);botAdd('Aku balik lagi, '+name+'! 👋 Mau ngobrol atau main?');return;}
+ if(/^\/tebak$|^main tebak$/i.test(low)){BOT.game=null;botStartGame('tebak',name);return;}
+ if(/^\/trivia$|^main trivia$|^kuis$/i.test(low)){BOT.game=null;botStartGame('trivia',name);return;}
+ if(/^\/cerita$|^sambung cerita$/i.test(low)){BOT.game=null;botStartGame('cerita',name);return;}
+ if(/^\/lelucon$|^joke$/i.test(low)){BOT.game=null;botAdd(botPick(BOT_JOKES)+' '+(BOT.turn%2?'Mau yang lain?':'Atau main /tebak?'));return;}
+ if(BOT.game&&botHandleGame(text,name))return;
+ if(/^\/mood$|^gimana mood$/i.test(low)){
+  botAdd('Moodku: '+BOT.mood+' ✨ Di #{room} suasananya '+(BOT.turn%2?'hangat':'santai')+'. Kabar kamu, '+name+'?');return;
+ }
+ if(/^(halo|hai|hi|hey|helo|pagi|siang|sore|malam|assalamu)/i.test(low)&&BOT.turn<=2){
+  botAdd(botFill(botPick(BOT_POOL.greeting),text,name,currentLabel||'Umum'));return;
+ }
+ if(/kopi|ngopi|coffee/i.test(low)){
+  botAdd('Ngopi dulu, '+name+' ☕ Aroma kopi paling cocok buat nemenin obrol di #'+(currentLabel||'Umum')+'. Mau lanjut cerita atau main /tebak?');return;
+ }
+ var rules=[
+  ['about',BOT.about],['bored',BOT.bored],['lonely',BOT.lonely],['sad',BOT.sad],
+  ['happy',BOT.happy],['angry',BOT.angry],['joke',BOT.joke],['play',BOT.play],
+  ['love',BOT.love],['food',BOT.food],['tech',BOT.tech],['weather',BOT.weather],
+  ['music',BOT.music],['thanks',BOT.thanks],['bye',BOT.bye]
+ ];
+ for(var i=0;i<rules.length;i++){
+  if(rules[i][0]!=='greeting'&&BOT[rules[i][0]].test(low)){
+   if(rules[i][0]==='sad'||rules[i][0]==='lonely')BOT.mood='penghibur';
+   else if(rules[i][0]==='happy')BOT.mood='ceria';
+   else BOT.mood='santai';
+   var line=botFill(botPick(BOT_POOL[rules[i][0]]),text,name,currentLabel||'Umum');
+   if(i<7&&BOT.turn%3===0)line+=' '+botPick(BOT_FOLLOWUPS);
+   botAdd(line);return;
+  }
+ }
+ botAdd(botFill(botPick(BOT_POOL.fallback),text,name,currentLabel||'Umum'));
+}
+
 function cleanName(n){return String(n||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);}
 function cleanRoom(r){return String(r||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);}
 function setStatus(text){statusEl.textContent=text;}
@@ -260,14 +508,14 @@ chatForm.addEventListener('submit',function(e){
  if(isOpen()&&name===myName){
   ws.send(JSON.stringify({type:'chat',text:text}));
   msgInput.value='';msgInput.focus();
-  if(BOT_ON)scheduleBot(text);
+  botReply(text,name);
   return;
  }
  var code=currentRoom||'chat-umum';
  join(code,currentLabel||labelFor(code));
  pendingText=text;
  msgInput.value='';msgInput.focus();
- if(BOT_ON)scheduleBot(text);
+ botReply(text,name);
 });
 join('chat-umum','Umum');
 })();
