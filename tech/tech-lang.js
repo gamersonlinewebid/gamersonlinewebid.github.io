@@ -10,8 +10,8 @@
       leadKicker: 'Kurasi · AI · Dec 8, 2026', leadTitle: 'Google Nano Banana 3 bisa mencocokkan gaya kustom',
       leadDek: 'Google menyebut experience image-generation terbaru bisa membuat custom style + perubahan sederhana. Yang penting output quality + kontrol + privacy + licensing + verifikasi, bukan hype.',
       leadBody: 'Ini kurasi laporan, bukan test independent. Artikel original memuat checklist konsistensi + hallucination + copyright + attribution + commercial use + source rights + private data.',
-      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>164 artikel original</strong> + verification + rollback',
-      curatedTitle: 'Update kurasi', curatedSubtitle: '67 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
+      leadMore: 'Baca analisis →', mostUseful: 'Paling berguna', originalTitle: 'Artikel teknis original', originalCount: '<strong>184 artikel original</strong> + verification + rollback',
+      curatedTitle: 'Update kurasi', curatedSubtitle: '69 curated update terkurasi · sumber dicek · analisis original · keterbatasan', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + penawaran sponsored · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Baca', sourceChecked: 'Sumber dicek', openQuickTools: 'Buka Quick Tools'
 
 
@@ -33,8 +33,8 @@
       leadKicker: 'Curated · AI · Dec 8, 2026', leadTitle: 'Google’s Nano Banana 3 can match a custom style',
       leadDek: 'Google says its updated image-generation experience can create a reusable custom style and simpler tweaks. What matters now is output quality, control, privacy, licensing, and verification—not the hype.',
       leadBody: 'This is a curated reading of reports, not an independent test. The original article lists practical checks for consistency, hallucination, copyright, attribution, commercial use, source rights, and private data.',
-      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>164 original articles</strong> + verification + rollback',
-      curatedTitle: 'Curated update', curatedSubtitle: '67 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
+      leadMore: 'Read analysis →', mostUseful: 'Most useful', originalTitle: 'Original technical guides', originalCount: '<strong>184 original articles</strong> + verification + rollback',
+      curatedTitle: 'Curated update', curatedSubtitle: '69 curated updates · public sources checked · original analysis · limitations', sponsoredTitle: 'Sponsored', sponsoredSubtitle: 'Ads + sponsored offers · Adsterra',
       originalCardFooter: 'Original', curatedCardFooter: 'Curated', read: 'Read', sourceChecked: 'Source checked', openQuickTools: 'Open Quick Tools'
     }
   };
@@ -316,6 +316,18 @@
       '/tech/original-2026-12-28-08.html': 'find -mtime: cari file lama',
       '/tech/original-2026-12-28-09.html': 'stat -c: baca metadata file',
       '/tech/original-2026-12-28-10.html': 'systemctl is-active: periksa status layanan',
+      '/tech/curated-2026-12-29-01.html': 'Secret scanning menambah detektor CrowdStrike dan GoDaddy',
+      '/tech/curated-2026-12-29-02.html': 'Cloudflare Realtime: proteksi banjir UDP STUN/TURN',
+      '/tech/original-2026-12-29-01.html': 'ss -tulpn: lihat port yang sedang mendengar',
+      '/tech/original-2026-12-29-02.html': 'ip -br addr: ringkasan alamat jaringan',
+      '/tech/original-2026-12-29-03.html': 'du -sh: ukuran folder tanpa membaca isi file',
+      '/tech/original-2026-12-29-04.html': 'chmod --reference: samakan izin file',
+      '/tech/original-2026-12-29-05.html': 'grep -R: cari teks di direktori',
+      '/tech/original-2026-12-29-06.html': 'tar -tzf: daftar isi arsip tanpa mengekstrak',
+      '/tech/original-2026-12-29-07.html': 'git status --porcelain: status yang ramah skrip',
+      '/tech/original-2026-12-29-08.html': 'git log --oneline: riwayat commit ringkas',
+      '/tech/original-2026-12-29-09.html': 'Get-Process: urutkan proses menurut CPU',
+      '/tech/original-2026-12-29-10.html': 'Test-NetConnection: uji port TCP Windows',
     },
     en: {
       '/tech/original-2026-12-19-01.html': 'How to mount a USB flash drive on Linux + fstab + safe unmount',
@@ -580,7 +592,19 @@
       '/tech/original-2026-12-28-07.html': 'curl -I: uji header HTTP tanpa body',
       '/tech/original-2026-12-28-08.html': 'find -mtime: cari file lama',
       '/tech/original-2026-12-28-09.html': 'stat -c: baca metadata file',
-      '/tech/original-2026-12-28-10.html': 'systemctl is-active: periksa status layanan',    }
+      '/tech/original-2026-12-28-10.html': 'systemctl is-active: periksa status layanan',
+      '/tech/curated-2026-12-29-01.html': 'Secret scanning menambah detektor CrowdStrike dan GoDaddy',
+      '/tech/curated-2026-12-29-02.html': 'Cloudflare Realtime: proteksi banjir UDP STUN/TURN',
+      '/tech/original-2026-12-29-01.html': 'ss -tulpn: lihat port yang sedang mendengar',
+      '/tech/original-2026-12-29-02.html': 'ip -br addr: ringkasan alamat jaringan',
+      '/tech/original-2026-12-29-03.html': 'du -sh: ukuran folder tanpa membaca isi file',
+      '/tech/original-2026-12-29-04.html': 'chmod --reference: samakan izin file',
+      '/tech/original-2026-12-29-05.html': 'grep -R: cari teks di direktori',
+      '/tech/original-2026-12-29-06.html': 'tar -tzf: daftar isi arsip tanpa mengekstrak',
+      '/tech/original-2026-12-29-07.html': 'git status --porcelain: status yang ramah skrip',
+      '/tech/original-2026-12-29-08.html': 'git log --oneline: riwayat commit ringkas',
+      '/tech/original-2026-12-29-09.html': 'Get-Process: urutkan proses menurut CPU',
+      '/tech/original-2026-12-29-10.html': 'Test-NetConnection: uji port TCP Windows',    }
   };
 
   var HREF_I18N = {

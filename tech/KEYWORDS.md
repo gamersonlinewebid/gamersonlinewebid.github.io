@@ -519,3 +519,18 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 10. `original-2026-12-28-10.html` — **s**
 11. `curated-2026-12-28-01.html` — **P**
 12. `curated-2026-12-28-02.html` — **A**
+
+## Batch 29 — original + curated (Desember 2026)
+
+1. `curated-2026-12-29-01.html` — **secret scanning menambah detektor crowdstrike dan godaddy**
+2. `curated-2026-12-29-02.html` — **cloudflare realtime**
+3. `original-2026-12-29-01.html` — **ss -tulpn**
+4. `original-2026-12-29-02.html` — **ip -br addr**
+5. `original-2026-12-29-03.html` — **du -sh**
+6. `original-2026-12-29-04.html` — **chmod --reference**
+7. `original-2026-12-29-05.html` — **grep -r**
+8. `original-2026-12-29-06.html` — **tar -tzf**
+9. `original-2026-12-29-07.html` — **git status --porcelain**
+10. `original-2026-12-29-08.html` — **git log --oneline**
+11. `original-2026-12-29-09.html` — **get-process**
+12. `original-2026-12-29-10.html` — **test-netconnection**
