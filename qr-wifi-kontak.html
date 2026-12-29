@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Wi-Fi dan Kartu Kontak — Gamersonline</title>
+<meta name="description" content="Buat QR code Wi-Fi (SSID, amanitas, kata sandi) dan kartu vCard kontak, preview dan salin di browser tanpa akun.">
+<link rel="canonical" href="https://gamersonline.web.id/qr-wifi-kontak.html">
+<meta property="og:title" content="QR Wi-Fi dan Kartu Kontak">
+<meta property="og:description" content="Buat QR Wi-Fi aman dan kartu vCard kontak.">
+<meta property="og:url" content="https://gamersonline.web.id/qr-wifi-kontak.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f8f9fa;color:#111}</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/qr-code-generator.html">QR Code</a><a href="/tanda-tangan.html">Tanda Tangan</a></nav>
+<div class="eyebrow">QR · VCard · Offline</div>
+<h1>QR Wi-Fi dan Kartu Kontak</h1>
+<p>Buat <strong>QR code Wi-Fi</strong> (SSID, amanitas, dan kata sandi) atau <strong>kartu vCard kontak</strong>. Hasil di-preview di <code>api.qrserver.com</code> dan tidak dikirim ke server.</p>
+<div class="card">
+<h2>Mode Wi-Fi</h2>
+<label>SSID</label><input id="ssid" placeholder="MyHomeNetwork">
+<label>Amanitas</label><select id="sec"><option>WPA</option><option>WEP</option></select>
+<label>Kata sandi (hanya untuk WPA/WEP)</label><input id="pass" type="password" placeholder="password">
+<label>Berat (opsional, contoh 2)</label><input id="b" type="number" value="2" min="1" max="10">
+<button type="button" id="genWifi">Generate</button>
+</div>
+<div class="card">
+<h2>Mode Kartu Kontak (vCard)</h2>
+<label>Nama</label><input id="fn" placeholder="Budi Santoso">
+<label>Perusahaan</label><input id="org" placeholder="PT Contoh">
+<label>Telepon</label><input id="tel" placeholder="+62 ...">
+<label>Email</label><input id="em" type="email" placeholder="budi@example.com">
+<button type="button" id="genCard">Generate</button>
+</div>
+<div class="card"><h2>Hasil</h2>
+<p id="out">Pilih mode dan isi data, lalu klik Generate.</p>
+<a id="qrLink" href="#" target="_blank" rel="noopener"><img id="qrImg" src="" alt="QR preview"></a>
+<input id="payloadOut" readonly size="80" placeholder="Payload">
+<div style="margin-top:10px"><button type="button" class="mini" id="copyPayload">Copy payload</button><button type="button" class="mini ghost" id="copyQr">Copy QR link</button></div>
+<script>
+var q='https://api.qrserver.com/v1/create-qr-code/';
+function enc(s){return encodeURIComponent(s);}
+function setPayload(p){document.getElementById('payloadOut').value=p;document.getElementById('qrLink').href=q+'?size=300x300&data='+enc(p);var i=document.getElementById('qrImg');i.src=document.getElementById('qrLink').href;}
+function genWifi(){var s=document.getElementById('ssid').value.trim();var pass=document.getElementById('pass').value;if(!s){alert('SSID wajib diisi');return;}var p='WIFI:T:'+document.getElementById('sec').value+';S:'+s+';'+(document.getElementById('sec').value==='WPA'?'P:'+pass+';':'')+':';setPayload(p);}
+function genCard(){var parts=['BEGIN:VCARD','VERSION:3.0','FN:'+document.getElementById('fn').value,'ORG:'+document.getElementById('org').value,'TEL:'+document.getElementById('tel').value,'EMAIL:'+document.getElementById('em').value,'END:VCARD'];setPayload(parts.join('\n'));}
+document.getElementById('genWifi').addEventListener('click',genWifi);
+document.getElementById('genCard').addEventListener('click',genCard);
+function copy(t,id){navigator.clipboard.writeText(t).then(function(){alert('Tersalin ke clipboard.');});}
+document.getElementById('copyPayload').addEventListener('click',function(){copy(document.getElementById('payloadOut').value,'p');});
+document.getElementById('copyQr').addEventListener('click',function(){copy(document.getElementById('qrLink').href,'q');});
+</script>
+</main>
+</body>
+</html>

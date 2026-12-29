@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suara Fokus & Tidur — Gamersonline</title>
+<meta name="description" content="Putri, pink, dan brown noise dari Web Audio API untuk fokus atau tidur. No file eksternal, semua di browser.">
+<link rel="canonical" href="https://gamersonline.web.id/suara-fokus.html">
+<meta property="og:title" content="Suara Fokus & Tidur">
+<meta property="og:description" content="Putri, pink, dan brown noise dari Web Audio API.">
+<meta property="og:url" content="https://gamersonline.web.id/suara-fokus.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f8f9fa;color:#111}</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Konverter Gambar</a><a href="/audio-cutter.html">Pemotong Audio</a></nav>
+<div class="eyebrow">Audio · Focus · Sleep</div>
+<h1>Suara Fokus & Tidur</h1>
+<p>Putri, pink, dan brown noise di-generate langsung lewat Web Audio API. Tidak ada file eksternal dan tidak ada data yang dikirim ke server.</p>
+<div class="card">
+<h2>Pilih suara</h2>
+<button type="button" class="mode" id="btnWhite">Putri Putih</button>
+<button type="button" class="mode" id="btnPink">Pink Noise</button>
+<button type="button" class="mode" id="btnBrown">Brown Noise</button>
+<button type="button" class="mode" id="btnOff">Matikan</button>
+<label>Volume: <span id="vol">80</span></label><input type="range" id="volInput" min="0" max="100" value="80">
+</div>
+<p id="status">Klik salah satu suara untuk mulai.</p>
+<script>
+var actx=null;var src=null;var gain=null;
+function noiseBuffer(kind,rate){
+  var len=Math.floor(rate*2);
+  var buf=new AudioBuffer({length:len,numberOfChannels:1,sampleRate:rate});
+  var d=buf.getChannelData(0);
+  var w=[];
+  for(var i=0;i<len;i++)w.push(Math.random()*2-1);
+  if(kind==='white'){
+    for(var i=0;i<len;i++)d[i]=w[i];
+  }else if(kind==='pink'){
+    for(var i=0;i<len;i++){
+      var v=0;
+      for(var k=1;k<=3;k++)v+=w[(i-k+len)%len];
+      d[i]=v*0.333;
+    }
+  }else{
+    var sum=0;
+    for(var i=0;i<len;i++){
+      sum=sum*0.98+w[i];
+      var norm=Math.sqrt(sum*sum);
+      d[i]= norm>0? sum/norm : 0;
+    }
+  }
+  return buf;
+}
+function start(kind){
+  if(actx)stop();
+  try{
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    var rate=actx.sampleRate;
+    var buf=noiseBuffer(kind,rate);
+    src=actx.createBufferSource();
+    src.buffer=buf;
+    gain=actx.createGain();
+    gain.gain.value=(document.getElementById('volInput').value/100)*0.6;
+    gain.connect(actx.destination);
+    src.connect(gain);
+    src.start();
+    document.getElementById('status').textContent='Suara '+kind+' berjalan.';
+  }catch(e){
+    document.getElementById('status').textContent='AudioContext tidak tersedia di browser ini.';
+  }
+}
+function stop(){
+  if(src){try{src.stop();}catch(e){}src.disconnect();if(gain)gain.disconnect();actx&&actx.close();}
+  src=null;gain=null;actx=null;
+  document.getElementById('status').textContent='Suara berhenti.';
+}
+['btnWhite','btnPink','btnBrown'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(){start(id.slice(3).toLowerCase());});
+});
+document.getElementById('btnOff').addEventListener('click',stop);
+document.getElementById('volInput').addEventListener('input',function(){
+  if(gain)gain.gain.value=(this.value/100)*0.6;
+});
+</script>
+
+</main>
+</body>
+</html>

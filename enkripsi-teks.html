@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemotif Teks dengan AES-GCM di Browser — Gamersonline</title>
+<meta name="description" content="Enkripsi teks secara client-side dengan Web Crypto API (AES-GCM + PBKDF2). Tidak ada data yang dikirim ke server.">
+<link rel="canonical" href="https://gamersonline.web.id/enkripsi-teks.html">
+<meta property="og:title" content="Enkripsi Teks AES-GCM">
+<meta property="og:description" content="Enkripsi teks client-side dengan Web Crypto API.">
+<meta property="og:url" content="https://gamersonline.web.id/enkripsi-teks.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f8f9fa;color:#111}</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/hash-generator.html">Hash Generator</a><a href="/cek-password-bocor.html">Cek Password</a></nav>
+<div class="eyebrow">Privacy · Web Crypto</div>
+<h1>Enkripsi Teks AES-GCM di Browser</h1>
+<p>Enkripsi dan dekripsi sepenuhnya di browser dengan Web Crypto API (AES-GCM + PBKDF2). Tidak ada data yang dikirim ke server.</p>
+<div class="card">
+<h2>Pasphrase</h2>
+<input id="pass" type="password" size="40" placeholder="Minimal 8 karakter">
+<button type="button" id="genSalt">Generate salt baru</button>
+<input id="salt" type="text" readonly size="80" placeholder="Salt (base64)">
+</div>
+<div class="card">
+<h2>Pesan</h2>
+<textarea id="plain" rows="4" placeholder="Tulis teks yang ingin dienkripsi…"></textarea>
+<div style="margin-top:10px"><button type="button" class="mini" id="enc">Encrypt</button><button type="button" class="mini ghost" id="dec">Decrypt</button><button type="button" class="mini ghost" id="clear">Kosongkan</button></div>
+</div>
+<div class="card"><h2>Hasil</h2>
+<p id="out">Hasil di sini…</p>
+</div>
+<script>
+var te=new TextEncoder();
+function toB64(buf){return btoa(String.fromCharCode.apply(null,Array.from(buf))).replace(/=+$/,'');}
+function fromB64(s){s=s.replace(/=+$/,'');var bin=atob(s);var u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return u8;}
+function deriveKey(pass,saltB64){
+  var salt=fromB64(saltB64);
+  return crypto.subtle.importKey('raw',te.encode(pass),{name:'PBKDF2'},false,{name:'extract'}).then(function(base){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,{name:'encrypt',ivLength:12});
+  });
+}
+function enc(text){
+  return deriveKey(document.getElementById('pass').value,document.getElementById('salt').value).then(function(key){
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,te.encode(text)).then(function(buf){
+      var out=toB64(iv)+'.'+toB64(buf);
+      document.getElementById('out').textContent=out;
+      document.getElementById('plain').value='';
+      return out;
+    });
+  });
+}
+function dec(){
+  var p=document.getElementById('out').textContent;
+  var parts=p.split('.');
+  if(parts.length!==2){alert('Payload salah format (iv.ciphertext)');return;}
+  return deriveKey(document.getElementById('pass').value,document.getElementById('salt').value).then(function(key){
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(parts[0])},key,fromB64(parts[1])).then(function(buf){
+      var s=new TextDecoder().decode(buf);
+      document.getElementById('out').textContent=s;
+      document.getElementById('plain').value=s;
+      return s;
+    });
+  });
+}
+document.getElementById('genSalt').addEventListener('click',function(){
+  var b=crypto.getRandomValues(new Uint8Array(16));
+  document.getElementById('salt').value=toB64(b);
+});
+document.getElementById('enc').addEventListener('click',function(){
+  if(!document.getElementById('pass').value||document.getElementById('pass').value.length<8){alert('Passphrase minimal 8 karakter.');return;}
+  if(!document.getElementById('plain').value){alert('Isi pesan dulu.');return;}
+  enc(document.getElementById('plain').value.trim());
+});
+document.getElementById('dec').addEventListener('click',function(){
+  if(!document.getElementById('salt').value){alert('Generate salt dulu.');return;}
+  dec();
+});
+document.getElementById('clear').addEventListener('click',function(){document.getElementById('plain').value='';});
+</script>
+
+</main>
+</body>
+</html>
