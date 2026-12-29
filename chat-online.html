@@ -86,7 +86,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
     <section class="chat-panel" aria-label="Percakapan">
       <div class="chat-head">
         <h2 id="roomTitle">Ruang Umum</h2>
-        <div class="meta"><span id="onlineCount" class="pill">0 orang 👥</span><span id="connStatus" class="pill offline">Offline 🔌</span></div>
+        <div class="meta"><span id="onlineCount" class="pill">0 orang 👥</span><span id="connStatus" class="pill offline">Offline 🔌</span></div><button type="button" id="botToggle" class="button secondary" style="padding:6px 10px;font-size:12px">Bot: On</button>
       </div>
       <div id="messages" class="messages" role="log" aria-live="polite"></div>
       <form id="chatForm" class="composer">
@@ -127,6 +127,26 @@ var chatForm=document.getElementById('chatForm');
 var statusEl=document.getElementById('status');
 var ws=null,currentRoom='',currentLabel='',myName='',spectators=0;
 var retryTimer=null,retryCount=0,pendingText='';
+var BOT_ON=true;
+var BOT_RESPONSES=[
+ 'Halo! 👋 Ayo ngobrol di ruang ini.',
+ 'Siap 🔥 Ada yang mau bahas apa?',
+ 'Jomblo ada yang mau dengar 👀',
+ 'Santai aja, pesanmu sudah masuk 😊',
+ 'Oke oke, lanjutkan obrol ya ✍️'
+];
+var botToggle=document.getElementById('botToggle');
+function setBot(on){
+ BOT_ON=!!on;
+ if(botToggle)botToggle.textContent='Bot: '+(BOT_ON?'On':'Off');
+}
+function scheduleBot(text){
+ if(!BOT_ON)return;
+ var pool=BOT_RESPONSES;
+ var resp=pool[Math.floor(Math.random()*pool.length)];
+ var t=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ addMsg('🤖 Bot',resp,t,false);
+}
 function cleanName(n){return String(n||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);}
 function cleanRoom(r){return String(r||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);}
 function setStatus(text){statusEl.textContent=text;}
@@ -218,6 +238,9 @@ function join(room,label){
 ROOMS.forEach(function(r){try{localStorage.setItem('qt_room_'+r.code,r.hint);}catch(e){}});
 try{var saved=localStorage.getItem('qt_chat_name');if(saved)nameInput.value=cleanName(saved);}catch(e){}
 renderRoomButtons();
+botToggle.addEventListener('click',function(){
+ setBot(!BOT_ON);
+});
 customJoin.addEventListener('click',function(){var code=cleanRoom(customRoom.value);if(!code){setStatus('Masukkan kode room dulu.');return;}join(code,'');});
 customRoom.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();customJoin.click();}});
 nameInput.addEventListener('keydown',function(e){
@@ -236,12 +259,15 @@ chatForm.addEventListener('submit',function(e){
  try{localStorage.setItem('qt_chat_name',name);}catch(err){}
  if(isOpen()&&name===myName){
   ws.send(JSON.stringify({type:'chat',text:text}));
-  msgInput.value='';msgInput.focus();return;
+  msgInput.value='';msgInput.focus();
+  if(BOT_ON)scheduleBot(text);
+  return;
  }
  var code=currentRoom||'chat-umum';
  join(code,currentLabel||labelFor(code));
  pendingText=text;
  msgInput.value='';msgInput.focus();
+ if(BOT_ON)scheduleBot(text);
 });
 join('chat-umum','Umum');
 })();
