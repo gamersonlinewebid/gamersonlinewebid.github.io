@@ -304,6 +304,8 @@
   .tile-icon--qrwifi { background: linear-gradient(135deg, #38bdf8, #7c3aed); }
   .tile-icon--focus { background: linear-gradient(135deg, #34d399, #0ea5e9); }
   .tile-icon--encrypt { background: linear-gradient(135deg, #818cf8, #4f46e5); }
+  .tile-icon--b64  { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .tile-icon--cron  { background: linear-gradient(135deg, #2dd4bf, #0f766e); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1492,6 +1494,32 @@
         </span>
       </a>
 
+      <a class="tile tile--link" id="b64Tile" href="/base64-url-encoder.html">
+        <span class="tile-icon tile-icon--b64" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/><path d="M16 6h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3"/><path d="M10 9l-2 3 2 3M14 9l2 3-2 3"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tB64">Enkoder Base64 & URL</strong>
+          <small data-i18n="dB64">Encode/decode Base64, URL, dan HTML entity</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="cronTile" href="/cron-builder.html">
+        <span class="tile-icon tile-icon--cron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tCron">Pembuat Ekspresi Cron</strong>
+          <small data-i18n="dCron">Buat dan baca jadwal cron dengan mudah</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
 
     </div>
 
@@ -1704,6 +1732,8 @@
       tQrWifi: 'QR Wi-Fi dan Kartu Kontak', dQrWifi: 'Buat QR Wi-Fi aman dan vCard kontak',
       tFocusSound: 'Suara Fokus & Tidur', dFocusSound: 'Putri, pink, dan brown noise di browser',
       tEncrypt: 'Enkripsi Teks AES-GCM', dEncrypt: 'Enkripsi client-side dengan Web Crypto',
+      tB64: 'Enkoder Base64 & URL', dB64: 'Encode/decode Base64, URL, dan HTML entity',
+      tCron: 'Pembuat Ekspresi Cron', dCron: 'Buat dan baca jadwal cron dengan mudah',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren', gGameHub: 'Game Online',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gPixelArt: 'Editor Pixel Art', gMoodPop: 'Gelembung Perasaan', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1810,6 +1840,8 @@
       tQrWifi: 'QR Wi-Fi and Contact Card', dQrWifi: 'Create secure Wi-Fi QR codes and vCard contacts',
       tFocusSound: 'Focus & Sleep Sounds', dFocusSound: 'White, pink, and brown noise in the browser',
       tEncrypt: 'AES-GCM Text Encryption', dEncrypt: 'Client-side encryption with Web Crypto',
+      tB64: 'Base64 & URL Encoder', dB64: 'Encode/decode Base64, URL, and HTML entities',
+      tCron: 'Cron Expression Builder', dCron: 'Build and read cron schedules easily',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator', gGameHub: 'Online Games',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gPixelArt: 'Pixel Art Editor', gMoodPop: 'Mood Bubbles', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',

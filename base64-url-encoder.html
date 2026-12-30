@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enkoder Base64, URL & HTML — Gamersonline</title>
+<meta name="description" content="Encode dan decode Base64 UTF-8, URL component, dan HTML entity langsung di browser. Gratis, tanpa akun, tanpa kirim data ke server.">
+<link rel="canonical" href="https://gamersonline.web.id/base64-url-encoder.html">
+<meta property="og:title" content="Enkoder Base64, URL & HTML">
+<meta property="og:description" content="Encode/decode Base64, URL, dan HTML entity client-side.">
+<meta property="og:url" content="https://gamersonline.web.id/base64-url-encoder.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr}.card{padding:14px}}
+</style>
+</head>
+<body><main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/json-formatter.html">JSON Formatter</a><a href="/enkripsi-teks.html">Enkripsi Teks</a></nav>
+<div class="eyebrow">Encoding · UTF-8 · Client-side</div>
+<h1>Enkoder Base64, URL & HTML</h1>
+<p>Ubah teks ke Base64, URL component, atau HTML entity dan sebaliknya. Semua proses berjalan di browser; teks tidak pernah dikirim ke server.</p>
+<div class="card">
+<h2>Masukan</h2>
+<label for="inp">Teks</label>
+<textarea id="inp" rows="5" placeholder="Tulis atau tempel teks di sini…"></textarea>
+<div>
+<button type="button" id="b64enc">Base64 Encode</button>
+<button type="button" class="ghost" id="b64dec">Base64 Decode</button>
+<button type="button" id="urlenc">URL Encode</button>
+<button type="button" class="ghost" id="urldec">URL Decode</button>
+<button type="button" id="htenc">HTML Encode</button>
+<button type="button" class="ghost" id="htdec">HTML Decode</button>
+<button type="button" class="ghost" id="clr">Kosongkan</button>
+</div>
+</div>
+<div class="card">
+<h2>Hasil</h2>
+<label for="out">Output</label>
+<textarea id="out" rows="5" readonly placeholder="Hasil akan tampil di sini…"></textarea>
+<div><button type="button" class="ghost" id="copy">Salin hasil</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</div>
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap" style="margin-top:12px;padding:14px;background:#fff;border:1px solid #d8d2c7;border-radius:4px">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
+</main>
+<script>
+var enc=new TextEncoder();
+var dec=new TextDecoder('utf-8',{fatal:true});
+function toB64(s){var b=enc.encode(s);var bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin);}
+function fromB64(s){var bin=atob(s.trim());var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return dec.decode(u);}
+function htmlEscape(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function htmlUnescape(s){var d=document.createElement('textarea');d.value=s;return d.value;}
+function setOut(v,msg){document.getElementById('out').value=v;document.getElementById('status').textContent=msg||'';}
+function run(fn,label){var v=document.getElementById('inp').value;try{setOut(fn(v),label+' berhasil.');}catch(e){setOut('',label+' gagal: format input tidak valid.');}}
+document.getElementById('b64enc').addEventListener('click',function(){run(toB64,'Base64 encode');});
+document.getElementById('b64dec').addEventListener('click',function(){run(fromB64,'Base64 decode');});
+document.getElementById('urlenc').addEventListener('click',function(){run(encodeURIComponent,'URL encode');});
+document.getElementById('urldec').addEventListener('click',function(){run(decodeURIComponent,'URL decode');});
+document.getElementById('htenc').addEventListener('click',function(){run(htmlEscape,'HTML encode');});
+document.getElementById('htdec').addEventListener('click',function(){setOut(htmlUnescape(document.getElementById('inp').value),'HTML decode berhasil.');});
+document.getElementById('clr').addEventListener('click',function(){document.getElementById('inp').value='';setOut('','Kosong.');});
+document.getElementById('copy').addEventListener('click',function(){var o=document.getElementById('out');if(!o.value){return;}navigator.clipboard.writeText(o.value).then(function(){document.getElementById('status').textContent='Tersalin ke clipboard.';});});
+</script>
+</body></html>
