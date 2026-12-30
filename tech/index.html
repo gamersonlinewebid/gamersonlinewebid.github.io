@@ -420,7 +420,7 @@
 
     <section id="finance" aria-label="Finance">
     <div class="section-head"><h2>Finance</h2><p>Emas/XAUUSD · saham domestik dan internasional · crypto · risiko · brief 23 Des 2026, bukan saran investasi</p></div>
-    <div class="fin-marquee" title="Harga per 22 Des 2026; bisa tertunda. Bukan saran investasi." aria-label="Harga pasar terbaru, bisa tertunda">
+    <div class="fin-marquee" title="Harga per 30 Des 2026; bisa tertunda. Bukan saran investasi." aria-label="Harga pasar terbaru, bisa tertunda">
       <span class="fin-label">Pasar</span>
       <div class="fin-window"><div class="fin-track" id="finTrack"><span class="fin-item">Memuat harga…</span></div></div>
     </div>
@@ -429,15 +429,15 @@
       'use strict';
       var track = document.getElementById('finTrack');
       if (!track) return;
-      var fallback = { updated: '2026-12-22', items: [
-        { symbol: 'IHSG', price: 5186.45, changePct: -0.1 },
-        { symbol: 'S&P 500', price: 7349.16, changePct: 0.66 },
+      var fallback = { updated: '2026-12-30', items: [
+        { symbol: 'IHSG', price: 5147.22, changePct: -0.76 },
+        { symbol: 'S&P 500', price: 7393.4, changePct: 1.03 },
         { symbol: 'BBCA', price: 5975, changePct: 0 },
-        { symbol: 'BBRI', price: 2970, changePct: -1.0 },
-        { symbol: 'AAPL', price: 342.23, changePct: 0.06 },
-        { symbol: 'NVDA', price: 135.34, changePct: -4.31 },
-        { symbol: 'BTC', price: 45276.86, changePct: 0.65 },
-        { symbol: 'XAUUSD', price: 3601.6, changePct: -0.94 }
+        { symbol: 'BBRI', price: 3070, changePct: 3.37 },
+        { symbol: 'AAPL', price: 343.4, changePct: 0.54 },
+        { symbol: 'NVDA', price: 140.11, changePct: 3.84 },
+        { symbol: 'BTC', price: 48607.06, changePct: -1.4 },
+        { symbol: 'XAUUSD', price: 3580.8, changePct: -1.81 }
       ] };
       function fmt(n) { return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 }); }
       function render(data) {
