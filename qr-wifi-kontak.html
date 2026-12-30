@@ -11,7 +11,20 @@
 <meta property="og:url" content="https://gamersonline.web.id/qr-wifi-kontak.html">
 <meta name="theme-color" content="#0a0b0e">
 <link rel="stylesheet" href="/tool-page.css?v=news1">
-<style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f8f9fa;color:#111}</style>
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+.mode{background:#fff;color:#111;border:1px solid #d8d2c7;border-radius:999px;padding:8px 14px;font-size:13.5px}
+.mode:hover{background:#111;color:#fff}
+#qrImg{max-width:320px;width:100%;height:auto;display:block;margin-top:10px;border:1px solid #d8d2c7;border-radius:6px;background:#fff;padding:8px}
+@media(max-width:640px){.card{padding:14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
@@ -22,7 +35,7 @@
 <div class="card">
 <h2>Mode Wi-Fi</h2>
 <label>SSID</label><input id="ssid" placeholder="MyHomeNetwork">
-<label>Amanitas</label><select id="sec"><option>WPA</option><option>WEP</option></select>
+<label>Amanitas</label><select id="sec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">Tanpa sandi</option></select>
 <label>Kata sandi (hanya untuk WPA/WEP)</label><input id="pass" type="password" placeholder="password">
 <label>Berat (opsional, contoh 2)</label><input id="b" type="number" value="2" min="1" max="10">
 <button type="button" id="genWifi">Generate</button>
@@ -44,7 +57,14 @@
 var q='https://api.qrserver.com/v1/create-qr-code/';
 function enc(s){return encodeURIComponent(s);}
 function setPayload(p){document.getElementById('payloadOut').value=p;document.getElementById('qrLink').href=q+'?size=300x300&data='+enc(p);var i=document.getElementById('qrImg');i.src=document.getElementById('qrLink').href;}
-function genWifi(){var s=document.getElementById('ssid').value.trim();var pass=document.getElementById('pass').value;if(!s){alert('SSID wajib diisi');return;}var p='WIFI:T:'+document.getElementById('sec').value+';S:'+s+';'+(document.getElementById('sec').value==='WPA'?'P:'+pass+';':'')+':';setPayload(p);}
+function genWifi(){
+  var s=document.getElementById('ssid').value.trim();
+  var pass=document.getElementById('pass').value;
+  var sec=document.getElementById('sec').value;
+  if(!s){alert('SSID wajib diisi');return;}
+  var p='WIFI:T:'+sec+';S:'+s+';'+(sec==='nopass'?'':'P:'+pass+';')+';';
+  setPayload(p);
+}
 function genCard(){var parts=['BEGIN:VCARD','VERSION:3.0','FN:'+document.getElementById('fn').value,'ORG:'+document.getElementById('org').value,'TEL:'+document.getElementById('tel').value,'EMAIL:'+document.getElementById('em').value,'END:VCARD'];setPayload(parts.join('\n'));}
 document.getElementById('genWifi').addEventListener('click',genWifi);
 document.getElementById('genCard').addEventListener('click',genCard);
@@ -52,6 +72,27 @@ function copy(t,id){navigator.clipboard.writeText(t).then(function(){alert('Ters
 document.getElementById('copyPayload').addEventListener('click',function(){copy(document.getElementById('payloadOut').value,'p');});
 document.getElementById('copyQr').addEventListener('click',function(){copy(document.getElementById('qrLink').href,'q');});
 </script>
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
 </main>
 </body>
 </html>
