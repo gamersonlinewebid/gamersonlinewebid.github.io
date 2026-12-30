@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pemotif Teks dengan AES-GCM di Browser — Gamersonline</title>
+<title>Enkripsi Teks AES-GCM di Browser — Gamersonline</title>
 <meta name="description" content="Enkripsi teks secara client-side dengan Web Crypto API (AES-GCM + PBKDF2). Tidak ada data yang dikirim ke server.">
 <link rel="canonical" href="https://gamersonline.web.id/enkripsi-teks.html">
 <meta property="og:title" content="Enkripsi Teks AES-GCM">
@@ -11,7 +11,20 @@
 <meta property="og:url" content="https://gamersonline.web.id/enkripsi-teks.html">
 <meta name="theme-color" content="#0a0b0e">
 <link rel="stylesheet" href="/tool-page.css?v=news1">
-<style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f8f9fa;color:#111}</style>
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+.mode{background:#fff;color:#111;border:1px solid #d8d2c7;border-radius:999px;padding:8px 14px;font-size:13.5px}
+.mode:hover{background:#111;color:#fff}
+#qrImg{max-width:320px;width:100%;height:auto;display:block;margin-top:10px;border:1px solid #d8d2c7;border-radius:6px;background:#fff;padding:8px}
+@media(max-width:640px){.card{padding:14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
@@ -83,6 +96,27 @@ document.getElementById('dec').addEventListener('click',function(){
 document.getElementById('clear').addEventListener('click',function(){document.getElementById('plain').value='';});
 </script>
 
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
 </main>
 </body>
 </html>
