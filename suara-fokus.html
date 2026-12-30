@@ -11,7 +11,20 @@
 <meta property="og:url" content="https://gamersonline.web.id/suara-fokus.html">
 <meta name="theme-color" content="#0a0b0e">
 <link rel="stylesheet" href="/tool-page.css?v=news1">
-<style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f8f9fa;color:#111}</style>
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+.mode{background:#fff;color:#111;border:1px solid #d8d2c7;border-radius:999px;padding:8px 14px;font-size:13.5px}
+.mode:hover{background:#111;color:#fff}
+#qrImg{max-width:320px;width:100%;height:auto;display:block;margin-top:10px;border:1px solid #d8d2c7;border-radius:6px;background:#fff;padding:8px}
+@media(max-width:640px){.card{padding:14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
@@ -28,29 +41,32 @@
 <label>Volume: <span id="vol">80</span></label><input type="range" id="volInput" min="0" max="100" value="80">
 </div>
 <p id="status">Klik salah satu suara untuk mulai.</p>
+<div class="card">
+<h2>Mode Fokus (Pomodoro)</h2>
+<label>Durasi menit: <input type="number" id="focusMin" value="25" min="1" max="120"></label>
+<div><button type="button" class="mode" id="pomoStart">Mulai</button><button type="button" class="mode" id="pomoStop">Reset</button></div>
+<p id="pomoTime">0:00</p>
+</div>
 <script>
 var actx=null;var src=null;var gain=null;
 function noiseBuffer(kind,rate){
-  var len=Math.floor(rate*2);
+  var len=Math.floor(rate*2)+1;
   var buf=new AudioBuffer({length:len,numberOfChannels:1,sampleRate:rate});
   var d=buf.getChannelData(0);
-  var w=[];
-  for(var i=0;i<len;i++)w.push(Math.random()*2-1);
+  var w=[];for(var i=0;i<len;i++)w.push(Math.random()*2-1);
   if(kind==='white'){
     for(var i=0;i<len;i++)d[i]=w[i];
   }else if(kind==='pink'){
     for(var i=0;i<len;i++){
       var v=0;
-      for(var k=1;k<=3;k++)v+=w[(i-k+len)%len];
-      d[i]=v*0.333;
+      if(i>0)v+=w[i-1];
+      if(i>1)v+=w[i-2];
+      if(i>2)v+=w[i-3];
+      d[i]=v/1.5;
     }
   }else{
-    var sum=0;
-    for(var i=0;i<len;i++){
-      sum=sum*0.98+w[i];
-      var norm=Math.sqrt(sum*sum);
-      d[i]= norm>0? sum/norm : 0;
-    }
+    var prev=0;
+    for(var i=0;i<len;i++){prev=prev*0.5+w[i]*0.5;d[i]=prev;}
   }
   return buf;
 }
@@ -84,8 +100,61 @@ document.getElementById('btnOff').addEventListener('click',stop);
 document.getElementById('volInput').addEventListener('input',function(){
   if(gain)gain.gain.value=(this.value/100)*0.6;
 });
+var pomoTimer=null;var pomoRemaining=0;
+function fmt(ms){
+  var m=Math.floor(ms/60000);
+  var s=Math.floor(ms%60000/1000);
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function tick(){
+  pomoRemaining--;
+  document.getElementById('pomoTime').textContent=fmt(Math.max(0,pomoRemaining));
+  if(pomoRemaining<=0){clearInterval(pomoTimer);pomoTimer=null;document.getElementById('pomoStart').textContent='Mulai';document.getElementById('pomoStop').textContent='Reset';document.getElementById('pomoTime').textContent='0:00';}
+}
+function startPomo(){
+  var el=document.getElementById('focusMin');
+  var mins=parseInt(el.value,10);
+  if(isNaN(mins)||mins<1||mins>120){alert('Durasi harus 1-120 menit.');return;}
+  pomoRemaining=mins*60;
+  document.getElementById('pomoTime').textContent=fmt(pomoRemaining);
+  if(pomoTimer){return;}
+  pomoTimer=setInterval(tick,1000);
+  document.getElementById('pomoStart').textContent='Jeda';
+}
+function resetPomo(){
+  if(pomoTimer){clearInterval(pomoTimer);pomoTimer=null;}
+  pomoRemaining=0;
+  document.getElementById('pomoTime').textContent='0:00';
+  document.getElementById('pomoStart').textContent='Mulai';
+  document.getElementById('pomoStop').textContent='Reset';
+}
+document.getElementById('pomoStart').addEventListener('click',function(){
+  if(pomoTimer){clearInterval(pomoTimer);pomoTimer=null;document.getElementById('pomoStart').textContent='Mulai';return;}
+  startPomo();
+});
+document.getElementById('pomoStop').addEventListener('click',resetPomo);
 </script>
-
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
 </main>
 </body>
 </html>
