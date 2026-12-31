@@ -17,51 +17,74 @@
 </div>
 </main>
 <script>
-// IP and DNS checker - client side only
-function updateInfo() {
-  // Fetch public IP using a reliable service
-  fetch('https://api64.ipify.org?format=json')
-    .then(response => response.json())
-    .then(data => {
-      document.getElementById('publicIP').textContent = data.ip;
-    })
-    .catch(() => {
-      document.getElementById('publicIP').textContent = 'Tidak dapat diambil';
-    });
-  
-  // DNS information
-  fetch('https://dns.google/resolve/gamersonline.web.id')
-    .then(response => response.json())
-    .then(data => {
-      const answers = data.Answer || [];
-      let ipAddrs = '';
-      let details = '';
-      answers.forEach(record => {
-        if (record.type === 'A' || record.type === 'AAAA') {
-          ipAddrs += record.value + '\n';
-        }
-      });
-      document.getElementById('dnsInfo').textContent = ipAddrs || 'Tidak ada record DNS';
-      document.getElementById('dnsDetails').textContent = 'Server: ' + (data.server || 'dns.google');
-    })
-    .catch(() => {
-      document.getElementById('dnsInfo').textContent = 'Error mengambil DNS';
-    });
-  
-  // Browser information
-  const ua = navigator.userAgent;
-  const app = navigator.appName;
-  const platform = navigator.platform;
-  const languages = navigator.languages || [];
-  
-  document.getElementById('browserInfo').textContent = `User Agent: ${ua.substring(0, 100)}...`;
-  document.getElementById('browserDetails').textContent = `Browser: ${app}\nPlatform: ${platform}\nLanguages: ${languages.join(', ')}`;
+// IP and DNS checker - client side only, textContent-safe
+var DOMAIN = 'gamersonline.web.id';
+function setText(id, val){ var el=document.getElementById(id); if(el) el.textContent=val; }
+
+function fetchJsonTry(urls, opts){
+  var i=0;
+  function next(){
+    if(i>=urls.length) return Promise.reject(new Error('semua sumber gagal'));
+    var u=urls[i++];
+    return fetch(u, opts||{}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).catch(function(){ return next(); });
+  }
+  return next();
 }
 
-// Refresh button
-document.getElementById('refreshBtn').addEventListener('click', updateInfo);
+function updateInfo(){
+  setText('publicIP','Memuat…');
+  setText('ipInfo','');
+  fetchJsonTry([
+    'https://api64.ipify.org?format=json',
+    'https://api.ipify.org?format=json',
+    'https://api4.ipify.org?format=json'
+  ]).then(function(d){
+    setText('publicIP', d.ip || 'Tidak ada data');
+    setText('ipInfo','Sumber: ipify.org · koneksi langsung dari browser Anda');
+  }).catch(function(){
+    setText('publicIP','Tidak dapat diambil');
+    setText('ipInfo','Permintaan ke layanan IP eksternal diblokir browser/ekstensi/jaringan Anda (bukan error server situs ini). Coba nonaktifkan pemblokir pihak ketiga atau buka di jaringan lain.');
+  });
 
-// Initial load
+  setText('dnsInfo','Memuat…');
+  setText('dnsDetails','');
+  var dnsUrls=[
+    'https://dns.google/resolve?name='+DOMAIN+'&type=A',
+    'https://cloudflare-dns.com/dns-query?name='+DOMAIN+'&type=A'
+  ];
+  fetchJsonTry(dnsUrls, {headers:{'Accept':'application/dns-json'}})
+    .then(function(a){
+      var lines=[], details=[];
+      (a.Answer||[]).forEach(function(x){
+        if(x.type===1 || x.type===28) lines.push((x.type===28?'AAAA ':'A ')+x.value);
+      });
+      setText('dnsInfo', lines.length?lines.join('\n'):'Tidak ada record A/AAAA');
+      details.push('A/AAAA via '+(a.server||'DNS over HTTPS')+' · TTL '+(a.Answer&&a.Answer[0]?a.Answer[0].TTL:'?'));
+      // optional AAAA query (non-blocking)
+      fetchJsonTry([
+        'https://dns.google/resolve?name='+DOMAIN+'&type=AAAA',
+        'https://cloudflare-dns.com/dns-query?name='+DOMAIN+'&type=AAAA'
+      ], {headers:{'Accept':'application/dns-json'}}).then(function(aaaa){
+        var v6=(aaaa.Answer||[]).filter(function(x){return x.type===28;}).map(function(x){return x.value;});
+        if(v6.length){
+          setText('dnsInfo', lines.concat(v6.map(function(v){return 'AAAA '+v;})).join('\n'));
+          details.push('IPv6: '+v6.length+' record');
+        }
+        setText('dnsDetails', details.join(' · '));
+      }).catch(function(){ setText('dnsDetails', details.join(' · ')); });
+    }).catch(function(){
+      setText('dnsInfo','Error mengambil DNS');
+      setText('dnsDetails','Permintaan DNS-over-HTTPS ke Google/Cloudflare diblokir browser, ekstensi privasi, atau jaringan Anda. Situs ini tetap normal; coba izinkan dns.google / cloudflare-dns.com.');
+    });
+
+  var ua=navigator.userAgent||'';
+  setText('browserInfo','User Agent: '+ua.substring(0,140)+(ua.length>140?'…':''));
+  setText('browserDetails','Platform: '+(navigator.platform||'-')+'\nBahasa: '+(navigator.languages||[]).join(', '));
+}
+document.getElementById('refreshBtn').addEventListener('click', updateInfo);
 updateInfo();
 </script><section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
 <h2>Komentar</h2>
