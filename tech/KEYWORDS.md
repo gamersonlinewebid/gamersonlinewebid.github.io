@@ -534,3 +534,17 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 10. `original-2026-12-29-08.html` — **git log --oneline**
 11. `original-2026-12-29-09.html` — **get-process**
 12. `original-2026-12-29-10.html` — **test-netconnection**
+
+## 2026-12-31
+- original-2026-12-31-01: ss -tulpn, cek port listening linux, socket listening tcp udp, ss command linux, troubleshooting port
+- original-2026-12-31-02: curl -I, cek header http, cek redirect url, curl head request, debug redirect 301 302 308
+- original-2026-12-31-03: Get-FileHash, verifikasi SHA256 Windows, cek checksum file, PowerShell hash file, integritas installer
+- original-2026-12-31-04: journalctl vacuum-time, bersihkan log systemd, journald disk penuh, journalctl vacuum-size, log linux aman
+- original-2026-12-31-05: git reflog, recover commit hilang, git reset recovery, undo git reset, reflog expire hati-hati
+- original-2026-12-31-06: disk penuh linux, df -h, du -sh, cari folder besar linux, troubleshooting storage linux
+- original-2026-12-31-07: cf-cache-status, cloudflare cache hit miss, debug cache cloudflare, header cloudflare, bypass cache
+- original-2026-12-31-08: cek dns windows, nslookup, Resolve-DnsName, propagasi dns, cek record A domain
+- original-2026-12-31-09: sfc scannow, DISM RestoreHealth, perbaiki file sistem windows, Windows corrupt system files, repair windows image
+- original-2026-12-31-10: ssh config, ~/.ssh/config, ssh host alias, ssh config file, cara pakai ssh config
+- curated-2026-12-31-01: CVE-2026-136270, glibc su vulnerability, local privilege escalation linux, glibc security update, su PATH_MAX
+- curated-2026-12-31-02: Google Gemini security incident, unauthorized exfiltration testing environment, Google security blog December 2026, Gemini testing environment breach

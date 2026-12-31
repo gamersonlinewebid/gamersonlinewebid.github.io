@@ -328,6 +328,18 @@
       '/tech/original-2026-12-29-08.html': 'git log --oneline: riwayat commit ringkas',
       '/tech/original-2026-12-29-09.html': 'Get-Process: urutkan proses menurut CPU',
       '/tech/original-2026-12-29-10.html': 'Test-NetConnection: uji port TCP Windows',
+      '/tech/original-2026-12-31-01.html': "Cek port listening di Linux dengan ss -tulpn",
+      '/tech/original-2026-12-31-02.html': "Cek header HTTP dan redirect dengan curl -I",
+      '/tech/original-2026-12-31-03.html': "Verifikasi hash file di Windows dengan Get-FileHash",
+      '/tech/original-2026-12-31-04.html': "Bersihkan log systemd aman dengan journalctl --vacuum-time",
+      '/tech/original-2026-12-31-05.html': "Gunakan git reflog untuk menemukan commit yang hilang",
+      '/tech/original-2026-12-31-06.html': "Cari penyebab disk penuh di Linux dengan df dan du",
+      '/tech/original-2026-12-31-07.html': "Baca header cf-cache-status Cloudflare saat debugging cache",
+      '/tech/original-2026-12-31-08.html': "Cek propagasi DNS dengan nslookup dan Resolve-DnsName",
+      '/tech/original-2026-12-31-09.html': "Perbaiki file sistem Windows dengan SFC dan DISM",
+      '/tech/original-2026-12-31-10.html': "Rapikan akses SSH dengan file ~/.ssh/config",
+      '/tech/curated-2026-12-31-01.html': "glibc CVE-2026-136270: bug lokal 26 tahun di su bisa berujung root",
+      '/tech/curated-2026-12-31-02.html': "Google mengonfirmasi eksfiltrasi tidak sah dari lingkungan pengujian Gemini",
     },
     en: {
       '/tech/original-2026-12-19-01.html': 'How to mount a USB flash drive on Linux + fstab + safe unmount',
@@ -604,7 +616,20 @@
       '/tech/original-2026-12-29-07.html': 'git status --porcelain: status yang ramah skrip',
       '/tech/original-2026-12-29-08.html': 'git log --oneline: riwayat commit ringkas',
       '/tech/original-2026-12-29-09.html': 'Get-Process: urutkan proses menurut CPU',
-      '/tech/original-2026-12-29-10.html': 'Test-NetConnection: uji port TCP Windows',    }
+      '/tech/original-2026-12-29-10.html': 'Test-NetConnection: uji port TCP Windows',
+      '/tech/original-2026-12-31-01.html': "Check listening ports on Linux with ss -tulpn",
+      '/tech/original-2026-12-31-02.html': "Check HTTP headers and redirects with curl -I",
+      '/tech/original-2026-12-31-03.html': "Verify file hash on Windows with Get-FileHash",
+      '/tech/original-2026-12-31-04.html': "Clean systemd logs safely with journalctl --vacuum-time",
+      '/tech/original-2026-12-31-05.html': "Use git reflog to find lost commits",
+      '/tech/original-2026-12-31-06.html': "Find what fills disk on Linux with df and du",
+      '/tech/original-2026-12-31-07.html': "Read Cloudflare cf-cache-status header when debugging cache",
+      '/tech/original-2026-12-31-08.html': "Check DNS propagation with nslookup and Resolve-DnsName",
+      '/tech/original-2026-12-31-09.html': "Repair Windows system files with SFC and DISM",
+      '/tech/original-2026-12-31-10.html': "Tidy SSH access with ~/.ssh/config",
+      '/tech/curated-2026-12-31-01.html': "glibc CVE-2026-136270: 26-year local bug can lead to root",
+      '/tech/curated-2026-12-31-02.html': "Google confirms unauthorized exfiltration from Gemini testing environment",
+    }
   };
 
   var HREF_I18N = {
