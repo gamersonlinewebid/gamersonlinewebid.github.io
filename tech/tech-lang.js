@@ -328,6 +328,7 @@
       '/tech/original-2026-12-29-08.html': 'git log --oneline: riwayat commit ringkas',
       '/tech/original-2026-12-29-09.html': 'Get-Process: urutkan proses menurut CPU',
       '/tech/original-2026-12-29-10.html': 'Test-NetConnection: uji port TCP Windows',
+      '/tech/finance-brief-2026-12-31.html': 'Finance Brief 31 Desember 2026: emas, IHSG, saham, BTC',
       '/tech/original-2026-12-31-01.html': "Cek port listening di Linux dengan ss -tulpn",
       '/tech/original-2026-12-31-02.html': "Cek header HTTP dan redirect dengan curl -I",
       '/tech/original-2026-12-31-03.html': "Verifikasi hash file di Windows dengan Get-FileHash",

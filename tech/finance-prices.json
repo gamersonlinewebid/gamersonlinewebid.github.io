@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-30",
-  "note": "Harga penutupan/last price per 30 Des 2026. Bisa tertunda; bukan saran investasi.",
+  "updated": "2026-12-31",
+  "note": "Harga penutupan/last price per 30 Des 2026 (BTC 31 Des). Bisa tertunda; bukan saran investasi.",
   "items": [
     {
       "symbol": "IHSG",
-      "price": 5147.22,
-      "changePct": -0.76,
+      "price": 5151.49,
+      "changePct": 0.6,
       "kind": "index"
     },
     {
       "symbol": "S&P 500",
-      "price": 7393.4,
-      "changePct": 1.03,
+      "price": 7331.44,
+      "changePct": -0.84,
       "kind": "index"
     },
     {
@@ -22,32 +22,32 @@
     },
     {
       "symbol": "BBRI",
-      "price": 3070,
-      "changePct": 3.37,
+      "price": 3060,
+      "changePct": 0.66,
       "kind": "stock"
     },
     {
       "symbol": "AAPL",
-      "price": 343.4,
-      "changePct": 0.54,
+      "price": 339.98,
+      "changePct": -1.0,
       "kind": "stock"
     },
     {
       "symbol": "NVDA",
-      "price": 140.11,
-      "changePct": 3.84,
+      "price": 136.67,
+      "changePct": -2.46,
       "kind": "stock"
     },
     {
       "symbol": "BTC",
-      "price": 48607.06,
-      "changePct": -1.4,
+      "price": 51239.15,
+      "changePct": 6.67,
       "kind": "crypto"
     },
     {
       "symbol": "XAUUSD",
-      "price": 3580.8,
-      "changePct": -1.81,
+      "price": 3588.0,
+      "changePct": 0.2,
       "kind": "gold"
     }
   ]

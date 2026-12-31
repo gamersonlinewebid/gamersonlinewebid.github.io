@@ -419,8 +419,8 @@
     </section>
 
     <section id="finance" aria-label="Finance">
-    <div class="section-head"><h2>Finance</h2><p>Emas/XAUUSD · saham domestik dan internasional · crypto · risiko · brief 23 Des 2026, bukan saran investasi</p></div>
-    <div class="fin-marquee" title="Harga per 30 Des 2026; bisa tertunda. Bukan saran investasi." aria-label="Harga pasar terbaru, bisa tertunda">
+    <div class="section-head"><h2>Finance</h2><p>Emas/XAUUSD · saham domestik dan internasional · crypto · risiko · brief 31 Des 2026, bukan saran investasi</p></div>
+    <div class="fin-marquee" title="Harga per 31 Des 2026; bisa tertunda. Bukan saran investasi." aria-label="Harga pasar terbaru, bisa tertunda">
       <span class="fin-label">Pasar</span>
       <div class="fin-window"><div class="fin-track" id="finTrack"><span class="fin-item">Memuat harga…</span></div></div>
     </div>
@@ -429,15 +429,15 @@
       'use strict';
       var track = document.getElementById('finTrack');
       if (!track) return;
-      var fallback = { updated: '2026-12-30', items: [
-        { symbol: 'IHSG', price: 5147.22, changePct: -0.76 },
-        { symbol: 'S&P 500', price: 7393.4, changePct: 1.03 },
+      var fallback = { updated: '2026-12-31', items: [
+        { symbol: 'IHSG', price: 5151.49, changePct: 0.6 },
+        { symbol: 'S&P 500', price: 7331.44, changePct: -0.84 },
         { symbol: 'BBCA', price: 5975, changePct: 0 },
-        { symbol: 'BBRI', price: 3070, changePct: 3.37 },
-        { symbol: 'AAPL', price: 343.4, changePct: 0.54 },
-        { symbol: 'NVDA', price: 140.11, changePct: 3.84 },
-        { symbol: 'BTC', price: 48607.06, changePct: -1.4 },
-        { symbol: 'XAUUSD', price: 3580.8, changePct: -1.81 }
+        { symbol: 'BBRI', price: 3060, changePct: 0.66 },
+        { symbol: 'AAPL', price: 339.98, changePct: -1.0 },
+        { symbol: 'NVDA', price: 136.67, changePct: -2.46 },
+        { symbol: 'BTC', price: 51239.15, changePct: 6.67 },
+        { symbol: 'XAUUSD', price: 3588.0, changePct: 0.2 }
       ] };
       function fmt(n) { return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 }); }
       function render(data) {
@@ -475,14 +475,13 @@
     })();
     </script>
 
-    <div class="news-grid">
-      <article class="news-card"><div class="card-image"><img data-image-topic="finance" src="/tech/images/finance-brief-2026-12-23.png" width="1200" height="675" alt="Ilustrasi original: Finance Brief 23 Desember 2026 · finance-brief-2026-12-23" loading="lazy" decoding="async"></div><div class="card-strip"></div><div class="card-body"><p class="kicker">Finance · Brief Harian</p><h3><a href="/tech/finance-brief-2026-12-23.html">Finance Brief 23 Desember 2026: emas, IHSG, saham, BTC</a></h3><p>Ringkasan lengkap 8 aset: indikator, fundamental, level, skenario besok/swing/panjang, dan batasannya.</p><div class="card-footer"><span>23 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
-      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Emas / XAUUSD</p><h3>Emas US$3.601,60: di bawah SMA20 dan SMA50</h3><p>22 Des: RSI 43,6 · SMA20 3.692,7 · SMA50 3.870,1 · ATR 103,3 · bias bearish. Support 3.534, resistance 3.693. Tidak ada prediksi pasti: emas bergantung pada suku bunga riil, dolar, bank sentral, dan geopolitik.</p><div class="card-footer"><span>Data 22 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
-      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Saham domestik</p><h3>IHSG 5.186: RSI 29,6 oversold</h3><p>IHSG 22 Des 5.186,45 · SMA20 5.269 · SMA50 5.249 · SMA200 6.242 · MACD -7,4. Oversold bukan sinyal beli otomatis; pantulan butuh tembus 5.269.</p><div class="card-footer"><span>Data 22 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
-      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Saham IDX</p><h3>BBCA PER 12,4 · BBRI PER 7,3</h3><p>Fundamental IDX (fsDate 30 Sep 2026): BBCA Rp5.975 · PER 12,36 · PBV 2,59 · ROE 20,9% · DER 4,75; BBRI Rp2.970 · PER 7,32 · PBV 1,35 · ROE 18,4% · DER 5,76. PER/PBV bisa berbeda dari harga intraday.</p><div class="card-footer"><span>Data 22 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
-      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Saham global</p><h3>S&P 500 7.349 · AAPL PE 37,5 · NVDA PE 15,0</h3><p>S&P 500 21 Des 7.349,16 (SMA20 7.216 · SMA50 7.430). Finnhub 22 Des: AAPL US$342,01 · PE 37,47 · PB 44,19 · ROE 127,6%; NVDA US$141,44 · PE 14,98 · PB 12,71 · ROE 106,7% · beta 2,38.</p><div class="card-footer"><span>Data 22 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
-      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Crypto</p><h3>BTC US$45.276: bearish, tekanan melunak</h3><p>BTC 22 Des 45.276,86 · RSI 43,9 · MACD histogram +692 · SMA20 46.489 · SMA50 58.303 · ATR 2.269. Support 42.088, resistance 46.489. Volatil 24/7; risiko exchange dan custody.</p><div class="card-footer"><span>Data 22 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
-      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Manajemen risiko</p><h3>1% per transaksi, R:R minimal 1:2</h3><p>Ukuran posisi = risiko rupiah / jarak stop. Slippage bisa membuat rugi melebihi stop; hitung dulu sebelum entry.</p><div class="card-footer"><span><a href="/kalkulator-risiko-trading.html">Alat: kalkulator risiko</a></span><span>Data 22 Des 2026</span></div></div></article>
+    <div class="news-grid"><article class="news-card"><div class="card-image"><img data-image-topic="finance" src="/tech/images/finance-brief-2026-12-31.png" width="1200" height="675" alt="Ilustrasi original: Finance Brief 31 Desember 2026 · grafik XAUUSD, IHSG, BTC" loading="lazy" decoding="async"></div><div class="card-strip"></div><div class="card-body"><p class="kicker">Finance · Brief Harian</p><h3><a href="/tech/finance-brief-2026-12-31.html">Finance Brief 31 Desember 2026: emas, IHSG, saham, BTC</a></h3><p>Ringkasan 8 aset dengan indikator RSI/MACD/SMA/Bollinger/ATR, level, skenario ilustratif, dan batasan data.</p><div class="card-footer"><span>31 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
+      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Emas / XAUUSD</p><h3>Emas US$3.588: masih di bawah SMA20 dan SMA50</h3><p>30 Des: RSI 37,6 · SMA20 3.685,2 · SMA50 3.802,5 · ATR 326,6 · bias bearish. Support 3.516, resistance 3.685. Emas bergantung pada suku bunga riil, dolar, bank sentral, dan geopolitik.</p><div class="card-footer"><span>Data 30 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
+      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Crypto</p><h3>BTC US$51.239: pantulan +6,67%, RSI 71,4 overbought</h3><p>31 Des: RSI 71,4 · SMA20 47.288 · SMA50 54.040 · Bollinger atas 51.282 · ATR 2.238. Volatil 24/7; risiko exchange dan custody tetap ada.</p><div class="card-footer"><span>Data 31 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
+      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Saham domestik</p><h3>IHSG 5.151,49: RSI 34,0, mulai lepas dari oversold</h3><p>30 Des +0,60% · SMA20 5.242,4 · SMA50 5.222,3 · Bollinger bawah 4.990,4 · ATR 84,0. Pantulan butuh penutupan di atas 5.242.</p><div class="card-footer"><span>Data 30 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
+      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Saham IDX</p><h3>BBRI Rp3.060: bias bullish · BBCA acuan Rp5.975</h3><p>BBRI 30 Des +0,66% · RSI 53,6 · SMA20 3.000,5 · PER 7,32 · PBV 1,35 (fsDate 30 Sep 2026). BBCA dipertahankan pada harga acuan karena kuotasi Yahoo tidak se-satuan dengan data IDX.</p><div class="card-footer"><span>Data 30 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
+      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Saham global</p><h3>S&amp;P 500 7.331 · AAPL 339,98 · NVDA 136,67</h3><p>S&amp;P 500 -0,84% · RSI 53,3 · SMA20 7.246,3 · SMA50 7.386,7. AAPL bias bearish (RSI 38,1), NVDA netral dekat SMA20 (RSI 53,3). Fundamental Finnhub 22 Des: AAPL PE 37,47 · NVDA PE 14,98.</p><div class="card-footer"><span>Data 30 Des 2026</span><span>Bukan saran investasi</span></div></div></article>
+      <article class="news-card"><div class="card-body"><p class="kicker">Finance · Manajemen risiko</p><h3>1% per transaksi, R:R minimal 1:2</h3><p>Ukuran posisi = risiko rupiah / jarak stop. Slippage bisa membuat rugi melebihi stop; hitung dulu sebelum entry.</p><div class="card-footer"><span><a href="/kalkulator-risiko-trading.html">Alat: kalkulator risiko</a></span><span>Data 31 Des 2026</span></div></div></article>
     </div>
   </section>
 
