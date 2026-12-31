@@ -13,14 +13,16 @@
 <meta property="og:description" content="Konversi Unix timestamp ke tanggal lokal, UTC, dan ISO 8601, atau sebaliknya.">
 <meta property="og:url" content="https://gamersonline.web.id/timestamp-converter.html">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/tech/tech-news.css?v=unify2">
-<link rel="stylesheet" href="/tech/tech-article.css?v=news1">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
 </head>
-<body class="article-page" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;">
-<main style="padding:2rem;background:#fff;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1);max-width:720px;width:100%;box-sizing:border-box;">
-  <h1 style="margin-top:0;">Timestamp Converter</h1>
-  <p style="font-size:.9rem;color:#6c757d;margin-top:-6px;">Masukkan epoch (detik/milidetik) atau tanggal, lalu lihat semua formatnya. Diproses di browser.</p>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/json-formatter.html">JSON Formatter</a><a href="/ip-dns-checker.html">IP &amp; DNS</a></nav>
+<div class="eyebrow">Waktu · Epoch · Client-side</div>
+  <h1>Timestamp Converter</h1>
+  <p class="muted">Masukkan epoch (detik/milidetik) atau tanggal, lalu lihat semua formatnya. Diproses di browser.</p>
+<div class="card">
 
   <form id="tsForm" style="display:flex;gap:8px;flex-wrap:wrap;margin:1.25rem 0;">
     <input type="text" id="tsInput" aria-label="Timestamp atau tanggal" placeholder="1766100000 atau 2026-12-18 12:00" autocomplete="off" spellcheck="false" style="flex:1 1 260px;min-width:0;padding:.65rem;border:1px solid #ced4da;border-radius:4px;font-family:monospace;font-size:1rem;">
@@ -52,6 +54,7 @@
   <h3 style="font-size:1rem;margin:.9rem 0 .35rem">Batasan</h3>
   <p style="font-size:.92rem;color:#495057;line-height:1.65">Teks tanggal tanpa zona waktu ditafsirkan menurut pengaturan perangkat, jadi bisa berbeda di server lain. Untuk data resmi, simpan selalu dalam UTC (ISO 8601 dengan akhiran <code>Z</code>) agar tidak ambigu.</p>
 </section>
+</div>
 <section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
 <h2>Komentar</h2>
 <p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
