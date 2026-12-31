@@ -59,7 +59,7 @@ function updateInfo(){
     .then(function(a){
       var lines=[], details=[];
       (a.Answer||[]).forEach(function(x){
-        if(x.type===1 || x.type===28) lines.push((x.type===28?'AAAA ':'A ')+x.value);
+        if(x.type===1 || x.type===28) lines.push((x.type===28?'AAAA ':'A ')+(x.data||x.value));
       });
       setText('dnsInfo', lines.length?lines.join('\n'):'Tidak ada record A/AAAA');
       details.push('A/AAAA via '+(a.server||'DNS over HTTPS')+' · TTL '+(a.Answer&&a.Answer[0]?a.Answer[0].TTL:'?'));
@@ -68,7 +68,7 @@ function updateInfo(){
         'https://dns.google/resolve?name='+DOMAIN+'&type=AAAA',
         'https://cloudflare-dns.com/dns-query?name='+DOMAIN+'&type=AAAA'
       ], {headers:{'Accept':'application/dns-json'}}).then(function(aaaa){
-        var v6=(aaaa.Answer||[]).filter(function(x){return x.type===28;}).map(function(x){return x.value;});
+        var v6=(aaaa.Answer||[]).filter(function(x){return x.type===28;}).map(function(x){return x.data||x.value;});
         if(v6.length){
           setText('dnsInfo', lines.concat(v6.map(function(v){return 'AAAA '+v;})).join('\n'));
           details.push('IPv6: '+v6.length+' record');
