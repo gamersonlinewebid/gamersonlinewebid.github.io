@@ -45,7 +45,7 @@
   var fallback = { updated: '2026-12-31', items: [
     { symbol: 'IHSG', price: 5151.49, changePct: 0.6 },
     { symbol: 'S&P 500', price: 7331.44, changePct: -0.84 },
-    { symbol: 'BBCA', price: 5975, changePct: 0 },
+    { symbol: 'BBCA', price: 6050, changePct: 1.26 },
     { symbol: 'BBRI', price: 3060, changePct: 0.66 },
     { symbol: 'AAPL', price: 339.98, changePct: -1.0 },
     { symbol: 'NVDA', price: 136.67, changePct: -2.46 },

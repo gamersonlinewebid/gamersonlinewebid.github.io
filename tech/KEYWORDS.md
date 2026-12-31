@@ -548,3 +548,5 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 - original-2026-12-31-10: ssh config, ~/.ssh/config, ssh host alias, ssh config file, cara pakai ssh config
 - curated-2026-12-31-01: CVE-2026-136270, glibc su vulnerability, local privilege escalation linux, glibc security update, su PATH_MAX
 - curated-2026-12-31-02: Google Gemini security incident, unauthorized exfiltration testing environment, Google security blog December 2026, Gemini testing environment breach
+
+- finance-market.html: papan saham luas IDX AS, top gainer top loser saham, screener fundamental PER ROE DER PE, daftar saham Indonesia Amerika
