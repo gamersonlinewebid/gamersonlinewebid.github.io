@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transkrip Suara di Browser — Gamersonline</title>
+<meta name="description" content="Ubah suara mikrofon jadi teks langsung di browser dengan Web Speech API. Pilih bahasa, salin, atau unduh transkrip. Tanpa akun dan tanpa upload ke server kami.">
+<link rel="canonical" href="https://gamersonline.web.id/transkrip-suara.html">
+<meta property="og:title" content="Transkrip Suara di Browser">
+<meta property="og:description" content="Dikte suara ke teks langsung di browser, pilih bahasa, salin atau unduh.">
+<meta property="og:url" content="https://gamersonline.web.id/transkrip-suara.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+button.rec{background:#111}
+button.rec:hover{background:#b91c1c}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9ca3af;margin-right:6px;vertical-align:middle}
+.dot.on{background:#dc2626}
+@media(max-width:640px){.card{padding:14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/text-summarizer.html">Ringkas Teks</a><a href="/text-to-speech.html">Teks ke Suara</a></nav>
+<div class="eyebrow">Speech · Browser · Client-side</div>
+<h1>Transkrip Suara di Browser</h1>
+<p>Dikte bicara menjadi teks langsung di browser lewat Web Speech API. Tidak ada akun, tidak ada upload ke server kami; pilih bahasa lalu salin atau unduh hasilnya.</p>
+<div class="card">
+<h2>Pengaturan</h2>
+<label for="lang">Bahasa pengenalan</label>
+<select id="lang">
+<option value="id-ID">Bahasa Indonesia (id-ID)</option>
+<option value="en-US">English (en-US)</option>
+<option value="en-GB">English UK (en-GB)</option>
+<option value="ms-MY">Bahasa Melayu (ms-MY)</option>
+</select>
+<p class="muted"><span class="dot" id="dot"></span><span id="state">Siap</span></p>
+<div>
+<button type="button" class="rec" id="start">Mulai dikte</button>
+<button type="button" class="ghost" id="stop" disabled>Berhenti</button>
+<button type="button" class="ghost" id="reset">Hapus transkrip</button>
+</div>
+</div>
+<div class="card">
+<h2>Hasil transkrip</h2>
+<textarea id="out" rows="10" placeholder="Klik Mulai dikte lalu bicara… Teks akan muncul di sini."></textarea>
+<div>
+<button type="button" class="ghost" id="copy">Salin</button>
+<button type="button" class="ghost" id="download">Unduh .txt</button>
+</div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</div>
+<div class="card">
+<h2>Batasan yang jujur</h2>
+<ul>
+<li>Membutuhkan browser yang mendukung Web Speech API (Chrome, Edge, dan sebagian Safari). Firefox umumnya belum mendukung.</li>
+<li>Izin mikrofon diminta oleh browser. Pemrosesan pengenalan suara dilakukan oleh mesin browser/vendor, bukan oleh server situs ini; baca kebijakan privasi browser Anda.</li>
+<li>Kualitas transkrip bergantung pada kebisingan, aksen, dan koneksi mesin pengenalan browser. Tidak dijamin 100% akurat untuk dokumen resmi.</li>
+<li>Teks dan hasil unduhan tetap berada di perangkat Anda.</li>
+</ul>
+</div>
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
+</main>
+<script>
+(function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var out = document.getElementById('out');
+  var statusEl = document.getElementById('status');
+  var stateEl = document.getElementById('state');
+  var dot = document.getElementById('dot');
+  var startBtn = document.getElementById('start');
+  var stopBtn = document.getElementById('stop');
+  var resetBtn = document.getElementById('reset');
+  var copyBtn = document.getElementById('copy');
+  var dlBtn = document.getElementById('download');
+  var langSel = document.getElementById('lang');
+  var rec = null;
+  var finalText = '';
+  var running = false;
+
+  function setStatus(msg){ statusEl.textContent = msg || ''; }
+  function setState(msg, on){ stateEl.textContent = msg; dot.className = on ? 'dot on' : 'dot'; }
+  function render(interim){
+    out.value = finalText ? (finalText + (interim ? ' ' + interim : '')) : (interim || '');
+  }
+  function stopRec(){
+    if(rec){ try{ rec.stop(); }catch(e){} }
+  }
+  if(!SR){
+    setState('Tidak didukung browser ini', false);
+    startBtn.disabled = true;
+    setStatus('Browser ini belum mendukung Web Speech API. Coba Chrome atau Edge terbaru.');
+  } else {
+    setState('Siap', false);
+    startBtn.addEventListener('click', function(){
+      finalText = finalText.trim();
+      rec = new SR();
+      rec.lang = langSel.value;
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      running = true;
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      setState('Mendengarkan…', true);
+      setStatus('Bicara sekarang. Klik Berhenti jika selesai.');
+      rec.onstart = function(){ setState('Mendengarkan…', true); };
+      rec.onresult = function(ev){
+        var interim = '';
+        for(var i = ev.resultIndex; i < ev.results.length; i++){
+          var r = ev.results[i];
+          if(r.isFinal){ finalText += (finalText ? ' ' : '') + r[0].transcript.trim(); }
+          else { interim += r[0].transcript; }
+        }
+        render(interim.trim());
+      };
+      rec.onerror = function(ev){
+        var m = 'Pengenalan suara error: ' + (ev.error || 'tidak diketahui');
+        if(ev.error === 'not-allowed') m = 'Izin mikrofon ditolak. Aktifkan izin mikrofon di browser lalu coba lagi.';
+        else if(ev.error === 'no-speech') m = 'Tidak terdeteksi suara. Coba lagi lebih dekat ke mikrofon.';
+        else if(ev.error === 'audio-capture') m = 'Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.';
+        setStatus(m);
+        setState('Dihentikan', false);
+        running = false;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+      };
+      rec.onend = function(){
+        running = false;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        setState('Berhenti', false);
+        render('');
+        if(finalText) setStatus('Transkrip tersimpan di halaman ini.');
+      };
+      try{ rec.start(); }catch(e){ setStatus('Gagal memulai pengenalan suara: ' + e.message); }
+    });
+    stopBtn.addEventListener('click', stopRec);
+  }
+  resetBtn.addEventListener('click', function(){ finalText=''; out.value=''; setStatus('Transkrip dihapus.'); setState('Siap', false); });
+  copyBtn.addEventListener('click', function(){
+    if(!out.value){ setStatus('Belum ada teks untuk disalin.'); return; }
+    navigator.clipboard.writeText(out.value).then(function(){ setStatus('Tersalin ke clipboard.'); }, function(){ setStatus('Clipboard ditolak browser; pilih teks lalu salin manual.'); });
+  });
+  dlBtn.addEventListener('click', function(){
+    if(!out.value){ setStatus('Belum ada teks untuk diunduh.'); return; }
+    var blob = new Blob([out.value], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'transkrip-suara.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    setStatus('File transkrip diunduh.');
+  });
+})();
+</script>
+</body>
+</html>

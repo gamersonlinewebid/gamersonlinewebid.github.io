@@ -306,6 +306,8 @@
   .tile-icon--encrypt { background: linear-gradient(135deg, #818cf8, #4f46e5); }
   .tile-icon--b64  { background: linear-gradient(135deg, #f59e0b, #d97706); }
   .tile-icon--cron  { background: linear-gradient(135deg, #2dd4bf, #0f766e); }
+  .tile-icon--voice { background: linear-gradient(135deg, #ec4899, #be185d); }
+  .tile-icon--rss   { background: linear-gradient(135deg, #fb923c, #ea580c); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1520,6 +1522,32 @@
         </span>
       </a>
 
+      <a class="tile tile--link" id="voiceTile" href="/transkrip-suara.html">
+        <span class="tile-icon tile-icon--voice" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tVoice">Transkrip Suara</strong>
+          <small data-i18n="dVoice">Dikte suara jadi teks di browser</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="rssTile" href="/rss-reader.html">
+        <span class="tile-icon tile-icon--rss" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tRss">Pembaca &amp; Validator RSS</strong>
+          <small data-i18n="dRss">Baca dan cek feed RSS/Atom</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
 
     </div>
 
@@ -1734,6 +1762,8 @@
       tEncrypt: 'Enkripsi Teks AES-GCM', dEncrypt: 'Enkripsi client-side dengan Web Crypto',
       tB64: 'Enkoder Base64 & URL', dB64: 'Encode/decode Base64, URL, dan HTML entity',
       tCron: 'Pembuat Ekspresi Cron', dCron: 'Buat dan baca jadwal cron dengan mudah',
+      tVoice: 'Transkrip Suara', dVoice: 'Dikte suara jadi teks di browser',
+      tRss: 'Pembaca & Validator RSS', dRss: 'Baca dan cek feed RSS/Atom',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren', gGameHub: 'Game Online',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gPixelArt: 'Editor Pixel Art', gMoodPop: 'Gelembung Perasaan', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1842,6 +1872,8 @@
       tEncrypt: 'AES-GCM Text Encryption', dEncrypt: 'Client-side encryption with Web Crypto',
       tB64: 'Base64 & URL Encoder', dB64: 'Encode/decode Base64, URL, and HTML entities',
       tCron: 'Cron Expression Builder', dCron: 'Build and read cron schedules easily',
+      tVoice: 'Voice Transcription', dVoice: 'Dictate speech to text in your browser',
+      tRss: 'RSS Reader & Validator', dRss: 'Read and check RSS/Atom feeds',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator', gGameHub: 'Online Games',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gPixelArt: 'Pixel Art Editor', gMoodPop: 'Mood Bubbles', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',

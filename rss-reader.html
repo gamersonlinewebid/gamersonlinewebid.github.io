@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembaca &amp; Validator RSS / Atom — Gamersonline</title>
+<meta name="description" content="Tempel XML RSS atau Atom untuk membaca daftar item dan memeriksa struktur feed secara client-side. Tanpa akun, tanpa kirim data ke server.">
+<link rel="canonical" href="https://gamersonline.web.id/rss-reader.html">
+<meta property="og:title" content="Pembaca &amp; Validator RSS / Atom">
+<meta property="og:description" content="Baca dan validasi XML RSS/Atom langsung di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/rss-reader.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+.item{padding:10px 0;border-bottom:1px solid #e5e0d5}
+.item:last-child{border-bottom:0}
+.item b{display:block;font-size:14.5px}
+.item a{color:#b91c1c}
+.item p{margin:4px 0 0;font-size:13px;color:#4b5563}
+.ok{color:#166534;font-weight:700}
+.warn{color:#92400e;font-weight:700}
+.err{color:#b91c1c;font-weight:700}
+@media(max-width:640px){.card{padding:14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/base64-url-encoder.html">Base64 / URL</a><a href="/cron-builder.html">Cron Builder</a></nav>
+<div class="eyebrow">RSS · Atom · Client-side</div>
+<h1>Pembaca &amp; Validator RSS / Atom</h1>
+<p>Tempel isi XML feed RSS 2.0 atau Atom untuk melihat judul, tautan, tanggal, dan ringkasan item serta memeriksa struktur dasarnya. Semua diproses di browser.</p>
+<div class="card">
+<h2>Masukan</h2>
+<label for="url">URL feed (opsional, hanya jika server mengizinkan CORS)</label>
+<input id="url" type="url" placeholder="https://contoh.example/feed.xml">
+<div><button type="button" id="fetchBtn">Ambil URL</button><button type="button" class="ghost" id="clearBtn">Kosongkan</button></div>
+<label for="xml">Atau tempel XML feed di sini</label>
+<textarea id="xml" rows="9" placeholder="<?xml version=&quot;1.0&quot;?><rss version=&quot;2.0&quot;><channel>…</channel></rss>"></textarea>
+<div><button type="button" id="parseBtn">Baca &amp; validasi</button><button type="button" class="ghost" id="sampleBtn">Contoh RSS</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</div>
+<div class="card">
+<h2>Hasil validasi</h2>
+<p id="summary" role="status" aria-live="polite">Belum ada feed dibaca.</p>
+<ul id="issues"></ul>
+</div>
+<div class="card">
+<h2>Daftar item</h2>
+<div id="items"><p class="muted">Item feed akan tampil di sini.</p></div>
+<div><button type="button" class="ghost" id="copyBtn">Salin daftar judul</button></div>
+</div>
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
+</main>
+<script>
+(function(){
+  var xmlEl = document.getElementById('xml');
+  var urlEl = document.getElementById('url');
+  var statusEl = document.getElementById('status');
+  var summaryEl = document.getElementById('summary');
+  var issuesEl = document.getElementById('issues');
+  var itemsEl = document.getElementById('items');
+  var allTitles = [];
+
+  function setStatus(m){ statusEl.textContent = m || ''; }
+  function addIssue(cls, msg){
+    var li = document.createElement('li');
+    li.className = cls;
+    li.textContent = msg;
+    issuesEl.appendChild(li);
+  }
+  function txt(node, name){
+    if(!node) return '';
+    var el = node.getElementsByTagName(name)[0];
+    return el ? (el.textContent || '').trim() : '';
+  }
+  function childTxt(node, name){
+    if(!node) return '';
+    for(var i=0;i<node.children.length;i++){
+      if(node.children[i].localName === name) return (node.children[i].textContent || '').trim();
+    }
+    return '';
+  }
+  function addItem(title, link, date, desc){
+    var div = document.createElement('div');
+    div.className = 'item';
+    var b = document.createElement('b');
+    b.textContent = title || '(tanpa judul)';
+    div.appendChild(b);
+    if(link){
+      var a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+      a.textContent = link;
+      div.appendChild(a);
+    }
+    var meta = document.createElement('p');
+    meta.textContent = (date ? 'Tanggal: ' + date : 'Tanggal: tidak ada') + (desc ? ' · ' + desc.slice(0, 160) : '');
+    div.appendChild(meta);
+    itemsEl.appendChild(div);
+    allTitles.push(title || '(tanpa judul)');
+  }
+
+  function parse(){
+    issuesEl.textContent = '';
+    itemsEl.textContent = '';
+    allTitles = [];
+    var raw = xmlEl.value.trim();
+    if(!raw){ setStatus('Tempel XML feed atau ambil URL dulu.'); return; }
+    var doc = new DOMParser().parseFromString(raw, 'application/xml');
+    var parseErr = doc.getElementsByTagName('parsererror')[0];
+    if(parseErr){
+      summaryEl.textContent = 'XML tidak valid.';
+      addIssue('err', 'Parser menolak XML: ' + (parseErr.textContent || '').trim().slice(0, 200));
+      setStatus('Gagal memproses XML.');
+      return;
+    }
+    var root = doc.documentElement;
+    var rootName = root ? root.localName.toLowerCase() : '';
+    var isRss = rootName === 'rss';
+    var isAtom = rootName === 'feed';
+    if(!isRss && !isAtom){
+      summaryEl.textContent = 'Bukan RSS 2.0 atau Atom.';
+      addIssue('err', 'Elemen akar adalah "' + rootName + '". Diperlukan <rss> (RSS 2.0) atau <feed> (Atom).');
+      setStatus('Format tidak dikenali.');
+      return;
+    }
+    var feedTitle, feedLink, nodes;
+    if(isRss){
+      var ch = root.getElementsByTagName('channel')[0];
+      if(!ch){ summaryEl.textContent = 'RSS tanpa <channel>.'; addIssue('err', 'RSS 2.0 wajib memiliki elemen <channel>.'); return; }
+      feedTitle = txt(ch, 'title');
+      feedLink = txt(ch, 'link');
+      nodes = ch.getElementsByTagName('item');
+      if(root.getAttribute('version') !== '2.0') addIssue('warn', 'Atribut version pada <rss> bukan "2.0".');
+    } else {
+      feedTitle = childTxt(root, 'title');
+      var linkEl = root.getElementsByTagName('link')[0];
+      feedLink = linkEl ? (linkEl.getAttribute('href') || '') : '';
+      nodes = root.getElementsByTagName('entry');
+    }
+    if(!feedTitle) addIssue('warn', 'Feed tidak memiliki judul.');
+    if(!feedLink) addIssue('warn', 'Feed tidak memiliki tauta kanonik/utama.');
+    var seen = {};
+    var noTitle = 0, noDate = 0, dup = 0;
+    for(var i=0;i<nodes.length;i++){
+      var n = nodes[i];
+      var t = isRss ? txt(n,'title') : childTxt(n,'title');
+      var l = isRss ? txt(n,'link') : '';
+      if(!l){
+        for(var j=0;j<n.children.length;j++){
+          if(n.children[j].localName === 'link' && n.children[j].getAttribute('rel') === 'alternate'){ l = n.children[j].getAttribute('href') || ''; }
+        }
+      }
+      var d = isRss ? (txt(n,'pubDate') || txt(n,'dc:date')) : (childTxt(n,'updated') || childTxt(n,'published'));
+      var desc = isRss ? (txt(n,'description') || txt(n,'content:encoded')) : (childTxt(n,'summary') || childTxt(n,'content'));
+      if(!t) noTitle++;
+      if(!d) noDate++;
+      if(l){
+        if(seen[l]) dup++;
+        seen[l] = true;
+      }
+      addItem(t, l, d, desc.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    }
+    if(!nodes.length) addIssue('err', 'Tidak ditemukan item/entry.');
+    if(noTitle) addIssue('warn', noTitle + ' item tanpa judul.');
+    if(noDate) addIssue('warn', noDate + ' item tanpa tanggal.');
+    if(dup) addIssue('warn', dup + ' tautan duplikat.');
+    summaryEl.className = nodes.length ? 'ok' : 'err';
+    summaryEl.textContent = (isRss ? 'RSS 2.0' : 'Atom') + ' · "' + (feedTitle || '(tanpa judul)') + '" · ' + nodes.length + ' item · ' + issuesEl.children.length + ' catatan.';
+    setStatus('Selesai memproses ' + nodes.length + ' item.');
+  }
+
+  document.getElementById('parseBtn').addEventListener('click', parse);
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    xmlEl.value=''; urlEl.value=''; issuesEl.textContent=''; itemsEl.textContent=''; allTitles=[];
+    summaryEl.className=''; summaryEl.textContent='Belum ada feed dibaca.'; setStatus('Kosong.');
+  });
+  document.getElementById('sampleBtn').addEventListener('click', function(){
+    xmlEl.value = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Contoh Feed</title><link>https://gamersonline.web.id/tech/</link><description>Contoh validasi RSS</description><item><title>Artikel pertama</title><link>https://gamersonline.web.id/tech/</link><pubDate>Thu, 31 Dec 2026 09:00:00 GMT</pubDate><description>Ringkasan contoh.</description></item></channel></rss>';
+    parse();
+  });
+  document.getElementById('fetchBtn').addEventListener('click', function(){
+    var u = urlEl.value.trim();
+    if(!u){ setStatus('Isi URL feed dulu.'); return; }
+    if(!/^https?:\/\//i.test(u)){ setStatus('URL harus diawali http:// atau https://.'); return; }
+    setStatus('Mencoba mengambil feed…');
+    fetch(u, {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function(t){
+      xmlEl.value = t;
+      parse();
+    }).catch(function(e){
+      setStatus('Gagal mengambil URL (' + e.message + '). Kemungkinan CORS/blokir server. Salin isi XML feed lalu tempel di kotak XML.');
+    });
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if(!allTitles.length){ setStatus('Belum ada judul untuk disalin.'); return; }
+    navigator.clipboard.writeText(allTitles.join('\n')).then(function(){ setStatus('Daftar judul tersalin.'); }, function(){ setStatus('Clipboard ditolak browser.'); });
+  });
+})();
+</script>
+</body>
+</html>
