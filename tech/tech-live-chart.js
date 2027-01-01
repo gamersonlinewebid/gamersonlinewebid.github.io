@@ -11,6 +11,7 @@
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e;}
   function svgEl(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
   function fmt(n,d){return (typeof n==='number'&&isFinite(n))?Number(n).toLocaleString('id-ID',{maximumFractionDigits:d===undefined?2:d}):'—';}
+  function fp(n){var v=Number(n);return isFinite(v)?fmt(v,v<1?5:(v<10?3:2)):'—';}
   function addOpt(sel,val,label){var o=el('option','',label);o.value=val;sel.appendChild(o);}
   function fillSelect(key,items){
     var s=selects[key]; if(!s) return;
@@ -54,7 +55,7 @@
       var gy=T+g*ih/4;
       svg.appendChild(svgEl('line',{x1:L,y1:gy,x2:W-R,y2:gy,stroke:'#e5e0d5','stroke-width':1}));
       var t=svgEl('text',{x:L-8,y:gy+4,'text-anchor':'end','font-size':11,fill:'#5f5b54'});
-      t.textContent=fmt(mx-g*(mx-mn)/4);svg.appendChild(t);
+      t.textContent=fp(mx-g*(mx-mn)/4);svg.appendChild(t);
     }
     var line='',area='M '+X(0)+' '+(T+ih);
     points.forEach(function(p,i){line+=(i?' L ':'M ')+X(i)+' '+Y(p.c);area+=' L '+X(i)+' '+Y(p.c);});
@@ -63,7 +64,7 @@
     svg.appendChild(svgEl('path',{d:line,fill:'none',stroke:color,'stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round'}));
     points.forEach(function(p,i){
       var c=svgEl('circle',{cx:X(i),cy:Y(p.c),r:3.5,fill:color,stroke:'#fff','stroke-width':1.5});
-      var tt=svgEl('title',{});tt.textContent=p.d+': '+fmt(p.c);c.appendChild(tt);svg.appendChild(c);
+      var tt=svgEl('title',{});tt.textContent=p.d+': '+fp(p.c);c.appendChild(tt);svg.appendChild(c);
       if(i===0||i===points.length-1||i===Math.floor(points.length/2)){
         var lt=svgEl('text',{x:X(i),y:H-10,'text-anchor':'middle','font-size':11,fill:'#5f5b54'});
         lt.textContent=String(p.d).slice(5);svg.appendChild(lt);
@@ -71,7 +72,7 @@
     });
     svgHost.appendChild(svg);
     var ch=(points[points.length-1].c-points[0].c)/points[0].c*100;
-    priceEl.textContent=label+' · '+fmt(points[points.length-1].c)+' ('+(ch>=0?'+':'')+fmt(ch)+'% · '+points[0].d+' → '+points[points.length-1].d+')';
+    priceEl.textContent=label+' · '+fp(points[points.length-1].c)+' ('+(ch>=0?'+':'')+fmt(ch)+'% · '+points[0].d+' → '+points[points.length-1].d+')';
     priceEl.style.color=ch>=0?'#15803d':'#b91c1c';
   }
   function drawBars(rows,label){
@@ -135,7 +136,7 @@
           return Number(x.quoteVolume)>100000;
         }).sort(function(a,b){return Number(b.quoteVolume)-Number(a.quoteVolume);}).slice(0,500);
         state.crypto=rows.map(function(x){return {s:x.symbol,c:Number(x.lastPrice),p:Number(x.priceChangePercent),v:Number(x.quoteVolume)};});
-        fillSelect('crypto',state.crypto.map(function(x){return {v:x.s,t:x.s.replace('USDT','')+'/USDT · '+fmt(x.c,4)+' ('+(x.p>=0?'+':'')+fmt(x.p,2)+'%)'};}));
+        fillSelect('crypto',state.crypto.map(function(x){return {v:x.s,t:x.s.replace('USDT','')+'/USDT · '+fp(x.c)+' ('+(x.p>=0?'+':'')+fmt(x.p,2)+'%)'};}));
         if(state.active==='crypto')render();
       }).catch(function(){});
   }
