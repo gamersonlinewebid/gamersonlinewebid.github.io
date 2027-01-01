@@ -313,6 +313,7 @@
   .tile-icon--hash   { background: linear-gradient(135deg, #f472b6, #db2777); }
   .tile-icon--ipdns  { background: linear-gradient(135deg, #4ade80, #16a34a); }
   .tile-icon--subnet { background: linear-gradient(135deg, #facc15, #ca8a04); }
+  .tile-icon--osv   { background: linear-gradient(135deg, #fb7185, #e11d48); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1618,6 +1619,19 @@
         </span>
       </a>
 
+      <a class="tile tile--link" id="osvTile" href="/cek-kerentanan-paket.html">
+        <span class="tile-icon tile-icon--osv" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tOsv">Cek Kerentanan Paket</strong>
+          <small data-i18n="dOsv">Cari CVE/GHSA paket via OSV.dev</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
 
     </div>
 
@@ -1841,6 +1855,7 @@
       tHash: 'Hash Generator', dHash: 'Buat hash MD5, SHA1, SHA256',
       tIpDns: 'Cek IP dan DNS', dIpDns: 'Lihat IP publik, DNS, browser',
       tSubnet: 'Kalkulator Subnet', dSubnet: 'Hitung CIDR, range IP, host',
+      tOsv: 'Cek Kerentanan Paket', dOsv: 'Cari CVE/GHSA paket via OSV.dev',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren', gGameHub: 'Game Online',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gPixelArt: 'Editor Pixel Art', gMoodPop: 'Gelembung Perasaan', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1956,6 +1971,7 @@
       tHash: 'Hash Generator', dHash: 'Generate MD5, SHA1, SHA256 hashes',
       tIpDns: 'IP & DNS Checker', dIpDns: 'View public IP, DNS, browser info',
       tSubnet: 'Subnet Calculator', dSubnet: 'Calculate CIDR, IP range, hosts',
+      tOsv: 'Package Vulnerability Check', dOsv: 'Look up CVE/GHSA via OSV.dev',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator', gGameHub: 'Online Games',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gPixelArt: 'Pixel Art Editor', gMoodPop: 'Mood Bubbles', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',
