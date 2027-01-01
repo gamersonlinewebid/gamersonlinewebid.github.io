@@ -3121,11 +3121,11 @@
   renderClock();
   setInterval(renderClock, 1000);
 
-  ytTile.addEventListener('click', handleYouTube);
-  shortTile.addEventListener('click', handleShort);
-  qrTile.addEventListener('click', handleQr);
-  textTile.addEventListener('click', handleTextTools);
-  viralTile.addEventListener('click', handleViral);
+  if (ytTile) ytTile.addEventListener('click', handleYouTube);
+  if (shortTile) shortTile.addEventListener('click', handleShort);
+  if (qrTile) qrTile.addEventListener('click', handleQr);
+  if (textTile) textTile.addEventListener('click', handleTextTools);
+  if (viralTile) viralTile.addEventListener('click', handleViral);
 
   input.addEventListener('keydown', function (event) {
     if (event.key === 'Enter') {
