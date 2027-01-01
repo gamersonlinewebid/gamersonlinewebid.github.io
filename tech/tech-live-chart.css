@@ -10,3 +10,5 @@
 .live-chart-price{font-weight:800;font-size:14px;margin:0 0 6px}
 .live-chart-svg{width:100%;overflow-x:auto}
 .live-chart-svg svg{display:block;width:100%;height:auto;max-width:100%}
+.live-chart-select{margin:6px 0 10px}
+.live-chart-select select{width:100%;max-width:520px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#111;font:inherit;font-size:14px}
