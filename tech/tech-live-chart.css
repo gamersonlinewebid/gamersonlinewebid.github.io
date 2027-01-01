@@ -1,0 +1,12 @@
+/* Live/refreshing market chart widget */
+.live-chart{margin:14px 0 22px}
+.live-chart-box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--news-red);border-radius:4px;padding:14px}
+.live-chart-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.live-chart-head button{margin-left:auto;background:#111;color:#fff;border:0;border-radius:4px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.live-chart-head button:hover{background:var(--news-red)}
+.live-chart-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.live-chart-tabs button{background:#f4f1ea;color:#111;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.live-chart-tabs button.active{background:var(--news-red);color:#fff;border-color:var(--news-red)}
+.live-chart-price{font-weight:800;font-size:14px;margin:0 0 6px}
+.live-chart-svg{width:100%;overflow-x:auto}
+.live-chart-svg svg{display:block;width:100%;height:auto;max-width:100%}
