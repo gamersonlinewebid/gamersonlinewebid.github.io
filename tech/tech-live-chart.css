@@ -12,3 +12,9 @@
 .live-chart-svg svg{display:block;width:100%;height:auto;max-width:100%}
 .live-chart-select{margin:6px 0 10px}
 .live-chart-select select{width:100%;max-width:520px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#111;font:inherit;font-size:14px}
+.live-chart-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 12px}
+.live-chart-field{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:4px;background:#faf8f4}
+.live-chart-field.active{border-color:var(--news-red);background:#fff}
+.live-chart-field label{font-size:12px;font-weight:800;color:#3b3731}
+.live-chart-field select{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#111;font:inherit;font-size:13px}
+@media(max-width:640px){.live-chart-grid{grid-template-columns:1fr}}
