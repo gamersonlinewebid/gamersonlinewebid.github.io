@@ -182,7 +182,7 @@
       });}
   }).catch(function(){});
 
-  var data=window.__mktData;
+  fetch('/tech/finance-market.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(data){
   if(data){
     // Graphic views from finance-market.json
     var all=[];
@@ -233,5 +233,6 @@
       });
     }
   }
+  }).catch(function(){});
 })();
 </script></body></html>
