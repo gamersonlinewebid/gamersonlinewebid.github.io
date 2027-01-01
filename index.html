@@ -314,6 +314,9 @@
   .tile-icon--ipdns  { background: linear-gradient(135deg, #4ade80, #16a34a); }
   .tile-icon--subnet { background: linear-gradient(135deg, #facc15, #ca8a04); }
   .tile-icon--osv   { background: linear-gradient(135deg, #fb7185, #e11d48); }
+  .tile-icon--svg   { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+  .tile-icon--cube  { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+  .tile-icon--lockscan { background: linear-gradient(135deg, #f43f5e, #9f1239); }
   .tile--link { text-decoration: none; }
 
   .tile-text { flex: 1 1 auto; min-width: 0; }
@@ -1632,6 +1635,45 @@
         </span>
       </a>
 
+      <a class="tile tile--link" id="svgTile" href="/raster-ke-svg.html">
+        <span class="tile-icon tile-icon--svg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 16c2-6 6-6 8 0"/><circle cx="15" cy="8" r="1.5"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tSvg">Raster ke SVG</strong>
+          <small data-i18n="dSvg">Trace logo & gambar jadi vektor</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="cubeTile" href="/kubus-foto-3d.html">
+        <span class="tile-icon tile-icon--cube" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tCube">Lipat Foto Kubus 3D</strong>
+          <small data-i18n="dCube">Jaring kubus foto siap cetak</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="tile tile--link" id="lockscanTile" href="/osv-lockfile-scanner.html">
+        <span class="tile-icon tile-icon--lockscan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v3h16V6a2 2 0 0 0-2-2h-2"/><rect x="4" y="9" width="16" height="11" rx="2"/><path d="m9 15 2 2 4-4"/></svg>
+        </span>
+        <span class="tile-text">
+          <strong data-i18n="tLockscan">OSV Lockfile Scanner</strong>
+          <small data-i18n="dLockscan">Pindai CVE seluruh dependensi</small>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
 
     </div>
 
@@ -1856,6 +1898,9 @@
       tIpDns: 'Cek IP dan DNS', dIpDns: 'Lihat IP publik, DNS, browser',
       tSubnet: 'Kalkulator Subnet', dSubnet: 'Hitung CIDR, range IP, host',
       tOsv: 'Cek Kerentanan Paket', dOsv: 'Cari CVE/GHSA paket via OSV.dev',
+      tSvg: 'Raster ke SVG', dSvg: 'Trace logo & gambar jadi vektor',
+      tCube: 'Lipat Foto Kubus 3D', dCube: 'Jaring kubus foto siap cetak',
+      tLockscan: 'OSV Lockfile Scanner', dLockscan: 'Pindai CVE seluruh dependensi',
       gPdf: 'Alat PDF', gImg: 'Konverter Gambar', gMedia: 'Audio dan Video', gGame: 'Nama Game Keren', gGameHub: 'Game Online',
       gCalc: 'Kalkulator', gMeme: 'Meme Generator', gPixelArt: 'Editor Pixel Art', gMoodPop: 'Gelembung Perasaan', gAudioCut: 'Pemotong Audio', gSubs: 'Konverter Subtitle', gJson: 'JSON Formatter',
       gSubnet: 'Kalkulator Subnet', gHash: 'Hash Generator', gTs: 'Konversi Timestamp', gUuid: 'UUID Generator', gIpDns: 'Cek IP dan DNS',
@@ -1972,6 +2017,9 @@
       tIpDns: 'IP & DNS Checker', dIpDns: 'View public IP, DNS, browser info',
       tSubnet: 'Subnet Calculator', dSubnet: 'Calculate CIDR, IP range, hosts',
       tOsv: 'Package Vulnerability Check', dOsv: 'Look up CVE/GHSA via OSV.dev',
+      tSvg: 'Raster to SVG', dSvg: 'Trace logos & images into vectors',
+      tCube: 'Fold Photo into 3D Cube', dCube: 'Printable 6-face cube net',
+      tLockscan: 'OSV Lockfile Scanner', dLockscan: 'Scan all dependencies for CVEs',
       gPdf: 'PDF Tools', gImg: 'Image Converter', gMedia: 'Audio and Video', gGame: 'Game Name Generator', gGameHub: 'Online Games',
       gCalc: 'Calculators', gMeme: 'Meme Generator', gPixelArt: 'Pixel Art Editor', gMoodPop: 'Mood Bubbles', gAudioCut: 'Audio Cutter', gSubs: 'Subtitle Converter', gJson: 'JSON Formatter',
       gSubnet: 'Subnet Calculator', gHash: 'Hash Generator', gTs: 'Timestamp Converter', gUuid: 'UUID Generator', gIpDns: 'IP and DNS Check',

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lipat Foto jadi Kubus 3D (PhotoBomb3D) — Gamersonline</title>
+<meta name="description" content="Buat jaring-jaring kubus 6 sisi dari foto Anda untuk dicetak dan dilipat. Satu foto atau enam foto berbeda, client-side.">
+<link rel="canonical" href="https://gamersonline.web.id/kubus-foto-3d.html">
+<meta property="og:title" content="Lipat Foto jadi Kubus 3D (PhotoBomb3D) — Gamersonline">
+<meta property="og:description" content="Buat jaring-jaring kubus 6 sisi dari foto Anda untuk dicetak dan dilipat. Satu foto atau enam foto berbeda, client-side.">
+<meta property="og:url" content="https://gamersonline.web.id/kubus-foto-3d.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+#preview{max-width:100%;border:1px solid #d8d2c7;background:#fff;padding:10px;border-radius:4px}
+#preview svg{display:block;max-width:100%;height:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+#preview{max-width:100%;border:1px solid #d8d2c7;background:#fff;padding:10px;border-radius:4px}
+#preview svg{display:block;max-width:100%;height:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/image-tools.html">Konverter Gambar</a><a href="/foto-profil.html">Foto Profil</a></nav>
+<div class="eyebrow">Print &amp; Craft · 3D Cube Net · Client-side</div>
+<h1>Lipat Foto jadi Kubus 3D (PhotoBomb3D)</h1>
+<p>Cetak foto menjadi jaring-jaring kubus 6 sisi yang bisa dipotong dan dilipat sendiri. Unggah satu foto untuk semua sisi atau enam foto berbeda, lalu unduh SVG siap cetak.</p>
+<div class="card">
+<h2>Pengaturan</h2>
+<label for="file">Foto utama (digunakan untuk semua sisi jika mode satu foto)</label>
+<input id="file" type="file" accept="image/*">
+<label for="mode">Mode isi</label>
+<select id="mode"><option value="one">Satu foto untuk 6 sisi</option><option value="six">Enam foto berbeda (unggah 6 berkas)</option></select>
+<label for="sixfiles" id="sixLabel" hidden>Unggah 6 foto (urutan: depan, kanan, belakang, kiri, atas, bawah)</label>
+<input id="sixfiles" type="file" accept="image/*" multiple hidden>
+<label for="size">Ukuran sisi (mm): <span id="sizeVal">60</span></label>
+<input id="size" type="range" min="30" max="100" step="5" value="60">
+<label for="tab">Lebar tab lem (mm): <span id="tabVal">10</span></label>
+<input id="tab" type="range" min="4" max="18" step="1" value="10">
+<div><button type="button" id="build">Buat jaring kubus</button><button type="button" class="ghost" id="dl">Unduh SVG cetak</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</div>
+<div class="card">
+<h2>Pratinjau jaring-jaring (6 sisi + tab lem)</h2>
+<div id="preview"><p class="muted">Jaring kubus akan tampil di sini.</p></div>
+</div>
+<div class="card">
+<h2>Cara mencetak &amp; batasan</h2>
+<ul><li>Cetak pada kertas tebal/A4, potong sepanjang garis luar, lipat sepanjang garis putus-putus, lalu rekatkan tab.</li><li>Semua pemrosesan foto berada di browser; gambar tidak dikirim ke server kami.</li><li>Untuk hasil tajam, gunakan foto beresolusi minimal 600×600 px per sisi.</li></ul>
+</div>
+<script>
+(function(){
+  'use strict';
+  var file=document.getElementById('file'),six=document.getElementById('sixfiles'),mode=document.getElementById('mode');
+  var size=document.getElementById('size'),tab=document.getElementById('tab'),status=document.getElementById('status'),preview=document.getElementById('preview');
+  var lastSvg='';
+  function setStatus(m){statusEl(m);} function statusEl(m){status.textContent=m||'';}
+  function readAsUrl(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(f);});}
+  function el(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  function build(){
+    var s=Number(size.value),t=Number(tab.value);
+    var files=mode.value==='six'?Array.from(six.files||[]):Array.from(file.files||[]);
+    if(!files.length){setStatus('Pilih foto dulu.');return;}
+    if(mode.value==='six'&&files.length<6){setStatus('Mode enam foto butuh tepat 6 berkas.');return;}
+    Promise.all(files.slice(0,6).map(readAsUrl)).then(function(urls){
+      if(mode.value==='one'){urls=[urls[0],urls[0],urls[0],urls[0],urls[0],urls[0]];}
+      // net layout: 4 faces in a row (0..3), face 4 above face 1, face 5 below face 1
+      var S=s,T=t;
+      var col=[0,1,2,3],pos=[
+        {x:T,y:T+S},            // front (0)
+        {x:T+S,y:T+S},          // right (1)
+        {x:T+2*S,y:T+S},        // back (2)
+        {x:T+3*S,y:T+S},        // left (3)
+        {x:T+S,y:T},            // top (4)
+        {x:T+S,y:T+2*S}         // bottom (5)
+      ];
+      var W=T+4*S+T,H=T+3*S+T;
+      var svg=el('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 '+W+' '+H,width:W+'mm',height:H+'mm'});
+      // tabs on top/bottom of row faces
+      var tabs=[[col[0],'top'],[col[1],'bottom'],[col[2],'top'],[col[3],'bottom']];
+      tabs.forEach(function(pair){
+        var x=T+pair[0]*S, y=pair[1]==='top'?T:T+2*S;
+        var pts=pair[1]==='top'?(x+','+y+' '+(x+S)+','+y+' '+(x+S-T)+','+(y-T)+' '+(x+T)+','+(y-T))
+                                :(x+','+(y+S)+' '+(x+S)+','+(y+S)+' '+(x+S-T)+','+(y+S+T)+' '+(x+T)+','+(y+S+T));
+        svg.appendChild(el('polygon',{points:pts,fill:'#eee9df',stroke:'#333','stroke-width':0.4}));
+      });
+      // side tab on face 3 right edge
+      svg.appendChild(el('polygon',{points:(T+4*S)+','+(T+S)+' '+(T+4*S+T)+','+(T+S+T)+' '+(T+4*S+T)+','+(T+2*S-T)+' '+(T+4*S)+','+(T+2*S),fill:'#eee9df',stroke:'#333','stroke-width':0.4}));
+      pos.forEach(function(p,i){
+        svg.appendChild(el('image',{x:p.x,y:p.y,width:S,height:S,href:urls[i],preserveAspectRatio:'xMidYMid slice'}));
+        svg.appendChild(el('rect',{x:p.x,y:p.y,width:S,height:S,fill:'none',stroke:'#111','stroke-width':0.5}));
+      });
+      // fold dashed guides around face 1 (shared edges)
+      svg.appendChild(el('rect',{x:T+S,y:T+S,width:S,height:S,fill:'none',stroke:'#b91c1c','stroke-width':0.4,'stroke-dasharray':'2,1.5'}));
+      lastSvg=new XMLSerializer().serializeToString(svg);
+      while(preview.firstChild)preview.removeChild(preview.firstChild);
+      var holder=document.createElement('div');holder.style.maxWidth='100%';
+      var parsed=new DOMParser().parseFromString(lastSvg,'image/svg+xml').documentElement;
+      holder.appendChild(document.importNode(parsed,true));preview.appendChild(holder);
+      setStatus('Jaring kubus siap · sisi '+S+' mm · tab '+T+' mm.');
+    }).catch(function(){setStatus('Gagal membaca berkas gambar.');});
+  }
+  document.getElementById('build').addEventListener('click',build);
+  document.getElementById('dl').addEventListener('click',function(){
+    if(!lastSvg){setStatus('Buat jaring kubus dulu.');return;}
+    var blob=new Blob([lastSvg],{type:'image/svg+xml;charset=utf-8'}),u=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=u;a.download='kubus-foto-3d.svg';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
+  });
+  mode.addEventListener('change',function(){
+    var sixMode=mode.value==='six';
+    six.hidden=!sixMode;document.getElementById('sixLabel').hidden=!sixMode;
+    file.hidden=sixMode;
+  });
+  size.addEventListener('input',function(){document.getElementById('sizeVal').textContent=size.value;});
+  tab.addEventListener('input',function(){document.getElementById('tabVal').textContent=tab.value;});
+})();
+</script>
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
+</main>
+</body>
+</html>

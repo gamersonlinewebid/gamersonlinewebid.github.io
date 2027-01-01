@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSV Lockfile Scanner — Gamersonline</title>
+<meta name="description" content="Pindai seluruh paket dalam lockfile npm, PyPI, Go, Rust, atau Maven terhadap database kerentanan OSV.dev langsung di browser.">
+<link rel="canonical" href="https://gamersonline.web.id/osv-lockfile-scanner.html">
+<meta property="og:title" content="OSV Lockfile Scanner — Gamersonline">
+<meta property="og:description" content="Pindai seluruh paket dalam lockfile npm, PyPI, Go, Rust, atau Maven terhadap database kerentanan OSV.dev langsung di browser.">
+<meta property="og:url" content="https://gamersonline.web.id/osv-lockfile-scanner.html">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="/tool-page.css?v=news1">
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+#preview{max-width:100%;border:1px solid #d8d2c7;background:#fff;padding:10px;border-radius:4px}
+#preview svg{display:block;max-width:100%;height:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+<style>
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d2c7;border-radius:4px;background:#fff;font:inherit;box-sizing:border-box}
+input[type=range]{padding:0;border:0;accent-color:#b91c1c;background:transparent}
+button{background:#b91c1c;color:#fff;border:0;border-radius:4px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#111}
+button.ghost{background:#fff;color:#111;border:1px solid #d8d2c7}
+button.ghost:hover{background:#f4f1ea;color:#111}
+#preview{max-width:100%;border:1px solid #d8d2c7;background:#fff;padding:10px;border-radius:4px}
+#preview svg{display:block;max-width:100%;height:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="/">← Quick Tools</a><a href="/cek-kerentanan-paket.html">Cek Satu Paket</a><a href="/repo-scanner.html">Repo Scanner</a></nav>
+<div class="eyebrow">Security · OSV.dev · Lockfile · Client-side</div>
+<h1>OSV Lockfile Scanner (Cek Kerentanan Dependensi)</h1>
+<p>Tempel isi <code>package-lock.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, <code>Cargo.lock</code>, atau <code>pom.xml</code> untuk memeriksa semua paket sekaligus terhadap database OSV.dev. Tanpa akun, tanpa API key, tanpa upload ke server kami.</p>
+<div class="card">
+<h2>Masukan lockfile</h2>
+<label for="kind">Format</label>
+<select id="kind">
+<option value="npm">package-lock.json / npm</option>
+<option value="PyPI">requirements.txt / PyPI</option>
+<option value="Go">go.mod / Go</option>
+<option value="crates.io">Cargo.lock / Rust</option>
+<option value="Maven">pom.xml / Maven</option>
+</select>
+<label for="raw">Tempel isi berkas</label>
+<textarea id="raw" rows="10" placeholder="Tempel isi lockfile di sini…"></textarea>
+<div><button type="button" id="scan">Pindai semua paket</button><button type="button" class="ghost" id="sample">Contoh</button><button type="button" class="ghost" id="clear">Kosongkan</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</div>
+<div class="card">
+<h2>Hasil pemindaian</h2>
+<p id="summary" class="muted">Belum ada pemindaian.</p>
+<div id="list"></div>
+</div>
+<div class="card">
+<h2>Batasan</h2>
+<ul><li>Parser memahami pola umum tiap format; lockfile dengan struktur tidak standar mungkin tidak seluruhnya terdeteksi.</li><li>Untuk akurasi penuh pada CI/CD, tetap gunakan <a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener noreferrer nofollow">osv-scanner resmi</a>.</li><li>Hasil kosong bukan jaminan bebas kerentanan; advisory bisa belum terbit.</li></ul>
+</div>
+<script>
+(function(){
+  'use strict';
+  var kind=document.getElementById('kind'),raw=document.getElementById('raw'),status=document.getElementById('status'),summary=document.getElementById('summary'),list=document.getElementById('list');
+  function el(t,c,v){var e=document.createElement(t);if(c)e.className=c;if(v!==undefined)e.textContent=String(v);return e;}
+  function setStatus(m,err){status.textContent=m||'';status.style.color=err?'#b91c1c':'';}
+  function parse(text,k){
+    var out=[],seen={};
+    function add(name,ver){name=String(name||'').trim();ver=String(ver||'').trim();if(!name||!ver)return;var kk=name+'@'+ver;if(seen[kk])return;seen[kk]=1;out.push({name:name,version:ver});}
+    if(k==='npm'){
+      try{
+        var j=JSON.parse(text);
+        var pkgs=j.packages||{};
+        Object.keys(pkgs).forEach(function(p){if(!p)return;var o=pkgs[p];if(o&&o.version)add(o.name||p.split('node_modules/').pop(),o.version);});
+        if(!out.length&&j.dependencies){Object.keys(j.dependencies).forEach(function(n){add(n,j.dependencies[n].version);});}
+      }catch(e){return {err:'JSON tidak valid: '+e.message};}
+    } else if(k==='PyPI'){
+      text.split(/\r?\n/).forEach(function(line){
+        line=line.trim();if(!line||line.charAt(0)==='#')return;
+        var m=line.match(/^([A-Za-z0-9_.\-]+)\s*(?:==|===|>=|<=|~=|>|<)!?\s*([0-9][A-Za-z0-9_.+\-]*)/);
+        if(m)add(m[1],m[2]);
+      });
+    } else if(k==='Go'){
+      text.split(/\r?\n/).forEach(function(line){
+        var m=line.trim().match(/^([A-Za-z0-9_.\-/]+)\s+v([0-9][A-Za-z0-9_.+\-]*)/);
+        if(m)add(m[1],m[2]);
+      });
+    } else if(k==='crates.io'){
+      text.split(/\r?\n/).forEach(function(line){
+        var m=line.trim().match(/^name\s*=\s*"([^"]+)"/);
+        if(m){var nm=m[1];var idx=text.indexOf(line)+line.length;var rest=text.slice(idx,idx+300);var vm=rest.match(/version\s*=\s*"([^"]+)"/);if(vm)add(nm,vm[1]);}
+      });
+    } else if(k==='Maven'){
+      var re=/<dependency>([\s\S]*?)<\/dependency>/g,m2;
+      while((m2=re.exec(text))!==null){
+        var g=(m2[1].match(/<groupId>([^<]+)/)||[])[1],a=(m2[1].match(/<artifactId>([^<]+)/)||[])[1],v=(m2[1].match(/<version>([^<]+)/)||[])[1];
+        if(g&&a&&v&&v.indexOf('$')<0)add(g+':'+a,v);
+      }
+    }
+    return {pkgs:out};
+  }
+  function query(p){
+    return fetch('https://api.osv.dev/v1/query',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({package:{name:p.name,ecosystem:kind.value},version:p.version})})
+      .then(function(r){return r.ok?r.json():{vulns:[]};})
+      .then(function(d){return {pkg:p,vulns:d.vulns||[]};})
+      .catch(function(){return {pkg:p,vulns:null,err:true};});
+  }
+  function run(){
+    var res=parse(raw.value,kind.value);
+    if(res.err){setStatus(res.err,true);return;}
+    if(!res.pkgs.length){setStatus('Tidak ada paket/versi yang terdeteksi dari format ini.',true);return;}
+    while(list.firstChild)list.removeChild(list.firstChild);
+    summary.textContent='Memindai '+res.pkgs.length+' paket ke OSV.dev…';
+    setStatus('Memproses '+res.pkgs.length+' paket (batch)…');
+    var chunks=[];
+    for(var i=0;i<res.pkgs.length;i+=8)chunks.push(res.pkgs.slice(i,i+8));
+    var all=[];
+    function next(){
+      if(!chunks.length){
+        var bad=all.filter(function(x){return x.err;}).length;
+        var found=all.filter(function(x){return x.vulns&&x.vulns.length;});
+        var count=found.reduce(function(a,x){return a+x.vulns.length;},0);
+        summary.textContent=all.length+' paket dipindai · '+count+' advisory pada '+found.length+' paket'+(bad?' · '+bad+' query gagal':'');
+        setStatus('Selesai.');
+        found.forEach(function(x){
+          var box=el('div','vuln');
+          box.appendChild(el('h3','',x.pkg.name+'@'+x.pkg.version+' ('+x.vulns.length+')'));
+          x.vulns.slice(0,8).forEach(function(v){
+            var line=el('p','',v.id+' — '+(v.summary||'tanpa ringkasan').slice(0,180));
+            box.appendChild(line);
+            var url=(v.references||[]).map(function(r){return r.url;}).filter(Boolean)[0];
+            if(url){var a=el('a','','Baca advisory ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer nofollow';box.appendChild(a);}
+          });
+          list.appendChild(box);
+        });
+        return;
+      }
+      Promise.all(chunks.shift().map(query)).then(function(r){all=all.concat(r);setStatus('Memproses '+all.length+'/'+res.pkgs.length+'…');next();});
+    }
+    next();
+  }
+  document.getElementById('scan').addEventListener('click',run);
+  document.getElementById('clear').addEventListener('click',function(){raw.value='';list.textContent='';summary.className='muted';summary.textContent='Belum ada pemindaian.';setStatus('');});
+  document.getElementById('sample').addEventListener('click',function(){
+    kind.value='npm';
+    raw.value=JSON.stringify({packages:{'node_modules/lodash':{name:'lodash',version:'4.17.15'},'node_modules/minimist':{name:'minimist',version:'1.2.5'}}},null,2);
+    run();
+  });
+})();
+</script>
+<section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
+<h2>Komentar</h2>
+<p class="muted">Login GitHub untuk ikut berdiskusi. Komentar tampil lewat GitHub Discussions.</p>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="gamersonlinewebid/gamersonlinewebid.github.io"
+  data-repo-id="R_kgDOWR_piQ"
+  data-category="General"
+  data-category-id="DIC_kwDOWR_pic4DNo1o"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="light"
+  data-lang="id"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</section>
+</main>
+</body>
+</html>
