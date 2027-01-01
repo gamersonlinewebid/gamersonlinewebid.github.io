@@ -7,6 +7,24 @@
 .mkt-table thead th{background:#f4f1ea;font-weight:800;cursor:pointer}
 .mkt-up{color:#15803d;font-weight:700}.mkt-down{color:#b91c1c;font-weight:700}
 .mkt-scroll{overflow-x:auto}
+</style><style>
+.mkt-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.mkt-chart{border:1px solid var(--line);background:#fff;border-top:4px solid var(--news-red);border-radius:4px;padding:14px;overflow-x:auto}
+.mkt-chart h3{margin-top:0}
+.mkt-chart svg{display:block;width:100%;height:auto;max-width:100%}
+.mkt-bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+.mkt-bar-label{flex:0 0 150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-bar-track{flex:1;background:#eee9df;height:14px;border-radius:3px;overflow:hidden}
+.mkt-bar-fill{height:100%;background:var(--news-red)}
+.mkt-bar-val{flex:0 0 60px;text-align:right;font-weight:700}
+.mkt-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mkt-tabs button{background:#fff;color:#111;border:1px solid #d8d2c7;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.mkt-tabs button.active{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.mkt-note{background:#fff7ed;border-left:4px solid #ea580c;padding:12px 14px;margin:14px 0;font-size:13.5px}
+.mkt-news{list-style:none;padding:0}
+.mkt-news li{padding:8px 0;border-bottom:1px solid #e5e0d5;font-size:13.5px}
+.mkt-news a{font-weight:700}
+@media(max-width:760px){.mkt-charts{grid-template-columns:1fr}}
 </style></head><body class="article-page"><div class="site"><header class="masthead"><div class="wrap masthead-inner"><div class="edition">Technology Desk<strong>Original + Curated</strong></div><div class="brand"><p class="brand-title"><a href="/tech/">Gamersonline</a></p><p class="tagline">Technology · Networking · Software</p></div><div class="utility"><a href="https://gamersonline.web.id/">Quick Tools</a><div class="lang-switch" aria-label="Language"><button type="button" class="lang-btn" id="langId" aria-pressed="true">ID</button><button type="button" class="lang-btn" id="langEn" aria-pressed="false">EN</button></div></div></div></header><nav class="news-nav" aria-label="Technology sections"><div class="wrap"><a href="/tech/">Top</a><a href="/tech/#original">Original</a><a href="/tech/#curated">Curated</a><a href="/tech/#networking">Networking</a><a href="/tech/#windows">Windows</a><a href="/tech/#linux">Linux</a><a href="/tech/#website">Website</a><a href="/tech/#security">Security</a><a href="https://gamersonline.web.id/">Tools</a></div></nav><div class="ticker" role="region" aria-label="Headline news marquee"><div class="ticker-inner"><div class="ticker-label">Headline news</div><div class="ticker-window"><div class="ticker-track" id="tickerTrack"><div class="ticker-group"><a class="ticker-item" href="/tech/original-2026-12-18-01.html"><span>Networking</span><em>Cara membersihkan cache DNS Windows</em></a><a class="ticker-item" href="/tech/original-2026-12-18-02.html"><span>Git</span><em>Konfigurasi Git global</em></a><a class="ticker-item" href="/tech/original-2026-12-18-03.html"><span>Node.js</span><em>Setup Node.js LTS</em></a><a class="ticker-item" href="/tech/original-2026-12-18-04.html"><span>Database</span><em>Backup PostgreSQL</em></a><a class="ticker-item" href="/tech/original-2026-12-18-05.html"><span>Images</span><em>Optimize website images</em></a><a class="ticker-item" href="/tech/original-2026-12-18-06.html"><span>Apache</span><em>Virtual host setup</em></a><a class="ticker-item" href="/tech/original-2026-12-18-07.html"><span>Linux</span><em>Memory troubleshoot</em></a><a class="ticker-item" href="/tech/original-2026-12-18-08.html"><span>Database</span><em>MySQL to MariaDB</em></a><a class="ticker-item" href="/tech/original-2026-12-18-09.html"><span>PHP</span><em>Secure configuration</em></a><a class="ticker-item" href="/tech/original-2026-12-18-10.html"><span>Server</span><em>Monitoring htop</em></a><a class="ticker-item" href="/tech/original-2026-12-28-01.html"><span>Linux · systemd</span><em>timedatectl status: periksa waktu, RTC, dan sinkronisasi</em></a><a class="ticker-item" href="/tech/original-2026-12-28-02.html"><span>Linux · systemd</span><em>journalctl -p err: tampilkan prioritas pesan</em></a><a class="ticker-item" href="/tech/original-2026-12-28-03.html"><span>Linux · Coreutils</span><em>df -h: baca penggunaan disk</em></a><a class="ticker-item" href="/tech/original-2026-12-28-04.html"><span>Windows · winget</span><em>winget list: daftar paket terpasang</em></a><a class="ticker-item" href="/tech/original-2026-12-28-05.html"><span>Git · Cleaning</span><em>git clean -n: lihat file yang akan dihapus</em></a><a class="ticker-item" href="/tech/original-2026-12-28-06.html"><span>Git · Diff</span><em>git diff --check: cari masalah diff</em></a><a class="ticker-item" href="/tech/original-2026-12-28-07.html"><span>Linux · curl</span><em>curl -I: uji header HTTP tanpa body</em></a><a class="ticker-item" href="/tech/original-2026-12-28-08.html"><span>Linux · findutils</span><em>find -mtime: cari file lama</em></a><a class="ticker-item" href="/tech/original-2026-12-28-09.html"><span>Linux · stat</span><em>stat -c: baca metadata file</em></a><a class="ticker-item" href="/tech/original-2026-12-28-10.html"><span>Linux · systemd</span><em>systemctl is-active: periksa status layanan</em></a><a class="ticker-item" href="/tech/curated-2026-12-28-01.html"><span>GitHub · Security</span><em>Public monitoring menambah deteksi pola generik</em></a><a class="ticker-item" href="/tech/curated-2026-12-28-02.html"><span>Cloudflare · Security</span><em>Autonomous WAF: pola serangan AI dini</em></a></div><div class="ticker-group" aria-hidden="true"><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-01.html"><span>Networking</span><em>Cara membersihkan cache DNS Windows</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-02.html"><span>Git</span><em>Konfigurasi Git global</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-03.html"><span>Node.js</span><em>Setup Node.js LTS</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-04.html"><span>Database</span><em>Backup PostgreSQL</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-05.html"><span>Images</span><em>Optimize website images</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-06.html"><span>Apache</span><em>Virtual host setup</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-07.html"><span>Linux</span><em>Memory troubleshoot</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-08.html"><span>Database</span><em>MySQL to MariaDB</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-09.html"><span>PHP</span><em>Secure configuration</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-18-10.html"><span>Server</span><em>Monitoring htop</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-01.html"><span>Linux · systemd</span><em>timedatectl status: periksa waktu, RTC, dan sinkronisasi</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-02.html"><span>Linux · systemd</span><em>journalctl -p err: tampilkan prioritas pesan</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-03.html"><span>Linux · Coreutils</span><em>df -h: baca penggunaan disk</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-04.html"><span>Windows · winget</span><em>winget list: daftar paket terpasang</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-05.html"><span>Git · Cleaning</span><em>git clean -n: lihat file yang akan dihapus</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-06.html"><span>Git · Diff</span><em>git diff --check: cari masalah diff</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-07.html"><span>Linux · curl</span><em>curl -I: uji header HTTP tanpa body</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-08.html"><span>Linux · findutils</span><em>find -mtime: cari file lama</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-09.html"><span>Linux · stat</span><em>stat -c: baca metadata file</em></a><a class="ticker-item" tabindex="-1" href="/tech/original-2026-12-28-10.html"><span>Linux · systemd</span><em>systemctl is-active: periksa status layanan</em></a><a class="ticker-item" tabindex="-1" href="/tech/curated-2026-12-28-01.html"><span>GitHub · Security</span><em>Public monitoring menambah deteksi pola generik</em></a><a class="ticker-item" tabindex="-1" href="/tech/curated-2026-12-28-02.html"><span>Cloudflare · Security</span><em>Autonomous WAF: pola serangan AI dini</em></a></div></div></div><div class="ticker-controls"><button type="button" id="tickerPause" aria-pressed="false">Pause</button></div></div></div><main class="article-main wrap"><p class="kicker">Finance · Papan Saham Luas · 31 Des 2026</p><figure class="article-hero"><img data-image-topic="finance-market" src="/tech/images/finance-market-2026-12-31.png" width="1200" height="675" alt="Ilustrasi original: papan saham luas IDX dan AS dengan grafik top gainer dan top loser" loading="eager" fetchpriority="high" decoding="async"><figcaption>Ilustrasi original · Finance · Papan Saham Luas · 31 Des 2026</figcaption></figure><h1>Papan Saham Luas: Top Gainer, Top Loser &amp; Fundamental IDX/AS</h1><p>Disiapkan: 31 Desember 2026 · 204 saham (74 IDX + 130 AS), bukan hanya BBCA, BBRI, AAPL, dan NVDA.</p><p class="note"><strong>Bukan saran investasi.</strong> Ini papan riset dan penyaringan data, bukan rekomendasi beli/jual. Harga bisa tertunda; rasio keuangan mengikuti tanggal laporan masing-masing sumber.</p>
 <section><h2>Cara membaca papan ini</h2><p>Gunakan filter pasar (Semua / IDX / AS) dan kategori (Semua / Top Gainer / Top Loser / Fundamental terpilih), lalu ketik kode atau nama perusahaan untuk mencari. Klik judul kolom untuk mengurutkan. Semua data diproses di browser dari <a href="/tech/finance-market.json">/tech/finance-market.json</a>.</p>
 <div class="mkt-controls"><select id="mktMarket" aria-label="Filter pasar"><option value="all">Semua pasar</option><option value="IDX">IDX (Indonesia)</option><option value="US">AS (Global)</option></select><select id="mktCat" aria-label="Filter kategori"><option value="all">Semua saham</option><option value="gainer">Top gainer</option><option value="loser">Top loser</option><option value="fundamental">Screener fundamental</option></select><input id="mktSearch" type="search" placeholder="Cari kode, nama, atau sektor…" aria-label="Cari saham"><span id="mktCount" class="muted" role="status" aria-live="polite"></span></div>
@@ -85,7 +103,135 @@
   mkt.addEventListener('change',buildRows); cat.addEventListener('change',buildRows); search.addEventListener('input',buildRows);
   fetch('/tech/finance-market.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
     if(!d){ statusEl.textContent='Data tidak dapat dimuat.'; return; }
-    data=d; buildRows(); statusEl.textContent='Data diperiksa '+d.updated+' · '+d.note;
+    data=d; window.__mktData=d; buildRows(); statusEl.textContent='Data diperiksa '+d.updated+' · '+d.note;
   }).catch(function(e){ statusEl.textContent='Gagal memuat data: '+e.message; });
 })();
-</script></main><footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer><script src="/tech/tech-lang.js?v=6"></script><script src="/tech/tech-comments.js?v=4"></script><script src="/tech/tech-share.js?v=1"></script></div></body></html>
+</script>
+<section><h2>Graphic View · Pergerakan &amp; Distribusi Pasar</h2>
+<p>Grafik berikut dibuat langsung dari dataset di browser (SVG/bar client-side, tanpa pustaka eksternal). Bisa Anda sesuaikan dengan filter tabel di atas untuk melihat konteksnya.</p>
+<div class="mkt-charts">
+<div class="mkt-chart"><h3>Top Gainer &amp; Top Loser (dari 204 saham)</h3><div id="mktChartBars" class="muted">Memuat grafik…</div></div>
+<div class="mkt-chart"><h3>Distribusi Perubahan Harian</h3><div id="mktChartDist" class="muted">Memuat grafik…</div></div>
+</div>
+<div class="mkt-chart"><h3>Sektor IDX Terbanyak di Papan</h3><div id="mktChartSector" class="muted">Memuat grafik…</div></div>
+</section>
+
+<section><h2>Skenario Harian, Fundamental &amp; Jangka Panjang (Ilustratif)</h2>
+<p class="mkt-note"><strong>Bukan rekomendasi beli/jual atau nasihat investasi.</strong> Level entry, stop loss, take profit, dan ukuran posisi di bawah adalah skenario ilustratif yang dihitung dari ATR14, SMA20/50, dan Bollinger Bands pada data historis. Slippage, gap, perubahan berita, dan likuiditas bisa membuat harga melewati stop. Contoh ukuran posisi memakai risiko 1% dari modal Rp10.000.000 (IDX) atau US$1.000 (AS/Crypto/XAUUSD).</p>
+<div class="mkt-tabs" id="planTabs"><button type="button" data-cat="all" class="active">Semua</button><button type="button" data-cat="Harian">Harian</button><button type="button" data-cat="Fundamental">Fundamental</button><button type="button" data-cat="Jangka panjang">Jangka panjang</button></div>
+<div class="mkt-scroll"><table class="mkt-table" id="planTable"><thead><tr><th>Kode</th><th>Kategori</th><th>Bias</th><th>Harga</th><th>Entry</th><th>Stop Loss</th><th>TP1 (+1,5R)</th><th>TP2 (+2,5R)</th><th>R:R</th><th>Size 1%</th></tr></thead><tbody><tr><td colspan="10" class="muted">Memuat skenario…</td></tr></tbody></table></div>
+<p id="planNote" class="muted"></p>
+<h3>Catatan fundamental &amp; jangka panjang</h3>
+<ul><li><strong>IDX (PER 0–15 · ROE ≥ 12% · DER ≤ 2,5):</strong> kandidat yang lolos screener antara lain TINS, SIDO, ANTM, PTBA, AKRA, MYOR, KLBF, MAPI, TKIM. PER/PBV/ROE berasal dari rasio IDX fsDate 30 Sep 2026, jadi bukan harga intraday.</li>
+<li><strong>AS (PE 0–25 · ROE ≥ 15% · PB ≤ 10):</strong> kandidat antara lain JPM (PE 12,53 · ROE 17,9% · PB 2,36), GS (PE 10,59 · ROE 17,9% · PB 2,10), CRM (PE 12,95 · ROE 22,3% · PB 4,54), MSFT (PE 24,05 · ROE 33,2% · PB 8,09). Untuk jangka panjang, periksa juga konsistensi laba, utang, dan arus kas dari laporan resmi emiten.</li>
+<li><strong>Risiko:</strong> screener angka historis tidak menjamin kinerja masa depan; saham siklikal (komoditas, semikonduktor, maskapai) bisa berayun jauh melampaui ATR harian.</li></ul>
+</section>
+
+<section><h2>Crypto &amp; XAUUSD · Kabar Terbaru + 10 Skenario Aset</h2>
+<p>Berita di bawah dikumpulkan dari feed resmi media crypto per 31 Desember 2026 (sumber terverifikasi; bukan klaim viral universal).</p>
+<ul class="mkt-news" id="cryptoNews"><li class="muted">Memuat berita…</li></ul>
+<div class="mkt-note"><strong>Risiko tinggi:</strong> crypto beroperasi 24/7 dan bisa turun/naik tajam tanpa batas harian; XAUUSD dipengaruhi suku bunga riil, dolar AS, bank sentral, dan geopolitik. Semua level di bawah adalah skenario ilustratif, bukan saran beli/jual.</div>
+<h3>10 Crypto · Level Ilustratif (Entry / Stop / TP)</h3>
+<div class="mkt-scroll"><table class="mkt-table" id="cryptoTable"><thead><tr><th>Kode</th><th>Harga</th><th>24jam</th><th>RSI14</th><th>Entry</th><th>Stop Loss</th><th>TP1 (+1,5R)</th><th>TP2 (+2,5R)</th><th>R:R</th><th>Size 1%</th></tr></thead><tbody><tr><td colspan="10" class="muted">Memuat skenario crypto…</td></tr></tbody></table></div>
+<h3>XAUUSD / Emas (proxy GC=F)</h3>
+<div class="mkt-scroll"><table class="mkt-table" id="xauTable"><thead><tr><th>Aset</th><th>Harga</th><th>RSI14</th><th>SMA20</th><th>SMA50</th><th>Entry</th><th>Stop Loss</th><th>TP1 (+1,5R)</th><th>TP2 (+2,5R)</th><th>R:R</th></tr></thead><tbody><tr><td colspan="10" class="muted">Memuat skenario XAUUSD…</td></tr></tbody></table></div>
+<p class="muted">Sumber indikator crypto &amp; XAUUSD: Yahoo Finance via trading_research, diperiksa 1 Januari 2027. Berita: CoinDesk, Cointelegraph, Decrypt (31 Des 2026). Bukan saran investasi.</p>
+</section>
+</main><footer class="footer"><div class="wrap footer-inner"><strong>Gamersonline Technology Desk</strong><div><a href="/tech/">Technology</a><a href="https://gamersonline.web.id/">Quick Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/sitemap.xml">Sitemap</a></div></div></footer><script src="/tech/tech-lang.js?v=6"></script><script src="/tech/tech-comments.js?v=4"></script><script src="/tech/tech-share.js?v=1"></script></div><script>
+(function(){
+  'use strict';
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e;}
+  function fmt(n,d){return (typeof n==='number'&&isFinite(n))?Number(n).toLocaleString('id-ID',{maximumFractionDigits:d===undefined?2:d}):'—';}
+  function addRow(tbody,cells,cls){var tr=el('tr');cells.forEach(function(v,i){var td=el('td',i===0?cls:'',v);tr.appendChild(td);});tbody.appendChild(tr);}
+  fetch('/tech/finance-plans.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d) return;
+    // Stock plans with category tabs
+    var pt=document.querySelector('#planTable tbody'), curCat='all';
+    function renderPlans(){
+      if(!pt) return;
+      while(pt.firstChild) pt.removeChild(pt.firstChild);
+      var list=(d.stockPlans||[]).filter(function(x){return curCat==='all'||x.category===curCat;});
+      list.forEach(function(x){
+        addRow(pt,[x.symbol+' ('+x.market+')',x.category,x.bias,fmt(x.price),fmt(x.entry),fmt(x.stop),fmt(x.tp1),fmt(x.tp2),fmt(x.rr,2),fmt(x.size1pct,0)]);
+      });
+      var note=document.getElementById('planNote'); if(note) note.textContent=list.length+' skenario ilustratif ditampilkan · '+d.disclaimer;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#planTabs button'),function(b){
+      b.addEventListener('click',function(){
+        Array.prototype.forEach.call(document.querySelectorAll('#planTabs button'),function(x){x.className='';});
+        b.className='active'; curCat=b.getAttribute('data-cat'); renderPlans();
+      });
+    });
+    renderPlans();
+    // Crypto table
+    var ct=document.querySelector('#cryptoTable tbody');
+    if(ct){ while(ct.firstChild) ct.removeChild(ct.firstChild);
+      (d.crypto||[]).forEach(function(x){
+        addRow(ct,[x.name,fmt(x.price),fmt(x.changePct,2)+'%',fmt(x.rsi,1),fmt(x.entry),fmt(x.stop),fmt(x.tp1),fmt(x.tp2),fmt(x.rr,2),fmt(x.size1pct,2)]);
+      }); }
+    // XAUUSD table
+    var xt=document.querySelector('#xauTable tbody');
+    if(xt&&d.xauusd){var x=d.xauusd;while(xt.firstChild) xt.removeChild(xt.firstChild);
+      addRow(xt,[x.name,fmt(x.price),fmt(x.rsi,1),fmt(x.sma20),fmt(x.sma50),fmt(x.entry),fmt(x.stop),fmt(x.tp1),fmt(x.tp2),fmt(x.rr,2)]);}
+    // News list
+    var nl=document.getElementById('cryptoNews');
+    if(nl){while(nl.firstChild) nl.removeChild(nl.firstChild);
+      (d.news||[]).forEach(function(n){
+        var li=el('li'), a=el('a','',n.title); a.href=n.url; a.target='_blank'; a.rel='noopener noreferrer nofollow';
+        li.appendChild(a); li.appendChild(document.createTextNode(' — '+n.source+' · '+n.date)); nl.appendChild(li);
+      });}
+  }).catch(function(){});
+
+  var data=window.__mktData;
+  if(data){
+    // Graphic views from finance-market.json
+    var all=[];
+    (data.idx||[]).forEach(function(x){x._market='IDX';all.push(x);});
+    (data.us||[]).forEach(function(x){x._market='US';all.push(x);});
+    var barsHost=document.getElementById('mktChartBars');
+    if(barsHost){
+      var gainers=(data.idx||[]).concat(data.us||[]).filter(function(x){return x.changePct>0;}).sort(function(a,b){return b.changePct-a.changePct;}).slice(0,6);
+      var losers=(data.idx||[]).concat(data.us||[]).filter(function(x){return x.changePct<0;}).sort(function(a,b){return a.changePct-b.changePct;}).slice(0,6);
+      var list=gainers.map(function(x){return {s:x.symbol+' ('+x._market+')',v:x.changePct,c:'#15803d'};}).concat(
+        losers.map(function(x){return {s:x.symbol+' ('+x._market+')',v:x.changePct,c:'#b91c1c'};}));
+      var max=Math.max.apply(null,list.map(function(x){return Math.abs(x.v);}))||1;
+      while(barsHost.firstChild) barsHost.removeChild(barsHost.firstChild);
+      list.forEach(function(x){
+        var row=el('div','mkt-bar');
+        row.appendChild(el('span','mkt-bar-label',x.s));
+        var tr=el('div','mkt-bar-track'), fl=el('div','mkt-bar-fill');
+        fl.style.width=(Math.abs(x.v)/max*100)+'%'; fl.style.background=x.c; tr.appendChild(fl); row.appendChild(tr);
+        row.appendChild(el('span','mkt-bar-val',(x.v>0?'+':'')+fmt(x.v,2)+'%'));
+        barsHost.appendChild(row);
+      });
+    }
+    var distHost=document.getElementById('mktChartDist');
+    if(distHost){
+      var buckets=[['< -2%',0],['-2…-1%',0],['-1…0%',0],['0…+1%',0],['+1…+2%',0],['> +2%',0]];
+      all.forEach(function(x){var v=x.changePct||0,i=0;if(v<-2)i=0;else if(v<-1)i=1;else if(v<0)i=2;else if(v<1)i=3;else if(v<2)i=4;else i=5;buckets[i][1]++;});
+      var mx=Math.max.apply(null,buckets.map(function(b){return b[1];}))||1;
+      while(distHost.firstChild) distHost.removeChild(distHost.firstChild);
+      buckets.forEach(function(b){
+        var row=el('div','mkt-bar'); row.appendChild(el('span','mkt-bar-label',b[0]));
+        var tr=el('div','mkt-bar-track'), fl=el('div','mkt-bar-fill');
+        fl.style.width=(b[1]/mx*100)+'%'; tr.appendChild(fl); row.appendChild(tr);
+        row.appendChild(el('span','mkt-bar-val',b[1])); distHost.appendChild(row);
+      });
+    }
+    var secHost=document.getElementById('mktChartSector');
+    if(secHost){
+      var counts={};
+      (data.idx||[]).forEach(function(x){var k=x.sector||'Lainnya';counts[k]=(counts[k]||0)+1;});
+      var secs=Object.keys(counts).map(function(k){return [k,counts[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
+      var mx2=secs.length?secs[0][1]:1;
+      while(secHost.firstChild) secHost.removeChild(secHost.firstChild);
+      secs.forEach(function(s){
+        var row=el('div','mkt-bar'); row.appendChild(el('span','mkt-bar-label',s[0]));
+        var tr=el('div','mkt-bar-track'), fl=el('div','mkt-bar-fill');
+        fl.style.width=(s[1]/mx2*100)+'%'; tr.appendChild(fl); row.appendChild(tr);
+        row.appendChild(el('span','mkt-bar-val',s[1])); secHost.appendChild(row);
+      });
+    }
+  }
+})();
+</script></body></html>
