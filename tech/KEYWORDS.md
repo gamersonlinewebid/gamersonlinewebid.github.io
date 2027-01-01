@@ -550,3 +550,17 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 - curated-2026-12-31-02: Google Gemini security incident, unauthorized exfiltration testing environment, Google security blog December 2026, Gemini testing environment breach
 
 - finance-market.html: papan saham luas IDX AS, top gainer top loser saham, screener fundamental PER ROE DER PE, daftar saham Indonesia Amerika
+
+## 2027-01-01
+- original-2027-01-01-01: namei -l, cek izin folder linux, permission path linux, troubleshooting akses file
+- original-2027-01-01-02: diff -u, bandingkan konfigurasi, diff unified linux, review perubahan config
+- original-2027-01-01-03: nc -vz, cek port tcp, netcat port check, uji koneksi port linux
+- original-2027-01-01-04: tar --numeric-owner, backup tar linux, uid gid backup, restore kepemilikan file
+- original-2027-01-01-05: openssl s_client, cek sertifikat ssl, cek tls expiry, verify certificate chain
+- original-2027-01-01-06: grep -n -C 3, cari error log linux, konteks baris log, troubleshooting log
+- original-2027-01-01-07: lsof, proses memegang file, file in use linux, lsof -i port
+- original-2027-01-01-08: Get-Service PowerShell, cek layanan windows, service stopped windows, Where-Object status
+- original-2027-01-01-09: git diff --stat, ringkasan perubahan git, cek file berubah, review diff
+- original-2027-01-01-10: free -h, cek ram linux, column -t, memori cache buffer swap
+- curated-2027-01-01-01: keeping ssh keys off laptop, ssh key hardware, keamanan kunci ssh, curated ssh
+- curated-2027-01-01-02: nice plaintext formats, format teks polos, plain text longevity, curated data format
