@@ -564,3 +564,17 @@ Catatan: 10 original dibuat; curated belum dibuat karena web search (sumber beri
 - original-2027-01-01-10: free -h, cek ram linux, column -t, memori cache buffer swap
 - curated-2027-01-01-01: keeping ssh keys off laptop, ssh key hardware, keamanan kunci ssh, curated ssh
 - curated-2027-01-01-02: nice plaintext formats, format teks polos, plain text longevity, curated data format
+
+## 2027-01-02
+- original-2027-01-02-01: findmnt, cek mount linux, daftar filesystem terpasang, troubleshooting disk
+- original-2027-01-02-02: ip route get, cek rute linux, gateway default, troubleshooting routing
+- original-2027-01-02-03: getent hosts, resolusi hostname linux, nsswitch.conf, cek /etc/hosts
+- original-2027-01-02-04: systemctl list-timers, systemd timer, jadwal backup linux, audit cron
+- original-2027-01-02-05: journalctl -u, log satu layanan systemd, --since today, troubleshooting service
+- original-2027-01-02-06: tar --compare, tar -d, verifikasi backup, cek arsip tar
+- original-2027-01-02-07: ssh -G, cek konfigurasi ssh efektif, debug ssh config, alias host
+- original-2027-01-02-08: git ls-files, daftar file tracked git, cek index git, untrack file
+- original-2027-01-02-09: winget upgrade, update aplikasi windows, winget list upgrade, inventaris windows
+- original-2027-01-02-10: curl -w, ukur ttfb, time_total, latency http, debug kecepatan web
+- curated-2027-01-02-01: Codex Desktop analytics git diff privacy, issue 71902, curated privacy
+- curated-2027-01-02-02: toy phone hidden program sms, IoT privacy security, aaddrick, curated
