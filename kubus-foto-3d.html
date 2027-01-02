@@ -77,48 +77,58 @@ button.ghost:hover{background:#f4f1ea;color:#111}
   function setStatus(m){statusEl(m);} function statusEl(m){status.textContent=m||'';}
   function readAsUrl(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(f);});}
   function el(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  function demoUrl(){
+    var c=document.createElement('canvas');c.width=300;c.height=300;
+    var x=c.getContext('2d');
+    x.fillStyle='#f4f1ea';x.fillRect(0,0,300,300);
+    x.fillStyle='#b91c1c';x.fillRect(0,0,150,150);
+    x.fillStyle='#111827';x.fillRect(150,150,150,150);
+    x.fillStyle='#fbbf24';x.beginPath();x.arc(150,150,58,0,Math.PI*2);x.fill();
+    x.strokeStyle='#ffffff';x.lineWidth=6;x.beginPath();x.moveTo(30,270);x.lineTo(270,30);x.stroke();
+    x.strokeStyle='#0f766e';x.lineWidth=4;x.strokeRect(8,8,284,284);
+    return c.toDataURL('image/png');
+  }
+  function renderNet(urls){
+    var s=Number(size.value),t=Number(tab.value),S=s,T=t;
+    var pos=[
+      {x:T,y:T+S},{x:T+S,y:T+S},{x:T+2*S,y:T+S},{x:T+3*S,y:T+S},
+      {x:T+S,y:T},{x:T+S,y:T+2*S}
+    ];
+    var W=T+4*S+T,H=T+3*S+T;
+    var svg=el('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 '+W+' '+H,width:W+'mm',height:H+'mm'});
+    var tabs=[[0,'top'],[1,'bottom'],[2,'top'],[3,'bottom']];
+    tabs.forEach(function(pair){
+      var x=T+pair[0]*S,y=pair[1]==='top'?T:T+2*S;
+      var pts=pair[1]==='top'?(x+','+y+' '+(x+S)+','+y+' '+(x+S-T)+','+(y-T)+' '+(x+T)+','+(y-T))
+                              :(x+','+(y+S)+' '+(x+S)+','+(y+S)+' '+(x+S-T)+','+(y+S+T)+' '+(x+T)+','+(y+S+T));
+      svg.appendChild(el('polygon',{points:pts,fill:'#eee9df',stroke:'#333','stroke-width':0.4}));
+    });
+    svg.appendChild(el('polygon',{points:(T+4*S)+','+(T+S)+' '+(T+4*S+T)+','+(T+S+T)+' '+(T+4*S+T)+','+(T+2*S-T)+' '+(T+4*S)+','+(T+2*S),fill:'#eee9df',stroke:'#333','stroke-width':0.4}));
+    pos.forEach(function(p,i){
+      svg.appendChild(el('image',{x:p.x,y:p.y,width:S,height:S,href:urls[i],preserveAspectRatio:'xMidYMid slice'}));
+      svg.appendChild(el('rect',{x:p.x,y:p.y,width:S,height:S,fill:'none',stroke:'#111','stroke-width':0.5}));
+    });
+    svg.appendChild(el('rect',{x:T+S,y:T+S,width:S,height:S,fill:'none',stroke:'#b91c1c','stroke-width':0.4,'stroke-dasharray':'2,1.5'}));
+    lastSvg=new XMLSerializer().serializeToString(svg);
+    while(preview.firstChild)preview.removeChild(preview.firstChild);
+    var holder=document.createElement('div');holder.style.maxWidth='100%';
+    var parsed=new DOMParser().parseFromString(lastSvg,'image/svg+xml').documentElement;
+    holder.appendChild(document.importNode(parsed,true));preview.appendChild(holder);
+  }
+  var demo=demoUrl(),currentUrls=function(){return [demo,demo,demo,demo,demo,demo];};
+  renderNet([demo,demo,demo,demo,demo,demo]);
+  setStatus('Pratinjau contoh aktif · unggah foto lalu klik Buat jaring kubus.');
   function build(){
     var s=Number(size.value),t=Number(tab.value);
     var files=mode.value==='six'?Array.from(six.files||[]):Array.from(file.files||[]);
-    if(!files.length){setStatus('Pilih foto dulu.');return;}
-    if(mode.value==='six'&&files.length<6){setStatus('Mode enam foto butuh tepat 6 berkas.');return;}
+    if(!files.length){setStatus('Pratinjau contoh ditampilkan; pilih foto dulu untuk menggantinya.',true);return;}
+    if(mode.value==='six'&&files.length<6){setStatus('Mode enam foto butuh tepat 6 berkas.',true);return;}
     Promise.all(files.slice(0,6).map(readAsUrl)).then(function(urls){
       if(mode.value==='one'){urls=[urls[0],urls[0],urls[0],urls[0],urls[0],urls[0]];}
-      // net layout: 4 faces in a row (0..3), face 4 above face 1, face 5 below face 1
-      var S=s,T=t;
-      var col=[0,1,2,3],pos=[
-        {x:T,y:T+S},            // front (0)
-        {x:T+S,y:T+S},          // right (1)
-        {x:T+2*S,y:T+S},        // back (2)
-        {x:T+3*S,y:T+S},        // left (3)
-        {x:T+S,y:T},            // top (4)
-        {x:T+S,y:T+2*S}         // bottom (5)
-      ];
-      var W=T+4*S+T,H=T+3*S+T;
-      var svg=el('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 '+W+' '+H,width:W+'mm',height:H+'mm'});
-      // tabs on top/bottom of row faces
-      var tabs=[[col[0],'top'],[col[1],'bottom'],[col[2],'top'],[col[3],'bottom']];
-      tabs.forEach(function(pair){
-        var x=T+pair[0]*S, y=pair[1]==='top'?T:T+2*S;
-        var pts=pair[1]==='top'?(x+','+y+' '+(x+S)+','+y+' '+(x+S-T)+','+(y-T)+' '+(x+T)+','+(y-T))
-                                :(x+','+(y+S)+' '+(x+S)+','+(y+S)+' '+(x+S-T)+','+(y+S+T)+' '+(x+T)+','+(y+S+T));
-        svg.appendChild(el('polygon',{points:pts,fill:'#eee9df',stroke:'#333','stroke-width':0.4}));
-      });
-      // side tab on face 3 right edge
-      svg.appendChild(el('polygon',{points:(T+4*S)+','+(T+S)+' '+(T+4*S+T)+','+(T+S+T)+' '+(T+4*S+T)+','+(T+2*S-T)+' '+(T+4*S)+','+(T+2*S),fill:'#eee9df',stroke:'#333','stroke-width':0.4}));
-      pos.forEach(function(p,i){
-        svg.appendChild(el('image',{x:p.x,y:p.y,width:S,height:S,href:urls[i],preserveAspectRatio:'xMidYMid slice'}));
-        svg.appendChild(el('rect',{x:p.x,y:p.y,width:S,height:S,fill:'none',stroke:'#111','stroke-width':0.5}));
-      });
-      // fold dashed guides around face 1 (shared edges)
-      svg.appendChild(el('rect',{x:T+S,y:T+S,width:S,height:S,fill:'none',stroke:'#b91c1c','stroke-width':0.4,'stroke-dasharray':'2,1.5'}));
-      lastSvg=new XMLSerializer().serializeToString(svg);
-      while(preview.firstChild)preview.removeChild(preview.firstChild);
-      var holder=document.createElement('div');holder.style.maxWidth='100%';
-      var parsed=new DOMParser().parseFromString(lastSvg,'image/svg+xml').documentElement;
-      holder.appendChild(document.importNode(parsed,true));preview.appendChild(holder);
-      setStatus('Jaring kubus siap · sisi '+S+' mm · tab '+T+' mm.');
-    }).catch(function(){setStatus('Gagal membaca berkas gambar.');});
+      currentUrls=function(){return urls;};
+      renderNet(urls);
+      setStatus('Jaring kubus siap · sisi '+s+' mm · tab '+t+' mm.');
+    }).catch(function(){setStatus('Gagal membaca berkas gambar.',true);});
   }
   document.getElementById('build').addEventListener('click',build);
   document.getElementById('dl').addEventListener('click',function(){
@@ -131,8 +141,8 @@ button.ghost:hover{background:#f4f1ea;color:#111}
     six.hidden=!sixMode;document.getElementById('sixLabel').hidden=!sixMode;
     file.hidden=sixMode;
   });
-  size.addEventListener('input',function(){document.getElementById('sizeVal').textContent=size.value;});
-  tab.addEventListener('input',function(){document.getElementById('tabVal').textContent=tab.value;});
+  size.addEventListener('input',function(){document.getElementById('sizeVal').textContent=size.value;renderNet(currentUrls());});
+  tab.addEventListener('input',function(){document.getElementById('tabVal').textContent=tab.value;renderNet(currentUrls());});
 })();
 </script>
 <section id="comments" class="comments-section" aria-label="Komentar" style="margin-top:28px">
